@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""data/*.json 을 site/data/kr.js 하나로 묶는다. 사용: python3 scripts/build-data.py"""
+"""data/*.json 을 docs/data/kr.js 하나로 묶는다. 사용: python3 scripts/build-data.py"""
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = ROOT / "site" / "data" / "kr.js"
+OUT = ROOT / "docs" / "data" / "kr.js"
 
 def load(name):
     p = DATA / f"{name}.json"

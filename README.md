@@ -16,7 +16,7 @@ Conductor에서는 **preview** 버튼을 누르면 돼요. 고치는 방법은 [
 
 ## 데이터 고치기
 
-데이터는 `data/*.json`에 있고, 화면은 `site/data/kr.js`를 읽습니다.
+데이터는 `data/*.json`에 있고, 화면은 `docs/data/kr.js`를 읽습니다.
 
 | 파일 | 내용 |
 |---|---|
@@ -29,6 +29,6 @@ Conductor에서는 **preview** 버튼을 누르면 돼요. 고치는 방법은 [
 JSON을 고친 뒤:
 
 ```sh
-python3 scripts/build-data.py   # data/*.json → site/data/kr.js
+python3 scripts/build-data.py   # data/*.json → docs/data/kr.js
 python3 scripts/bundle.py       # 파일 하나짜리 dist/apc-korea.html (슬랙·메일로 전달용)
 ```

@@ -521,6 +521,12 @@ p{margin:0}
 .ed-toast.show{opacity:1;transform:translate(-50%,0)}
 .ed-toast.bad{background:var(--no);color:#fff}
 
+.edit-note{font-size:12.5px;color:var(--ink-3);margin-top:6px;padding-left:2px}
+.edit-note .link{font-size:12.5px}
+#editBox:has(#editBtn[hidden]) .edit-note{margin-top:0}
+.login-steps{margin:16px 0 18px;padding-left:20px;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.login-steps code,.ed-head code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);padding:1px 6px;border-radius:5px}
+
 /* ---------- 반응형 ---------- */
 .menu-btn{display:none}
 @media (max-width:1100px){

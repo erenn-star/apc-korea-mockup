@@ -1,18 +1,20 @@
-/* 편집 모드: scripts/serve.py 로 띄웠을 때만 켜짐.
-   - 글자 바로 고치기: 점선 밑줄이 있는 글자를 눌러 고치고, 다른 곳을 누르거나 Enter 를 치면 저장
-   - 항목 편집(✎): 날짜·상태·주제·출처 등 그 항목의 모든 칸을 폼으로 고치기, 복제·삭제·순서 바꾸기
-   저장하면 data/<파일>.json 이 바로 바뀌고 site/data/kr.js 가 다시 만들어진다. */
+/* 편집 모드
+   - 내 맥(scripts/serve.py)에서: 저장하면 data/<파일>.json 이 바로 바뀜
+   - 웹(GitHub Pages)에서: '편집하기'로 GitHub 토큰을 한 번 넣으면, 저장할 때마다 저장소에 커밋되고 1분쯤 뒤 모두에게 반영
+   고치는 법: 점선 밑줄 글자는 눌러서 바로, ✎ 버튼은 그 항목의 모든 칸(날짜·상태·출처 등)을 폼으로 */
 (function () {
   "use strict";
   const APC = window.APC;
   if (!APC) return;
   const KR = APC.KR;
+  const CFG = window.APC_CONFIG || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const E = APC.ENUMS;
+  const FILES = ["meta", "regulation", "companies", "vasps", "news"];
 
-  let editable = false;
+  let backend = null; // "local" | "github"
 
   /* ---------- 경로 ---------- */
   const split = (path) => String(path).split(".").map((k) => (/^\d+$/.test(k) ? Number(k) : k));
@@ -21,7 +23,18 @@
   const FILE_LABEL = { meta: "기본 정보", regulation: "규제", companies: "기업", vasps: "라이선스", news: "뉴스" };
 
   /* ---------- 저장 ---------- */
-  async function save(file) {
+  const pending = new Set();
+  let flushTimer = null, chain = Promise.resolve(), lastHint = "";
+  function save(file, hint) {
+    if (hint) lastHint = hint;
+    if (backend === "local") return saveLocal(file);
+    if (backend !== "github") return toast("편집 권한이 없어요. '편집하기'로 먼저 로그인하세요.", true);
+    pending.add(file);
+    toast("저장 중…");
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(() => { const files = Array.from(pending); pending.clear(); chain = chain.then(() => commitGitHub(files)); }, 500);
+  }
+  async function saveLocal(file) {
     try {
       const res = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, data: KR[file] }) });
       const out = await res.json();
@@ -29,6 +42,38 @@
       toast(`저장됨 · ${out.file} · ${out.at}`);
     } catch (e) {
       toast("저장하지 못했어요: " + e.message, true);
+    }
+  }
+  const krJs = () => "/* 자동 생성: scripts/build-data.py. 직접 고치지 말고 data/*.json 을 고치세요. */\nwindow.KR = "
+    + JSON.stringify(Object.fromEntries(FILES.map((f) => [f, KR[f] || {}]))) + ";\n";
+  async function gh(method, path, body) {
+    const r = await fetch(`https://api.github.com/repos/${CFG.repo}${path}`, {
+      method, cache: "no-store",
+      headers: { Authorization: "Bearer " + CFG.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.message || `GitHub ${r.status}`); e.status = r.status; throw e; }
+    return j;
+  }
+  async function commitGitHub(files, attempt = 1) {
+    try {
+      const ref = await gh("GET", `/git/ref/heads/${CFG.branch}`);
+      const head = ref.object.sha;
+      const commit = await gh("GET", `/git/commits/${head}`);
+      const tree = await gh("POST", "/git/trees", {
+        base_tree: commit.tree.sha,
+        tree: files.map((f) => ({ path: `data/${f}.json`, mode: "100644", type: "blob", content: JSON.stringify(KR[f], null, 2) + "\n" }))
+          .concat([{ path: "docs/data/kr.js", mode: "100644", type: "blob", content: krJs() }]),
+      });
+      const msg = `웹 편집: ${files.map((f) => `data/${f}.json`).join(", ")}${lastHint ? `\n\n${lastHint}` : ""}`;
+      const next = await gh("POST", "/git/commits", { message: msg, tree: tree.sha, parents: [head] });
+      await gh("PATCH", `/git/refs/heads/${CFG.branch}`, { sha: next.sha });
+      lastHint = "";
+      toast(`저장됨 · GitHub에 반영 · 1분쯤 뒤 모두에게 보여요`);
+    } catch (e) {
+      if (attempt < 3 && (e.status === 409 || e.status === 422)) return commitGitHub(files, attempt + 1);
+      toast(e.status === 401 || e.status === 403 || e.status === 404 ? "저장 권한이 없어요. 토큰의 저장소와 'Contents: 읽기/쓰기' 권한을 확인하세요." : "저장하지 못했어요: " + e.message, true);
     }
   }
   let toastTimer;
@@ -71,7 +116,7 @@
     const old = getAt(parts);
     if (el.dataset.before === el.textContent || now === (old == null ? "" : String(old))) return;
     setAt(parts, typeof old === "number" && /^-?\d+(\.\d+)?$/.test(now) ? Number(now) : now === "" && old == null ? null : now);
-    save(parts[0]);
+    save(parts[0], `${parts.slice(1).join(".")}: ${String(old == null ? "" : old).slice(0, 40)} → ${now.slice(0, 40)}`);
     if (parts[0] === "meta") APC.rerenderHeader();
   });
   document.addEventListener("keydown", (e) => {
@@ -237,9 +282,9 @@
     APC.closeDrawer();
     cur = null;
   }
-  function afterChange(file) {
+  function afterChange(file, hint) {
     APC.reindex();
-    save(file);
+    save(file, hint);
     APC.route();
     APC.rerenderHeader();
   }
@@ -252,8 +297,9 @@
     if (Array.isArray(obj)) { obj.splice(0, obj.length, ...next); }
     else { Object.keys(obj).forEach((k) => delete obj[k]); Object.assign(obj, next); }
     const file = cur.file;
+    const hint = `${cur.parts.slice(1).join(".")} 항목 수정`;
     closeEditor();
-    afterChange(file);
+    afterChange(file, hint);
   });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ed]");
@@ -287,16 +333,82 @@
   });
   $("#drawerX") && $("#drawerX").addEventListener("click", () => $("#drawer").classList.remove("ed-mode"));
 
-  /* ---------- 서버 확인 후 스위치 노출 ---------- */
-  fetch("/api/ping", { cache: "no-store" }).then((r) => r.json()).then((j) => {
-    if (!j || !j.editable) return;
-    editable = true;
+  /* ---------- 웹 편집 로그인 ---------- */
+  function openLogin() {
+    const repoUrl = `https://github.com/${CFG.repo}`;
+    const tokenUrl = `https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent("APC 시안 편집")}&description=${encodeURIComponent("policy 시안 웹 편집용")}&expires_in=90&contents=write`;
+    $("#drawerBody").innerHTML = `
+      <div class="ed-head"><span class="chip">웹 편집</span></div>
+      <h3 class="ed-title">편집하기</h3>
+      <p class="sub" style="font-size:15px">고친 내용은 GitHub 저장소 <a class="link ext" href="${repoUrl}" target="_blank" rel="noopener">${esc(CFG.repo)}</a>에 바로 저장돼요. 저장소에 쓸 수 있는 토큰이 한 번 필요해요. 토큰은 이 브라우저에만 저장돼요.</p>
+      <ol class="login-steps">
+        <li><a class="link ext" href="${tokenUrl}" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 열어요.</li>
+        <li><b>Repository access</b>는 <b>Only select repositories</b>를 고르고 <code>${esc(CFG.repo.split("/")[1] || "")}</code>만 선택해요.</li>
+        <li><b>Permissions → Repository permissions → Contents</b>를 <b>Read and write</b>로 바꿔요.</li>
+        <li><b>Generate token</b>을 누르고 나온 <code>github_pat_…</code>을 아래에 붙여 넣어요.</li>
+      </ol>
+      <form id="loginForm" class="ed-form">
+        <div class="ef"><label for="ghTok">GitHub 토큰<small>github_pat_…</small></label><input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_..." required></div>
+        <div class="ed-actions"><button type="submit" class="btn">확인하고 편집 시작</button><button type="button" class="btn ghost" data-login="cancel">닫기</button></div>
+        <p class="ef-hint" id="loginMsg"></p>
+      </form>`;
+    $("#drawer").classList.add("open", "ed-mode");
+    $("#drawerBg").classList.add("open");
+    setTimeout(() => $("#ghTok") && $("#ghTok").focus(), 50);
+  }
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id !== "loginForm") return;
+    e.preventDefault();
+    const tok = $("#ghTok").value.trim();
+    const msg = $("#loginMsg");
+    msg.textContent = "확인 중…";
+    try {
+      const r = await fetch(`https://api.github.com/repos/${CFG.repo}/contents/data/meta.json?ref=${CFG.branch}`, { headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 401 ? "토큰이 맞지 않아요." : r.status === 404 ? "이 저장소에 접근할 수 없는 토큰이에요." : `GitHub 응답 ${r.status}`);
+      localStorage.setItem("apc-gh-token", tok);
+      localStorage.setItem("apc-edit", "1");
+      msg.textContent = "확인됐어요. 최신 내용으로 다시 불러올게요.";
+      setTimeout(() => location.reload(), 400);
+    } catch (err) { msg.textContent = err.message; }
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-login]");
+    if (!b) return;
+    if (b.dataset.login === "open") openLogin();
+    if (b.dataset.login === "cancel") closeEditor();
+    if (b.dataset.login === "logout") {
+      if (!confirm("이 브라우저에서 편집 토큰을 지울까요?")) return;
+      try { localStorage.removeItem("apc-gh-token"); localStorage.removeItem("apc-edit"); } catch (err) {}
+      location.reload();
+    }
+  });
+
+  /* ---------- 어디에 저장할지 정하고 스위치 노출 ---------- */
+  function enable(kind, note) {
+    backend = kind;
     const box = $("#editBox");
-    if (box) box.hidden = false;
+    if (box) {
+      box.hidden = false;
+      $("#editNote").innerHTML = note;
+    }
     const b = $("#editBtn");
-    if (b) b.addEventListener("click", () => setEdit(!document.body.classList.contains("edit-on")));
+    if (b) { b.hidden = false; b.addEventListener("click", () => setEdit(!document.body.classList.contains("edit-on"))); }
     let on = false;
-    try { on = !!localStorage.getItem("apc-edit"); } catch (e) {}
+    try { on = !!localStorage.getItem("apc-edit"); } catch (err) {}
     setEdit(on);
-  }).catch(() => {});
+  }
+  function offerLogin() {
+    const box = $("#editBox");
+    if (!box) return;
+    box.hidden = false;
+    $("#editBtn").hidden = true;
+    $("#editNote").innerHTML = `<button class="link" data-login="open">편집하기</button>`;
+  }
+  if (CFG.isLocalServer) {
+    fetch("/api/ping", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (j && j.editable) enable("local", "저장 위치: 내 맥 data/*.json"); }).catch(() => {});
+  } else if (CFG.repo && location.protocol.startsWith("http")) {
+    if (CFG.token && CFG.source === "github") enable("github", `저장 위치: GitHub · <button class="link" data-login="logout">로그아웃</button>`);
+    else if (CFG.token && CFG.loadError) { toast("GitHub에서 읽지 못했어요: " + CFG.loadError, true); enable("github", `토큰 확인 필요 · <button class="link" data-login="logout">로그아웃</button>`); }
+    else offerLogin();
+  }
 })();

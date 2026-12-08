@@ -80,5 +80,5 @@ Conductor에서 **check-data** 버튼을 누르면 이런 문제를 찾아 줘�
 | `data/companies.json` | 포함 기준, 카테고리, 기업, 관계 |
 | `data/vasps.json` | 라이선스 4종, 신고 사업자 명단, 심사·말소, 연도별 추이 |
 | `data/news.json` | 뉴스, ASA 뉴스, 포필러스 리서치 |
-| `site/` | 화면 코드(디자인). `site/data/kr.js`는 자동 생성 파일이라 직접 고치지 않아요 |
+| `docs/` | 화면 코드(디자인). `docs/data/kr.js`는 자동 생성 파일이라 직접 고치지 않아요 |
 | `scripts/` | 미리보기·편집 서버(`serve.py`), 점검(`check-data.py`), 공유 파일(`bundle.py`) |

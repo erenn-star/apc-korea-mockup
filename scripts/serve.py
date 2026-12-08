@@ -3,9 +3,9 @@
 
 사용: python3 scripts/serve.py [포트]   (포트 기본값: $CONDUCTOR_PORT 또는 8000)
 
-- site/ 를 그대로 보여 준다.
+- docs/ 를 그대로 보여 준다.
 - 화면의 '편집 모드'에서 고친 내용을 POST /api/save 로 받아 data/<파일>.json 에 쓰고
-  site/data/kr.js 를 다시 만든다. 내 컴퓨터(127.0.0.1)에서만 열린다.
+  docs/data/kr.js 를 다시 만든다. 내 컴퓨터(127.0.0.1)에서만 열린다.
 """
 import http.server
 import json
@@ -16,7 +16,7 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 DATA = ROOT / "data"
 FILES = {"meta", "regulation", "companies", "vasps", "news"}
 
