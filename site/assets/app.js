@@ -616,7 +616,7 @@
       <div class="filters" id="licCats"><select class="select" aria-label="나라"><option>대한민국</option><option disabled>일본 (준비 중)</option><option disabled>싱가포르 (준비 중)</option></select>
         ${groups.map(([id, name, list]) => `<button class="fbtn" data-cat="${id}" aria-pressed="${licState.cat === id}">${esc(name)} <small>${list.length}</small></button>`).join("")}${licFilter}</div>
       <table class="lt"><thead><tr><th>회사</th><th>라이선스</th><th class="hide-sm">하는 일</th><th>주요 주주, 제휴</th><th class="hide-sm">유효기간</th></tr></thead><tbody>
-      ${rows.map((v) => `<tr><td><a class="co" href="#licences/co:${esc(v.id)}">${esc(v.name)}${v.category === "krw_exchange" && v.operator ? ` <span class="mut">(${esc(opName(v.operator))})</span>` : ""}</a></td>
+      ${rows.map((v) => `<tr><td><a class="co" href="#licences/co:${esc(v.id)}">${esc(v.name)}${v.category === "krw_exchange" && v.operator && !v.name.includes(opName(v.operator)) ? ` <span class="mut">(${esc(opName(v.operator))})</span>` : ""}</a></td>
         <td><span class="chip">${esc(LIC_SHORT[v.licence] || v.licence)}${v.category === "krw_exchange" ? ", 원화" : ""}</span></td>
         <td class="hide-sm" style="white-space:nowrap">${esc(VCAT_DO[v.category] || "")}</td>
         <td class="sub" title="${esc(v.major_shareholder || "")}">${esc([shortHolder(v.major_shareholder), v.bank ? `실명계좌 ${v.bank}` : ""].filter(Boolean).join(", ")) || `<span class="mut">–</span>`}</td>
