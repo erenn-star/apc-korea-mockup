@@ -6,15 +6,13 @@ Four Pillars Asia Digital Asset Policy Center(policy.4pillars.io)의 국가 페�
 - 사이드바의 **템플릿 보기**를 켜면 블록마다 답하는 질문, 내용, 형식이 표시되고 **구성안** 탭이 생깁니다.
 - 디자인 토큰(색, 글꼴 42dot Sans)은 policy.4pillars.io와 같습니다.
 
-## 보기
-
-빌드 없이 도는 정적 사이트입니다.
+## 보기와 고치기
 
 ```sh
-python3 -m http.server 8000 --directory site   # http://localhost:8000
+python3 scripts/serve.py 8000   # http://localhost:8000 · 왼쪽 아래 '편집 모드'로 화면에서 바로 수정
 ```
 
-Conductor에서는 **preview** 액션을 누르면 됩니다.
+Conductor에서는 **preview** 버튼을 누르면 돼요. 고치는 방법은 [EDITING.md](EDITING.md)에 정리해 뒀어요.
 
 ## 데이터 고치기
 

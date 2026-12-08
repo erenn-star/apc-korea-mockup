@@ -1,1575 +1,1576 @@
 {
- "as_of": "2026-12-08",
- "summary": {
-  "one_line": "이용자 보호 규제는 시행 중인 거대 개인 시장. 원화 스테이블코인, 법인 투자, 과세는 아직 기다리는 중이다.",
-  "bullets": [
-   "2026-11-26 정부 디지털자산법안(의안 2223314)이 국회에 발의됐다. 원화 스테이블코인 인가제, 백서 신고 전제 국내 ICO 허용, 거래소 대주주 20% 상한이 담겼다.",
-   "가상자산 과세는 2026-12-02 본회의 의결로 2029년 1월로 네 번째 유예됐다. 토큰증권 제도는 2027-02-04 시행된다."
+  "as_of": "2026-12-08",
+  "summary": {
+    "title": "한국의 가상자산 규제는 개인 투자 열풍에 대응하며 만들어졌다.",
+    "one_line": "이용자 보호 규제는 시행 중인 거대 개인 시장. 원화 스테이블코인, 법인 투자, 과세는 아직 기다리는 중이다.",
+    "bullets": [
+      "2026-11-26 정부 디지털자산법안(의안 2223314)이 국회에 발의됐다. 원화 스테이블코인 인가제, 백서 신고 전제 국내 ICO 허용, 거래소 대주주 20% 상한이 담겼다.",
+      "가상자산 과세는 2026-12-02 본회의 의결로 2029년 1월로 네 번째 유예됐다. 토큰증권 제도는 2027-02-04 시행된다."
+    ],
+    "story": [
+      "2017년 정부는 ICO를 금지하고 법인의 시장 참여를 막았으며, 원화 입출금을 은행 실명계좌에 묶었다. 2021년 시행된 특정금융정보법은 거래소에 KoFIU 신고를 의무화했고, 실명계좌를 받은 소수 거래소만 원화 시장에 남았다. 지금도 한 거래소는 한 은행과만 제휴할 수 있고, 금융위는 2026-11-25 이 원칙을 당분간 유지하기로 했다.",
+      "2024-07-19 가상자산이용자보호법이 시행되면서 이용자 보호의 골격이 섰다. 거래소는 고객 예치금을 은행에 맡기고 고객 가상자산의 80% 이상을 콜드월렛에 보관해야 한다. 시세조종과 미공개정보 이용은 형사처벌 대상이 됐다. 2026년에는 빗썸 오지급 사태와 잇단 해킹 이후 5분 주기 잔고대사와 보안 강화 조치가 더해졌다. 2026-08-20부터는 개정 특금법으로 대주주까지 신고 심사를 받고, 기존 28곳도 다시 신고해 11-23부터 심사가 진행 중이다.",
+      "2단계 입법은 오래 멈춰 있었다. 2025년 6월부터 여야 법안 10건 가까이가 나왔지만, 스테이블코인 발행사의 은행 과반 지분 여부와 거래소 대주주 지분 상한을 두고 정부와 국회, 한국은행의 의견이 갈렸다. 금융위는 2026-11-24 정부 제정안을 공개했고, 11-26 정무위원장이 발의했다. 은행 과반 컨소시엄부터 원화 스테이블코인 발행을 허용하고, 거래소 대주주 지분은 20%(승인 시 34%)로 묶는다. 12-03 정무위 공청회가 열렸고, 통과되면 공포 1년 뒤 시행된다.",
+      "기업에게는 열린 문과 닫힌 문이 함께 있다. 개인 유동성은 크지만(2026년 6월 말 거래가능 계정 1,117만 개), 상장사·전문투자자의 매매를 허용하는 법인 2단계는 아직 시행되지 않았다. 토큰증권은 2027-02-04 합법화되고, 현물 ETF 법안은 소위에 머물러 있다. 과세는 2029년으로 미뤄졌지만 사업자는 2027년부터 과세 자료를 내야 한다. 2026-12-03부터는 해외 거래소·개인지갑 이전이 외국환거래법 보고 대상이 됐고, 2027-02-19부터 트래블룰이 모든 금액으로 넓어진다."
+    ]
+  },
+  "key_numbers": [
+    {
+      "value": "28곳",
+      "label": "KoFIU 신고 가상자산사업자 (원화마켓 5, 코인마켓 13, 지갑·보관 10)",
+      "as_of": "2026-11-30",
+      "source": {
+        "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
+        "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+      }
+    },
+    {
+      "value": "1,117.5만 개",
+      "label": "거래가능 이용자 계정 수",
+      "as_of": "2026-06-30",
+      "source": {
+        "title": "'26년 상반기 가상자산사업자 실태조사 결과",
+        "url": "https://www.fsc.go.kr/no010101/87835"
+      }
+    },
+    {
+      "value": "58.9조 원",
+      "label": "국내 가상자산 평가총액 (2025년 말 87.2조 원 대비 33% 감소)",
+      "as_of": "2026-06-30",
+      "source": {
+        "title": "'26년 상반기 가상자산사업자 실태조사 결과",
+        "url": "https://www.fsc.go.kr/no010101/87835"
+      }
+    },
+    {
+      "value": "3.1조 원",
+      "label": "일평균 거래규모 (2025년 하반기 대비 44% 감소)",
+      "as_of": "2026-06-30",
+      "source": {
+        "title": "'26년 상반기 가상자산사업자 실태조사 결과",
+        "url": "https://www.fsc.go.kr/no010101/87835"
+      }
+    }
   ],
-  "story": [
-   "한국의 가상자산 규제는 개인 투자 열풍에 대응하며 만들어졌다. 2017년 정부는 ICO를 금지하고 법인의 시장 참여를 막았으며, 원화 입출금을 은행 실명계좌에 묶었다. 2021년 시행된 특정금융정보법은 거래소에 KoFIU 신고를 의무화했고, 실명계좌를 받은 소수 거래소만 원화 시장에 남았다. 지금도 한 거래소는 한 은행과만 제휴할 수 있고, 금융위는 2026-11-25 이 원칙을 당분간 유지하기로 했다.",
-   "2024-07-19 가상자산이용자보호법이 시행되면서 이용자 보호의 골격이 섰다. 거래소는 고객 예치금을 은행에 맡기고 고객 가상자산의 80% 이상을 콜드월렛에 보관해야 한다. 시세조종과 미공개정보 이용은 형사처벌 대상이 됐다. 2026년에는 빗썸 오지급 사태와 잇단 해킹 이후 5분 주기 잔고대사와 보안 강화 조치가 더해졌다. 2026-08-20부터는 개정 특금법으로 대주주까지 신고 심사를 받고, 기존 28곳도 다시 신고해 11-23부터 심사가 진행 중이다.",
-   "2단계 입법은 오래 멈춰 있었다. 2025년 6월부터 여야 법안 10건 가까이가 나왔지만, 스테이블코인 발행사의 은행 과반 지분 여부와 거래소 대주주 지분 상한을 두고 정부와 국회, 한국은행의 의견이 갈렸다. 금융위는 2026-11-24 정부 제정안을 공개했고, 11-26 정무위원장이 발의했다. 은행 과반 컨소시엄부터 원화 스테이블코인 발행을 허용하고, 거래소 대주주 지분은 20%(승인 시 34%)로 묶는다. 12-03 정무위 공청회가 열렸고, 통과되면 공포 1년 뒤 시행된다.",
-   "기업에게는 열린 문과 닫힌 문이 함께 있다. 개인 유동성은 크지만(2026년 6월 말 거래가능 계정 1,117만 개), 상장사·전문투자자의 매매를 허용하는 법인 2단계는 아직 시행되지 않았다. 토큰증권은 2027-02-04 합법화되고, 현물 ETF 법안은 소위에 머물러 있다. 과세는 2029년으로 미뤄졌지만 사업자는 2027년부터 과세 자료를 내야 한다. 2026-12-03부터는 해외 거래소·개인지갑 이전이 외국환거래법 보고 대상이 됐고, 2027-02-19부터 트래블룰이 모든 금액으로 넓어진다."
+  "ratings": [
+    {
+      "id": "exchange",
+      "name": "Exchange Licensing",
+      "name_ko": "거래소 인허가",
+      "target": "거래소 및 디지털자산 사업자 인허가 체계",
+      "level": "established",
+      "reason": "2021년부터 KoFIU 신고제가 시행 중이고, 2026-08-20부터 대주주 심사까지 더해졌다. 인가제 전환은 정부 법안에 들어 있다.",
+      "source": {
+        "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
+        "url": "https://www.fsc.go.kr/no010101/88195"
+      }
+    },
+    {
+      "id": "stablecoin",
+      "name": "Stablecoin Regulation",
+      "name_ko": "스테이블코인 규제",
+      "target": "스테이블코인 발행, 유통, 준비자산 규제",
+      "level": "developing",
+      "reason": "발행 근거는 아직 없다. 정부 제정안(의안 2223314)이 2026-11-26 발의돼 정무위에서 심사 중이다.",
+      "source": {
+        "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안, 의안 2223314",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B"
+      }
+    },
+    {
+      "id": "tokenisation",
+      "name": "Tokenisation & RWA",
+      "name_ko": "토큰화·실물자산",
+      "target": "토큰증권 관련 제도",
+      "level": "developing",
+      "reason": "토큰증권 법 개정은 2026-01-15 통과됐지만 시행은 2027-02-04다. 하위법규는 입법예고를 마쳤다.",
+      "source": {
+        "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
+        "url": "https://www.fsc.go.kr/no010101/87838"
+      }
+    },
+    {
+      "id": "investor_protection",
+      "name": "Investor Protection",
+      "name_ko": "투자자 보호",
+      "target": "투자자 자산 보호, 불공정거래 방지, 공시 제도",
+      "level": "established",
+      "reason": "이용자보호법이 2024-07-19부터 시행 중이다. 예치금 은행 보관, 콜드월렛 80%, 불공정거래 처벌이 적용된다. 발행·상장 공시는 법안 단계다.",
+      "source": {
+        "title": "가상자산 이용자 보호 등에 관한 법률 (국가법령정보센터)",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0%EC%9D%B4%EC%9A%A9%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
+      }
+    },
+    {
+      "id": "institutional",
+      "name": "Institutional Participation",
+      "name_ko": "법인 참여",
+      "target": "법인 시장 참여",
+      "level": "limited",
+      "reason": "비영리법인·거래소의 현금화 매도만 허용된다(2025년 6월부터). 상장사·전문투자자 매매(2단계)는 아직 시행되지 않았다.",
+      "source": {
+        "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
+        "url": "https://www.fsc.go.kr/eng/pr010101/84004"
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Crypto Taxation",
+      "name_ko": "가상자산 과세",
+      "target": "과세 체계",
+      "level": "developing",
+      "reason": "과세 규정은 법에 있지만 2026-12-02 본회의에서 시행이 2029-01-01로 미뤄졌다. 지금은 개인 양도차익에 세금이 없다.",
+      "source": {
+        "title": "소득세법 일부개정법률안(대안), 의안 2223414",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
+      }
+    },
+    {
+      "id": "custody",
+      "name": "Digital Asset Custody",
+      "name_ko": "수탁·보관",
+      "target": "수탁 및 보관 관련 규제",
+      "level": "established",
+      "reason": "수탁·지갑업도 KoFIU 신고 대상이고(10곳), 이용자보호법의 분리 보관·콜드월렛 의무가 적용된다. 별도 보관업 인가제는 정부 법안에 들어 있다.",
+      "source": {
+        "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
+        "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "exchange_custody",
+      "name": "거래소, 커스터디",
+      "status_label": "시행 중",
+      "one_line": "KoFIU 신고제와 이용자보호법이 시행 중이다. 원화 거래는 은행 실명계좌가 있어야 하고, 2027년 2월 트래블룰이 전면 확대된다."
+    },
+    {
+      "id": "stablecoin",
+      "name": "스테이블코인",
+      "status_label": "법안 계류",
+      "one_line": "원화 스테이블코인 발행 근거는 아직 없다. 정부안(2223314)이 2026-11-26 발의돼 정무위에서 심사 중이다."
+    },
+    {
+      "id": "sto_etf",
+      "name": "토큰증권, ETF",
+      "status_label": "시행 예정",
+      "one_line": "토큰증권은 2027-02-04 시행된다. 현물 ETF 법안(2211117)은 2025년 8월부터 소위에 머물러 있다."
+    },
+    {
+      "id": "tax",
+      "name": "세금",
+      "status_label": "시행 예정",
+      "one_line": "과세 시작이 2029-01-01로 미뤄졌다. 사업자의 과세 자료 제출은 2027년부터다."
+    },
+    {
+      "id": "institutional",
+      "name": "법인 참여",
+      "status_label": "단계적 허용",
+      "one_line": "비영리법인·거래소의 매도만 허용된다. 상장사·전문투자자 매매(2단계)는 아직이다."
+    }
+  ],
+  "items": [
+    {
+      "id": "tax-2029-deferral",
+      "title": "소득세법 개정: 가상자산 과세 2029년으로 유예",
+      "date": "2026-12-02",
+      "status": "upcoming",
+      "topics": [
+        "tax"
+      ],
+      "summary": "가상자산 소득 과세 시행일을 2027-01-01에서 2029-01-01로 2년 미뤘다. 네 번째 유예다. 결손금 3년 이월공제가 새로 들어갔고, 가명처리 거래자료 제출은 2027-01-01부터 시행한다.",
+      "effective": "2029-01-01",
+      "issuer": "국회(재정경제기획위원장 대안)",
+      "bill_no": "2223414",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "2029년 시행"
+        ],
+        "current": 3
+      },
+      "source": {
+        "title": "소득세법 일부개정법률안(대안)(재정경제기획위원장), 의안 2223414",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
+      },
+      "fp": {
+        "title": "한국 가상자산 과세의 네 번째 유예 (ASA News #32)",
+        "url": "https://research.4pillars.io/ko/research/the-fourth-delay-of-koreas-crypto-tax-asa-news-32"
+      },
+      "detail": "2026-12-01 위원회 대안 제안, 2026-12-02 본회의 원안가결. 2026-12-08 기준 의안정보시스템에 공포일은 아직 표시되지 않음. 세율 22%(지방세 포함), 기본공제 연 250만 원은 그대로."
+    },
+    {
+      "id": "tax-bill-2220914",
+      "title": "소득세법 개정안(김상훈 의원): 과세 2029년 유예",
+      "date": "2026-12-02",
+      "status": "repealed",
+      "topics": [
+        "tax"
+      ],
+      "summary": "과세 시작을 2029-01-01로 2년 미루자는 법안이다. 2026-11-30 재정경제기획위원회에서 대안에 반영되며 폐기됐다. 내용은 대안 2223414로 통과됐다.",
+      "effective": null,
+      "issuer": "국회(김상훈 의원 등 12인)",
+      "bill_no": "2220914",
+      "stage": null,
+      "source": {
+        "title": "소득세법 일부개정법률안(김상훈의원 등 12인), 의안 2220914",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2X6W0X8V2V8D1C3C3A6B5A5A4I6H5"
+      },
+      "fp": {
+        "title": "한국 암호화폐 과세 정책은 어디로 향하는가",
+        "url": "https://research.4pillars.io/ko/research/where-is-koreas-crypto-tax-policy-headed"
+      },
+      "detail": "제안 2026-08-28. 대안반영폐기(위원회 2026-11-30, 의안정보시스템 의결일 2026-12-02)."
+    },
+    {
+      "id": "tax-bill-2221570",
+      "title": "소득세법 개정안(김재섭 의원): 과세 2030년 유예",
+      "date": "2026-12-02",
+      "status": "repealed",
+      "topics": [
+        "tax"
+      ],
+      "summary": "과세 시작을 2030-01-01로 미루고 사업자가 이용자에게 소득 계산 자료를 주도록 하는 법안이다. 2026-11-30 위원회 대안에 반영되며 폐기됐다.",
+      "effective": null,
+      "issuer": "국회(김재섭 의원 등 10인)",
+      "bill_no": "2221570",
+      "stage": null,
+      "source": {
+        "title": "소득세법 일부개정법률안(김재섭의원 등 10인), 의안 2221570",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J6H0I9H2H1P1P6O0M1N1L9M8U1U3"
+      },
+      "fp": null,
+      "detail": "제안 2026-09-23. 대안반영폐기."
+    },
+    {
+      "id": "tax-bill-2217609",
+      "title": "소득세법 개정안(송언석 의원): 가상자산 과세 폐지",
+      "date": "2026-12-02",
+      "status": "repealed",
+      "topics": [
+        "tax"
+      ],
+      "summary": "가상자산 소득 과세 자체를 없애자는 법안이다. 2026-11-30 위원회 대안 처리 때 대안반영폐기됐고, 과세는 폐지되지 않고 유예됐다.",
+      "effective": null,
+      "issuer": "국회(송언석 의원 등 12인)",
+      "bill_no": "2217609",
+      "stage": null,
+      "source": {
+        "title": "소득세법 일부개정법률안(송언석의원 등 12인), 의안 2217609",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S6R0Z3Y1X8V1S7R5N0W4V6U6T0B8"
+      },
+      "fp": null
+    },
+    {
+      "id": "dabl-gov-bill",
+      "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안(정부안, 정무위원장 발의)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin",
+        "exchange_custody"
+      ],
+      "summary": "특금법과 이용자보호법으로 나뉜 규율을 하나로 합치는 제정안이다. 원화 스테이블코인 발행업 인가(자기자본 50억 원, 준비자산 100% 이상, 초기 은행 과반 컨소시엄), 백서 신고 전제 국내 ICO 허용, 거래소 대주주 지분 20%(승인 시 34%) 상한을 담았다.",
+      "effective": null,
+      "issuer": "국회(유동수 의원 등 12인, 정무위원장)",
+      "bill_no": "2223314",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 0
+      },
+      "source": {
+        "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안(유동수의원 등 12인), 의안 2223314",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B"
+      },
+      "fp": {
+        "title": "한국 디지털자산기본법, 국회에 발의 (ASA News #37)",
+        "url": "https://research.4pillars.io/ko/research/koreas-digital-asset-basic-act-reaches-the-national-assembly-asa-news-37"
+      },
+      "detail": "제안 2026-11-26, 정무위 회부 2026-11-27, 정무위 공청회 2026-12-03, 국회 입법예고 2026-11-30~2026-12-14. 시행은 공포 후 1년(부칙 제1조, 법률신문 율촌 해설 기준). 매매·중개·보관업 인가제, 운용업 등록제(자기자본 매매·중개·보관 20억 원)."
+    },
+    {
+      "id": "dabl-fsc-announce",
+      "title": "금융위, 디지털자산법 제정안 입법 추진 발표",
+      "date": "2026-11-24",
+      "status": "guidance",
+      "topics": [
+        "stablecoin",
+        "exchange_custody"
+      ],
+      "summary": "금융위가 가상자산위원회에서 정부 제정안을 공개했다. 해킹·전산사고 무과실 배상책임, 최대 매출 10% 징벌적 과징금, 발행잔액 1조 원 이상 중요 스테이블코인 지정과 한국은행 공동검사 요구권이 포함됐다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
+        "url": "https://www.fsc.go.kr/no010101/88199"
+      },
+      "fp": {
+        "title": "디지털자산 기본법, 한국 시장은 어떻게 달라질까",
+        "url": "https://research.4pillars.io/ko/research/koreas-new-crypto-bill-what-would-change"
+      }
+    },
+    {
+      "id": "one-exchange-one-bank",
+      "title": "1거래소 1은행 원칙 유지",
+      "date": "2026-11-25",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "금융위는 거래소의 실명계좌 복수 은행 제휴를 허용하는 특금법 개정을 당분간 추진하지 않기로 했다. 법 조항이 아닌 2018년 이후 굳어진 당국 운영 관행이다.",
+      "effective": null,
+      "issuer": "금융위원회(언론 보도)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "딜사이트, '1거래소 1은행' 유지…법인시장 개방 앞두고 '엇갈린 셈법' (2026-12-04)",
+        "url": "https://dealsite.co.kr/articles/173974"
+      },
+      "fp": null,
+      "detail": "금융위 공식 보도자료는 확인하지 못함. 언론(머니투데이 2026-11-25, 딜사이트 2026-12-04) 보도 기준."
+    },
+    {
+      "id": "fx-act-transfer",
+      "title": "외국환거래법 개정 시행: 가상자산이전업 등록제",
+      "date": "2026-12-03",
+      "status": "in_force",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "해외 거래소나 개인지갑과 가상자산을 주고받는 업무를 하려면 재정경제부에 가상자산이전업으로 등록해야 한다. 이전 내역은 다음 달 10일까지 한국은행에 건별로 보고하고, 국세청·관세청·금감원 등과 공유된다.",
+      "effective": "2026-12-03",
+      "issuer": "재정경제부",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "아이뉴스24, 가상자산 해외 이전 내역, 국세청에 매월 건별 통보…26개사 등록 완료 (2026-12-03)",
+        "url": "https://www.inews24.com/view/2033417"
+      },
+      "fp": {
+        "title": "한국, 가상자산 국경 간 이전에 외국환거래법 적용 (ASA News #38)",
+        "url": "https://research.4pillars.io/ko/research/korea-brings-cross-border-crypto-transfers-under-foreign-exchange-law-asa-news-38"
+      },
+      "detail": "개정법 2026-06-02 공포. 시행 첫날 26개사 등록(신고 28곳 중 2곳 미등록). 미등록 영업은 3년 이하 징역 또는 3억 원 이하 벌금."
+    },
+    {
+      "id": "sfi-refiling",
+      "title": "개정 특금법 부칙신고 접수 결과와 심사 착수",
+      "date": "2026-11-24",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "2026-08-20 당시 신고 수리된 28곳(원화마켓 5, 코인마켓 13, 지갑·보관 10)이 모두 기한(11-20) 안에 다시 신고했다. FIU와 금감원은 11-23부터 대주주 현황 등을 심사한다.",
+      "effective": null,
+      "issuer": "금융정보분석원(KoFIU)·금융감독원",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
+        "url": "https://www.fsc.go.kr/no010101/88195"
+      },
+      "fp": null
+    },
+    {
+      "id": "security-measures",
+      "title": "가상자산사업자 보안 강화 조치",
+      "date": "2026-11-12",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "잇단 해킹 사고 뒤 금융위가 24시간 모니터링, 콜드월렛 비중 상향과 준비금 적립, 해킹 의심 시 선제적 입출금 차단을 요구했다. 사업자의 금융보안원 사원 가입도 추진한다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산사업자에 대한 최고 수준의 보안 강화 조치를 통해 이용자의 자산과 정보를 철저히 지켜나가겠습니다",
+        "url": "https://www.fsc.go.kr/no010101/88133"
+      },
+      "fp": {
+        "title": "크립토 보안: 다층적 방어 설계의 필요성과 한국형 보안 프레임워크의 괴리",
+        "url": "https://research.4pillars.io/ko/research/crypto-security-why-multi-layered-defense-matters-and-where-koreas-framework-falls-short"
+      }
+    },
+    {
+      "id": "perp-warning",
+      "title": "무기한 선물 이용자 유의사항",
+      "date": "2026-10-16",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "해외 플랫폼의 무기한 선물(10~200배 레버리지)은 국내에서 제도적으로 허용되지 않고 투자자 보호도 받지 못한다고 경고했다. 역외 플랫폼의 국내 불법영업은 고발한다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "'무기한 선물' 이용자 유의사항 안내",
+        "url": "https://www.fsc.go.kr/no010101/87947"
+      },
+      "fp": null
+    },
+    {
+      "id": "unregistered-block",
+      "title": "미신고 가상자산사업자 웹사이트 국내 접속차단",
+      "date": "2026-10-13",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "FIU 요청으로 방송미디어통신심의위원회가 미신고 업자 사이트 27건의 접속차단을 결정했다. 앱은 2025-04부터 차단 중이며, 2026-12 기준 미신고 업자 47곳이 수사기관에 통보됐다.",
+      "effective": null,
+      "issuer": "금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
+        "url": "https://www.fsc.go.kr/no010101/87916"
+      },
+      "fp": {
+        "title": "구글의 한국 비라이센스 거래소 앱 지원 중단 조치는 플랫폼이 새로운 규제 경계가 될 가능성을 보여준다",
+        "url": "https://research.4pillars.io/ko/research/google-bans-foreign-exchanges-from-korean-users"
+      }
+    },
+    {
+      "id": "sfi-amend-2026",
+      "title": "특금법 개정 시행: 대주주 심사 도입",
+      "date": "2026-08-20",
+      "status": "in_force",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "신고 심사 대상이 대표·임원에서 대주주(최대주주, 지분 10% 이상 주요주주 등)까지 넓어졌다. 부채비율 200% 이하, 사회적 신용, 조직·전산·내부통제가 불수리 요건이 됐다.",
+      "effective": "2026-08-20",
+      "issuer": "국회·금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 4
+      },
+      "source": {
+        "title": "대주주 심사제 도입으로 가상자산사업자 진입규제가 강화되었습니다 (특정금융정보법 개정안 국회 본회의 통과)",
+        "url": "https://www.fsc.go.kr/no010101/86168"
+      },
+      "fp": null,
+      "detail": "본회의 통과 2026-01-29, 공포 2026-02-19, 시행 2026-08-20."
+    },
+    {
+      "id": "sfi-decree-2026",
+      "title": "특금법 시행령 개정: 신고 요건 구체화",
+      "date": "2026-08-18",
+      "status": "in_force",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "대주주 범위와 신고 불수리 요건을 정했다. 신고제 부분은 2026-08-20부터 시행됐다. 기존 사업자의 부채비율·법령준수체계 요건은 1년 유예된다.",
+      "effective": "2026-08-20",
+      "issuer": "금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산시장의 투명성 강화를 위한 「특정금융정보법 시행령」 개정안 국무회의 의결",
+        "url": "https://www.fsc.go.kr/no010101/87499"
+      },
+      "fp": null,
+      "detail": "대통령령 제36592호, 2026-08-18 공포."
+    },
+    {
+      "id": "travel-rule-wallets",
+      "title": "트래블룰 전면 확대와 해외·개인지갑 이전 규율",
+      "date": "2026-08-18",
+      "status": "upcoming",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "트래블룰 기준금액(100만 원)이 없어져 모든 이전에 적용된다. 저위험 해외 거래소로는 이전 가능, 그 외 해외 거래소와 개인지갑은 송·수신인이 같을 때만, 고위험은 금지된다. 해외 1천만 원 이상 이전은 KoFIU 보고 대상이다.",
+      "effective": "2027-02-19",
+      "issuer": "금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산시장의 투명성 강화를 위한 「특정금융정보법 시행령」 개정안 국무회의 의결",
+        "url": "https://www.fsc.go.kr/no010101/87499"
+      },
+      "fp": {
+        "title": "일본은 디지털자산을 금융 규제 체계에 편입하고, 한국과 홍콩은 시장 통제 장치를 구축하다 (ASA 뉴스 #26)",
+        "url": "https://research.4pillars.io/ko/research/japan-brings-digital-assets-into-financial-regulation-as-korea-and-hong-kong-build-market-controls-asa-news-26"
+      },
+      "detail": "시행령 부칙: '공포 후 6개월이 경과한 날부터 시행'. 공포 2026-08-18 기준 2027-02-19."
+    },
+    {
+      "id": "sfi-grace-end",
+      "title": "기존 사업자 부채비율·법령준수체계 요건 유예 종료",
+      "date": "2026-11-24",
+      "status": "upcoming",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "기존 사업자에 대한 부채비율 200% 이하와 AML 인력 4명 이상 등 법령준수체계 요건이 2027-08-20부터 적용된다. 그때까지 못 맞추면 직권말소 대상이 될 수 있다.",
+      "effective": "2027-08-20",
+      "issuer": "금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
+        "url": "https://www.fsc.go.kr/no010101/88195"
+      },
+      "fp": null
+    },
+    {
+      "id": "sfi-base",
+      "title": "특정금융정보법: 가상자산사업자 신고제",
+      "date": "2021-03-25",
+      "status": "in_force",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "가상자산사업자는 ISMS 인증을 받아 KoFIU에 신고해야 한다. 원화 거래를 하려면 은행 실명확인 입출금계정이 필요하다. 미신고 영업은 5년 이하 징역 또는 5천만 원 이하 벌금이다.",
+      "effective": "2021-03-25",
+      "issuer": "금융정보분석원(KoFIU)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "특정 금융거래정보의 보고 및 이용 등에 관한 법률 (국가법령정보센터)",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%8A%B9%EC%A0%95%EA%B8%88%EC%9C%B5%EA%B1%B0%EB%9E%98%EC%A0%95%EB%B3%B4%EC%9D%98%EB%B3%B4%EA%B3%A0%EB%B0%8F%EC%9D%B4%EC%9A%A9%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
+      },
+      "fp": null
+    },
+    {
+      "id": "upa",
+      "title": "가상자산 이용자 보호 등에 관한 법률",
+      "date": "2024-07-19",
+      "status": "in_force",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "이용자 예치금은 은행에 맡기고, 이용자 가상자산의 80% 이상은 콜드월렛에 보관해야 한다. 시세조종·미공개정보 이용은 형사처벌 대상이다.",
+      "effective": "2024-07-19",
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산 이용자 보호 등에 관한 법률 (국가법령정보센터)",
+        "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0%EC%9D%B4%EC%9A%A9%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
+      },
+      "fp": null,
+      "detail": "정부 디지털자산법안(2223314)이 통과되면 이 법은 폐지되고 새 법에 흡수된다."
+    },
+    {
+      "id": "nft-guideline",
+      "title": "NFT의 가상자산 판단 가이드라인",
+      "date": "2024-06-10",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "대량·시리즈로 발행되거나 지급수단으로 쓰이는 NFT는 가상자산으로 보아 이용자보호법을 적용한다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "Authorities Introduce Guidelines for Determining When Non-fungible Tokens Qualify as Virtual Assets",
+        "url": "https://www.fsc.go.kr/eng/pr010101/82419"
+      },
+      "fp": null
+    },
+    {
+      "id": "realtime-recon",
+      "title": "거래소 실시간 잔고대사·내부통제 강화",
+      "date": "2026-04-06",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "빗썸 오지급 사태(2026-02-06) 후속 조치다. 이용자 자산을 5분 주기로 대사하고, 수작업 지급에는 계정 분리·다중 승인을 의무화한다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "이용자 자산에 대한 상시 점검 시스템을 구축하고 금융회사 수준으로 내부통제체계를 강화하겠습니다",
+        "url": "https://www.fsc.go.kr/no010101/86636"
+      },
+      "fp": null
+    },
+    {
+      "id": "withdrawal-delay",
+      "title": "강화된 출금 지연 제도",
+      "date": "2026-04-08",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "보이스피싱 피해금이 거래소를 통해 빠져나가지 않도록 출금 지연 예외 기준을 표준 내규로 통일했다.",
+      "effective": null,
+      "issuer": "금융위원회·금융감독원·DAXA",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산 계좌를 통한 보이스피싱 예방을 위해 가상자산거래소의 「강화된 출금 지연 제도」가 시행됩니다",
+        "url": "https://www.fsc.go.kr/no010101/86656"
+      },
+      "fp": null
+    },
+    {
+      "id": "lending-guideline",
+      "title": "가상자산 대여 서비스 가이드라인",
+      "date": "2025-09-05",
+      "status": "guidance",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "담보가치를 넘는 레버리지 대여와 원화 상환형 대여를 막았다. 첫 이용자는 교육·적격성 테스트를 거치고, 한도는 3천만/7천만 원 단계, 수수료는 연 20% 이하, 대상은 시총 20위 이내 또는 원화거래소 3곳 이상 상장 자산이다.",
+      "effective": "2025-09-05",
+      "issuer": "금융위원회·DAXA(자율규제)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
+        "url": "https://www.fsc.go.kr/no010101/85247"
+      },
+      "fp": null
+    },
+    {
+      "id": "corp-roadmap",
+      "title": "법인 가상자산 거래 단계적 허용 로드맵",
+      "date": "2025-02-13",
+      "status": "guidance",
+      "topics": [
+        "institutional"
+      ],
+      "summary": "1단계는 수사기관·비영리법인·거래소의 현금화 매도, 2단계는 상장사·전문투자자 약 3,500곳의 투자 시범이다. 금융회사는 2단계에서도 빠진다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
+        "url": "https://www.fsc.go.kr/eng/pr010101/84004"
+      },
+      "fp": {
+        "title": "기관향 스테이킹: 기관향 디지털 자산 비즈니스의 기초 및 한국에서의 접근",
+        "url": "https://research.4pillars.io/ko/research/institutional-staking-the-foundation-of-the-institutional-digital-asset-business-and-how-korea-should-approach-it"
+      },
+      "detail": "2단계는 원래 2025년 하반기 예정이었으나 2026-12-08 기준 시행되지 않았다(딜사이트 2026-12-04 보도: '시범 계획')."
+    },
+    {
+      "id": "corp-phase1",
+      "title": "비영리법인·거래소의 가상자산 매도 가이드라인(법인 1단계)",
+      "date": "2025-05-02",
+      "status": "guidance",
+      "topics": [
+        "institutional"
+      ],
+      "summary": "감사를 받는 비영리법인은 기부받은 가상자산을, 거래소는 수수료로 받은 시총 20위 이내 자산을 실명계좌로 팔 수 있다.",
+      "effective": "2025-06-01",
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "Sale of Virtual Assets by Non-profit Corporations and Exchanges will be Allowed From June",
+        "url": "https://www.fsc.go.kr/eng/pr010101/84489"
+      },
+      "fp": null
+    },
+    {
+      "id": "sto-law",
+      "title": "토큰증권 도입 전자증권법·자본시장법 개정",
+      "date": "2026-01-15",
+      "status": "upcoming",
+      "topics": [
+        "sto_etf"
+      ],
+      "summary": "분산원장을 증권 계좌부로 인정하고, 투자계약증권 유통 길을 열었다. 2027-02-04 시행한다.",
+      "effective": "2027-02-04",
+      "issuer": "국회·금융위원회",
+      "bill_no": null,
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "2027.2.4 시행"
+        ],
+        "current": 3
+      },
+      "source": {
+        "title": "토큰증권 도입 및 투자계약증권 유통을 위한 「전자증권법」·「자본시장법」 개정안 국회 본회의 통과",
+        "url": "https://www.fsc.go.kr/no010101/86064"
+      },
+      "fp": {
+        "title": "STO 법안 통과, 그 다음은?",
+        "url": "https://research.4pillars.io/ko/research/today-the-korean-rwa-bill-passed-what-comes-next"
+      }
+    },
+    {
+      "id": "sto-policy",
+      "title": "토큰증권 정책방향",
+      "date": "2026-09-04",
+      "status": "guidance",
+      "topics": [
+        "sto_etf"
+      ],
+      "summary": "조각투자뿐 아니라 주식·채권·펀드의 토큰화를 단계적으로 추진한다. 1단계(2027-02)는 기관 전용 사모MMF·사채, 비상장주식 신탁방식, 공모 조각투자증권이다.",
+      "effective": null,
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "토큰증권 정책방향 발표 - 민·관 합동 토큰증권 협의체 3차회의 개최",
+        "url": "https://www.fsc.go.kr/no010101/87650"
+      },
+      "fp": {
+        "title": "한국, 토큰증권 적용 범위 확대…글로벌 은행권은 스테이블코인 회사 설립 추진 (ASA 뉴스 #30)",
+        "url": "https://research.4pillars.io/ko/research/korea-expands-token-securities-as-global-banks-form-a-stablecoin-consortium-asa-news-30"
+      }
+    },
+    {
+      "id": "sto-subrules",
+      "title": "토큰증권 하위법규 개정안 입법예고",
+      "date": "2026-10-01",
+      "status": "upcoming",
+      "topics": [
+        "sto_etf"
+      ],
+      "summary": "발행인 계좌관리기관 자기자본 40억 원, 분산원장 참여자 예탁원 외 2곳 이상, 장외거래소 일반투자자 한도 거래소별 연 순매수 1억 원을 담았다. 채무증권 장외거래소 인가단위도 신설한다.",
+      "effective": "2027-02-04",
+      "issuer": "금융위원회",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
+        "url": "https://www.fsc.go.kr/no010101/87838"
+      },
+      "fp": null,
+      "detail": "입법예고 2026-10-02~2026-11-11. 이후 금융위 의결·법제처 심사·국무회의를 거쳐 2027-02-04 시행 예정. 2026-12-08 기준 국무회의 의결 보도자료는 확인되지 않음."
+    },
+    {
+      "id": "etf-bill-2211117",
+      "title": "자본시장법 개정안: 가상자산 현물 ETF 허용",
+      "date": "2025-08-26",
+      "status": "bill",
+      "topics": [
+        "sto_etf"
+      ],
+      "summary": "금융위가 정한 가상자산을 펀드와 파생상품의 기초자산으로 허용하는 법안이다. 현물 ETF의 법적 근거가 된다.",
+      "effective": null,
+      "issuer": "국회(민병덕 의원 등 20인)",
+      "bill_no": "2211117",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "자본시장과 금융투자업에 관한 법률 일부개정법률안(민병덕의원 등 20인), 의안 2211117",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
+      },
+      "fp": {
+        "title": "크립토 ETF: 미국의 1,200억 달러 실험이 한국에게 남긴 교훈",
+        "url": "https://research.4pillars.io/ko/research/crypto-etfs-what-the-120b-experiment-proved-and-what-korea-builds-next"
+      },
+      "detail": "제안 2025-06-27, 정무위 상정·소위 회부 2025-08-26 뒤 추가 심사 기록 없음."
+    },
+    {
+      "id": "daba-2210736",
+      "title": "디지털자산기본법안(민병덕 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin",
+        "exchange_custody"
+      ],
+      "summary": "디지털자산 사업자·발행인 인가와 원화 스테이블코인을 포함한 자산연동형 토큰 규율을 담은 여당 첫 2단계 법안이다.",
+      "effective": null,
+      "issuer": "국회(민병덕 의원 등 37인)",
+      "bill_no": "2210736",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "디지털자산기본법안(민병덕의원 등 37인), 의안 2210736",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2R5S0Q6P0P5X0Y9W1W1V3V0U7C4C1"
+      },
+      "fp": null,
+      "detail": "제안 2025-06-11, 소위 회부 2025-08-26, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "sc-2212298",
+      "title": "가치안정형 디지털자산 발행업 등에 관한 법률안(김현정 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin"
+      ],
+      "summary": "스테이블코인 발행업 인가, 발행액 이상 준비자산 분리 보관, 즉시 상환 의무를 담았다.",
+      "effective": null,
+      "issuer": "국회(김현정 의원 등 12인)",
+      "bill_no": "2212298",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "가치안정형 디지털자산 발행업 등에 관한 법률안, 의안 2212298",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2S5R0S8R1P9L1K0J2H8I3R9K6J6K7"
+      },
+      "fp": null,
+      "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "sc-2211777",
+      "title": "가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안(김은혜 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin"
+      ],
+      "summary": "국민의힘 스테이블코인 법안이다. 발행인 금융위 인가와 백서 책임·상환·준비자산 규정을 두고, 등록한 해외 스테이블코인 유통을 허용한다.",
+      "effective": null,
+      "issuer": "국회(김은혜 의원 등 10인)",
+      "bill_no": "2211777",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안, 의안 2211777",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5A0B7Z2Z5Y1Z5X1F7F3E8F3D3D5"
+      },
+      "fp": null,
+      "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "sc-2211784",
+      "title": "가치안정형 디지털자산의 발행 및 유통에 관한 법률안(안도걸 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin"
+      ],
+      "summary": "금융위 인가제와 준비자산·공시·상환 의무, 이자 지급 금지를 두고 한국은행과 재정당국의 관여를 규정했다.",
+      "effective": null,
+      "issuer": "국회(안도걸 의원 등 10인)",
+      "bill_no": "2211784",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "가치안정형 디지털자산의 발행 및 유통에 관한 법률안, 의안 2211784",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2L5J0I7I2G8H0C9D0B9C3A7B5Z3A7"
+      },
+      "fp": null,
+      "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "bill-2218219",
+      "title": "가상자산기본법안(김성원 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "stablecoin",
+        "exchange_custody"
+      ],
+      "summary": "스테이블코인 발행인 인가, 그 밖의 토큰 발행 사전 신고, 거래소 파생상품 금융위 승인, 전문투자자 서비스를 담은 국민의힘 기본법안이다.",
+      "effective": null,
+      "issuer": "국회(김성원 의원 등 10인)",
+      "bill_no": "2218219",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "가상자산기본법안(김성원의원 등 10인), 의안 2218219",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2J6K0I3I0H5F1G1O2O1N5N2M7M5K6"
+      },
+      "fp": null,
+      "detail": "제안 2026-04-09, 소위 회부 2026-08-20, 정무위 공청회 2026-12-03. 요약은 현 사이트 데이터 기준(본문 재확인 안 함)."
+    },
+    {
+      "id": "bill-2215245",
+      "title": "가상자산이용자보호법 전부개정법률안(이성권 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "이용자보호법을 '디지털자산산업 발전 및 이용자 보호법'으로 바꿔 사업자 인가, 토큰 발행 등록, 공시 의무를 더하는 안이다.",
+      "effective": null,
+      "issuer": "국회(이성권 의원 등 11인)",
+      "bill_no": "2215245",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "가상자산 이용자 보호 등에 관한 법률 전부개정법률안, 의안 2215245",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I5J1H1H2D6C0C9A5B4Z1A3I6I0G0"
+      },
+      "fp": null,
+      "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "bill-2214492",
+      "title": "디지털자산의 시장 및 산업에 관한 법률안(박상혁 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "exchange_custody",
+        "sto_etf"
+      ],
+      "summary": "전문·일반 이용자를 나눠 규율하고, 스테이블코인 발행·준비자산 규정과 가상자산 ETF·파생상품 허용을 위한 자본시장법 개정을 담았다.",
+      "effective": null,
+      "issuer": "국회(박상혁 의원 등 10인)",
+      "bill_no": "2214492",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "디지털자산의 시장 및 산업에 관한 법률안, 의안 2214492",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2P5N1N1W1W2U1V0U4S6S0H6I6G0H0"
+      },
+      "fp": null,
+      "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "bill-2213449",
+      "title": "디지털자산 육성 기본법안(최보윤 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "국가 기본계획과 위원회, 사업자 인가, 스테이블코인 준비자산 규정, 자율규제기구를 담은 산업 육성법이다.",
+      "effective": null,
+      "issuer": "국회(최보윤 의원 등 10인)",
+      "bill_no": "2213449",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "디지털자산 육성 기본법안, 의안 2213449",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2P5Q0O9N2N2M1M4U1U4T0U8S5S5R1"
+      },
+      "fp": null,
+      "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "bill-2213266",
+      "title": "디지털자산시장통합법안(김재섭 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "exchange_custody"
+      ],
+      "summary": "흩어진 가상자산 규정을 하나로 묶어 인가·등록, 이용자 보호, 공시, 불공정거래, 가치고정형 코인 특례를 두는 안이다.",
+      "effective": null,
+      "issuer": "국회(김재섭 의원 등 10인)",
+      "bill_no": "2213266",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "디지털자산시장통합법안, 의안 2213266",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2U5P0Q9P2N4N1V5T4S1S3Q4R1Z5Z8"
+      },
+      "fp": null,
+      "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "bill-2213166",
+      "title": "디지털자산시장의 혁신과 성장에 관한 법률안(이강일 의원)",
+      "date": "2026-12-03",
+      "status": "bill",
+      "topics": [
+        "exchange_custody",
+        "stablecoin"
+      ],
+      "summary": "발행인 공시를 전제로 국내 토큰 발행을 허용하고, 스테이블코인 발행인 인가와 사업자 인가·등록, 불공정거래 금지를 담았다.",
+      "effective": null,
+      "issuer": "국회(이강일 의원 등 11인)",
+      "bill_no": "2213166",
+      "stage": {
+        "steps": [
+          "발의",
+          "소위 심사",
+          "상임위 통과",
+          "본회의 통과",
+          "시행"
+        ],
+        "current": 1
+      },
+      "source": {
+        "title": "디지털자산시장의 혁신과 성장에 관한 법률안, 의안 2213166",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2J5G0R9O0N4W1T5S1B8A5W9T2C8C5"
+      },
+      "fp": null,
+      "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
+    },
+    {
+      "id": "hangang-2",
+      "title": "한국은행 프로젝트 한강 2단계 혁신금융서비스 지정",
+      "date": "2026-07-15",
+      "status": "guidance",
+      "topics": [
+        "stablecoin"
+      ],
+      "summary": "한국은행 CBDC 시스템에서 예금토큰으로 결제하는 2단계 테스트가 혁신금융서비스로 지정됐다.",
+      "effective": null,
+      "issuer": "금융위원회·한국은행",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "'한국은행 디지털화폐(CBDC) 시스템 내 예금토큰 기반 지급결제 테스트(프로젝트 한강) 2단계 시행' 등 혁신금융서비스 5건 신규 지정 의결",
+        "url": "https://www.fsc.go.kr/no010101/87338"
+      },
+      "fp": {
+        "title": "한국은행, 프로젝트 한강 2단계 착수…디지털 화폐·예금 토큰 상용화 기반 구축",
+        "url": "https://research.4pillars.io/ko/research/bank-of-korea-launches-project-hangang-phase-2-laying-groundwork-for-commercialising-digital-currency-and-deposit-tokens"
+      }
+    },
+    {
+      "id": "ico-ban",
+      "title": "국내 ICO 금지 방침",
+      "date": "2017-09-29",
+      "status": "guidance",
+      "topics": [
+        "stablecoin"
+      ],
+      "summary": "2017년부터 국내 코인 발행·판매(ICO)는 정부 방침으로 금지돼 있다. 정부 디지털자산법안이 통과되면 백서 신고를 전제로 허용된다.",
+      "effective": null,
+      "issuer": "정부(금융위원회 등)",
+      "bill_no": null,
+      "stage": null,
+      "source": {
+        "title": "금융위, 「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진 (현행 'ICO 금지정책' 언급)",
+        "url": "https://www.fsc.go.kr/no010101/88199"
+      },
+      "fp": null,
+      "detail": "2017-09-29 발표 원문 보도자료는 이번에 열어 확인하지 못함."
+    }
+  ],
+  "qa_users": [
+    {
+      "q": "거래소에서 원화로 사고팔기",
+      "individual": {
+        "status": "가능",
+        "text": "거래소와 제휴한 은행의 실명계좌가 있으면 된다. 원화 거래소는 5곳이다."
+      },
+      "corporate": {
+        "status": "조건부",
+        "text": "비영리법인과 거래소의 현금화 매도만 가능하다(2025-06부터). 상장사·전문투자자 매매는 로드맵에만 있고 아직 시행되지 않았다."
+      },
+      "source": {
+        "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
+        "url": "https://www.fsc.go.kr/eng/pr010101/84004"
+      }
+    },
+    {
+      "q": "개인지갑으로 출금하기",
+      "individual": {
+        "status": "조건부",
+        "text": "2027-02-19부터 시행령상 본인 지갑(송·수신인 동일)으로만 허용된다. 2026-12-03부터 개인지갑 이전 내역은 매월 한국은행에 보고된다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "「특정금융정보법 시행령」 개정안 국무회의 의결",
+        "url": "https://www.fsc.go.kr/no010101/87499"
+      }
+    },
+    {
+      "q": "해외 거래소로 보내기",
+      "individual": {
+        "status": "조건부",
+        "text": "2027-02-19부터 저위험 해외 거래소는 허용, 그 밖은 본인 계정끼리만, 고위험 거래소는 금지된다. 1천만 원 이상은 KoFIU 보고 대상이다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "「특정금융정보법 시행령」 개정안 국무회의 의결",
+        "url": "https://www.fsc.go.kr/no010101/87499"
+      }
+    },
+    {
+      "q": "국내 미신고 해외 거래소 이용하기",
+      "individual": {
+        "status": "불가",
+        "text": "한국인 대상 영업을 하는 미신고 업자는 불법이다. 앱과 웹사이트 접속이 차단되고, 국내 사업자는 이들과 거래할 수 없다. 피해가 나도 구제받기 어렵다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
+        "url": "https://www.fsc.go.kr/no010101/87916"
+      }
+    },
+    {
+      "q": "코인 빌리기(대여 서비스)",
+      "individual": {
+        "status": "조건부",
+        "text": "첫 이용 시 교육과 적격성 테스트를 거친다. 한도는 3천만/7천만 원 단계, 수수료는 연 20% 이하, 대상은 시총 20위 이내 등으로 제한된다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
+        "url": "https://www.fsc.go.kr/no010101/85247"
+      }
+    },
+    {
+      "q": "레버리지, 선물 거래하기",
+      "individual": {
+        "status": "불가",
+        "text": "담보가치를 넘는 레버리지 대여는 금지다. 해외 무기한 선물은 국내에서 허용되지 않고 투자자 보호도 받지 못한다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "'무기한 선물' 이용자 유의사항 안내",
+        "url": "https://www.fsc.go.kr/no010101/87947"
+      }
+    },
+    {
+      "q": "달러 스테이블코인(USDT 등) 사고팔기",
+      "individual": {
+        "status": "가능",
+        "text": "원화 거래소에 상장된 스테이블코인은 다른 가상자산처럼 사고팔 수 있다. 국내 발행 원화 스테이블코인은 아직 없다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "'26년 상반기 가상자산사업자 실태조사 결과 (USDT 가격 하락률 등 집계)",
+        "url": "https://www.fsc.go.kr/no010101/87835"
+      }
+    },
+    {
+      "q": "비트코인 현물 ETF에 투자하기",
+      "individual": {
+        "status": "법안 계류",
+        "text": "지금은 가상자산이 펀드 기초자산으로 인정되지 않는다. 허용하는 자본시장법 개정안(2211117)이 정무위 소위에 계류 중이다."
+      },
+      "corporate": {
+        "status": "법안 계류",
+        "text": "개인과 같다. 법이 바뀌어야 국내 상장이 가능하다."
+      },
+      "source": {
+        "title": "자본시장법 일부개정법률안(민병덕의원 등 20인), 의안 2211117",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
+      }
+    },
+    {
+      "q": "토큰증권에 투자하기",
+      "individual": {
+        "status": "예정",
+        "text": "2027-02-04부터 가능하다. 입법예고안은 일반투자자 한도를 장외거래소별 연 순매수 1억 원으로 정했다."
+      },
+      "corporate": {
+        "status": "예정",
+        "text": "2027-02-04부터 가능하다. 1단계에는 기관 전용 사모MMF·사채 토큰화가 포함된다."
+      },
+      "source": {
+        "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
+        "url": "https://www.fsc.go.kr/no010101/87838"
+      }
+    },
+    {
+      "q": "가상자산 수익에 세금 내기",
+      "individual": {
+        "status": "예정",
+        "text": "지금은 개인 양도차익에 세금이 없다. 2029-01-01부터 연 250만 원 초과 소득에 22%(지방세 포함)가 붙고, 결손금은 3년 이월공제된다."
+      },
+      "corporate": null,
+      "source": {
+        "title": "소득세법 일부개정법률안(대안), 의안 2223414",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
+      }
+    }
+  ],
+  "qa_business": [
+    {
+      "q": "거래소 운영하기",
+      "domestic": {
+        "status": "조건부",
+        "text": "ISMS 인증을 받고 KoFIU에 신고해야 한다. 원화 거래는 은행 실명계좌, 2026-08부터는 대주주 심사와 부채비율 200% 이하 요건도 있다."
+      },
+      "foreign": {
+        "status": "조건부",
+        "text": "한국인 대상 영업이면 같은 신고 의무가 있다. 미신고 영업은 5년 이하 징역 또는 5천만 원 이하 벌금이다."
+      },
+      "source": {
+        "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
+        "url": "https://www.fsc.go.kr/no010101/87916"
+      }
+    },
+    {
+      "q": "커스터디 하기",
+      "domestic": {
+        "status": "조건부",
+        "text": "수탁·지갑업도 KoFIU 신고 대상이다. 2026-11-30 기준 10곳이 신고돼 있다."
+      },
+      "foreign": {
+        "status": "조건부",
+        "text": "국내 법인을 세워 신고한다. 비트고코리아가 2026-08-18 신고 수리됐다."
+      },
+      "source": {
+        "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
+        "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+      }
+    },
+    {
+      "q": "원화 스테이블코인 발행하기",
+      "domestic": {
+        "status": "법안 계류",
+        "text": "지금은 발행 근거가 없다. 정부안은 금융위 인가제로, 자기자본 50억 원 이상, 준비자산 100% 이상, 초기에는 은행 과반 컨소시엄을 요구한다."
+      },
+      "foreign": {
+        "status": "법안 계류",
+        "text": "정부안은 본국 감독을 받는 외국 발행업자가 국내 지점을 세워 등록하고 토큰을 신고하면 국내 발행·상환을 허용한다."
+      },
+      "source": {
+        "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
+        "url": "https://www.fsc.go.kr/no010101/88199"
+      }
+    },
+    {
+      "q": "코인 발행해 국내에서 팔기(ICO)",
+      "domestic": {
+        "status": "불가",
+        "text": "2017년부터 정부 방침으로 금지돼 있다. 정부안이 통과되면 금융위에 백서를 신고하고 공시한 뒤 숙의기간을 거쳐 팔 수 있다."
+      },
+      "foreign": {
+        "status": "불가",
+        "text": "국내 투자자 대상 판매는 같다. 정부안은 해외 재단을 통한 우회 발행 사례를 문제로 지적했다."
+      },
+      "source": {
+        "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
+        "url": "https://www.fsc.go.kr/no010101/88199"
+      }
+    },
+    {
+      "q": "토큰증권 발행, 유통하기",
+      "domestic": {
+        "status": "예정",
+        "text": "2027-02-04부터 가능하다. 발행인 계좌관리기관은 자기자본 40억 원(입법예고안), 유통은 기존 증권업·장외거래소 인가 범위 안에서 한다."
+      },
+      "foreign": null,
+      "source": {
+        "title": "토큰증권 정책방향 발표",
+        "url": "https://www.fsc.go.kr/no010101/87650"
+      }
+    },
+    {
+      "q": "현물 ETF 출시하기",
+      "domestic": {
+        "status": "법안 계류",
+        "text": "운용사가 가상자산을 펀드에 담을 법적 근거가 없다. 자본시장법 개정안(2211117)이 계류 중이다."
+      },
+      "foreign": null,
+      "source": {
+        "title": "자본시장법 일부개정법률안, 의안 2211117",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
+      }
+    },
+    {
+      "q": "금융회사가 가상자산 직접 보유하기",
+      "domestic": {
+        "status": "불가",
+        "text": "은행·증권·운용사의 직접 거래는 막혀 있다. 법인 참여 2단계 시범 대상에서도 금융회사는 빠져 있다. 다만 금융그룹이 거래소 지분을 갖는 사례는 생겼다."
+      },
+      "foreign": null,
+      "source": {
+        "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
+        "url": "https://www.fsc.go.kr/eng/pr010101/84004"
+      }
+    },
+    {
+      "q": "거래소가 은행 여러 곳과 제휴하기",
+      "domestic": {
+        "status": "불가",
+        "text": "금융위가 1거래소 1은행 원칙을 당분간 유지하기로 했다(2026-11-25 보도)."
+      },
+      "foreign": null,
+      "source": {
+        "title": "딜사이트, '1거래소 1은행' 유지 (2026-12-04)",
+        "url": "https://dealsite.co.kr/articles/173974"
+      }
+    },
+    {
+      "q": "해외·개인지갑 이전 업무 하기",
+      "domestic": {
+        "status": "조건부",
+        "text": "2026-12-03부터 재정경제부에 가상자산이전업으로 등록해야 한다. 이전 내역은 매월 한국은행에 건별 보고한다."
+      },
+      "foreign": null,
+      "source": {
+        "title": "아이뉴스24, 가상자산 해외 이전 내역, 국세청에 매월 건별 통보 (2026-12-03)",
+        "url": "https://www.inews24.com/view/2033417"
+      }
+    },
+    {
+      "q": "가상자산 대여 서비스 제공하기",
+      "domestic": {
+        "status": "조건부",
+        "text": "DAXA 자율규제 가이드라인을 따라야 한다. 레버리지·원화 상환형 대여와 제3자 위탁 대여는 금지된다."
+      },
+      "foreign": null,
+      "source": {
+        "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
+        "url": "https://www.fsc.go.kr/no010101/85247"
+      }
+    }
+  ],
+  "regulators": [
+    {
+      "abbr": "FSC",
+      "name": "금융위원회",
+      "role": "금융정책을 만들고 금융회사 인허가와 감독을 총괄한다.",
+      "on_crypto": "이용자보호법을 운영하고 가상자산위원회를 연다. 정부 디지털자산법안을 마련했고(2026-11-24), 불공정거래 고발과 거래소 내부통제·보안 조치를 결정한다.",
+      "url": "https://www.fsc.go.kr"
+    },
+    {
+      "abbr": "FSS",
+      "name": "금융감독원",
+      "role": "금융위 산하 검사·감독 기관이다.",
+      "on_crypto": "거래소·수탁업자를 검사하고 가상자산 불공정거래를 조사한다. KoFIU와 함께 신고 심사를 하고, 토큰증권 유통 사전협의를 맡는다.",
+      "url": "https://www.fss.or.kr"
+    },
+    {
+      "abbr": "KoFIU",
+      "name": "금융정보분석원",
+      "role": "금융위 소속 자금세탁방지 전담 기관이다.",
+      "on_crypto": "가상자산사업자 신고를 받고 3년마다 갱신 심사한다. 2026-08-20부터 대주주를 심사하고, 트래블룰과 미신고 업자 접속차단을 집행한다.",
+      "url": "https://www.kofiu.go.kr"
+    },
+    {
+      "abbr": "BOK",
+      "name": "한국은행",
+      "role": "통화정책과 지급결제를 맡는 중앙은행이다.",
+      "on_crypto": "프로젝트 한강 예금토큰 실험을 운영한다. 2026-12-03부터 가상자산 해외·개인지갑 이전 보고를 받고, 정부안에서는 중요 스테이블코인 발행사 공동검사를 요구할 수 있다.",
+      "url": "https://www.bok.or.kr"
+    },
+    {
+      "abbr": "NTS",
+      "name": "국세청",
+      "role": "국세를 부과·징수하고 세무조사를 한다.",
+      "on_crypto": "2029-01-01부터 가상자산 소득세(22%)를 걷는다. 사업자는 2027-01-01부터 가명처리 거래자료를 제출해야 한다.",
+      "url": "https://www.nts.go.kr"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2017-09-29",
+      "title": "ICO 금지 방침",
+      "detail": "정부가 모든 형태의 국내 ICO를 금지하겠다고 밝혔다.",
+      "future": false
+    },
+    {
+      "date": "2021-03-25",
+      "title": "특금법 가상자산사업자 신고제 시행",
+      "detail": "거래소는 2021-09-24까지 KoFIU에 신고해야 했고, 원화 거래에는 실명계좌가 필요해졌다.",
+      "future": false
+    },
+    {
+      "date": "2024-07-19",
+      "title": "가상자산이용자보호법 시행",
+      "detail": "예치금 은행 보관, 콜드월렛 보관, 불공정거래 형사처벌이 도입됐다.",
+      "future": false
+    },
+    {
+      "date": "2025-02-13",
+      "title": "법인 가상자산 거래 단계적 허용 로드맵",
+      "detail": "비영리법인·거래소 매도부터 열고 상장사·전문투자자 투자는 나중에 열기로 했다.",
+      "future": false
+    },
+    {
+      "date": "2025-06-11",
+      "title": "디지털자산기본법안 첫 발의",
+      "detail": "민병덕 의원이 사업자 인가와 원화 스테이블코인 규율을 담은 법안을 냈다.",
+      "future": false
+    },
+    {
+      "date": "2025-09-05",
+      "title": "가상자산 대여 가이드라인 시행",
+      "detail": "레버리지 대여를 막고 한도·수수료 상한을 정했다.",
+      "future": false
+    },
+    {
+      "date": "2026-01-15",
+      "title": "토큰증권 법안 본회의 통과",
+      "detail": "전자증권법·자본시장법 개정으로 분산원장이 증권 계좌부로 인정됐다.",
+      "future": false
+    },
+    {
+      "date": "2026-04-06",
+      "title": "거래소 실시간 잔고대사 도입",
+      "detail": "빗썸 오지급 사태 뒤 5분 주기 대사와 다중 승인을 의무화했다.",
+      "future": false
+    },
+    {
+      "date": "2026-08-20",
+      "title": "개정 특금법 시행: 대주주 심사",
+      "detail": "신고 심사 대상이 대주주까지 넓어지고 부채비율 요건이 생겼다.",
+      "future": false
+    },
+    {
+      "date": "2026-11-24",
+      "title": "정부 디지털자산법 제정안 공개",
+      "detail": "11-26 정무위원장 발의(의안 2223314). 원화 스테이블코인 인가제와 국내 ICO 허용을 담았다.",
+      "future": false
+    },
+    {
+      "date": "2026-12-02",
+      "title": "가상자산 과세 2029년 유예 본회의 통과",
+      "detail": "네 번째 유예다. 결손금 3년 이월공제가 함께 도입됐다.",
+      "future": false
+    },
+    {
+      "date": "2026-12-03",
+      "title": "외국환거래법 가상자산이전업 시행, 정무위 공청회",
+      "detail": "해외·개인지갑 이전이 등록·보고 대상이 됐다. 같은 날 정무위가 디지털자산 법안 공청회를 열었다.",
+      "future": false
+    },
+    {
+      "date": "2027-02-04",
+      "title": "토큰증권 제도 시행",
+      "detail": "분산원장 기반 증권 발행과 장외거래소 유통이 시작된다.",
+      "future": true
+    },
+    {
+      "date": "2027-02-19",
+      "title": "트래블룰 전면 확대",
+      "detail": "모든 금액에 트래블룰이 적용되고 해외·개인지갑 이전이 위험도별로 차등 허용된다.",
+      "future": true
+    },
+    {
+      "date": "2027-08-20",
+      "title": "기존 사업자 요건 유예 종료",
+      "detail": "부채비율 200% 이하와 법령준수체계 요건이 기존 28곳에도 적용된다.",
+      "future": true
+    },
+    {
+      "date": "2029-01-01",
+      "title": "가상자산 소득 과세 시작",
+      "detail": "연 250만 원 초과 소득에 22%가 부과된다.",
+      "future": true
+    }
+  ],
+  "watch": [
+    {
+      "date": "2026-12-14",
+      "title": "정부 디지털자산법안 국회 입법예고 종료",
+      "detail": "이후 정무위 소위 심사가 쟁점이다. 거래소 대주주 20% 상한이 최대 쟁점이며, 여당은 2027년 1월 처리를 목표로 한다고 보도됐다."
+    },
+    {
+      "date": "2027-02-04",
+      "title": "토큰증권 시행",
+      "detail": "하위법규 국무회의 의결과 장외거래소 일반투자자 한도(연 1억 원) 확정 여부를 본다."
+    },
+    {
+      "date": "2027-02-19",
+      "title": "트래블룰 전면 확대·개인지갑 이전 제한",
+      "detail": "해외 거래소 위험도 분류 기준과 본인 지갑 확인 방식이 실무 쟁점이다."
+    },
+    {
+      "date": "2027-08-20",
+      "title": "기존 사업자 부채비율·법령준수체계 유예 종료",
+      "detail": "부칙신고 심사 결과와 함께, 요건 미충족 코인마켓 거래소의 직권말소 여부를 본다."
+    }
+  ],
+  "notes": [
+    "과세 유예 법안 번호 정리: 2220914(김상훈 의원, 2026-08-28 제안, 2029년 유예안)와 2221570(김재섭 의원, 2026-09-23 제안, 2030년 유예안)은 서로 다른 법안이다. 둘 다 송언석 의원의 폐지안 2217609와 함께 2026-11-30 재정경제기획위원회에서 대안반영폐기됐다. 실제 통과된 법안은 재정경제기획위원장 대안 2223414(2026-12-01 제안, 2026-12-02 본회의 원안가결)다. 현 사이트가 2221570을 '2030년 유예 법안', 2220914를 '2029년 유예 법안'으로 쓴 것은 각각 맞지만, 둘 다 이제 폐기 상태이므로 통과 법안 번호는 2223414로 바꿔야 한다. 2026-12-08 기준 의안정보시스템에 2223414의 공포일은 아직 표시되지 않았다.",
+    "디지털자산기본법 정부안의 공식 명칭은 '디지털자산업의 혁신과 이용자 보호에 관한 법률안'(의안 2223314)이다. 정부 제출이 아니라 정무위원장(유동수 의원 등 12인) 발의 형식이다. 2026-12-08 기준 단계는 상임위 회부와 공청회(2026-12-03)까지이고, 소위 심사 전이라 stage.current는 0(발의)으로 뒀다.",
+    "다른 의원 법안(2210736, 2211117, 2211777, 2211784, 2212298, 2213166, 2213266 등)은 '소위 회부'만 된 상태라 stage.current를 1(소위 심사)로 뒀다. 실제 소위 상정 기록은 없다.",
+    "노션 시안 수정 사항: (1) 규제 지도 카드에서 특금법 대주주 심사 항목에 붙은 포필러스 해설 'Korea Brings Cross Border Crypto Transfers Under Foreign Exchange Law'는 외국환거래법 개정(2026-12-03) 글이다. fx-act-transfer 항목으로 옮겼다. (2) '거래소 파생상품 금융위 승인제'는 정부안(2223314)이 아니라 김성원 의원안(2218219)에 들어 있다. 금융위 2026-11-24 보도자료에는 파생상품 언급이 없다. (3) '현물 ETF: 정부가 입법을 지원하기로 했다'는 1차 출처를 확인하지 못해 뺐다. (4) '미신고 거래소 신용카드 결제 차단'은 확인하지 못해 앱·웹 접속차단과 거래금지 의무로 바꿨다. (5) 개인지갑 출금에서 '2026-12-03부터 매달 통보'는 외국환거래법상 한국은행 보고(다음 달 10일까지)로 확인됐다. '본인 지갑만 허용'은 특금법 시행령상 2027-02-19부터다.",
+    "'외국인이 원화로 거래하기'(노션 '불가')는 1차 출처를 찾지 못해 qa_users에서 뺐다. 필요하면 추가로 확인해야 한다.",
+    "법인 2단계: 2025-02-13 로드맵은 2025년 하반기 시범을 예고했지만, 2026-12-08 기준 금융위 보도자료에 2단계 가이드라인 발표는 없다. 딜사이트(2026-12-04)는 여전히 '시범 계획' 단계로 보도했다. 현 사이트의 '자기자본 5% 한도' 보도는 확인하지 못해 뺐다.",
+    "1거래소 1은행 유지(2026-11-25)는 금융위 공식 보도자료가 아니라 언론 보도(머니투데이 인용 딜사이트) 기준이다.",
+    "트래블룰 전면 확대일 2027-02-19는 시행령(대통령령 제36592호, 2026-08-18 공포) 부칙의 '공포 후 6개월이 경과한 날'로 계산한 값이다. 금융위 보도자료에는 날짜가 직접 적혀 있지 않다.",
+    "ICO 금지 발표일 2017-09-29의 원문 보도자료는 열어 확인하지 못했다. 현행 ICO 금지 정책 자체는 금융위 2026-11-24 보도자료에서 확인했다.",
+    "김성원 의원안(2218219) 등 경쟁 법안의 요약은 현 사이트 데이터를 쓰되, 단계와 날짜는 의안정보시스템에서 다시 확인했다. 법안 본문은 다시 읽지 않았다.",
+    "박민규 의원이 2026-10-15 과세 시점을 CARF 정보교환과 연동하는 소득세법 개정안을 냈다고 포필러스 ASA News #32가 전했다. 의안번호는 확인하지 못했다.",
+    "이번 조사 중 공용 웹 검색 한도가 소진됐다. 이후에는 금융위·KoFIU·의안정보시스템·법제처 사이트를 직접 조회하고, 이미 알고 있는 URL만 열었다.",
+    "원화마켓 5곳은 두나무(업비트), 빗썸, 코인원, 디지털엑스(옛 코빗), 스트리미(고팍스)다(금융위 2026-11-12 보도자료 참석자 기준)."
   ]
- },
- "key_numbers": [
-  {
-   "value": "28곳",
-   "label": "KoFIU 신고 가상자산사업자 (원화마켓 5, 코인마켓 13, 지갑·보관 10)",
-   "as_of": "2026-11-30",
-   "source": {
-    "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
-    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
-   }
-  },
-  {
-   "value": "1,117.5만 개",
-   "label": "거래가능 이용자 계정 수",
-   "as_of": "2026-06-30",
-   "source": {
-    "title": "'26년 상반기 가상자산사업자 실태조사 결과",
-    "url": "https://www.fsc.go.kr/no010101/87835"
-   }
-  },
-  {
-   "value": "58.9조 원",
-   "label": "국내 가상자산 평가총액 (2025년 말 87.2조 원 대비 33% 감소)",
-   "as_of": "2026-06-30",
-   "source": {
-    "title": "'26년 상반기 가상자산사업자 실태조사 결과",
-    "url": "https://www.fsc.go.kr/no010101/87835"
-   }
-  },
-  {
-   "value": "3.1조 원",
-   "label": "일평균 거래규모 (2025년 하반기 대비 44% 감소)",
-   "as_of": "2026-06-30",
-   "source": {
-    "title": "'26년 상반기 가상자산사업자 실태조사 결과",
-    "url": "https://www.fsc.go.kr/no010101/87835"
-   }
-  }
- ],
- "ratings": [
-  {
-   "id": "exchange",
-   "name": "Exchange Licensing",
-   "name_ko": "거래소 인허가",
-   "target": "거래소 및 디지털자산 사업자 인허가 체계",
-   "level": "established",
-   "reason": "2021년부터 KoFIU 신고제가 시행 중이고, 2026-08-20부터 대주주 심사까지 더해졌다. 인가제 전환은 정부 법안에 들어 있다.",
-   "source": {
-    "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
-    "url": "https://www.fsc.go.kr/no010101/88195"
-   }
-  },
-  {
-   "id": "stablecoin",
-   "name": "Stablecoin Regulation",
-   "name_ko": "스테이블코인 규제",
-   "target": "스테이블코인 발행, 유통, 준비자산 규제",
-   "level": "developing",
-   "reason": "발행 근거는 아직 없다. 정부 제정안(의안 2223314)이 2026-11-26 발의돼 정무위에서 심사 중이다.",
-   "source": {
-    "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안, 의안 2223314",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B"
-   }
-  },
-  {
-   "id": "tokenisation",
-   "name": "Tokenisation & RWA",
-   "name_ko": "토큰화·실물자산",
-   "target": "토큰증권 관련 제도",
-   "level": "developing",
-   "reason": "토큰증권 법 개정은 2026-01-15 통과됐지만 시행은 2027-02-04다. 하위법규는 입법예고를 마쳤다.",
-   "source": {
-    "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
-    "url": "https://www.fsc.go.kr/no010101/87838"
-   }
-  },
-  {
-   "id": "investor_protection",
-   "name": "Investor Protection",
-   "name_ko": "투자자 보호",
-   "target": "투자자 자산 보호, 불공정거래 방지, 공시 제도",
-   "level": "established",
-   "reason": "이용자보호법이 2024-07-19부터 시행 중이다. 예치금 은행 보관, 콜드월렛 80%, 불공정거래 처벌이 적용된다. 발행·상장 공시는 법안 단계다.",
-   "source": {
-    "title": "가상자산 이용자 보호 등에 관한 법률 (국가법령정보센터)",
-    "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0%EC%9D%B4%EC%9A%A9%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
-   }
-  },
-  {
-   "id": "institutional",
-   "name": "Institutional Participation",
-   "name_ko": "법인 참여",
-   "target": "법인 시장 참여",
-   "level": "limited",
-   "reason": "비영리법인·거래소의 현금화 매도만 허용된다(2025년 6월부터). 상장사·전문투자자 매매(2단계)는 아직 시행되지 않았다.",
-   "source": {
-    "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
-    "url": "https://www.fsc.go.kr/eng/pr010101/84004"
-   }
-  },
-  {
-   "id": "tax",
-   "name": "Crypto Taxation",
-   "name_ko": "가상자산 과세",
-   "target": "과세 체계",
-   "level": "developing",
-   "reason": "과세 규정은 법에 있지만 2026-12-02 본회의에서 시행이 2029-01-01로 미뤄졌다. 지금은 개인 양도차익에 세금이 없다.",
-   "source": {
-    "title": "소득세법 일부개정법률안(대안), 의안 2223414",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
-   }
-  },
-  {
-   "id": "custody",
-   "name": "Digital Asset Custody",
-   "name_ko": "수탁·보관",
-   "target": "수탁 및 보관 관련 규제",
-   "level": "established",
-   "reason": "수탁·지갑업도 KoFIU 신고 대상이고(10곳), 이용자보호법의 분리 보관·콜드월렛 의무가 적용된다. 별도 보관업 인가제는 정부 법안에 들어 있다.",
-   "source": {
-    "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
-    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
-   }
-  }
- ],
- "topics": [
-  {
-   "id": "exchange_custody",
-   "name": "거래소, 커스터디",
-   "status_label": "시행 중",
-   "one_line": "KoFIU 신고제와 이용자보호법이 시행 중이다. 원화 거래는 은행 실명계좌가 있어야 하고, 2027년 2월 트래블룰이 전면 확대된다."
-  },
-  {
-   "id": "stablecoin",
-   "name": "스테이블코인",
-   "status_label": "법안 계류",
-   "one_line": "원화 스테이블코인 발행 근거는 아직 없다. 정부안(2223314)이 2026-11-26 발의돼 정무위에서 심사 중이다."
-  },
-  {
-   "id": "sto_etf",
-   "name": "토큰증권, ETF",
-   "status_label": "시행 예정",
-   "one_line": "토큰증권은 2027-02-04 시행된다. 현물 ETF 법안(2211117)은 2025년 8월부터 소위에 머물러 있다."
-  },
-  {
-   "id": "tax",
-   "name": "세금",
-   "status_label": "시행 예정",
-   "one_line": "과세 시작이 2029-01-01로 미뤄졌다. 사업자의 과세 자료 제출은 2027년부터다."
-  },
-  {
-   "id": "institutional",
-   "name": "법인 참여",
-   "status_label": "단계적 허용",
-   "one_line": "비영리법인·거래소의 매도만 허용된다. 상장사·전문투자자 매매(2단계)는 아직이다."
-  }
- ],
- "items": [
-  {
-   "id": "tax-2029-deferral",
-   "title": "소득세법 개정: 가상자산 과세 2029년으로 유예",
-   "date": "2026-12-02",
-   "status": "upcoming",
-   "topics": [
-    "tax"
-   ],
-   "summary": "가상자산 소득 과세 시행일을 2027-01-01에서 2029-01-01로 2년 미뤘다. 네 번째 유예다. 결손금 3년 이월공제가 새로 들어갔고, 가명처리 거래자료 제출은 2027-01-01부터 시행한다.",
-   "effective": "2029-01-01",
-   "issuer": "국회(재정경제기획위원장 대안)",
-   "bill_no": "2223414",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "2029년 시행"
-    ],
-    "current": 3
-   },
-   "source": {
-    "title": "소득세법 일부개정법률안(대안)(재정경제기획위원장), 의안 2223414",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
-   },
-   "fp": {
-    "title": "한국 가상자산 과세의 네 번째 유예 (ASA News #32)",
-    "url": "https://research.4pillars.io/ko/research/the-fourth-delay-of-koreas-crypto-tax-asa-news-32"
-   },
-   "detail": "2026-12-01 위원회 대안 제안, 2026-12-02 본회의 원안가결. 2026-12-08 기준 의안정보시스템에 공포일은 아직 표시되지 않음. 세율 22%(지방세 포함), 기본공제 연 250만 원은 그대로."
-  },
-  {
-   "id": "tax-bill-2220914",
-   "title": "소득세법 개정안(김상훈 의원): 과세 2029년 유예",
-   "date": "2026-12-02",
-   "status": "repealed",
-   "topics": [
-    "tax"
-   ],
-   "summary": "과세 시작을 2029-01-01로 2년 미루자는 법안이다. 2026-11-30 재정경제기획위원회에서 대안에 반영되며 폐기됐다. 내용은 대안 2223414로 통과됐다.",
-   "effective": null,
-   "issuer": "국회(김상훈 의원 등 12인)",
-   "bill_no": "2220914",
-   "stage": null,
-   "source": {
-    "title": "소득세법 일부개정법률안(김상훈의원 등 12인), 의안 2220914",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2X6W0X8V2V8D1C3C3A6B5A5A4I6H5"
-   },
-   "fp": {
-    "title": "한국 암호화폐 과세 정책은 어디로 향하는가",
-    "url": "https://research.4pillars.io/ko/research/where-is-koreas-crypto-tax-policy-headed"
-   },
-   "detail": "제안 2026-08-28. 대안반영폐기(위원회 2026-11-30, 의안정보시스템 의결일 2026-12-02)."
-  },
-  {
-   "id": "tax-bill-2221570",
-   "title": "소득세법 개정안(김재섭 의원): 과세 2030년 유예",
-   "date": "2026-12-02",
-   "status": "repealed",
-   "topics": [
-    "tax"
-   ],
-   "summary": "과세 시작을 2030-01-01로 미루고 사업자가 이용자에게 소득 계산 자료를 주도록 하는 법안이다. 2026-11-30 위원회 대안에 반영되며 폐기됐다.",
-   "effective": null,
-   "issuer": "국회(김재섭 의원 등 10인)",
-   "bill_no": "2221570",
-   "stage": null,
-   "source": {
-    "title": "소득세법 일부개정법률안(김재섭의원 등 10인), 의안 2221570",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J6H0I9H2H1P1P6O0M1N1L9M8U1U3"
-   },
-   "fp": null,
-   "detail": "제안 2026-09-23. 대안반영폐기."
-  },
-  {
-   "id": "tax-bill-2217609",
-   "title": "소득세법 개정안(송언석 의원): 가상자산 과세 폐지",
-   "date": "2026-12-02",
-   "status": "repealed",
-   "topics": [
-    "tax"
-   ],
-   "summary": "가상자산 소득 과세 자체를 없애자는 법안이다. 2026-11-30 위원회 대안 처리 때 대안반영폐기됐고, 과세는 폐지되지 않고 유예됐다.",
-   "effective": null,
-   "issuer": "국회(송언석 의원 등 12인)",
-   "bill_no": "2217609",
-   "stage": null,
-   "source": {
-    "title": "소득세법 일부개정법률안(송언석의원 등 12인), 의안 2217609",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S6R0Z3Y1X8V1S7R5N0W4V6U6T0B8"
-   },
-   "fp": null
-  },
-  {
-   "id": "dabl-gov-bill",
-   "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안(정부안, 정무위원장 발의)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin",
-    "exchange_custody"
-   ],
-   "summary": "특금법과 이용자보호법으로 나뉜 규율을 하나로 합치는 제정안이다. 원화 스테이블코인 발행업 인가(자기자본 50억 원, 준비자산 100% 이상, 초기 은행 과반 컨소시엄), 백서 신고 전제 국내 ICO 허용, 거래소 대주주 지분 20%(승인 시 34%) 상한을 담았다.",
-   "effective": null,
-   "issuer": "국회(유동수 의원 등 12인, 정무위원장)",
-   "bill_no": "2223314",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 0
-   },
-   "source": {
-    "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안(유동수의원 등 12인), 의안 2223314",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B"
-   },
-   "fp": {
-    "title": "한국 디지털자산기본법, 국회에 발의 (ASA News #37)",
-    "url": "https://research.4pillars.io/ko/research/koreas-digital-asset-basic-act-reaches-the-national-assembly-asa-news-37"
-   },
-   "detail": "제안 2026-11-26, 정무위 회부 2026-11-27, 정무위 공청회 2026-12-03, 국회 입법예고 2026-11-30~2026-12-14. 시행은 공포 후 1년(부칙 제1조, 법률신문 율촌 해설 기준). 매매·중개·보관업 인가제, 운용업 등록제(자기자본 매매·중개·보관 20억 원)."
-  },
-  {
-   "id": "dabl-fsc-announce",
-   "title": "금융위, 디지털자산법 제정안 입법 추진 발표",
-   "date": "2026-11-24",
-   "status": "guidance",
-   "topics": [
-    "stablecoin",
-    "exchange_custody"
-   ],
-   "summary": "금융위가 가상자산위원회에서 정부 제정안을 공개했다. 해킹·전산사고 무과실 배상책임, 최대 매출 10% 징벌적 과징금, 발행잔액 1조 원 이상 중요 스테이블코인 지정과 한국은행 공동검사 요구권이 포함됐다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
-    "url": "https://www.fsc.go.kr/no010101/88199"
-   },
-   "fp": {
-    "title": "디지털자산 기본법, 한국 시장은 어떻게 달라질까",
-    "url": "https://research.4pillars.io/ko/research/koreas-new-crypto-bill-what-would-change"
-   }
-  },
-  {
-   "id": "one-exchange-one-bank",
-   "title": "1거래소 1은행 원칙 유지",
-   "date": "2026-11-25",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "금융위는 거래소의 실명계좌 복수 은행 제휴를 허용하는 특금법 개정을 당분간 추진하지 않기로 했다. 법 조항이 아닌 2018년 이후 굳어진 당국 운영 관행이다.",
-   "effective": null,
-   "issuer": "금융위원회(언론 보도)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "딜사이트, '1거래소 1은행' 유지…법인시장 개방 앞두고 '엇갈린 셈법' (2026-12-04)",
-    "url": "https://dealsite.co.kr/articles/173974"
-   },
-   "fp": null,
-   "detail": "금융위 공식 보도자료는 확인하지 못함. 언론(머니투데이 2026-11-25, 딜사이트 2026-12-04) 보도 기준."
-  },
-  {
-   "id": "fx-act-transfer",
-   "title": "외국환거래법 개정 시행: 가상자산이전업 등록제",
-   "date": "2026-12-03",
-   "status": "in_force",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "해외 거래소나 개인지갑과 가상자산을 주고받는 업무를 하려면 재정경제부에 가상자산이전업으로 등록해야 한다. 이전 내역은 다음 달 10일까지 한국은행에 건별로 보고하고, 국세청·관세청·금감원 등과 공유된다.",
-   "effective": "2026-12-03",
-   "issuer": "재정경제부",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "아이뉴스24, 가상자산 해외 이전 내역, 국세청에 매월 건별 통보…26개사 등록 완료 (2026-12-03)",
-    "url": "https://www.inews24.com/view/2033417"
-   },
-   "fp": {
-    "title": "한국, 가상자산 국경 간 이전에 외국환거래법 적용 (ASA News #38)",
-    "url": "https://research.4pillars.io/ko/research/korea-brings-cross-border-crypto-transfers-under-foreign-exchange-law-asa-news-38"
-   },
-   "detail": "개정법 2026-06-02 공포. 시행 첫날 26개사 등록(신고 28곳 중 2곳 미등록). 미등록 영업은 3년 이하 징역 또는 3억 원 이하 벌금."
-  },
-  {
-   "id": "sfi-refiling",
-   "title": "개정 특금법 부칙신고 접수 결과와 심사 착수",
-   "date": "2026-11-24",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "2026-08-20 당시 신고 수리된 28곳(원화마켓 5, 코인마켓 13, 지갑·보관 10)이 모두 기한(11-20) 안에 다시 신고했다. FIU와 금감원은 11-23부터 대주주 현황 등을 심사한다.",
-   "effective": null,
-   "issuer": "금융정보분석원(KoFIU)·금융감독원",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
-    "url": "https://www.fsc.go.kr/no010101/88195"
-   },
-   "fp": null
-  },
-  {
-   "id": "security-measures",
-   "title": "가상자산사업자 보안 강화 조치",
-   "date": "2026-11-12",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "잇단 해킹 사고 뒤 금융위가 24시간 모니터링, 콜드월렛 비중 상향과 준비금 적립, 해킹 의심 시 선제적 입출금 차단을 요구했다. 사업자의 금융보안원 사원 가입도 추진한다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산사업자에 대한 최고 수준의 보안 강화 조치를 통해 이용자의 자산과 정보를 철저히 지켜나가겠습니다",
-    "url": "https://www.fsc.go.kr/no010101/88133"
-   },
-   "fp": {
-    "title": "크립토 보안: 다층적 방어 설계의 필요성과 한국형 보안 프레임워크의 괴리",
-    "url": "https://research.4pillars.io/ko/research/crypto-security-why-multi-layered-defense-matters-and-where-koreas-framework-falls-short"
-   }
-  },
-  {
-   "id": "perp-warning",
-   "title": "무기한 선물 이용자 유의사항",
-   "date": "2026-10-16",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "해외 플랫폼의 무기한 선물(10~200배 레버리지)은 국내에서 제도적으로 허용되지 않고 투자자 보호도 받지 못한다고 경고했다. 역외 플랫폼의 국내 불법영업은 고발한다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "'무기한 선물' 이용자 유의사항 안내",
-    "url": "https://www.fsc.go.kr/no010101/87947"
-   },
-   "fp": null
-  },
-  {
-   "id": "unregistered-block",
-   "title": "미신고 가상자산사업자 웹사이트 국내 접속차단",
-   "date": "2026-10-13",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "FIU 요청으로 방송미디어통신심의위원회가 미신고 업자 사이트 27건의 접속차단을 결정했다. 앱은 2025-04부터 차단 중이며, 2026-12 기준 미신고 업자 47곳이 수사기관에 통보됐다.",
-   "effective": null,
-   "issuer": "금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
-    "url": "https://www.fsc.go.kr/no010101/87916"
-   },
-   "fp": {
-    "title": "구글의 한국 비라이센스 거래소 앱 지원 중단 조치는 플랫폼이 새로운 규제 경계가 될 가능성을 보여준다",
-    "url": "https://research.4pillars.io/ko/research/google-bans-foreign-exchanges-from-korean-users"
-   }
-  },
-  {
-   "id": "sfi-amend-2026",
-   "title": "특금법 개정 시행: 대주주 심사 도입",
-   "date": "2026-08-20",
-   "status": "in_force",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "신고 심사 대상이 대표·임원에서 대주주(최대주주, 지분 10% 이상 주요주주 등)까지 넓어졌다. 부채비율 200% 이하, 사회적 신용, 조직·전산·내부통제가 불수리 요건이 됐다.",
-   "effective": "2026-08-20",
-   "issuer": "국회·금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 4
-   },
-   "source": {
-    "title": "대주주 심사제 도입으로 가상자산사업자 진입규제가 강화되었습니다 (특정금융정보법 개정안 국회 본회의 통과)",
-    "url": "https://www.fsc.go.kr/no010101/86168"
-   },
-   "fp": null,
-   "detail": "본회의 통과 2026-01-29, 공포 2026-02-19, 시행 2026-08-20."
-  },
-  {
-   "id": "sfi-decree-2026",
-   "title": "특금법 시행령 개정: 신고 요건 구체화",
-   "date": "2026-08-18",
-   "status": "in_force",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "대주주 범위와 신고 불수리 요건을 정했다. 신고제 부분은 2026-08-20부터 시행됐다. 기존 사업자의 부채비율·법령준수체계 요건은 1년 유예된다.",
-   "effective": "2026-08-20",
-   "issuer": "금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산시장의 투명성 강화를 위한 「특정금융정보법 시행령」 개정안 국무회의 의결",
-    "url": "https://www.fsc.go.kr/no010101/87499"
-   },
-   "fp": null,
-   "detail": "대통령령 제36592호, 2026-08-18 공포."
-  },
-  {
-   "id": "travel-rule-wallets",
-   "title": "트래블룰 전면 확대와 해외·개인지갑 이전 규율",
-   "date": "2026-08-18",
-   "status": "upcoming",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "트래블룰 기준금액(100만 원)이 없어져 모든 이전에 적용된다. 저위험 해외 거래소로는 이전 가능, 그 외 해외 거래소와 개인지갑은 송·수신인이 같을 때만, 고위험은 금지된다. 해외 1천만 원 이상 이전은 KoFIU 보고 대상이다.",
-   "effective": "2027-02-19",
-   "issuer": "금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산시장의 투명성 강화를 위한 「특정금융정보법 시행령」 개정안 국무회의 의결",
-    "url": "https://www.fsc.go.kr/no010101/87499"
-   },
-   "fp": {
-    "title": "일본은 디지털자산을 금융 규제 체계에 편입하고, 한국과 홍콩은 시장 통제 장치를 구축하다 (ASA 뉴스 #26)",
-    "url": "https://research.4pillars.io/ko/research/japan-brings-digital-assets-into-financial-regulation-as-korea-and-hong-kong-build-market-controls-asa-news-26"
-   },
-   "detail": "시행령 부칙: '공포 후 6개월이 경과한 날부터 시행'. 공포 2026-08-18 기준 2027-02-19."
-  },
-  {
-   "id": "sfi-grace-end",
-   "title": "기존 사업자 부채비율·법령준수체계 요건 유예 종료",
-   "date": "2026-11-24",
-   "status": "upcoming",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "기존 사업자에 대한 부채비율 200% 이하와 AML 인력 4명 이상 등 법령준수체계 요건이 2027-08-20부터 적용된다. 그때까지 못 맞추면 직권말소 대상이 될 수 있다.",
-   "effective": "2027-08-20",
-   "issuer": "금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
-    "url": "https://www.fsc.go.kr/no010101/88195"
-   },
-   "fp": null
-  },
-  {
-   "id": "sfi-base",
-   "title": "특정금융정보법: 가상자산사업자 신고제",
-   "date": "2021-03-25",
-   "status": "in_force",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "가상자산사업자는 ISMS 인증을 받아 KoFIU에 신고해야 한다. 원화 거래를 하려면 은행 실명확인 입출금계정이 필요하다. 미신고 영업은 5년 이하 징역 또는 5천만 원 이하 벌금이다.",
-   "effective": "2021-03-25",
-   "issuer": "금융정보분석원(KoFIU)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "특정 금융거래정보의 보고 및 이용 등에 관한 법률 (국가법령정보센터)",
-    "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%8A%B9%EC%A0%95%EA%B8%88%EC%9C%B5%EA%B1%B0%EB%9E%98%EC%A0%95%EB%B3%B4%EC%9D%98%EB%B3%B4%EA%B3%A0%EB%B0%8F%EC%9D%B4%EC%9A%A9%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
-   },
-   "fp": null
-  },
-  {
-   "id": "upa",
-   "title": "가상자산 이용자 보호 등에 관한 법률",
-   "date": "2024-07-19",
-   "status": "in_force",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "이용자 예치금은 은행에 맡기고, 이용자 가상자산의 80% 이상은 콜드월렛에 보관해야 한다. 시세조종·미공개정보 이용은 형사처벌 대상이다.",
-   "effective": "2024-07-19",
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산 이용자 보호 등에 관한 법률 (국가법령정보센터)",
-    "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%80%EC%83%81%EC%9E%90%EC%82%B0%EC%9D%B4%EC%9A%A9%EC%9E%90%EB%B3%B4%ED%98%B8%EB%93%B1%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0"
-   },
-   "fp": null,
-   "detail": "정부 디지털자산법안(2223314)이 통과되면 이 법은 폐지되고 새 법에 흡수된다."
-  },
-  {
-   "id": "nft-guideline",
-   "title": "NFT의 가상자산 판단 가이드라인",
-   "date": "2024-06-10",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "대량·시리즈로 발행되거나 지급수단으로 쓰이는 NFT는 가상자산으로 보아 이용자보호법을 적용한다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "Authorities Introduce Guidelines for Determining When Non-fungible Tokens Qualify as Virtual Assets",
-    "url": "https://www.fsc.go.kr/eng/pr010101/82419"
-   },
-   "fp": null
-  },
-  {
-   "id": "realtime-recon",
-   "title": "거래소 실시간 잔고대사·내부통제 강화",
-   "date": "2026-04-06",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "빗썸 오지급 사태(2026-02-06) 후속 조치다. 이용자 자산을 5분 주기로 대사하고, 수작업 지급에는 계정 분리·다중 승인을 의무화한다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "이용자 자산에 대한 상시 점검 시스템을 구축하고 금융회사 수준으로 내부통제체계를 강화하겠습니다",
-    "url": "https://www.fsc.go.kr/no010101/86636"
-   },
-   "fp": null
-  },
-  {
-   "id": "withdrawal-delay",
-   "title": "강화된 출금 지연 제도",
-   "date": "2026-04-08",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "보이스피싱 피해금이 거래소를 통해 빠져나가지 않도록 출금 지연 예외 기준을 표준 내규로 통일했다.",
-   "effective": null,
-   "issuer": "금융위원회·금융감독원·DAXA",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산 계좌를 통한 보이스피싱 예방을 위해 가상자산거래소의 「강화된 출금 지연 제도」가 시행됩니다",
-    "url": "https://www.fsc.go.kr/no010101/86656"
-   },
-   "fp": null
-  },
-  {
-   "id": "lending-guideline",
-   "title": "가상자산 대여 서비스 가이드라인",
-   "date": "2025-09-05",
-   "status": "guidance",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "담보가치를 넘는 레버리지 대여와 원화 상환형 대여를 막았다. 첫 이용자는 교육·적격성 테스트를 거치고, 한도는 3천만/7천만 원 단계, 수수료는 연 20% 이하, 대상은 시총 20위 이내 또는 원화거래소 3곳 이상 상장 자산이다.",
-   "effective": "2025-09-05",
-   "issuer": "금융위원회·DAXA(자율규제)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
-    "url": "https://www.fsc.go.kr/no010101/85247"
-   },
-   "fp": null
-  },
-  {
-   "id": "corp-roadmap",
-   "title": "법인 가상자산 거래 단계적 허용 로드맵",
-   "date": "2025-02-13",
-   "status": "guidance",
-   "topics": [
-    "institutional"
-   ],
-   "summary": "1단계는 수사기관·비영리법인·거래소의 현금화 매도, 2단계는 상장사·전문투자자 약 3,500곳의 투자 시범이다. 금융회사는 2단계에서도 빠진다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
-    "url": "https://www.fsc.go.kr/eng/pr010101/84004"
-   },
-   "fp": {
-    "title": "기관향 스테이킹: 기관향 디지털 자산 비즈니스의 기초 및 한국에서의 접근",
-    "url": "https://research.4pillars.io/ko/research/institutional-staking-the-foundation-of-the-institutional-digital-asset-business-and-how-korea-should-approach-it"
-   },
-   "detail": "2단계는 원래 2025년 하반기 예정이었으나 2026-12-08 기준 시행되지 않았다(딜사이트 2026-12-04 보도: '시범 계획')."
-  },
-  {
-   "id": "corp-phase1",
-   "title": "비영리법인·거래소의 가상자산 매도 가이드라인(법인 1단계)",
-   "date": "2025-05-02",
-   "status": "guidance",
-   "topics": [
-    "institutional"
-   ],
-   "summary": "감사를 받는 비영리법인은 기부받은 가상자산을, 거래소는 수수료로 받은 시총 20위 이내 자산을 실명계좌로 팔 수 있다.",
-   "effective": "2025-06-01",
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "Sale of Virtual Assets by Non-profit Corporations and Exchanges will be Allowed From June",
-    "url": "https://www.fsc.go.kr/eng/pr010101/84489"
-   },
-   "fp": null
-  },
-  {
-   "id": "sto-law",
-   "title": "토큰증권 도입 전자증권법·자본시장법 개정",
-   "date": "2026-01-15",
-   "status": "upcoming",
-   "topics": [
-    "sto_etf"
-   ],
-   "summary": "분산원장을 증권 계좌부로 인정하고, 투자계약증권 유통 길을 열었다. 2027-02-04 시행한다.",
-   "effective": "2027-02-04",
-   "issuer": "국회·금융위원회",
-   "bill_no": null,
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "2027.2.4 시행"
-    ],
-    "current": 3
-   },
-   "source": {
-    "title": "토큰증권 도입 및 투자계약증권 유통을 위한 「전자증권법」·「자본시장법」 개정안 국회 본회의 통과",
-    "url": "https://www.fsc.go.kr/no010101/86064"
-   },
-   "fp": {
-    "title": "STO 법안 통과, 그 다음은?",
-    "url": "https://research.4pillars.io/ko/research/today-the-korean-rwa-bill-passed-what-comes-next"
-   }
-  },
-  {
-   "id": "sto-policy",
-   "title": "토큰증권 정책방향",
-   "date": "2026-09-04",
-   "status": "guidance",
-   "topics": [
-    "sto_etf"
-   ],
-   "summary": "조각투자뿐 아니라 주식·채권·펀드의 토큰화를 단계적으로 추진한다. 1단계(2027-02)는 기관 전용 사모MMF·사채, 비상장주식 신탁방식, 공모 조각투자증권이다.",
-   "effective": null,
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "토큰증권 정책방향 발표 - 민·관 합동 토큰증권 협의체 3차회의 개최",
-    "url": "https://www.fsc.go.kr/no010101/87650"
-   },
-   "fp": {
-    "title": "한국, 토큰증권 적용 범위 확대…글로벌 은행권은 스테이블코인 회사 설립 추진 (ASA 뉴스 #30)",
-    "url": "https://research.4pillars.io/ko/research/korea-expands-token-securities-as-global-banks-form-a-stablecoin-consortium-asa-news-30"
-   }
-  },
-  {
-   "id": "sto-subrules",
-   "title": "토큰증권 하위법규 개정안 입법예고",
-   "date": "2026-10-01",
-   "status": "upcoming",
-   "topics": [
-    "sto_etf"
-   ],
-   "summary": "발행인 계좌관리기관 자기자본 40억 원, 분산원장 참여자 예탁원 외 2곳 이상, 장외거래소 일반투자자 한도 거래소별 연 순매수 1억 원을 담았다. 채무증권 장외거래소 인가단위도 신설한다.",
-   "effective": "2027-02-04",
-   "issuer": "금융위원회",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
-    "url": "https://www.fsc.go.kr/no010101/87838"
-   },
-   "fp": null,
-   "detail": "입법예고 2026-10-02~2026-11-11. 이후 금융위 의결·법제처 심사·국무회의를 거쳐 2027-02-04 시행 예정. 2026-12-08 기준 국무회의 의결 보도자료는 확인되지 않음."
-  },
-  {
-   "id": "etf-bill-2211117",
-   "title": "자본시장법 개정안: 가상자산 현물 ETF 허용",
-   "date": "2025-08-26",
-   "status": "bill",
-   "topics": [
-    "sto_etf"
-   ],
-   "summary": "금융위가 정한 가상자산을 펀드와 파생상품의 기초자산으로 허용하는 법안이다. 현물 ETF의 법적 근거가 된다.",
-   "effective": null,
-   "issuer": "국회(민병덕 의원 등 20인)",
-   "bill_no": "2211117",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "자본시장과 금융투자업에 관한 법률 일부개정법률안(민병덕의원 등 20인), 의안 2211117",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
-   },
-   "fp": {
-    "title": "크립토 ETF: 미국의 1,200억 달러 실험이 한국에게 남긴 교훈",
-    "url": "https://research.4pillars.io/ko/research/crypto-etfs-what-the-120b-experiment-proved-and-what-korea-builds-next"
-   },
-   "detail": "제안 2025-06-27, 정무위 상정·소위 회부 2025-08-26 뒤 추가 심사 기록 없음."
-  },
-  {
-   "id": "daba-2210736",
-   "title": "디지털자산기본법안(민병덕 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin",
-    "exchange_custody"
-   ],
-   "summary": "디지털자산 사업자·발행인 인가와 원화 스테이블코인을 포함한 자산연동형 토큰 규율을 담은 여당 첫 2단계 법안이다.",
-   "effective": null,
-   "issuer": "국회(민병덕 의원 등 37인)",
-   "bill_no": "2210736",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "디지털자산기본법안(민병덕의원 등 37인), 의안 2210736",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2R5S0Q6P0P5X0Y9W1W1V3V0U7C4C1"
-   },
-   "fp": null,
-   "detail": "제안 2025-06-11, 소위 회부 2025-08-26, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "sc-2212298",
-   "title": "가치안정형 디지털자산 발행업 등에 관한 법률안(김현정 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin"
-   ],
-   "summary": "스테이블코인 발행업 인가, 발행액 이상 준비자산 분리 보관, 즉시 상환 의무를 담았다.",
-   "effective": null,
-   "issuer": "국회(김현정 의원 등 12인)",
-   "bill_no": "2212298",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "가치안정형 디지털자산 발행업 등에 관한 법률안, 의안 2212298",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2S5R0S8R1P9L1K0J2H8I3R9K6J6K7"
-   },
-   "fp": null,
-   "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "sc-2211777",
-   "title": "가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안(김은혜 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin"
-   ],
-   "summary": "국민의힘 스테이블코인 법안이다. 발행인 금융위 인가와 백서 책임·상환·준비자산 규정을 두고, 등록한 해외 스테이블코인 유통을 허용한다.",
-   "effective": null,
-   "issuer": "국회(김은혜 의원 등 10인)",
-   "bill_no": "2211777",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안, 의안 2211777",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5A0B7Z2Z5Y1Z5X1F7F3E8F3D3D5"
-   },
-   "fp": null,
-   "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "sc-2211784",
-   "title": "가치안정형 디지털자산의 발행 및 유통에 관한 법률안(안도걸 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin"
-   ],
-   "summary": "금융위 인가제와 준비자산·공시·상환 의무, 이자 지급 금지를 두고 한국은행과 재정당국의 관여를 규정했다.",
-   "effective": null,
-   "issuer": "국회(안도걸 의원 등 10인)",
-   "bill_no": "2211784",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "가치안정형 디지털자산의 발행 및 유통에 관한 법률안, 의안 2211784",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2L5J0I7I2G8H0C9D0B9C3A7B5Z3A7"
-   },
-   "fp": null,
-   "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "bill-2218219",
-   "title": "가상자산기본법안(김성원 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "stablecoin",
-    "exchange_custody"
-   ],
-   "summary": "스테이블코인 발행인 인가, 그 밖의 토큰 발행 사전 신고, 거래소 파생상품 금융위 승인, 전문투자자 서비스를 담은 국민의힘 기본법안이다.",
-   "effective": null,
-   "issuer": "국회(김성원 의원 등 10인)",
-   "bill_no": "2218219",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "가상자산기본법안(김성원의원 등 10인), 의안 2218219",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2J6K0I3I0H5F1G1O2O1N5N2M7M5K6"
-   },
-   "fp": null,
-   "detail": "제안 2026-04-09, 소위 회부 2026-08-20, 정무위 공청회 2026-12-03. 요약은 현 사이트 데이터 기준(본문 재확인 안 함)."
-  },
-  {
-   "id": "bill-2215245",
-   "title": "가상자산이용자보호법 전부개정법률안(이성권 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "이용자보호법을 '디지털자산산업 발전 및 이용자 보호법'으로 바꿔 사업자 인가, 토큰 발행 등록, 공시 의무를 더하는 안이다.",
-   "effective": null,
-   "issuer": "국회(이성권 의원 등 11인)",
-   "bill_no": "2215245",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "가상자산 이용자 보호 등에 관한 법률 전부개정법률안, 의안 2215245",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I5J1H1H2D6C0C9A5B4Z1A3I6I0G0"
-   },
-   "fp": null,
-   "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "bill-2214492",
-   "title": "디지털자산의 시장 및 산업에 관한 법률안(박상혁 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "exchange_custody",
-    "sto_etf"
-   ],
-   "summary": "전문·일반 이용자를 나눠 규율하고, 스테이블코인 발행·준비자산 규정과 가상자산 ETF·파생상품 허용을 위한 자본시장법 개정을 담았다.",
-   "effective": null,
-   "issuer": "국회(박상혁 의원 등 10인)",
-   "bill_no": "2214492",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "디지털자산의 시장 및 산업에 관한 법률안, 의안 2214492",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2P5N1N1W1W2U1V0U4S6S0H6I6G0H0"
-   },
-   "fp": null,
-   "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "bill-2213449",
-   "title": "디지털자산 육성 기본법안(최보윤 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "국가 기본계획과 위원회, 사업자 인가, 스테이블코인 준비자산 규정, 자율규제기구를 담은 산업 육성법이다.",
-   "effective": null,
-   "issuer": "국회(최보윤 의원 등 10인)",
-   "bill_no": "2213449",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "디지털자산 육성 기본법안, 의안 2213449",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2P5Q0O9N2N2M1M4U1U4T0U8S5S5R1"
-   },
-   "fp": null,
-   "detail": "소위 회부 2026-03-31, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "bill-2213266",
-   "title": "디지털자산시장통합법안(김재섭 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "exchange_custody"
-   ],
-   "summary": "흩어진 가상자산 규정을 하나로 묶어 인가·등록, 이용자 보호, 공시, 불공정거래, 가치고정형 코인 특례를 두는 안이다.",
-   "effective": null,
-   "issuer": "국회(김재섭 의원 등 10인)",
-   "bill_no": "2213266",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "디지털자산시장통합법안, 의안 2213266",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2U5P0Q9P2N4N1V5T4S1S3Q4R1Z5Z8"
-   },
-   "fp": null,
-   "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "bill-2213166",
-   "title": "디지털자산시장의 혁신과 성장에 관한 법률안(이강일 의원)",
-   "date": "2026-12-03",
-   "status": "bill",
-   "topics": [
-    "exchange_custody",
-    "stablecoin"
-   ],
-   "summary": "발행인 공시를 전제로 국내 토큰 발행을 허용하고, 스테이블코인 발행인 인가와 사업자 인가·등록, 불공정거래 금지를 담았다.",
-   "effective": null,
-   "issuer": "국회(이강일 의원 등 11인)",
-   "bill_no": "2213166",
-   "stage": {
-    "steps": [
-     "발의",
-     "소위 심사",
-     "상임위 통과",
-     "본회의 통과",
-     "시행"
-    ],
-    "current": 1
-   },
-   "source": {
-    "title": "디지털자산시장의 혁신과 성장에 관한 법률안, 의안 2213166",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2J5G0R9O0N4W1T5S1B8A5W9T2C8C5"
-   },
-   "fp": null,
-   "detail": "소위 회부 2025-11-24, 정무위 공청회 2026-12-03."
-  },
-  {
-   "id": "hangang-2",
-   "title": "한국은행 프로젝트 한강 2단계 혁신금융서비스 지정",
-   "date": "2026-07-15",
-   "status": "guidance",
-   "topics": [
-    "stablecoin"
-   ],
-   "summary": "한국은행 CBDC 시스템에서 예금토큰으로 결제하는 2단계 테스트가 혁신금융서비스로 지정됐다.",
-   "effective": null,
-   "issuer": "금융위원회·한국은행",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "'한국은행 디지털화폐(CBDC) 시스템 내 예금토큰 기반 지급결제 테스트(프로젝트 한강) 2단계 시행' 등 혁신금융서비스 5건 신규 지정 의결",
-    "url": "https://www.fsc.go.kr/no010101/87338"
-   },
-   "fp": {
-    "title": "한국은행, 프로젝트 한강 2단계 착수…디지털 화폐·예금 토큰 상용화 기반 구축",
-    "url": "https://research.4pillars.io/ko/research/bank-of-korea-launches-project-hangang-phase-2-laying-groundwork-for-commercialising-digital-currency-and-deposit-tokens"
-   }
-  },
-  {
-   "id": "ico-ban",
-   "title": "국내 ICO 금지 방침",
-   "date": "2017-09-29",
-   "status": "guidance",
-   "topics": [
-    "stablecoin"
-   ],
-   "summary": "2017년부터 국내 코인 발행·판매(ICO)는 정부 방침으로 금지돼 있다. 정부 디지털자산법안이 통과되면 백서 신고를 전제로 허용된다.",
-   "effective": null,
-   "issuer": "정부(금융위원회 등)",
-   "bill_no": null,
-   "stage": null,
-   "source": {
-    "title": "금융위, 「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진 (현행 'ICO 금지정책' 언급)",
-    "url": "https://www.fsc.go.kr/no010101/88199"
-   },
-   "fp": null,
-   "detail": "2017-09-29 발표 원문 보도자료는 이번에 열어 확인하지 못함."
-  }
- ],
- "qa_users": [
-  {
-   "q": "거래소에서 원화로 사고팔기",
-   "individual": {
-    "status": "가능",
-    "text": "거래소와 제휴한 은행의 실명계좌가 있으면 된다. 원화 거래소는 5곳이다."
-   },
-   "corporate": {
-    "status": "조건부",
-    "text": "비영리법인과 거래소의 현금화 매도만 가능하다(2025-06부터). 상장사·전문투자자 매매는 로드맵에만 있고 아직 시행되지 않았다."
-   },
-   "source": {
-    "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
-    "url": "https://www.fsc.go.kr/eng/pr010101/84004"
-   }
-  },
-  {
-   "q": "개인지갑으로 출금하기",
-   "individual": {
-    "status": "조건부",
-    "text": "2027-02-19부터 시행령상 본인 지갑(송·수신인 동일)으로만 허용된다. 2026-12-03부터 개인지갑 이전 내역은 매월 한국은행에 보고된다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "「특정금융정보법 시행령」 개정안 국무회의 의결",
-    "url": "https://www.fsc.go.kr/no010101/87499"
-   }
-  },
-  {
-   "q": "해외 거래소로 보내기",
-   "individual": {
-    "status": "조건부",
-    "text": "2027-02-19부터 저위험 해외 거래소는 허용, 그 밖은 본인 계정끼리만, 고위험 거래소는 금지된다. 1천만 원 이상은 KoFIU 보고 대상이다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "「특정금융정보법 시행령」 개정안 국무회의 의결",
-    "url": "https://www.fsc.go.kr/no010101/87499"
-   }
-  },
-  {
-   "q": "국내 미신고 해외 거래소 이용하기",
-   "individual": {
-    "status": "불가",
-    "text": "한국인 대상 영업을 하는 미신고 업자는 불법이다. 앱과 웹사이트 접속이 차단되고, 국내 사업자는 이들과 거래할 수 없다. 피해가 나도 구제받기 어렵다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
-    "url": "https://www.fsc.go.kr/no010101/87916"
-   }
-  },
-  {
-   "q": "코인 빌리기(대여 서비스)",
-   "individual": {
-    "status": "조건부",
-    "text": "첫 이용 시 교육과 적격성 테스트를 거친다. 한도는 3천만/7천만 원 단계, 수수료는 연 20% 이하, 대상은 시총 20위 이내 등으로 제한된다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
-    "url": "https://www.fsc.go.kr/no010101/85247"
-   }
-  },
-  {
-   "q": "레버리지, 선물 거래하기",
-   "individual": {
-    "status": "불가",
-    "text": "담보가치를 넘는 레버리지 대여는 금지다. 해외 무기한 선물은 국내에서 허용되지 않고 투자자 보호도 받지 못한다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "'무기한 선물' 이용자 유의사항 안내",
-    "url": "https://www.fsc.go.kr/no010101/87947"
-   }
-  },
-  {
-   "q": "달러 스테이블코인(USDT 등) 사고팔기",
-   "individual": {
-    "status": "가능",
-    "text": "원화 거래소에 상장된 스테이블코인은 다른 가상자산처럼 사고팔 수 있다. 국내 발행 원화 스테이블코인은 아직 없다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "'26년 상반기 가상자산사업자 실태조사 결과 (USDT 가격 하락률 등 집계)",
-    "url": "https://www.fsc.go.kr/no010101/87835"
-   }
-  },
-  {
-   "q": "비트코인 현물 ETF에 투자하기",
-   "individual": {
-    "status": "법안 계류",
-    "text": "지금은 가상자산이 펀드 기초자산으로 인정되지 않는다. 허용하는 자본시장법 개정안(2211117)이 정무위 소위에 계류 중이다."
-   },
-   "corporate": {
-    "status": "법안 계류",
-    "text": "개인과 같다. 법이 바뀌어야 국내 상장이 가능하다."
-   },
-   "source": {
-    "title": "자본시장법 일부개정법률안(민병덕의원 등 20인), 의안 2211117",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
-   }
-  },
-  {
-   "q": "토큰증권에 투자하기",
-   "individual": {
-    "status": "예정",
-    "text": "2027-02-04부터 가능하다. 입법예고안은 일반투자자 한도를 장외거래소별 연 순매수 1억 원으로 정했다."
-   },
-   "corporate": {
-    "status": "예정",
-    "text": "2027-02-04부터 가능하다. 1단계에는 기관 전용 사모MMF·사채 토큰화가 포함된다."
-   },
-   "source": {
-    "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시",
-    "url": "https://www.fsc.go.kr/no010101/87838"
-   }
-  },
-  {
-   "q": "가상자산 수익에 세금 내기",
-   "individual": {
-    "status": "예정",
-    "text": "지금은 개인 양도차익에 세금이 없다. 2029-01-01부터 연 250만 원 초과 소득에 22%(지방세 포함)가 붙고, 결손금은 3년 이월공제된다."
-   },
-   "corporate": null,
-   "source": {
-    "title": "소득세법 일부개정법률안(대안), 의안 2223414",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD"
-   }
-  }
- ],
- "qa_business": [
-  {
-   "q": "거래소 운영하기",
-   "domestic": {
-    "status": "조건부",
-    "text": "ISMS 인증을 받고 KoFIU에 신고해야 한다. 원화 거래는 은행 실명계좌, 2026-08부터는 대주주 심사와 부채비율 200% 이하 요건도 있다."
-   },
-   "foreign": {
-    "status": "조건부",
-    "text": "한국인 대상 영업이면 같은 신고 의무가 있다. 미신고 영업은 5년 이하 징역 또는 5천만 원 이하 벌금이다."
-   },
-   "source": {
-    "title": "불법 가상자산 취급업자 인터넷 사이트 국내 접속이 차단됩니다",
-    "url": "https://www.fsc.go.kr/no010101/87916"
-   }
-  },
-  {
-   "q": "커스터디 하기",
-   "domestic": {
-    "status": "조건부",
-    "text": "수탁·지갑업도 KoFIU 신고 대상이다. 2026-11-30 기준 10곳이 신고돼 있다."
-   },
-   "foreign": {
-    "status": "조건부",
-    "text": "국내 법인을 세워 신고한다. 비트고코리아가 2026-08-18 신고 수리됐다."
-   },
-   "source": {
-    "title": "KoFIU 가상자산사업자 신고 현황(2026.11.30. 기준)",
-    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
-   }
-  },
-  {
-   "q": "원화 스테이블코인 발행하기",
-   "domestic": {
-    "status": "법안 계류",
-    "text": "지금은 발행 근거가 없다. 정부안은 금융위 인가제로, 자기자본 50억 원 이상, 준비자산 100% 이상, 초기에는 은행 과반 컨소시엄을 요구한다."
-   },
-   "foreign": {
-    "status": "법안 계류",
-    "text": "정부안은 본국 감독을 받는 외국 발행업자가 국내 지점을 세워 등록하고 토큰을 신고하면 국내 발행·상환을 허용한다."
-   },
-   "source": {
-    "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
-    "url": "https://www.fsc.go.kr/no010101/88199"
-   }
-  },
-  {
-   "q": "코인 발행해 국내에서 팔기(ICO)",
-   "domestic": {
-    "status": "불가",
-    "text": "2017년부터 정부 방침으로 금지돼 있다. 정부안이 통과되면 금융위에 백서를 신고하고 공시한 뒤 숙의기간을 거쳐 팔 수 있다."
-   },
-   "foreign": {
-    "status": "불가",
-    "text": "국내 투자자 대상 판매는 같다. 정부안은 해외 재단을 통한 우회 발행 사례를 문제로 지적했다."
-   },
-   "source": {
-    "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
-    "url": "https://www.fsc.go.kr/no010101/88199"
-   }
-  },
-  {
-   "q": "토큰증권 발행, 유통하기",
-   "domestic": {
-    "status": "예정",
-    "text": "2027-02-04부터 가능하다. 발행인 계좌관리기관은 자기자본 40억 원(입법예고안), 유통은 기존 증권업·장외거래소 인가 범위 안에서 한다."
-   },
-   "foreign": null,
-   "source": {
-    "title": "토큰증권 정책방향 발표",
-    "url": "https://www.fsc.go.kr/no010101/87650"
-   }
-  },
-  {
-   "q": "현물 ETF 출시하기",
-   "domestic": {
-    "status": "법안 계류",
-    "text": "운용사가 가상자산을 펀드에 담을 법적 근거가 없다. 자본시장법 개정안(2211117)이 계류 중이다."
-   },
-   "foreign": null,
-   "source": {
-    "title": "자본시장법 일부개정법률안, 의안 2211117",
-    "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F0G6N2M5N0L9L5K2K5G9H1F8F5"
-   }
-  },
-  {
-   "q": "금융회사가 가상자산 직접 보유하기",
-   "domestic": {
-    "status": "불가",
-    "text": "은행·증권·운용사의 직접 거래는 막혀 있다. 법인 참여 2단계 시범 대상에서도 금융회사는 빠져 있다. 다만 금융그룹이 거래소 지분을 갖는 사례는 생겼다."
-   },
-   "foreign": null,
-   "source": {
-    "title": "Transactions of Virtual Assets by Corporate Entities to be Allowed in Stages",
-    "url": "https://www.fsc.go.kr/eng/pr010101/84004"
-   }
-  },
-  {
-   "q": "거래소가 은행 여러 곳과 제휴하기",
-   "domestic": {
-    "status": "불가",
-    "text": "금융위가 1거래소 1은행 원칙을 당분간 유지하기로 했다(2026-11-25 보도)."
-   },
-   "foreign": null,
-   "source": {
-    "title": "딜사이트, '1거래소 1은행' 유지 (2026-12-04)",
-    "url": "https://dealsite.co.kr/articles/173974"
-   }
-  },
-  {
-   "q": "해외·개인지갑 이전 업무 하기",
-   "domestic": {
-    "status": "조건부",
-    "text": "2026-12-03부터 재정경제부에 가상자산이전업으로 등록해야 한다. 이전 내역은 매월 한국은행에 건별 보고한다."
-   },
-   "foreign": null,
-   "source": {
-    "title": "아이뉴스24, 가상자산 해외 이전 내역, 국세청에 매월 건별 통보 (2026-12-03)",
-    "url": "https://www.inews24.com/view/2033417"
-   }
-  },
-  {
-   "q": "가상자산 대여 서비스 제공하기",
-   "domestic": {
-    "status": "조건부",
-    "text": "DAXA 자율규제 가이드라인을 따라야 한다. 레버리지·원화 상환형 대여와 제3자 위탁 대여는 금지된다."
-   },
-   "foreign": null,
-   "source": {
-    "title": "가상자산사업자의 가상자산 대여 관련 가이드라인이 시행됩니다",
-    "url": "https://www.fsc.go.kr/no010101/85247"
-   }
-  }
- ],
- "regulators": [
-  {
-   "abbr": "FSC",
-   "name": "금융위원회",
-   "role": "금융정책을 만들고 금융회사 인허가와 감독을 총괄한다.",
-   "on_crypto": "이용자보호법을 운영하고 가상자산위원회를 연다. 정부 디지털자산법안을 마련했고(2026-11-24), 불공정거래 고발과 거래소 내부통제·보안 조치를 결정한다.",
-   "url": "https://www.fsc.go.kr"
-  },
-  {
-   "abbr": "FSS",
-   "name": "금융감독원",
-   "role": "금융위 산하 검사·감독 기관이다.",
-   "on_crypto": "거래소·수탁업자를 검사하고 가상자산 불공정거래를 조사한다. KoFIU와 함께 신고 심사를 하고, 토큰증권 유통 사전협의를 맡는다.",
-   "url": "https://www.fss.or.kr"
-  },
-  {
-   "abbr": "KoFIU",
-   "name": "금융정보분석원",
-   "role": "금융위 소속 자금세탁방지 전담 기관이다.",
-   "on_crypto": "가상자산사업자 신고를 받고 3년마다 갱신 심사한다. 2026-08-20부터 대주주를 심사하고, 트래블룰과 미신고 업자 접속차단을 집행한다.",
-   "url": "https://www.kofiu.go.kr"
-  },
-  {
-   "abbr": "BOK",
-   "name": "한국은행",
-   "role": "통화정책과 지급결제를 맡는 중앙은행이다.",
-   "on_crypto": "프로젝트 한강 예금토큰 실험을 운영한다. 2026-12-03부터 가상자산 해외·개인지갑 이전 보고를 받고, 정부안에서는 중요 스테이블코인 발행사 공동검사를 요구할 수 있다.",
-   "url": "https://www.bok.or.kr"
-  },
-  {
-   "abbr": "NTS",
-   "name": "국세청",
-   "role": "국세를 부과·징수하고 세무조사를 한다.",
-   "on_crypto": "2029-01-01부터 가상자산 소득세(22%)를 걷는다. 사업자는 2027-01-01부터 가명처리 거래자료를 제출해야 한다.",
-   "url": "https://www.nts.go.kr"
-  }
- ],
- "timeline": [
-  {
-   "date": "2017-09-29",
-   "title": "ICO 금지 방침",
-   "detail": "정부가 모든 형태의 국내 ICO를 금지하겠다고 밝혔다.",
-   "future": false
-  },
-  {
-   "date": "2021-03-25",
-   "title": "특금법 가상자산사업자 신고제 시행",
-   "detail": "거래소는 2021-09-24까지 KoFIU에 신고해야 했고, 원화 거래에는 실명계좌가 필요해졌다.",
-   "future": false
-  },
-  {
-   "date": "2024-07-19",
-   "title": "가상자산이용자보호법 시행",
-   "detail": "예치금 은행 보관, 콜드월렛 보관, 불공정거래 형사처벌이 도입됐다.",
-   "future": false
-  },
-  {
-   "date": "2025-02-13",
-   "title": "법인 가상자산 거래 단계적 허용 로드맵",
-   "detail": "비영리법인·거래소 매도부터 열고 상장사·전문투자자 투자는 나중에 열기로 했다.",
-   "future": false
-  },
-  {
-   "date": "2025-06-11",
-   "title": "디지털자산기본법안 첫 발의",
-   "detail": "민병덕 의원이 사업자 인가와 원화 스테이블코인 규율을 담은 법안을 냈다.",
-   "future": false
-  },
-  {
-   "date": "2025-09-05",
-   "title": "가상자산 대여 가이드라인 시행",
-   "detail": "레버리지 대여를 막고 한도·수수료 상한을 정했다.",
-   "future": false
-  },
-  {
-   "date": "2026-01-15",
-   "title": "토큰증권 법안 본회의 통과",
-   "detail": "전자증권법·자본시장법 개정으로 분산원장이 증권 계좌부로 인정됐다.",
-   "future": false
-  },
-  {
-   "date": "2026-04-06",
-   "title": "거래소 실시간 잔고대사 도입",
-   "detail": "빗썸 오지급 사태 뒤 5분 주기 대사와 다중 승인을 의무화했다.",
-   "future": false
-  },
-  {
-   "date": "2026-08-20",
-   "title": "개정 특금법 시행: 대주주 심사",
-   "detail": "신고 심사 대상이 대주주까지 넓어지고 부채비율 요건이 생겼다.",
-   "future": false
-  },
-  {
-   "date": "2026-11-24",
-   "title": "정부 디지털자산법 제정안 공개",
-   "detail": "11-26 정무위원장 발의(의안 2223314). 원화 스테이블코인 인가제와 국내 ICO 허용을 담았다.",
-   "future": false
-  },
-  {
-   "date": "2026-12-02",
-   "title": "가상자산 과세 2029년 유예 본회의 통과",
-   "detail": "네 번째 유예다. 결손금 3년 이월공제가 함께 도입됐다.",
-   "future": false
-  },
-  {
-   "date": "2026-12-03",
-   "title": "외국환거래법 가상자산이전업 시행, 정무위 공청회",
-   "detail": "해외·개인지갑 이전이 등록·보고 대상이 됐다. 같은 날 정무위가 디지털자산 법안 공청회를 열었다.",
-   "future": false
-  },
-  {
-   "date": "2027-02-04",
-   "title": "토큰증권 제도 시행",
-   "detail": "분산원장 기반 증권 발행과 장외거래소 유통이 시작된다.",
-   "future": true
-  },
-  {
-   "date": "2027-02-19",
-   "title": "트래블룰 전면 확대",
-   "detail": "모든 금액에 트래블룰이 적용되고 해외·개인지갑 이전이 위험도별로 차등 허용된다.",
-   "future": true
-  },
-  {
-   "date": "2027-08-20",
-   "title": "기존 사업자 요건 유예 종료",
-   "detail": "부채비율 200% 이하와 법령준수체계 요건이 기존 28곳에도 적용된다.",
-   "future": true
-  },
-  {
-   "date": "2029-01-01",
-   "title": "가상자산 소득 과세 시작",
-   "detail": "연 250만 원 초과 소득에 22%가 부과된다.",
-   "future": true
-  }
- ],
- "watch": [
-  {
-   "date": "2026-12-14",
-   "title": "정부 디지털자산법안 국회 입법예고 종료",
-   "detail": "이후 정무위 소위 심사가 쟁점이다. 거래소 대주주 20% 상한이 최대 쟁점이며, 여당은 2027년 1월 처리를 목표로 한다고 보도됐다."
-  },
-  {
-   "date": "2027-02-04",
-   "title": "토큰증권 시행",
-   "detail": "하위법규 국무회의 의결과 장외거래소 일반투자자 한도(연 1억 원) 확정 여부를 본다."
-  },
-  {
-   "date": "2027-02-19",
-   "title": "트래블룰 전면 확대·개인지갑 이전 제한",
-   "detail": "해외 거래소 위험도 분류 기준과 본인 지갑 확인 방식이 실무 쟁점이다."
-  },
-  {
-   "date": "2027-08-20",
-   "title": "기존 사업자 부채비율·법령준수체계 유예 종료",
-   "detail": "부칙신고 심사 결과와 함께, 요건 미충족 코인마켓 거래소의 직권말소 여부를 본다."
-  }
- ],
- "notes": [
-  "과세 유예 법안 번호 정리: 2220914(김상훈 의원, 2026-08-28 제안, 2029년 유예안)와 2221570(김재섭 의원, 2026-09-23 제안, 2030년 유예안)은 서로 다른 법안이다. 둘 다 송언석 의원의 폐지안 2217609와 함께 2026-11-30 재정경제기획위원회에서 대안반영폐기됐다. 실제 통과된 법안은 재정경제기획위원장 대안 2223414(2026-12-01 제안, 2026-12-02 본회의 원안가결)다. 현 사이트가 2221570을 '2030년 유예 법안', 2220914를 '2029년 유예 법안'으로 쓴 것은 각각 맞지만, 둘 다 이제 폐기 상태이므로 통과 법안 번호는 2223414로 바꿔야 한다. 2026-12-08 기준 의안정보시스템에 2223414의 공포일은 아직 표시되지 않았다.",
-  "디지털자산기본법 정부안의 공식 명칭은 '디지털자산업의 혁신과 이용자 보호에 관한 법률안'(의안 2223314)이다. 정부 제출이 아니라 정무위원장(유동수 의원 등 12인) 발의 형식이다. 2026-12-08 기준 단계는 상임위 회부와 공청회(2026-12-03)까지이고, 소위 심사 전이라 stage.current는 0(발의)으로 뒀다.",
-  "다른 의원 법안(2210736, 2211117, 2211777, 2211784, 2212298, 2213166, 2213266 등)은 '소위 회부'만 된 상태라 stage.current를 1(소위 심사)로 뒀다. 실제 소위 상정 기록은 없다.",
-  "노션 시안 수정 사항: (1) 규제 지도 카드에서 특금법 대주주 심사 항목에 붙은 포필러스 해설 'Korea Brings Cross Border Crypto Transfers Under Foreign Exchange Law'는 외국환거래법 개정(2026-12-03) 글이다. fx-act-transfer 항목으로 옮겼다. (2) '거래소 파생상품 금융위 승인제'는 정부안(2223314)이 아니라 김성원 의원안(2218219)에 들어 있다. 금융위 2026-11-24 보도자료에는 파생상품 언급이 없다. (3) '현물 ETF: 정부가 입법을 지원하기로 했다'는 1차 출처를 확인하지 못해 뺐다. (4) '미신고 거래소 신용카드 결제 차단'은 확인하지 못해 앱·웹 접속차단과 거래금지 의무로 바꿨다. (5) 개인지갑 출금에서 '2026-12-03부터 매달 통보'는 외국환거래법상 한국은행 보고(다음 달 10일까지)로 확인됐다. '본인 지갑만 허용'은 특금법 시행령상 2027-02-19부터다.",
-  "'외국인이 원화로 거래하기'(노션 '불가')는 1차 출처를 찾지 못해 qa_users에서 뺐다. 필요하면 추가로 확인해야 한다.",
-  "법인 2단계: 2025-02-13 로드맵은 2025년 하반기 시범을 예고했지만, 2026-12-08 기준 금융위 보도자료에 2단계 가이드라인 발표는 없다. 딜사이트(2026-12-04)는 여전히 '시범 계획' 단계로 보도했다. 현 사이트의 '자기자본 5% 한도' 보도는 확인하지 못해 뺐다.",
-  "1거래소 1은행 유지(2026-11-25)는 금융위 공식 보도자료가 아니라 언론 보도(머니투데이 인용 딜사이트) 기준이다.",
-  "트래블룰 전면 확대일 2027-02-19는 시행령(대통령령 제36592호, 2026-08-18 공포) 부칙의 '공포 후 6개월이 경과한 날'로 계산한 값이다. 금융위 보도자료에는 날짜가 직접 적혀 있지 않다.",
-  "ICO 금지 발표일 2017-09-29의 원문 보도자료는 열어 확인하지 못했다. 현행 ICO 금지 정책 자체는 금융위 2026-11-24 보도자료에서 확인했다.",
-  "김성원 의원안(2218219) 등 경쟁 법안의 요약은 현 사이트 데이터를 쓰되, 단계와 날짜는 의안정보시스템에서 다시 확인했다. 법안 본문은 다시 읽지 않았다.",
-  "박민규 의원이 2026-10-15 과세 시점을 CARF 정보교환과 연동하는 소득세법 개정안을 냈다고 포필러스 ASA News #32가 전했다. 의안번호는 확인하지 못했다.",
-  "이번 조사 중 공용 웹 검색 한도가 소진됐다. 이후에는 금융위·KoFIU·의안정보시스템·법제처 사이트를 직접 조회하고, 이미 알고 있는 URL만 열었다.",
-  "원화마켓 5곳은 두나무(업비트), 빗썸, 코인원, 디지털엑스(옛 코빗), 스트리미(고팍스)다(금융위 2026-11-12 보도자료 참석자 기준)."
- ]
 }

@@ -24,11 +24,12 @@
       <h6>마켓</h6>
       <div class="row">동아시아 <span class="mut">⌄</span></div>
       <div class="sub-list">
-        <a href="#overview" class="on"><span class="flag" style="--c:conic-gradient(#c8102e 0 50%,#003478 0)"></span>대한민국</a>
-        <a href="https://policy.4pillars.io/japan" target="_blank" rel="noopener"><span class="flag" style="--c:radial-gradient(circle,#bc002d 45%,#f4f4f4 46%)"></span>일본</a>
-        <a href="https://policy.4pillars.io/hong-kong" target="_blank" rel="noopener"><span class="flag" style="--c:#de2910"></span>홍콩</a>
-        <a href="https://policy.4pillars.io/taiwan" target="_blank" rel="noopener"><span class="flag" style="--c:linear-gradient(#fe0000 0 0) , #000095"></span>대만</a>
-        <a href="https://policy.4pillars.io/china" target="_blank" rel="noopener"><span class="flag" style="--c:#de2910"></span>중국</a>
+        <a href="#overview" class="on"><span class="flag">🇰🇷</span>대한민국</a>
+        <a href="https://policy.4pillars.io/japan" target="_blank" rel="noopener"><span class="flag">🇯🇵</span>일본</a>
+        <a href="https://policy.4pillars.io/hong-kong" target="_blank" rel="noopener"><span class="flag">🇭🇰</span>홍콩</a>
+        <a href="https://policy.4pillars.io/taiwan" target="_blank" rel="noopener"><span class="flag">🇹🇼</span>대만</a>
+        <a href="https://policy.4pillars.io/china" target="_blank" rel="noopener"><span class="flag">🇨🇳</span>중국</a>
+        <a href="https://policy.4pillars.io/mongolia" target="_blank" rel="noopener"><span class="flag">🇲🇳</span>몽골</a>
       </div>
       <div class="row">동남아시아 <span class="mut">›</span></div>
       <div class="row">중동 <span class="mut">›</span></div>
@@ -44,6 +45,12 @@
       <a href="#plan" class="link">템플릿 구성안 →</a>
     </div>
     <div class="sb-foot">
+      <div id="editBox" hidden>
+        <button class="tpl-switch edit-switch" id="editBtn" aria-pressed="false">
+          <span><b>편집 모드</b><br>밑줄 글자는 바로, ✎는 항목 전체</span>
+          <span class="toggle"></span>
+        </button>
+      </div>
       <button class="tpl-switch" id="tplBtn" aria-pressed="false">
         <span><b>템플릿 보기</b><br>블록마다 질문·내용·형식 표시</span>
         <span class="toggle"></span>
@@ -75,6 +82,7 @@
     <nav class="tabs-bar" aria-label="국가 페이지 탭">
       <div class="wrap"><div class="tabs" id="tabs"></div></div>
     </nav>
+    <nav class="rail" id="rail" aria-label="이 화면의 섹션"></nav>
     <main class="wrap"><div id="view" class="view"></div>
       <footer class="cite" id="cite"></footer>
     </main>
@@ -85,5 +93,6 @@
 <button class="menu-btn" id="menuBtn">메뉴</button>
 <script src="data/kr.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/edit.js"></script>
 </body>
 </html>

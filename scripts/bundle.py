@@ -11,11 +11,13 @@ html = (SITE / "index.html").read_text(encoding="utf-8")
 css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
 data = (SITE / "data" / "kr.js").read_text(encoding="utf-8")
 app = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
+edit = (SITE / "assets" / "edit.js").read_text(encoding="utf-8")
 safe = lambda s: s.replace("</script", "<\\/script")
 
 html = html.replace('<link rel="stylesheet" href="assets/style.css">', f"<style>\n{css}\n</style>")
 html = html.replace('<script src="data/kr.js"></script>', f"<script>\n{safe(data)}\n</script>")
 html = html.replace('<script src="assets/app.js"></script>', f"<script>\n{safe(app)}\n</script>")
+html = html.replace('<script src="assets/edit.js"></script>', f"<script>\n{safe(edit)}\n</script>")
 assert "assets/" not in html.split("<style>")[0], "인라인 실패"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
