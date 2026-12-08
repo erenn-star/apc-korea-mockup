@@ -1,0 +1,1935 @@
+{
+ "as_of": "2026-11-30",
+ "checked": "2026-12-08",
+ "source": {
+  "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준)",
+  "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+ },
+ "licences": [
+  {
+   "id": "exchange",
+   "name": "가상자산사업자 신고: 거래소(매매·교환·중개)",
+   "regulator": "KoFIU",
+   "law": "특정금융정보법 제7조(가상자산사업자 신고), 같은 법 시행령 제10조의11~제10조의15",
+   "covers": "고객을 상대로 가상자산을 사고팔거나 교환하고, 그 매매·교환을 중개하는 영업(원화마켓, 코인마켓, 장외 중개).",
+   "requirements": [
+    "한국인터넷진흥원(KISA) 정보보호 관리체계(ISMS) 인증",
+    "원화 거래를 하려면 은행의 실명확인 입출금계정이 필요하다. 당국은 1거래소 1은행 운영을 유지하고 있다.",
+    "대표자·임원·대주주에게 금융·자금세탁 관련 범죄경력 등 결격사유가 없어야 한다. 대주주 심사는 2026-08-20부터 시행.",
+    "부채비율 200% 이하 등 건전한 재무상태와 사회적 신용. 기존 사업자는 부채비율 요건 적용을 1년 유예.",
+    "법령 준수를 위한 조직·인력, 전산설비, 내부통제체계. 기존 사업자는 1년 유예.",
+    "자금세탁방지 의무와 트래블룰. 현재 100만원 이상 이전에 적용하고, 개정 시행령 공포 6개월 뒤(2027-02)부터 모든 이전으로 넓힌다.",
+    "가상자산이용자보호법 의무: 이용자 예치금 은행 보관, 이용자 가상자산 80% 이상 콜드월렛 보관, 보험 가입 또는 준비금 적립.",
+    "신고 유효기간은 수리일부터 3년. 만료 45일 전까지 갱신 신고해야 한다.",
+    "가상자산을 해외로 이전하려면 외국환거래법상 가상자산이전업 등록이 별도로 필요하다(2026-12-03 시행)."
+   ],
+   "holders_count": 19,
+   "holders_as_of": "2026-11-30",
+   "register_url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+   "effective": "2021-03-25",
+   "counting_rule": "KoFIU 명단의 신고 업무에 매도·매수(가), 교환(나), 중개(마) 중 하나라도 있으면 거래소로 센다. 원화 거래소 5, 코인마켓 11, 기관 중개 등 3(웨이브릿지 프라임, 바우맨, 비트고코리아).",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "KoFIU, 특정금융정보법 시행령 개정안 국무회의 의결",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=412",
+     "date": "2026-08-11"
+    },
+    {
+     "title": "KoFIU, 대주주 심사제 도입(특정금융정보법 개정안 본회의 통과)",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=390",
+     "date": "2026-01-29"
+    },
+    {
+     "title": "KoFIU, 가상자산사업자 신고 방법 및 절차 안내('26.8월 기준) 매뉴얼",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=226",
+     "date": "2026-08-20"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "딜사이트, 1거래소 1은행 유지·거래소별 실명계좌 은행",
+     "url": "https://dealsite.co.kr/articles/173974",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "법제처, 가상자산 이용자 보호 등에 관한 법률",
+     "url": "https://www.law.go.kr/법령/가상자산이용자보호등에관한법률",
+     "date": ""
+    }
+   ],
+   "law_short": "특정금융정보법 제7조"
+  },
+  {
+   "id": "custody_wallet",
+   "name": "가상자산사업자 신고: 수탁·지갑(보관·관리·이전)",
+   "regulator": "KoFIU",
+   "law": "특정금융정보법 제7조(가상자산사업자 신고), 같은 법 시행령 제10조의11~제10조의15",
+   "covers": "고객의 가상자산을 대신 보관·관리하거나 이전하는 영업(기관 수탁, 수탁형 지갑). 매매·중개는 하지 않는다.",
+   "requirements": [
+    "한국인터넷진흥원(KISA) 정보보호 관리체계(ISMS) 인증",
+    "실명확인 입출금계정은 금전과 가상자산의 교환이 없으면 필요 없다.",
+    "대표자·임원·대주주 결격사유 심사. 대주주 심사는 2026-08-20부터 시행.",
+    "부채비율 200% 이하 등 건전한 재무상태, 조직·인력·전산설비·내부통제체계. 기존 사업자는 1년 유예.",
+    "자금세탁방지 의무와 트래블룰(2027-02부터 모든 이전으로 확대).",
+    "가상자산이용자보호법 의무: 고객 자산 분리 보관, 콜드월렛 보관 비율, 보험 또는 준비금.",
+    "개인키를 독점 관리하지 않는 비수탁형 지갑은 신고 대상에서 빠질 수 있다.",
+    "신고 유효기간은 수리일부터 3년. 만료 45일 전까지 갱신 신고해야 한다."
+   ],
+   "holders_count": 9,
+   "holders_as_of": "2026-11-30",
+   "register_url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+   "effective": "2021-03-25",
+   "counting_rule": "KoFIU 명단의 신고 업무가 이전(다)·보관관리(라)뿐인 사업자. 비트고코리아는 중개(마)도 신고해 거래소 쪽으로 셌다. 사업 성격으로 세면 10곳이다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "KoFIU, 가상자산사업자 신고 방법 및 절차 안내('26.8월 기준) 매뉴얼",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=226",
+     "date": "2026-08-20"
+    },
+    {
+     "title": "KoFIU, 특정금융정보법 시행령 개정안 국무회의 의결",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=412",
+     "date": "2026-08-11"
+    }
+   ],
+   "law_short": "특정금융정보법 제7조"
+  },
+  {
+   "id": "sto_issuer_account",
+   "name": "토큰증권 발행인계좌관리기관 등록",
+   "regulator": "FSC",
+   "law": "전자증권법(주식·사채 등의 전자등록에 관한 법률) 제2조제8호, 제19조의2·제19조의3, 제23조의2 등. 2026-01-15 국회 통과, 2026-02-03 공포, 2027-02-04 시행",
+   "covers": "토큰증권 발행인이 자기가 발행한 토큰증권의 고객계좌부를 분산원장으로 직접 관리할 수 있게 하는 등록.",
+   "requirements": [
+    "금융위원회 등록제. 금융감독원이 심사하고, 분산원장 요건은 전자등록기관(한국예탁결제원 유력)이 확인한다.",
+    "최저자기자본 40억원(시행령 입법예고안). 법률상 하한은 10억원이고, 등록 후 70% 이상 유지.",
+    "전문인력: 계좌관리 1명, 내부통제 1명, 전산 2명 이상(입법예고안).",
+    "전산·보안 설비와 백업설비. 분산원장은 물리적으로 분리된 3곳 이상의 참여자가 보관.",
+    "대주주 요건, 사회적 신용, 이해상충 방지체계.",
+    "초과분 해소 재원: 등록증권 발행가액의 1%와 40억원 중 적은 금액을 신탁 또는 예치(입법예고안)."
+   ],
+   "holders_count": 0,
+   "holders_as_of": "2026-12-08",
+   "register_url": null,
+   "effective": "2027-02-04",
+   "notes": "근거 조항은 2027-02-04 시행이라 등록사가 없다. 하위법규는 2026-10-02~11-11 입법예고를 마쳤고 확정 전이다. 요건 수치는 입법예고안 기준이다.",
+   "sources": [
+    {
+     "title": "금융위원회, 토큰증권 전자증권법·자본시장법 개정안 국회 본회의 통과",
+     "url": "https://www.fsc.go.kr/no010101/86064",
+     "date": "2026-01-15"
+    },
+    {
+     "title": "금융위원회, 토큰증권 관련 하위법규 개정안 입법예고",
+     "url": "https://www.fsc.go.kr/no010101/87838",
+     "date": "2026-10-01"
+    },
+    {
+     "title": "법률신문, 개정 전자증권법·자본시장법 공포 및 시행 예정",
+     "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=218741",
+     "date": "2026-02"
+    },
+    {
+     "title": "법무법인 태평양, 토큰증권 하위법규 입법예고 해설",
+     "url": "https://www.bkl.co.kr/law/insight/newsletter/6791",
+     "date": "2026-10-07"
+    }
+   ],
+   "law_short": "전자증권법"
+  },
+  {
+   "id": "sto_otc",
+   "name": "토큰증권·조각투자 장외거래중개업 인가",
+   "regulator": "FSC",
+   "law": "자본시장법 시행령 제177조·제178조의2(장외거래중개업 인가단위, 2025-09 개정), 자본시장법 제166조(2026 개정, 2027-02-04 시행)",
+   "covers": "비상장주식·비금전신탁수익증권(조각투자)·토큰증권을 장외에서 여러 매수자와 매도자 사이에 중개해 체결하는 투자중개업.",
+   "requirements": [
+    "금융위원회 인가(예비인가 후 본인가). 금융감독원 심사와 외부평가위원회를 거친다.",
+    "최저자기자본 60억원.",
+    "매매체결 전문인력 1명, 전산 전문인력 8명.",
+    "일반투자자는 장외거래소별로 연간 순매수 1억원 한도(입법예고안, 2027-02-04 시행 예정).",
+    "발행·유통 분리: 본인과 특수관계인이 이해관계를 가진 증권의 거래지원 제한.",
+    "토큰증권을 거래지원하려면 금융감독원과 사전협의."
+   ],
+   "holders_count": 0,
+   "holders_as_of": "2026-12-08",
+   "register_url": null,
+   "effective": "2027-02-04",
+   "notes": "본인가를 받은 곳은 아직 없다. 2026-02-13 NXT컨소시엄(넥스트레이드 최대주주)과 KDX(키움증권·교보생명·카카오페이증권 공동 최대주주)가 예비인가를 받았다. 투자계약증권 장외거래 인가단위는 아직 없다. 별도 등록부는 없고 금융위 보도자료가 공식 기록이다.",
+   "sources": [
+    {
+     "title": "금융위원회, 수익증권 장외거래중개업 예비인가",
+     "url": "https://www.fsc.go.kr/no010101/86295",
+     "date": "2026-02-13"
+    },
+    {
+     "title": "금융위원회, 비상장주식·조각투자 장외거래소 도입 자본시장법 시행령 개정안 국무회의 의결",
+     "url": "https://www.fsc.go.kr/no010101/85297",
+     "date": "2025-09-16"
+    },
+    {
+     "title": "금융위원회, 토큰증권 정책방향 발표",
+     "url": "https://www.fsc.go.kr/no010101/87650",
+     "date": "2026-09-04"
+    },
+    {
+     "title": "금융위원회, 토큰증권 관련 하위법규 개정안 입법예고",
+     "url": "https://www.fsc.go.kr/no010101/87838",
+     "date": "2026-10-01"
+    },
+    {
+     "title": "SBS Biz, 장외거래소 연간 한도 1억원",
+     "url": "https://biz.sbs.co.kr/amp/article/20000337794",
+     "date": "2026-10-01"
+    }
+   ],
+   "law_short": "자본시장법"
+  }
+ ],
+ "vasps": [
+  {
+   "id": "upbit",
+   "name": "업비트",
+   "operator": "두나무 주식회사",
+   "category": "krw_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-10-06",
+   "renewed": "2025-12-23",
+   "expires": "2028-12-22",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-10-05",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": "케이뱅크",
+   "major_shareholder": "송치형 25.51% (2026-12 언론 보도, 감사보고서 원문 미확인)",
+   "fx_transfer_registered": null,
+   "website": "https://upbit.com",
+   "notes": "케이뱅크 실명계좌는 2026-10-02 1년 연장, 2027-10-05까지(파이낸셜뉴스 2026-10-05). KoFIU 명단의 실명확인계정 변경 수리일도 2026-10-02. 네이버파이낸셜과의 주식교환은 미완료. 교환일이 2027-03-31로 연기됐다(세계일보 2026-10-07). 2대주주 김형년(13.10%)은 2026-12-03 사임 의사를 밝혔다(비즈워치 2026-12-03). 주식교환이 끝나면 두나무 최대주주는 네이버파이낸셜이 되고, 송치형은 네이버파이낸셜 최대주주(약 19.5%)가 된다는 보도(딜사이트 2025-11-27).",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "파이낸셜뉴스, 케이뱅크-업비트 실명계좌 1년 연장",
+     "url": "https://www.fnnews.com/news/202610051846102755",
+     "date": "2026-10-05"
+    },
+    {
+     "title": "비즈워치, 김형년 두나무 부회장 사임",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2026/12/03/0037",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "세계일보, 네이버파이낸셜-두나무 주식교환일 연기",
+     "url": "https://www.segye.com/newsView/20261007517985",
+     "date": "2026-10-07"
+    },
+    {
+     "title": "딜사이트, 네이버파이낸셜-두나무 주식교환 구조",
+     "url": "https://dealsite.co.kr/articles/152325",
+     "date": "2025-11-27"
+    },
+    {
+     "title": "CEO스코어데일리, 원화 거래소 최대주주 지분 보도",
+     "url": "https://ceoscoredaily.com/page/view/2026120416012355635",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "digitalx",
+   "name": "디지털엑스 (옛 코빗)",
+   "operator": "디지털엑스 주식회사",
+   "category": "krw_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-10-20",
+   "renewed": "2026-02-06",
+   "expires": "2029-02-05",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-10-19",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": "신한은행",
+   "major_shareholder": "미래에셋컨설팅 97.15% (2026-07 인수 완료 보도, 공시 원문 미확인)",
+   "fx_transfer_registered": null,
+   "website": "https://digitalx.miraeasset.com/",
+   "notes": "미래에셋이 2026-07 코빗을 인수했다. 법인명 변경 등기 2026-08-11, 서비스명 변경 2026-09-16. korbit.co.kr은 digitalx.miraeasset.com으로 영구 이동한다. 신한은행 실명계좌 갱신이 2026-12 예정이라는 보도가 있으나 결과는 미확인. KoFIU는 2026-01-13 코빗에 기관경고와 과태료 27.3억원을 부과했다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "헤럴드경제(다음), 미래에셋 코빗 인수 완료",
+     "url": "https://v.daum.net/v/20260724111314864",
+     "date": "2026-07-24"
+    },
+    {
+     "title": "디지털데일리, 코빗 상호 디지털엑스로 변경",
+     "url": "https://www.ddaily.co.kr/page/view/2026081209180981917",
+     "date": "2026-08-12"
+    },
+    {
+     "title": "MTN, 코빗 서비스명 디지털엑스로 변경",
+     "url": "https://news.mtn.co.kr/news-detail/2026091617013921095",
+     "date": "2026-09-16"
+    },
+    {
+     "title": "KoFIU, ㈜코빗 종합검사 결과 조치 통보",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=387",
+     "date": "2026-01-13"
+    },
+    {
+     "title": "딜사이트, 1거래소 1은행 유지·거래소별 실명계좌 은행",
+     "url": "https://dealsite.co.kr/articles/173974",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "CEO스코어데일리, 원화 거래소 최대주주 지분 보도",
+     "url": "https://ceoscoredaily.com/page/view/2026120416012355635",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "coinone",
+   "name": "코인원",
+   "operator": "주식회사 코인원",
+   "category": "krw_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-11-25",
+   "renewed": "2026-05-29",
+   "expires": "2029-05-28",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-11-24",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": "카카오뱅크",
+   "major_shareholder": "차명훈 30.36% (2026-12 언론 보도, 감사보고서 원문 미확인)",
+   "fx_transfer_registered": null,
+   "website": "https://coinone.co.kr",
+   "notes": "카카오뱅크 실명계좌는 2027-08까지 1년 연장(MTN 2026-08-19). KoFIU 명단의 실명확인계정 변경 수리일은 2026-08-13. KoFIU는 2026-04-13 제재심에서 영업 일부정지 3개월과 대표이사 문책경고를 결정했다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "MTN, 카카오뱅크-코인원 실명계좌 1년 연장",
+     "url": "https://news.mtn.co.kr/news-detail/2026081913262269269",
+     "date": "2026-08-19"
+    },
+    {
+     "title": "KoFIU, ㈜코인원 종합검사 결과 조치 통보",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=403",
+     "date": "2026-04-15"
+    },
+    {
+     "title": "CEO스코어데일리, 원화 거래소 최대주주 지분 보도",
+     "url": "https://ceoscoredaily.com/page/view/2026120416012355635",
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "bithumb",
+   "name": "빗썸",
+   "operator": "주식회사 빗썸",
+   "category": "krw_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-02",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2024-12-01",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": "KB국민은행",
+   "major_shareholder": "빗썸홀딩스 73.56% (2026-12 언론 보도, 감사보고서 원문 미확인)",
+   "fx_transfer_registered": null,
+   "website": "https://www.bithumb.com",
+   "notes": "최초 유효기간(2024-12-01)이 지났지만 갱신 신고 심사가 끝나지 않았다. 시행령 제10조의15①에 따라 수리 여부를 통보받는 날까지 신고가 유효하다. KoFIU는 2026-03-16 제재심에서 영업 일부정지 6개월, 대표이사 문책경고 등을 결정했다. 2026-02-06 비트코인 오지급 사고로 금감원 현장검사를 받았다. KB국민은행 실명계좌는 2027-09까지 1년 연장 합의 보도(블루밍비트 2026-09-07). KoFIU 명단의 실명확인계정 변경 수리일은 2026-09-23.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "KoFIU, ㈜빗썸 종합검사 결과 조치 통보",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=397",
+     "date": "2026-03-17"
+    },
+    {
+     "title": "블루밍비트, 빗썸-KB국민은행 실명계좌 1년 연장",
+     "url": "https://bloomingbit.io/feed/news/119857",
+     "date": "2026-09-07"
+    },
+    {
+     "title": "한국경제, 빗썸 갱신 결정 당분간 어려워",
+     "url": "https://www.hankyung.com/article/2026021229221",
+     "date": "2026-02-12"
+    },
+    {
+     "title": "CEO스코어데일리, 원화 거래소 최대주주 지분 보도",
+     "url": "https://ceoscoredaily.com/page/view/2026120416012355635",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "gopax",
+   "name": "고팍스",
+   "operator": "주식회사 스트리미",
+   "category": "krw_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-09",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2024-12-08",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": "전북은행",
+   "major_shareholder": "바이낸스 67.45% (2026-12 언론 보도, 감사보고서 원문 미확인)",
+   "fx_transfer_registered": null,
+   "website": "https://www.gopax.co.kr",
+   "notes": "최초 유효기간(2024-12-08)이 지났지만 갱신 신고 심사가 끝나지 않았다. 수리 여부 통보일까지 신고가 유효하다. 당국은 고파이 미지급금(약 950억원) 상환을 먼저 요구한다는 보도(파이낸셜뉴스 2026-07-28). 전북은행 실명계좌는 2026-02 1년 연장(블루밍비트 2026-02-03). KoFIU 명단의 실명확인계정 변경 수리일은 2026-02-06.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "파이낸셜뉴스, 고팍스 갱신 심사 지연",
+     "url": "https://www.fnnews.com/news/202607280620540408",
+     "date": "2026-07-28"
+    },
+    {
+     "title": "블루밍비트, 고팍스-전북은행 실명계좌 연장",
+     "url": "https://bloomingbit.io/feed/news/105299",
+     "date": "2026-02-03"
+    },
+    {
+     "title": "CEO스코어데일리, 원화 거래소 최대주주 지분 보도",
+     "url": "https://ceoscoredaily.com/page/view/2026120416012355635",
+     "date": "2026-12-04"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "flybit",
+   "name": "플라이빗",
+   "operator": "주식회사 한국디지털거래소",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-01",
+   "renewed": "2025-03-22",
+   "expires": "2028-03-21",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-11-30",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "2026-05-28 위허브(40%)와 양재석 JM커피그룹 회장(25%)이 지분 인수 계약을 맺었다는 보도. 거래 완료와 KoFIU 대주주 변경 수리는 미확인.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "파이낸셜뉴스, 플라이빗 지분 인수 계약",
+     "url": "https://www.fnnews.com/news/202605280957352617",
+     "date": "2026-05-28"
+    }
+   ]
+  },
+  {
+   "id": "btx",
+   "name": "BTX",
+   "operator": "차일들리 주식회사",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-09",
+   "renewed": "2026-02-06",
+   "expires": "2029-02-05",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-08",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "디지털자산 지갑·거래 플랫폼(옛 비둘기지갑).",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "바이라인네트워크, 차일들리 BTX",
+     "url": "https://byline.network/2022/10/20-210",
+     "date": "2022-10-20"
+    }
+   ]
+  },
+  {
+   "id": "fobl",
+   "name": "포블",
+   "operator": "주식회사 포블게이트",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-21",
+   "renewed": "2025-03-22",
+   "expires": "2028-03-21",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-20",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.foblgate.com",
+   "notes": "",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "coredax",
+   "name": "코어닥스",
+   "operator": "㈜코어닥스",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-17",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2024-12-16",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.coredax.com",
+   "notes": "최초 유효기간(2024-12-16)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "biblock",
+   "name": "비블록",
+   "operator": "주식회사 그레이브릿지",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-23",
+   "renewed": "2025-02-15",
+   "expires": "2028-02-14",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-22",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "cryptocom-korea",
+   "name": "크립토닷컴",
+   "operator": "주식회사 포리스닥스코리아리미티드",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-30",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2024-12-29",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": null,
+   "major_shareholder": "Crypto.com 100% (2022 OK-BIT 인수 보도)",
+   "fx_transfer_registered": null,
+   "website": "https://crypto.com/kr",
+   "notes": "옛 OK-BIT. 2024-04 코인마켓으로 서비스를 열었다. 최초 유효기간(2024-12-29)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "딜사이트, 크립토닷컴 한국 서비스 출시",
+     "url": "https://dealsite.co.kr/articles/120828",
+     "date": "2024-04-08"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "bitkmon",
+   "name": "빗크몬",
+   "operator": "주식회사 골든퓨쳐스",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-30",
+   "renewed": "2025-04-25",
+   "expires": "2028-04-24",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-29",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "prabang",
+   "name": "프라뱅",
+   "operator": "주식회사 프라뱅",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-30",
+   "renewed": "2025-01-03",
+   "expires": "2028-01-02",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-29",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "borabit",
+   "name": "보라비트",
+   "operator": "주식회사 보라비트",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2021-12-30",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2024-12-29",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.borabit.com",
+   "notes": "최초 유효기간(2024-12-29)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "koda",
+   "name": "코다(KODA)",
+   "operator": "주식회사 한국디지털에셋",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2021-12-17",
+   "renewed": "2025-02-28",
+   "expires": "2028-02-27",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-16",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": "해시드 31.84% (2024 감사보고서 인용 보도), KB국민은행 공동 설립",
+   "fx_transfer_registered": null,
+   "website": "https://www.kodax.com",
+   "notes": "법인·기관 대상 가상자산 수탁. 주주로 해시드, KB국민은행, 한화투자증권이 언급된다(비즈워치 2026-04-09). KB국민은행 지분율은 미확인.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "이투데이, 코다 주주 구성",
+     "url": "https://etoday.co.kr/news/view/2489927",
+     "date": "2025-07-22"
+    },
+    {
+     "title": "비즈워치, 수탁사 실적과 주주",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2026/04/08/0015",
+     "date": "2026-04-09"
+    }
+   ]
+  },
+  {
+   "id": "kdac",
+   "name": "케이닥(KDAC)",
+   "operator": "주식회사 한국디지털자산수탁",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2021-12-17",
+   "renewed": "2025-03-22",
+   "expires": "2028-03-21",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-16",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": "신한은행·NH농협은행 주주 (지분율 미확인, 2026-04 보도)",
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "2020-03 코빗·블로코·페어스퀘어랩이 공동 설립했고, 신한은행이 2021-01 전략투자했다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "블루밍비트, KDAC 신고 수리",
+     "url": "https://bloomingbit.io/feed/news/17795",
+     "date": "2021-12-09"
+    },
+    {
+     "title": "비즈워치, 수탁사 실적과 주주",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2026/04/08/0015",
+     "date": "2026-04-09"
+    }
+   ]
+  },
+  {
+   "id": "ohiwallet",
+   "name": "오하이월렛",
+   "operator": "주식회사 헥토월렛원",
+   "category": "wallet",
+   "licence": "custody_wallet",
+   "first_registered": "2021-12-30",
+   "renewed": "2025-03-28",
+   "expires": "2028-03-27",
+   "renewal_status": "renewed",
+   "original_term_end": "2024-12-29",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": "헥토이노베이션 47.15% (2025-09 인수 공시 보도)",
+   "fx_transfer_registered": null,
+   "website": "https://www.ohiwallet.com",
+   "notes": "옛 헥슬란트. 2026-01 헥토월렛원으로 사명을 바꿨다. 개인용 클라우드 콜드월렛 '오하이월렛'과 기업용 지갑 인프라 '옥텟'을 운영한다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "바이라인네트워크, 헥토이노베이션 헥슬란트 인수",
+     "url": "https://byline.network/2025/09/0903-5/",
+     "date": "2025-09-03"
+    },
+    {
+     "title": "헤럴드경제, 헥토월렛원 사명 변경",
+     "url": "https://www.heraldk.com/article/2026011423433106553",
+     "date": "2026-01-14"
+    }
+   ]
+  },
+  {
+   "id": "oasis",
+   "name": "오아시스거래소",
+   "operator": "㈜가디언홀딩스",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2022-02-10",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2025-02-09",
+   "activities": [
+    "매도·매수",
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "가~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.oasisexc.com",
+   "notes": "최초 유효기간(2025-02-09)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "custella",
+   "name": "커스텔라",
+   "operator": "주식회사 마인드시프트",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2022-06-27",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2025-06-26",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://custellax.com",
+   "notes": "대구 소재 가상자산 보관 서비스. 최초 유효기간(2025-06-26)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "infiniteblock",
+   "name": "인피닛블록",
+   "operator": "주식회사 인피닛블록",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2023-08-07",
+   "renewed": null,
+   "expires": null,
+   "renewal_status": "pending",
+   "original_term_end": "2026-08-06",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": "Sh수협은행 14.95% (공동 2대주주, 2026-08 보도). 최대주주는 미확인",
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "기관·공공 대상 디지털자산 수탁. 최초 유효기간(2026-08-06)이 지났지만 갱신 신고 심사가 끝나지 않았다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "이코노미스트, 수협은행 인피닛블록 지분 투자",
+     "url": "https://economist.co.kr/article/view/ecn202608200057",
+     "date": "2026-08-20"
+    },
+    {
+     "title": "법제처, 특정금융정보법 시행령 제10조의15(신고의 유효기간)",
+     "url": "https://www.law.go.kr/법령/특정금융거래정보의보고및이용등에관한법률시행령",
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "id": "dsrv",
+   "name": "디에스알브이랩스(DSRV)",
+   "operator": "㈜디에스알브이랩스",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2024-09-25",
+   "renewed": null,
+   "expires": "2027-09-24",
+   "renewal_status": "not_due",
+   "original_term_end": "2027-09-24",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "블록체인 인프라(밸리데이터·스테이킹) 기업. 수탁으로 사업을 넓혔다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "헤럴드경제, DSRV 시리즈B",
+     "url": "https://www.heraldk.com/article/2025072217132289903",
+     "date": "2025-07-22"
+    }
+   ]
+  },
+  {
+   "id": "bdacs",
+   "name": "비댁스(BDACS)",
+   "operator": "비댁스 주식회사",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2024-09-25",
+   "renewed": null,
+   "expires": "2027-09-24",
+   "renewal_status": "not_due",
+   "original_term_end": "2027-09-24",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.bdacs.co.kr",
+   "notes": "기관 대상 디지털자산 수탁. 우리은행 지분 투자(2024-12) 보도가 있으나 원문을 확인하지 못했다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "쿠키뉴스, 우리은행-비댁스 협력",
+     "url": "https://www.kukinews.com/article/view/kuk202412310189",
+     "date": "2024-12-31"
+    }
+   ]
+  },
+  {
+   "id": "inex",
+   "name": "INEX(인엑스)",
+   "operator": "㈜인피니티익스체인지코리아",
+   "category": "coin_exchange",
+   "licence": "exchange",
+   "first_registered": "2024-10-15",
+   "renewed": null,
+   "expires": "2027-10-14",
+   "renewal_status": "not_due",
+   "original_term_end": "2027-10-14",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "wavebridge-prime",
+   "name": "웨이브릿지 프라임",
+   "operator": "㈜웨이브릿지",
+   "category": "other",
+   "licence": "exchange",
+   "first_registered": "2024-12-18",
+   "renewed": null,
+   "expires": "2027-12-17",
+   "renewal_status": "not_due",
+   "original_term_end": "2027-12-17",
+   "activities": [
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "나~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": "https://www.wavebridge.com",
+   "notes": "기관·법인 대상 프라임 브로커리지(대량 주문 집행·수탁·결제). 옛 서비스명 돌핀.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "한국경제, 웨이브릿지 돌핀→웨이브릿지 프라임",
+     "url": "https://www.hankyung.com/article/202508040824g",
+     "date": "2025-08-04"
+    }
+   ]
+  },
+  {
+   "id": "bauman",
+   "name": "바우맨",
+   "operator": "㈜해피블록",
+   "category": "other",
+   "licence": "exchange",
+   "first_registered": "2025-01-17",
+   "renewed": null,
+   "expires": "2028-01-16",
+   "renewal_status": "not_due",
+   "original_term_end": "2028-01-16",
+   "activities": [
+    "교환",
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "나~마",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "신고 업무는 교환·이전·보관관리·중개. 서비스 형태는 확인하지 못했다.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "robit",
+   "name": "로빗",
+   "operator": "㈜블로세이프",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2025-08-29",
+   "renewed": null,
+   "expires": "2028-08-28",
+   "renewal_status": "not_due",
+   "original_term_end": "2028-08-28",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": null,
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "법인용 MPC 수탁 지갑과 스테이킹 플랫폼(회사 소개 기준).",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Circle 파트너 페이지, Blosafe",
+     "url": "https://partners.circle.com/partner/blosafe",
+     "date": ""
+    }
+   ]
+  },
+  {
+   "id": "abc-cloud-wallet",
+   "name": "ABC Cloud Wallet",
+   "operator": "㈜안랩블록체인컴퍼니",
+   "category": "custody",
+   "licence": "custody_wallet",
+   "first_registered": "2026-04-23",
+   "renewed": null,
+   "expires": "2029-04-22",
+   "renewal_status": "not_due",
+   "original_term_end": "2029-04-22",
+   "activities": [
+    "이전",
+    "보관·관리"
+   ],
+   "reported_scope": "다, 라",
+   "bank": null,
+   "major_shareholder": "안랩 자회사, SK텔레콤 2대주주 (지분율 미공개, 2026-05 보도)",
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "기업·기관용 MPC 기반 가상자산 보관 서비스. 2026-06-01 출시.",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "헬로티, 안랩블록체인컴퍼니 ABC Cloud Wallet 신고 수리",
+     "url": "https://hellot.net/news/article.html?no=112401",
+     "date": "2026-05-02"
+    }
+   ]
+  },
+  {
+   "id": "bitgo-korea",
+   "name": "비트고코리아",
+   "operator": "비트고코리아㈜",
+   "category": "custody",
+   "licence": "exchange",
+   "first_registered": "2026-08-18",
+   "renewed": null,
+   "expires": "2029-08-17",
+   "renewal_status": "not_due",
+   "original_term_end": "2029-08-17",
+   "activities": [
+    "이전",
+    "보관·관리",
+    "중개"
+   ],
+   "reported_scope": "다~마",
+   "bank": null,
+   "major_shareholder": "하나금융 약 25%(하나은행 14.99%, 하나증권 5%, 하나금융티아이 5.01%), SK텔레콤 10%, 나머지 BitGo (2026-08 보도)",
+   "fx_transfer_registered": null,
+   "website": null,
+   "notes": "기관 대상 가상자산 수탁·이전 사업자. 신고 업무에 중개(마)가 포함돼 KoFIU 업무 기준으로는 거래소 계열로 집계했다. 사업 성격으로 보면 수탁 사업자다. 해외 기업이 국내에 새로 세운 법인으로는 첫 신고 수리라는 보도(Korea Times 2026-08-20).",
+   "sources": [
+    {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+     "date": "2026-12-01"
+    },
+    {
+     "title": "SBS Biz, 비트고코리아 신고 수리·주주 구성",
+     "url": "https://biz.sbs.co.kr/amp/article/20000329785",
+     "date": "2026-08-20"
+    },
+    {
+     "title": "Korea Times, 비트고, 외국계 첫 가상자산사업자 신고 수리",
+     "url": "https://www.koreatimes.co.kr/economy/cryptocurrency/20260820/bitgo-becomes-1st-foreign-digital-asset-entity-to-secure-vasp-license",
+     "date": "2026-08-20"
+    }
+   ]
+  }
+ ],
+ "pipeline": [
+  {
+   "name": "빗썸 (갱신)",
+   "status": "under_review",
+   "date": "2024-12-01",
+   "detail": "최초 유효기간이 끝난 뒤에도 갱신 심사가 이어지고 있다. 2026-03 KoFIU 제재(영업 일부정지 6개월)와 2026-02 비트코인 오지급 사고 검사가 겹쳤다.",
+   "source": {
+    "title": "KoFIU, ㈜빗썸 종합검사 결과 조치 통보",
+    "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=397"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "고팍스 (갱신)",
+   "status": "under_review",
+   "date": "2024-12-08",
+   "detail": "갱신 심사 중. 당국은 고파이 미지급금 상환을 먼저 요구한다는 보도.",
+   "source": {
+    "title": "파이낸셜뉴스, 고팍스 갱신 심사 지연",
+    "url": "https://www.fnnews.com/news/202607280620540408"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "코어닥스 (갱신)",
+   "status": "under_review",
+   "date": "2024-12-16",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "크립토닷컴 (갱신)",
+   "status": "under_review",
+   "date": "2024-12-29",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "보라비트 (갱신)",
+   "status": "under_review",
+   "date": "2024-12-29",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "오아시스거래소 (갱신)",
+   "status": "under_review",
+   "date": "2025-02-09",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "exchange"
+  },
+  {
+   "name": "커스텔라 (갱신)",
+   "status": "under_review",
+   "date": "2025-06-26",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "custody_wallet"
+  },
+  {
+   "name": "인피닛블록 (갱신)",
+   "status": "under_review",
+   "date": "2026-08-06",
+   "detail": "최초 유효기간이 지났고 KoFIU 명단에 갱신 수리일이 없다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "licence": "custody_wallet"
+  },
+  {
+   "name": "NXT컨소시엄 (장외거래중개업)",
+   "status": "preparing",
+   "date": "2026-02-13",
+   "detail": "예비인가를 받았다. 본인가 발표는 없다. 루센트블록 관련 공정위 조사가 시작되면 본인가 심사가 멈추는 조건이 붙었다.",
+   "source": {
+    "title": "금융위원회, 수익증권 장외거래중개업 예비인가",
+    "url": "https://www.fsc.go.kr/no010101/86295"
+   },
+   "licence": "sto_otc"
+  },
+  {
+   "name": "KDX (장외거래중개업)",
+   "status": "preparing",
+   "date": "2026-02-13",
+   "detail": "예비인가를 받았다. 본인가 발표는 없다.",
+   "source": {
+    "title": "금융위원회, 수익증권 장외거래중개업 예비인가",
+    "url": "https://www.fsc.go.kr/no010101/86295"
+   },
+   "licence": "sto_otc"
+  },
+  {
+   "name": "하이퍼리즘",
+   "status": "cancelled",
+   "date": "2026",
+   "detail": "갱신 심사 중이던 2026-07 말까지 명단에 있었고, 2026-11-30 명단에서는 미갱신 사업자로 옮겨졌다. 사유는 미확인. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "하이퍼리즘 유한책임회사",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "에이프로빗",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜에이프로코리아",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "캐셔레스트",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜뉴링크",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "텐앤텐",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜텐앤텐",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "큐비트",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "큐비트㈜",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "코인빗",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜엑시아소프트",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "마이키핀월렛",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜씨피랩스",
+   "licence": "custody_wallet",
+   "date_precision": "year"
+  },
+  {
+   "name": "카르도",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜카르도",
+   "licence": "custody_wallet",
+   "date_precision": "year"
+  },
+  {
+   "name": "델리오",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜델리오",
+   "licence": "custody_wallet",
+   "date_precision": "year"
+  },
+  {
+   "name": "페이코인",
+   "status": "cancelled",
+   "date": "2025",
+   "detail": "2022-04-15 신고심사위원회에서 수리. 유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "PayProtocol AG",
+   "licence": "custody_wallet",
+   "date_precision": "year"
+  },
+  {
+   "name": "지닥(GDAC)",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜피어테크",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "프로비트",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "오션스㈜",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "후오비코리아",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "후오비㈜",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "플랫타익스체인지",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜플랫타이엑스",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "한빗코",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜한빗코코리아",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "비트레이드",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜블록체인컴퍼니",
+   "licence": "exchange",
+   "date_precision": "year"
+  },
+  {
+   "name": "코인엔코인",
+   "status": "cancelled",
+   "date": "2024",
+   "detail": "유효기간 만료 후 갱신하지 않았다. 미갱신 사업자도 이용자 자산 반환이 끝날 때까지 가상자산이용자보호법상 사업자로 본다.",
+   "source": {
+    "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개현황」",
+    "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+   },
+   "operator": "㈜코엔코코리아",
+   "licence": "exchange",
+   "date_precision": "year"
+  }
+ ],
+ "trend": {
+  "exchange": [
+   {
+    "year": 2021,
+    "new": 21,
+    "cancelled": 0,
+    "holders": 21,
+    "new_names": [
+     "업비트",
+     "디지털엑스(옛 코빗)",
+     "코인원",
+     "지닥",
+     "플라이빗",
+     "빗썸",
+     "BTX",
+     "고팍스",
+     "프로비트",
+     "코어닥스",
+     "포블",
+     "후오비코리아",
+     "비블록",
+     "비트레이드",
+     "플랫타익스체인지",
+     "한빗코",
+     "빗크몬",
+     "보라비트",
+     "코인엔코인",
+     "크립토닷컴(옛 OK-BIT)",
+     "프라뱅"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2022,
+    "new": 7,
+    "cancelled": 0,
+    "holders": 28,
+    "new_names": [
+     "에이프로빗",
+     "캐셔레스트",
+     "텐앤텐",
+     "하이퍼리즘",
+     "큐비트",
+     "오아시스거래소",
+     "코인빗"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2023,
+    "new": 0,
+    "cancelled": 0,
+    "holders": 28,
+    "new_names": [],
+    "cancelled_names": []
+   },
+   {
+    "year": 2024,
+    "new": 2,
+    "cancelled": 7,
+    "holders": 23,
+    "new_names": [
+     "INEX",
+     "웨이브릿지 프라임"
+    ],
+    "cancelled_names": [
+     "지닥",
+     "비트레이드",
+     "코인엔코인",
+     "플랫타익스체인지",
+     "한빗코",
+     "후오비코리아",
+     "프로비트"
+    ]
+   },
+   {
+    "year": 2025,
+    "new": 1,
+    "cancelled": 5,
+    "holders": 19,
+    "new_names": [
+     "바우맨"
+    ],
+    "cancelled_names": [
+     "에이프로빗",
+     "캐셔레스트",
+     "텐앤텐",
+     "큐비트",
+     "코인빗"
+    ]
+   },
+   {
+    "year": 2026,
+    "new": 1,
+    "cancelled": 1,
+    "holders": 19,
+    "new_names": [
+     "비트고코리아"
+    ],
+    "cancelled_names": [
+     "하이퍼리즘"
+    ],
+    "partial": true
+   }
+  ],
+  "custody_wallet": [
+   {
+    "year": 2021,
+    "new": 3,
+    "cancelled": 0,
+    "holders": 3,
+    "new_names": [
+     "케이닥(KDAC)",
+     "코다(KODA)",
+     "오하이월렛(옛 헥슬란트)"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2022,
+    "new": 5,
+    "cancelled": 0,
+    "holders": 8,
+    "new_names": [
+     "마이키핀월렛",
+     "카르도",
+     "델리오",
+     "페이코인",
+     "커스텔라"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2023,
+    "new": 1,
+    "cancelled": 0,
+    "holders": 9,
+    "new_names": [
+     "인피닛블록"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2024,
+    "new": 2,
+    "cancelled": 0,
+    "holders": 11,
+    "new_names": [
+     "비댁스",
+     "디에스알브이랩스"
+    ],
+    "cancelled_names": []
+   },
+   {
+    "year": 2025,
+    "new": 1,
+    "cancelled": 4,
+    "holders": 8,
+    "new_names": [
+     "로빗"
+    ],
+    "cancelled_names": [
+     "마이키핀월렛",
+     "델리오",
+     "카르도",
+     "페이코인"
+    ]
+   },
+   {
+    "year": 2026,
+    "new": 1,
+    "cancelled": 0,
+    "holders": 9,
+    "new_names": [
+     "ABC Cloud Wallet"
+    ],
+    "cancelled_names": [],
+    "partial": true
+   }
+  ],
+  "kofiu_reported": [
+   {
+    "as_of": "2021-12-31",
+    "total": 29,
+    "exchange": 24,
+    "custody_wallet": 5,
+    "label": "거래업자 24, 기타 5",
+    "source": {
+     "title": "KoFIU, '21년 하반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=306"
+    }
+   },
+   {
+    "as_of": "2022-06-30",
+    "total": 35,
+    "exchange": 26,
+    "custody_wallet": 9,
+    "label": "거래업자 26, 기타 9",
+    "source": {
+     "title": "KoFIU, '22년 상반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=312"
+    }
+   },
+   {
+    "as_of": "2022-12-31",
+    "total": 36,
+    "exchange": 27,
+    "custody_wallet": 9,
+    "label": "거래업자 27, 기타 9",
+    "source": {
+     "title": "KoFIU, '22년 하반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=321"
+    }
+   },
+   {
+    "as_of": "2023-12-31",
+    "total": 37,
+    "exchange": null,
+    "custody_wallet": null,
+    "label": "총 37개 중 29개 조사(거래소 22, 지갑·보관 7), 영업종료 4·미제출 4 제외",
+    "source": {
+     "title": "KoFIU, '23년 하반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=347"
+    }
+   },
+   {
+    "as_of": "2024-06-30",
+    "total": 37,
+    "exchange": null,
+    "custody_wallet": null,
+    "label": "총 37개 중 21개 조사, 영업종료 11·미제출 5 제외",
+    "source": {
+     "title": "KoFIU, '24년 상반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=354"
+    }
+   },
+   {
+    "as_of": "2024-12-31",
+    "total": 34,
+    "exchange": null,
+    "custody_wallet": null,
+    "label": "총 34개 중 25개 조사(거래소 17, 보관·지갑 8), 영업종료 9 제외",
+    "source": {
+     "title": "KoFIU, '24년 하반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=372"
+    }
+   },
+   {
+    "as_of": "2025-06-30",
+    "total": 27,
+    "exchange": null,
+    "custody_wallet": null,
+    "label": "총 27개 중 25개 조사(거래소 17, 보관·지갑 8), 미제출 거래업자 2 제외",
+    "source": {
+     "title": "KoFIU, '25년 상반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=400"
+    }
+   },
+   {
+    "as_of": "2025-12-31",
+    "total": 27,
+    "exchange": 18,
+    "custody_wallet": 9,
+    "label": "거래소 18, 지갑·보관 9 (하이퍼리즘을 지갑·보관으로 분류)",
+    "source": {
+     "title": "KoFIU, '25년 하반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=401"
+    }
+   },
+   {
+    "as_of": "2026-06-30",
+    "total": 28,
+    "exchange": null,
+    "custody_wallet": 9,
+    "label": "총 28개 중 26개 조사(거래소 17, 지갑·보관 9), 미제출 2 제외",
+    "source": {
+     "title": "KoFIU, '26년 상반기 실태조사",
+     "url": "https://www.kofiu.go.kr/kor/notification/report_view.do?ntcnYardOrdrNo=418"
+    }
+   },
+   {
+    "as_of": "2026-11-30",
+    "total": 28,
+    "exchange": 19,
+    "custody_wallet": 9,
+    "label": "KoFIU 명단 28개를 신고 업무 기준으로 나눈 값",
+    "source": {
+     "title": "KoFIU, 가상자산사업자 신고 현황(2026.11.30. 기준)",
+     "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+    }
+   }
+  ],
+  "method": "신규는 신고수리증 교부일, 말소는 유효기간 만료 미갱신 연도로 셌다. 사명 변경은 같은 사업자로 본다. 거래소/수탁·지갑 구분은 신고 업무 기준(가·나·마 포함 시 거래소). 2022~2026 연말 합계는 KoFIU 집계(36, 37, 34, 27, 28)와 맞는다. 2021년은 KoFIU 29개, 재구성 24개로 5곳 차이가 난다.",
+  "source": {
+   "title": "포필러스 현 사이트 licences 추이(2026-10-10 기준)를 KoFIU 명단과 실태조사로 검증",
+   "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194"
+  }
+ },
+ "fx_transfer": {
+  "registered": 26,
+  "of": 28,
+  "as_of": "2026-12-03",
+  "source": {
+   "title": "재정경제부, 외국환거래법 개정 시행: 가상자산이전업 등록 26개사",
+   "url": "https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080120&menuNo=4010100"
+  },
+  "law": "외국환거래법 일부개정법률(2026-06-02 공포, 2026-12-03 시행), 같은 법 시행령(2026-12-01 국무회의 의결), 외국환거래규정",
+  "detail": "가상자산을 국경 너머로 이전하는 가상자산사업자는 재정경제부 장관에게 가상자산이전업으로 등록해야 한다. 이전 내역은 한국은행 외환전산망에 보고한다.",
+  "notes": "보도자료는 26개사 등록만 밝혔다. 분모 28은 KoFIU 2026-11-30 명단 기준이며 보도자료에는 없다. 등록·미등록 사업자 명단은 공개되지 않아 사업자별 값은 null로 뒀다."
+ },
+ "notes": [
+  "KoFIU 명단 원본: 공지 첨부 xlsx를 2026-12-08 내려받아 읽었다(.context/downloads/kofiu_20261130/vasp_20261130.xlsx). 28개사, 직권말소 0건.",
+  "유효기간 만료일(expires)은 KoFIU가 공시하지 않는다. 시행령 제10조의15①(수리일부터 3년, 갱신 수리 통보가 늦으면 그날 종전 기간 만료)에 따라 최근 수리일(갱신 수리일 또는 최초 수리일)+3년-1일로 계산한 값이다.",
+  "갱신 심사가 끝나지 않은 8곳(빗썸, 고팍스, 코어닥스, 크립토닷컴, 보라비트, 오아시스거래소, 커스텔라, 인피닛블록)은 expires를 null로 두고 renewal_status를 pending으로 표시했다. 최초 기간 만료일은 original_term_end에 있다.",
+  "유형 구분: 원화 거래소 5(실명확인계정 보유), 코인마켓 11, 기타 2(웨이브릿지 프라임, 바우맨), 수탁 9(비트고코리아 포함), 지갑 1(오하이월렛). 라이선스 집계는 신고 업무 기준이라 거래소 19, 수탁·지갑 9다. 비트고코리아를 수탁으로 세면 수탁·지갑 10, 거래소 18이다.",
+  "원화 거래소 최대주주 지분율은 모두 2026-12 언론 보도(CEO스코어데일리 등) 기준이다. DART 감사보고서 원문은 확인하지 못했다.",
+  "코빗 인수 지분: 노션 시안의 98.13%(증자 후)와 달리 확인된 보도는 미래에셋컨설팅 97.15%다.",
+  "2026-08-20 개정 특정금융정보법 시행으로 기존 28개사 전체가 대주주 등 신고사항을 다시 내야 했고, 제출 기한이 2026-11-20이라는 보도(비즈워치 2026-11-16)가 있다. KoFIU 원문에서는 확인하지 못했다.",
+  "신규 신고를 준비하거나 심사 중인 사업자(토스, 카카오, 은행 수탁 합작사 등)는 확인된 1차 출처가 없어 pipeline에 넣지 않았다.",
+  "말소 사업자 17곳의 말소 연도는 KoFIU 반기 집계와 현 사이트 재구성 기준이다. 사업자별 정확한 만료일은 확인하지 못했다.",
+  "2021년 보유 수: KoFIU 실태조사는 2021-12-31 기준 29개(거래업자 24, 기타 5)라고 했다. 수리일 기준 재구성은 24개라 5곳 차이가 난다. 2022년으로 분류한 사업자 일부가 2021년 말에 수리됐을 가능성이 있다.",
+  "하이퍼리즘은 KoFIU가 2025년 하반기까지 지갑·보관업자로, 2026년 상반기에는 거래소로 분류했다. 추이에서는 거래소로 셌다."
+ ]
+}

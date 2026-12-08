@@ -1,0 +1,905 @@
+{
+  "as_of": "2026-12-08",
+  "news": [
+    {
+      "date": "2026-12-07",
+      "title": "금융위 \"예보, 사전통지 없이 부실관련자 코인 거래정보 요구 가능\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44841",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [
+        "예금보험공사"
+      ],
+      "summary": "금융위는 예보가 부실 관련자의 코인 거래정보를 요구할 때 신용정보법상 사전통지가 필요 없다는 법령해석을 내놨다."
+    },
+    {
+      "date": "2026-12-07",
+      "title": "국민의힘 \"가상자산거래소는 공공재가 아니다\" 지분제한 반대",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44838",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "국민의힘은 거래소 대주주 지분 제한이 사실상 국유화라며 반대 입장을 냈다."
+    },
+    {
+      "date": "2026-12-07",
+      "title": "아세안 10개국 금융·보안 당국, 업비트 방문",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44826",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "업비트",
+        "두나무"
+      ],
+      "summary": "아세안 10개국 당국자 21명이 업비트를 찾아 자금세탁방지와 온체인 추적 시스템을 살펴봤다."
+    },
+    {
+      "date": "2026-12-07",
+      "title": "한화자산운용, 미국 ETF 토큰화 추진",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44830",
+      "kind": "company",
+      "topics": [
+        "sto",
+        "etf"
+      ],
+      "companies": [
+        "한화자산운용",
+        "시큐리타이즈"
+      ],
+      "summary": "한화자산운용이 시큐리타이즈와 협약을 맺고 미국 상장 ETF의 토큰화와 온체인 유통을 검토한다."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "8일 국회 정무위 법안소위⋯디지털자산법 논의 주목",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1175268",
+      "kind": "regulation",
+      "topics": [
+        "exchange",
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "국회 정무위 법안소위가 8일 디지털자산법을 다시 논의하며, 거래소 지분 제한과 원화 스테이블코인 발행 주체가 쟁점이다."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "정부, 가상자산사업자와 비독점 주소 간 이전도 외환 규율",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/policy/449876",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "12월 3일부터 사업자와 개인지갑 등 비독점 주소 간 가상자산 이전도 외국환거래법상 이전업 규율을 받는다."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "윈터뮤트, 韓 기관 대상 가상자산 장외거래 추진",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44792",
+      "kind": "company",
+      "topics": [],
+      "companies": [
+        "윈터뮤트",
+        "넥스트블록"
+      ],
+      "summary": "윈터뮤트가 넥스트블록과 손잡고 국내 기관 대상 가상자산 장외(OTC) 거래 서비스를 추진한다."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "금융위 “거래소 지배구조 투명성 확보 시 지분 34% 허용 검토”",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1173617",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "금융위는 공청회에서 지배구조가 투명한 거래소에는 대주주 지분을 34%까지 허용하는 방안을 검토 중이라고 밝혔다."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "김형년 두나무 부회장 사의 표명...\"더 이상 네이버와 딜 완주할 수 없어\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44775",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "두나무",
+        "네이버파이낸셜"
+      ],
+      "summary": "김형년 두나무 부회장이 공정위 심사 지연과 지분 제한 입법을 이유로 네이버파이낸셜과의 합병을 완주할 수 없다며 사의를 밝혔다."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "코인 국경 간 이전 보고 의무화...26개 사업자 등록 완료",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44753",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "개정 외국환거래법 시행으로 국경 간 가상자산 이전 내역을 한국은행에 보고해야 하며, 26개 사업자가 등록을 마쳤다."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "디지털자산 소득 과세 2년 유예, 소득세법 국회 본회의 통과",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1173254",
+      "kind": "regulation",
+      "topics": [
+        "tax"
+      ],
+      "companies": [],
+      "summary": "가상자산 소득 과세를 2029년 1월로 2년 미루는 소득세법 개정안이 국회 본회의를 통과했다."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "가상자산시장 시세조종 혐의자 수사기관 통보 - 제21차 금융위원회 정례회의(‘26.12.2.) 의결",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/88297",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "금융위가 유튜브 추천과 API 매매를 이용한 가상자산 시세조종 혐의 2건을 수사기관에 통보하기로 의결했다."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "온라인을 통한 신종 미신고 가상자산 영업에 적극 대응하겠습니다. - FIU, 12.1(화) 「신종 가상자산 영업행위 대응 관련 민간 전문가 간담회」 개최",
+      "outlet": "금융위원회(FIU)",
+      "url": "https://www.fsc.go.kr/no010101/88280",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "FIU는 메신저·미니앱을 통한 신종 미신고 영업에 대응하겠다며, 12월 현재 미신고 사업자 47곳을 수사기관에 통보했다고 밝혔다."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "넷마블, 카카오그룹과 원화 스테이블코인 게임 결제 생태계 구축 협약",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44686",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "넷마블",
+        "카카오"
+      ],
+      "summary": "넷마블이 카카오그룹과 원화 스테이블코인 기반 게임 결제 생태계 구축 협약을 맺었다."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "한화투자증권, KB증권과 토큰증권 업무협약",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44689",
+      "kind": "company",
+      "topics": [
+        "sto"
+      ],
+      "companies": [
+        "한화투자증권",
+        "KB증권"
+      ],
+      "summary": "한화투자증권과 KB증권이 토큰증권 발굴·발행·유통 전반에서 협력하기로 했다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "'가상자산 예치금 4조원' 케이뱅크, 업비트 제휴 담당자 뽑는다",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44672",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "케이뱅크",
+        "업비트"
+      ],
+      "summary": "업비트 제휴 은행인 케이뱅크가 가상자산사업자 제휴 담당 경력직을 채용한다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "정부 \"가상자산 파생상품, 현재 허용 안 해...시간 두고 종합 검토\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44668",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "재정경제부 차관은 가상자산 파생상품을 당분간 허용하지 않고 장기적으로 검토하겠다고 밝혔다."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "DAXA, 제3대 의장에 차명훈 코인원 대표 선임",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44656",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "코인원",
+        "DAXA"
+      ],
+      "summary": "DAXA가 차명훈 코인원 대표를 제3대 의장으로 선임했고, 임기는 2026년 12월부터 2028년 말까지다."
+    },
+    {
+      "date": "2026-11-26",
+      "title": "유동수 정무위원장, 디지털자산법 대표발의",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44602",
+      "kind": "regulation",
+      "topics": [
+        "exchange",
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "유동수 정무위원장이 정부안을 반영한 디지털자산법을 대표발의했다."
+    },
+    {
+      "date": "2026-11-25",
+      "title": "업비트는 케뱅, 빗썸은 KB…금융당국 '1거래소 1은행' 안 푼다",
+      "outlet": "머니투데이",
+      "url": "https://www.mt.co.kr/finance/2026/11/25/2026112510114995798",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "업비트",
+        "빗썸",
+        "케이뱅크",
+        "KB국민은행"
+      ],
+      "summary": "금융당국이 거래소의 복수 은행 실명계좌 제휴를 허용하는 특금법 개정을 당분간 추진하지 않기로 했다."
+    },
+    {
+      "date": "2026-11-25",
+      "title": "네이버·신한·우리·NH농협·삼성카드, 원화 스테이블코인 맞손",
+      "outlet": "바이라인네트워크",
+      "url": "https://byline.network/2026/11/1125-5/",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "네이버파이낸셜",
+        "신한은행",
+        "우리은행",
+        "NH농협은행",
+        "삼성카드"
+      ],
+      "summary": "네이버파이낸셜이 신한·우리·NH농협은행, 삼성카드와 원화 스테이블코인 발행 협력체를 꾸린 것으로 보도됐다."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "「디지털자산업의 혁신과 이용자 보호에 관한 법률」 제정안 입법 추진",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/88199",
+      "kind": "regulation",
+      "topics": [
+        "exchange",
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "금융위가 디지털자산법 정부안을 공개했으며, 업종별 인가제, 거래소 지분 원칙 20% 제한, 은행 과반 컨소시엄의 원화 스테이블코인 우선 발행을 담았다."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "[기본법] ② 테더·서클, 국내 영업하려면 지점 설치하고 금융위 등록해야",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44507",
+      "kind": "regulation",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "테더",
+        "서클"
+      ],
+      "summary": "정부안에 따르면 테더·서클 등 해외 발행사는 국내 지점을 두고 금융위에 등록해야 국내 영업을 할 수 있다."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "개정 특금법에 따른 기존 가상자산사업자 신고접수 결과 및 향후 심사절차 안내",
+      "outlet": "금융위원회(FIU)",
+      "url": "https://www.fsc.go.kr/no010101/88195",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "개정 특금법에 따라 기존 사업자 28곳이 모두 기한 내 신고서를 냈고, FIU는 대주주까지 포함한 심사에 들어갔다."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "금감원 \"해킹 의심 땐 가상자산 입출금 12시간 차단 가능\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44509",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "금감원은 해킹이 의심되면 거래소가 최대 12시간 입출금을 막아도 제재하지 않는다는 비조치의견서를 냈다."
+    },
+    {
+      "date": "2026-11-16",
+      "title": "미래에셋, 디지털엑스에 305억원 추가 출자…지분율 98%대로",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1166378",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "미래에셋",
+        "디지털엑스"
+      ],
+      "summary": "미래에셋이 디지털엑스(옛 코빗)에 305억원을 추가 출자해 지분율이 98%대로 올랐다."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "가상자산사업자에 대한 최고 수준의 보안 강화 조치를 통해 이용자의 자산과 정보를 철저히 지켜나가겠습니다.",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/88133",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "금융위가 거래소 보안 강화 방안을 내놨으며, 현재 콜드월렛 의무 비중은 80%지만 업계 실제 비중은 95% 이상이다."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "금융위 \"스테이블코인, 발행사 파산해도 100% 상환 보장해야\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44247",
+      "kind": "regulation",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "금융위 관계자는 스테이블코인이 발행사 파산 때도 100% 상환을 보장해야 한다고 밝혔다."
+    },
+    {
+      "date": "2026-11-10",
+      "title": "네이버파이낸셜-두나무 기업결합 건 심의 절차 개시",
+      "outlet": "공정거래위원회",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156788559",
+      "kind": "company",
+      "topics": [
+        "exchange",
+        "stablecoin"
+      ],
+      "companies": [
+        "네이버파이낸셜",
+        "두나무"
+      ],
+      "summary": "공정위가 네이버파이낸셜-두나무 기업결합 심의를 시작했고, 심사관은 경쟁 제한 우려에 따른 시정조치가 필요하다고 봤다."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "\"가상자산 전량 콜드월렛 이전\"...고팍스 매매·입출금 중단",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=44127",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "고팍스"
+      ],
+      "summary": "고팍스가 해킹 위협 메일을 받은 뒤 자산을 전량 콜드월렛으로 옮기고 매매와 입출금을 멈췄다."
+    },
+    {
+      "date": "2026-11-05",
+      "title": "정부 “디지털자산 과세 2년 유예 추진…2029년 시행”",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1161778",
+      "kind": "regulation",
+      "topics": [
+        "tax"
+      ],
+      "companies": [],
+      "summary": "정부가 가상자산 과세를 2년 유예해 2029년부터 시행하겠다고 밝혔다."
+    },
+    {
+      "date": "2026-11-03",
+      "title": "수탁업체 9곳 상반기 186억원 손실…하이퍼리즘 갱신신고 취하 결정",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/policy/431856",
+      "kind": "company",
+      "topics": [],
+      "companies": [
+        "하이퍼리즘"
+      ],
+      "summary": "수탁업체 9곳의 상반기 영업손실이 186억원으로 늘었고, 하이퍼리즘은 갱신신고를 취하하기로 했다."
+    },
+    {
+      "date": "2026-10-29",
+      "title": "공소청, 빗썸 본사 압수수색...전 대표 아파트 매입자금 의혹 수사",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43916",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "빗썸"
+      ],
+      "summary": "검찰이 전 대표의 아파트 매입자금 의혹과 관련해 빗썸 본사를 압수수색했다."
+    },
+    {
+      "date": "2026-10-28",
+      "title": "빗썸 등 주요 가상자산사업자들에 대한 해킹사고에 대해 긴밀하고 신속하게 대응하고 있습니다. -「가상자산업권 등 침해사고 관련 긴급점검 회의 개최」",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/88010",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "빗썸"
+      ],
+      "summary": "금융위가 빗썸 등 주요 거래소 해킹사고와 관련해 금감원·금보원·DAXA와 긴급점검 회의를 열었다."
+    },
+    {
+      "date": "2026-10-23",
+      "title": "[행정소송] FIU \"빗썸, 미신고 코인 거래 알고도 그냥 내버려 둔 것 아닌가\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43786",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "빗썸"
+      ],
+      "summary": "빗썸이 FIU 제재에 불복한 행정소송 첫 재판에서 FIU는 빗썸이 미신고 사업자 거래를 알고도 방치했다고 주장했다."
+    },
+    {
+      "date": "2026-10-21",
+      "title": "문페이·두나무, 스테이블코인 결제·자금관리 협력 모색",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/cryptocurrency/425258",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "문페이",
+        "두나무"
+      ],
+      "summary": "문페이와 두나무가 스테이블코인 결제와 기업 자금관리 협력을 모색 중이라는 보도가 나왔다."
+    },
+    {
+      "date": "2026-10-16",
+      "title": "‘무기한 선물’ 이용자 유의사항 안내 - 최근 글로벌 가상자산플랫폼 등에서 거래되는 ‘무기한 선물’은 국내법의 투자자 보호가 적용되지 않아 각별한 주의 필요",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/87947",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "금융위는 해외 플랫폼의 무기한 선물에 국내 투자자 보호가 적용되지 않는다며 주의를 당부했다."
+    },
+    {
+      "date": "2026-10-15",
+      "title": "민주당서도 암호화폐 과세 2년 유예 법안 발의...2029년 시행 추진",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/blockchain/422661",
+      "kind": "regulation",
+      "topics": [
+        "tax"
+      ],
+      "companies": [],
+      "summary": "민주당에서도 가상자산 과세를 2년 미뤄 2029년에 시행하는 법안이 발의됐다."
+    },
+    {
+      "date": "2026-10-13",
+      "title": "불법 가상자산 취급업자(특금법상 미신고 가상자산사업자) 인터넷 사이트 국내 접속이 차단됩니다. - 구글·애플 앱에 이어 인터넷 사이트도 국내 접속차단",
+      "outlet": "금융위원회(FIU)",
+      "url": "https://www.fsc.go.kr/no010101/87916",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "FIU는 구글·애플 앱 차단에 이어 미신고 해외 사업자의 인터넷 사이트도 국내 접속을 차단한다고 밝혔다."
+    },
+    {
+      "date": "2026-10-12",
+      "title": "한은 \"원화 스테이블코인, '50%+1' 은행 주도 발행으로 정부와 합의\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43527",
+      "kind": "regulation",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "한은 총재는 원화 스테이블코인을 은행 지분 50%+1 컨소시엄이 먼저 발행하는 데 정부와 합의했다고 밝혔다."
+    },
+    {
+      "date": "2026-10-08",
+      "title": "민병덕 “루센트블록이 개척한 시장, 인가는 기득권에”…이억원 “절차는 공정, 좌절감엔 공감”",
+      "outlet": "블록미디어",
+      "url": "https://www.blockmedia.co.kr/archives/1149180",
+      "kind": "company",
+      "topics": [
+        "sto"
+      ],
+      "companies": [
+        "루센트블록"
+      ],
+      "summary": "국정감사에서 조각투자 유통 인가 과정이 루센트블록을 배제했다는 지적이 나왔고, 금융위원장은 절차가 공정했다고 답했다."
+    },
+    {
+      "date": "2026-10-06",
+      "title": "LG CNS, 금융권 가상자산 인프라 '기틀' 출시...서클·체인링크 등과 협력",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43391",
+      "kind": "company",
+      "topics": [
+        "stablecoin",
+        "sto"
+      ],
+      "companies": [
+        "LG CNS",
+        "서클",
+        "체인링크"
+      ],
+      "summary": "LG CNS가 금융사용 스테이블코인·토큰증권 인프라 플랫폼 기틀(KITL)을 내놨다."
+    },
+    {
+      "date": "2026-10-01",
+      "title": "토큰증권 관련 전자증권법·자본시장법 하위법규 개정안 입법예고 실시 ※예고기간 ‘26.10.2일 ~ 11.11일",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/87838",
+      "kind": "regulation",
+      "topics": [
+        "sto"
+      ],
+      "companies": [],
+      "summary": "금융위가 토큰증권 관련 자본시장법·전자증권법 시행령 등 하위규정 개정안을 입법예고했고, 2027년 2월 4일 시행 예정이다."
+    },
+    {
+      "date": "2026-10-01",
+      "title": "’26년 상반기 가상자산사업자 실태조사 결과",
+      "outlet": "금융위원회(FIU)",
+      "url": "https://www.fsc.go.kr/no010101/87835",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "상반기 실태조사에서 거래소 영업이익은 816억원으로 직전 반기보다 78% 줄었다."
+    },
+    {
+      "date": "2026-09-30",
+      "title": "국회 정무위 용역보고서 \"스테이블코인, 은행 먼저...비은행 자본금 500억\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43309",
+      "kind": "regulation",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "국회 정무위 용역보고서는 스테이블코인을 은행에 먼저 허용하고 비은행은 자본금 500억원 요건으로 나중에 들이자고 제안했다."
+    },
+    {
+      "date": "2026-09-28",
+      "title": "서클, 한국서 스테이블코인 생태계 확장 나선다",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43235",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "서클"
+      ],
+      "summary": "서클이 한국 생태계 확장을 맡을 현지 총괄 임원을 채용한다."
+    },
+    {
+      "date": "2026-09-28",
+      "title": "금융위 \"가상자산 시장조성 제도 도입 검토\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43236",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "금융위가 2단계 입법에서 가상자산 시장조성(마켓메이킹) 제도 도입을 검토한다."
+    },
+    {
+      "date": "2026-09-21",
+      "title": "국민의힘 \"'가상자산 과세=시기상조' 당론...유예·폐지 추후 논의\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43152",
+      "kind": "regulation",
+      "topics": [
+        "tax"
+      ],
+      "companies": [],
+      "summary": "국민의힘이 가상자산 과세는 시기상조라는 입장을 당론으로 정했다."
+    },
+    {
+      "date": "2026-09-17",
+      "title": "디지털자산 ETF 제안했지만…정부는 레버리지 ETF·ETN 도입",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/policy/409546",
+      "kind": "regulation",
+      "topics": [
+        "etf"
+      ],
+      "companies": [],
+      "summary": "금융투자업계가 디지털자산 ETF를 제안했지만 정부는 레버리지 ETF·ETN만 도입했다."
+    },
+    {
+      "date": "2026-09-15",
+      "title": "공정위 \"가상자산거래소 지분 제한, 공정거래법과 충돌로 볼 수 없어\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43027",
+      "kind": "regulation",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [],
+      "summary": "공정위는 거래소 대주주 지분 제한이 공정거래법과 충돌하지 않는다는 의견을 냈다."
+    },
+    {
+      "date": "2026-09-14",
+      "title": "신한금융, 스테이블코인 선점 나선다...그룹 핵심전략 채택",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=43000",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "신한금융"
+      ],
+      "summary": "신한금융이 스테이블코인을 그룹 핵심 전략으로 채택했다."
+    },
+    {
+      "date": "2026-09-10",
+      "title": "비금전재산 토큰증권 법안 발의…15일 정무위 심사",
+      "outlet": "토큰포스트",
+      "url": "https://www.tokenpost.kr/news/policy/405439",
+      "kind": "regulation",
+      "topics": [
+        "sto"
+      ],
+      "companies": [],
+      "summary": "이강일 의원이 비금전재산 신탁 수익증권을 토큰증권으로 발행할 수 있게 하는 법안을 발의했다."
+    },
+    {
+      "date": "2026-09-09",
+      "title": "카카오페이, 스테이블코인 지갑 기술 실증 완료...송금·결제·정산 검증",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=42898",
+      "kind": "company",
+      "topics": [
+        "stablecoin"
+      ],
+      "companies": [
+        "카카오페이"
+      ],
+      "summary": "카카오페이가 스테이블코인 지갑의 송금·결제·정산 기술 실증을 마쳤다."
+    },
+    {
+      "date": "2026-09-04",
+      "title": "토큰증권 정책방향 발표- 민·관 합동 토큰증권 협의체 3차회의 개최",
+      "outlet": "금융위원회",
+      "url": "https://www.fsc.go.kr/no010101/87650",
+      "kind": "regulation",
+      "topics": [
+        "sto"
+      ],
+      "companies": [],
+      "summary": "금융위가 토큰증권 대상을 주식·채권·펀드로 넓히고 2027년 2월부터 기관용 사모 MMF·사채 등부터 도입하는 정책방향을 발표했다."
+    },
+    {
+      "date": "2026-09-04",
+      "title": "'폐업' 프로비트, 가상자산이용자보호법 위반 과태료 3.3억",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=42836",
+      "kind": "company",
+      "topics": [
+        "exchange"
+      ],
+      "companies": [
+        "프로비트"
+      ],
+      "summary": "폐업한 거래소 프로비트 운영사가 예치금 관리 의무 위반으로 과태료 3.3억원을 받았다."
+    },
+    {
+      "date": "2026-09-02",
+      "title": "금융위 \"2028년까지 가상자산TF 운영...기본법 제정·시행 대비\"",
+      "outlet": "디지털애셋",
+      "url": "https://www.digitalasset.works/news/articleView.html?idxno=42762",
+      "kind": "regulation",
+      "topics": [],
+      "companies": [],
+      "summary": "금융위가 디지털자산기본법 제정과 시행에 대비해 가상자산 TF를 2028년까지 운영한다."
+    }
+  ],
+  "asa": [
+    {
+      "date": "2026-12-07",
+      "title": "한국, 가상자산 국경 간 이전에 외국환거래법 적용 (ASA News #38)",
+      "url": "https://research.4pillars.io/ko/research/korea-brings-cross-border-crypto-transfers-under-foreign-exchange-law-asa-news-38",
+      "summary": "12월 3일부터 국경 간 디지털자산 이전 사업자는 정부 등록과 한국은행 보고 의무를 지며, 과세 2029년 유예 소식도 함께 다뤘다."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "한국 디지털자산기본법, 국회에 발의 (ASA News #37)",
+      "url": "https://research.4pillars.io/ko/research/koreas-digital-asset-basic-act-reaches-the-national-assembly-asa-news-37",
+      "summary": "11월 26일 발의된 디지털자산기본법의 원화 스테이블코인 인가, 해외 발행사 지점 설치, 거래소 지분 20% 한도를 정리했다."
+    },
+    {
+      "date": "2026-10-27",
+      "title": "한국 가상자산 과세의 네 번째 유예 (ASA News #32)",
+      "url": "https://research.4pillars.io/ko/research/the-fourth-delay-of-koreas-crypto-tax-asa-news-32",
+      "summary": "손익 기준, 기본법, 해외 거래 데이터가 준비되지 않아 과세가 다시 유예될 가능성이 높다고 분석했다."
+    },
+    {
+      "date": "2026-09-07",
+      "title": "한국, 토큰증권 적용 범위 확대…글로벌 은행권은 스테이블코인 회사 설립 추진 (ASA 뉴스 #30)",
+      "url": "https://research.4pillars.io/ko/research/korea-expands-token-securities-as-global-banks-form-a-stablecoin-consortium-asa-news-30",
+      "summary": "금융위가 토큰증권 대상을 주식·채권·펀드로 넓히고 2027년 2월부터 단계적으로 도입한다는 소식을 다뤘다."
+    },
+    {
+      "date": "2026-08-03",
+      "title": "한국의 디지털 결제 실험, 실제 거래로 진입하다 (ASA 뉴스 #25)",
+      "url": "https://research.4pillars.io/ko/research/koreas-digital-payment-experiments-enter-real-transactions-asa-news-25",
+      "summary": "한국은행의 아고라 프로젝트 참여와 예금토큰·원화 스테이블코인 결제 실증이 민간으로 퍼지는 흐름을 정리했다."
+    }
+  ],
+  "fp_research": [
+    {
+      "date": "2026-12-02",
+      "title": "한국 거래소의 거래 유의 지정은 과연 거래자를 보호해 줄까?",
+      "url": "https://research.4pillars.io/ko/research/do-trading-caution-designations-on-korean-crypto-exchanges-really-protect-traders",
+      "tags": [
+        "거래소"
+      ],
+      "summary": "업비트 거래 유의 지정 82건을 분석해 지정 후 거래대금과 변동성이 오히려 커졌다고 지적했다."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "이번 주의 주인공은 아시아 [FP Weekly 49]",
+      "url": "https://research.4pillars.io/ko/research/asia-takes-the-stage-fp-weekly-49",
+      "tags": [
+        "정책",
+        "스테이블코인"
+      ],
+      "summary": "디지털자산기본법 정부안과 스카이 프로토콜 사태에 대한 국내 거래소 대응을 주요 이슈로 다뤘다."
+    },
+    {
+      "date": "2026-11-27",
+      "title": "디지털자산 기본법, 한국 시장은 어떻게 달라질까",
+      "url": "https://research.4pillars.io/ko/research/koreas-new-crypto-bill-what-would-change",
+      "tags": [
+        "정책",
+        "거래소",
+        "스테이블코인"
+      ],
+      "summary": "정부안이 신고제를 업종별 인가제로 바꾸는 내용과 스테이블코인·ICO·상장 공시 변화를 정리했다."
+    },
+    {
+      "date": "2026-10-01",
+      "title": "거래소 인텔리전스는 어떻게 구축되어야 하는가: 서프(Surf)와 빗썸의 사례를 바라보며",
+      "url": "https://research.4pillars.io/ko/research/how-exchange-intelligence-should-be-built-a-look-at-the-case-of-surf-and-bithumb",
+      "tags": [
+        "거래소"
+      ],
+      "summary": "거래소가 AI 시장 분석을 자기 이름으로 내려면 자료 선별부터 검증까지 관리 체계가 필요하다고 봤다."
+    },
+    {
+      "date": "2026-09-28",
+      "title": "ASA 리포트: 아시아 디지털 화폐의 모든 것",
+      "url": "https://research.4pillars.io/ko/research/asa-report-how-to-read-asias-digital-money-market",
+      "tags": [
+        "스테이블코인"
+      ],
+      "summary": "아시아 10개국의 CBDC·예금토큰·스테이블코인 조합을 비교했고, 원화 스테이블코인 거래량은 모두 USDT·USDC라고 짚었다."
+    },
+    {
+      "date": "2026-09-23",
+      "title": "KBW : 한국 크립토 시장 필드 가이드 2026",
+      "url": "https://research.4pillars.io/ko/research/kbw-2026-a-field-guide-to-koreas-crypto-market",
+      "tags": [
+        "정책",
+        "거래소",
+        "스테이블코인",
+        "토큰증권"
+      ],
+      "summary": "거래소 중심이던 한국 시장에 전통 금융, 빅테크, 스테이블코인, 토큰증권이 더해진 지형을 정리했다."
+    },
+    {
+      "date": "2026-09-16",
+      "title": "달러를 넘어: 국채 토큰화의 조건과 한국이 첫 시험대인 이유",
+      "url": "https://research.4pillars.io/ko/research/beyond-the-dollar-the-conditions-for-sovereign-debt-tokenization-and-why-korea-is-the-first-clean-test",
+      "tags": [
+        "토큰증권"
+      ],
+      "summary": "달러 외 국채 토큰화에 필요한 조건과 한국이 첫 시험 무대로 적합한 이유를 분석했다."
+    },
+    {
+      "date": "2026-08-12",
+      "title": "국내 은행의 토큰화 화폐 전략: 예금 토큰에서 원화 스테이블코인까지",
+      "url": "https://research.4pillars.io/ko/research/korea-needs-tokenized-deposit-and-strategies-beyond",
+      "tags": [
+        "스테이블코인"
+      ],
+      "summary": "은행은 예금토큰 인프라를 먼저 갖추고 원화 스테이블코인을 단계적으로 준비해야 한다고 주장했다."
+    },
+    {
+      "date": "2026-07-24",
+      "title": "전통 금융 회사들과 한국 거래소",
+      "url": "https://research.4pillars.io/ko/research/tradfi-is-swallowing-the-korea-cex",
+      "tags": [
+        "거래소"
+      ],
+      "summary": "2026년 들어 은행과 증권사가 원화 거래소 지분을 잇따라 인수하며 시장에 들어오고 있다고 분석했다."
+    },
+    {
+      "date": "2026-07-20",
+      "title": "한국 CEX의 롱테일 이야기",
+      "url": "https://research.4pillars.io/ko/research/the-tale-of-the-tail-in-the-korea-cex",
+      "tags": [
+        "거래소"
+      ],
+      "summary": "한국 거래소는 알트코인 비중이 압도적이며, 신규 상장 종목의 유동성은 대부분 빠르게 줄어든다고 봤다."
+    },
+    {
+      "date": "2026-06-30",
+      "title": "한국은 전환점에 서 있다",
+      "url": "https://research.4pillars.io/ko/research/korea-is-at-a-turning-point",
+      "tags": [
+        "정책",
+        "스테이블코인",
+        "토큰증권"
+      ],
+      "summary": "한국 시장이 리테일 투기에서 토큰증권법·원화 스테이블코인 중심의 제도화 단계로 넘어가고 있다고 진단했다."
+    },
+    {
+      "date": "2026-05-21",
+      "title": "기관향 스테이킹: 기관향 디지털 자산 비즈니스의 기초 및 한국에서의 접근",
+      "url": "https://research.4pillars.io/ko/research/institutional-staking-the-foundation-of-the-institutional-digital-asset-business-and-how-korea-should-approach-it",
+      "tags": [
+        "정책"
+      ],
+      "summary": "국내 기관 스테이킹은 금융사의 수탁·규제 대응과 밸리데이터 운영사의 협업에서 출발해야 한다고 봤다."
+    },
+    {
+      "date": "2026-04-29",
+      "title": "한국 암호화폐 과세 정책은 어디로 향하는가",
+      "url": "https://research.4pillars.io/ko/research/where-is-koreas-crypto-tax-policy-headed",
+      "tags": [
+        "세금"
+      ],
+      "summary": "한국 과세는 거래소 보고와 자진신고 모델을 따를 가능성이 크고, 디파이 과세 공백이 남는다고 분석했다."
+    }
+  ],
+  "notes": [
+    "뉴스 후보는 policy.4pillars.io 한국 뉴스(API는 최근 50건만 제공해 /news/{id} 2600~3946 페이지를 직접 수집)에서 골랐고, 각 원문 기사를 열어 한국어 제목과 날짜를 확인했다. 금융위·FIU 보도자료가 있는 사건은 보도자료로 대체했다.",
+    "네이버파이낸셜-두나무 기업결합: 공정위는 2026-11-10 심의를 개시했고 11-18 전원회의 심의가 보도됐으나(블록미디어 2026-11-17), 최종 승인 여부는 확인하지 못했다. 12-03 김형년 부회장 사의 기사에 따르면 그 시점까지 심사가 끝나지 않았다.",
+    "'1거래소 1은행' 유지는 금융위 공식 보도자료가 아닌 머니투데이 단독(2026-11-25) 보도다. 딜사이트(2026-12-04)도 같은 내용을 후속 보도했다: https://dealsite.co.kr/articles/173974",
+    "디지털자산기본법 의원 발의일: 디지털애셋·ASA는 2026-11-26 유동수 정무위원장 대표발의로 보도했다. 포필러스 리서치 해설 글 날짜는 페이지 표기 2026-11-27, ASA 사이트 목록 표기 2026-11-26으로 서로 다르다. 페이지 표기를 따랐다.",
+    "국경 간 이전 등록 사업자 수 26곳은 디지털애셋(2026-12-03) 보도 기준이며, 1차 출처(재정경제부·한국은행)는 확인하지 못했다.",
+    "상장사 등 법인 약 3,500곳의 가상자산 매수 허용 보도(2026-11-22)는 일본 매체(NADA NEWS)만 확인돼 제외했다.",
+    "ASA 사이트: https://asiastablecoin.vercel.app (policy.4pillars.io 푸터 링크). ASA 뉴스레터(ASA News #N)는 research.4pillars.io에 게재되며, 한국 관련 5건을 넣었다(#25는 2026-08-03로 기간 밖이지만 3~6건을 채우려고 포함). ASA 사이트의 Live News는 policy.4pillars.io 뉴스와 같은 피드라 따로 넣지 않았다.",
+    "포필러스 리서치 URL은 한국어판(/ko/research/)이며, 제목과 날짜는 한국어판 페이지 표기를 따랐다. 12건 중 9건이 2026-06 이후 글이다."
+  ]
+}
