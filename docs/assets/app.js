@@ -29,6 +29,8 @@
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU·실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS = [["exchange", "거래소"], ["custody", "커스터디"], ["stablecoin_payment", "스테이블코인·결제"]];
+  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png" };
+  const LOGO_URI = window.LOGO_URI_MAP || {};
   const PALETTE = ["#123886", "#1f49a6", "#3a6fc4", "#5d79a8", "#d08a2e", "#2b7a6f", "#7a4fb5", "#b0483f", "#33475b", "#0e7490"];
 
   /* ---------- 유틸 ---------- */
@@ -121,7 +123,7 @@
     return `<div class="tpl-tag"><b>${esc(t[0])}</b><div><i>질문</i><span>${esc(t[1])}</span><i>내용</i><span>${esc(t[2])}</span><i>형식</i><span>${esc(t[3])}</span></div></div>`;
   };
   const sec = (id, title, more, body, extra = "") =>
-    `<section class="sec" data-tpl="${id}" ${extra}>${tpl(id)}<div class="sec-h"><h2>${esc(title)}</h2>${more || ""}</div>${body}</section>`;
+    `<section class="sec" data-tpl="${id}" data-title="${esc(title)}" ${extra}>${tpl(id)}${title && !/no-head/.test(extra) ? `<div class="sec-h"><h2>${esc(title)}</h2>${more || ""}</div>` : ""}${body}</section>`;
   const moreLink = (href, label) => `<a class="more" href="${href}">${esc(label)} →</a>`;
 
   /* ---------- 탭 ---------- */
@@ -136,7 +138,7 @@
     const tplOn = document.body.classList.contains("tpl-on");
     const tabs = TABS.concat(tplOn ? [["plan", "구성안"]] : []);
     $("#tabs").innerHTML = tabs
-      .map(([id, label, n]) => `<a href="#${id}" ${cur === id ? 'aria-current="page"' : ""}>${label}${n && n() ? `<small>${n()}</small>` : ""}</a>`)
+      .map(([id, label]) => `<a href="#${id}" ${cur === id ? 'aria-current="page"' : ""}>${label}</a>`)
       .join("");
   }
 
@@ -148,13 +150,14 @@
     const ratings = arr(REG.ratings);
     const glance = `
       <div class="glance">
-        <div>
-          <h3 class="big-h">${T(s, "title", glanceTitle(s))} ${B(s)}</h3>
-          <ul class="dash">${arr(s.bullets).map((b, k) => `<li>${T(s.bullets, k)}</li>`).join("")}</ul>
-          <div class="story" id="story">${arr(s.story).map((p, k) => `<p>${T(s.story, k)}</p>`).join("")}</div>
+        <div class="story-text">
+          <p class="sl-lead">${T(s, "title", glanceTitle(s))} ${B(s)}</p>
+          <ul class="sl-lines">${arr(s.bullets).map((b, k) => `<li class="sl-line">${T(s.bullets, k)}</li>`).join("")}</ul>
+          <div class="story story-para" id="story">${arr(s.story).map((p, k) => `<p>${T(s.story, k)}</p>`).join("")}</div>
           ${arr(s.story).length ? `<button class="more-btn" data-act="story">전체 이야기 읽기 <span>+</span></button>` : ""}
         </div>
         <div>
+          <h3 class="h-small">At a glance</h3>
           <div class="ratings">
             ${ratings.map((r) => `
               <div class="rating">
@@ -177,7 +180,7 @@
 
     const regs = arr(REG.regulators).map((r) => `
       <div class="acc">
-        <button data-act="acc"><span class="logo" style="--c:${colorOf(r.abbr)}">${esc(r.abbr)}</span><span class="ab">${esc(r.abbr)}</span><span class="fn">${esc(r.name)}</span><span class="pm">+</span></button>
+        <button data-act="acc"><span class="reg-id">${REG_LOGO[r.abbr] ? `<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}" alt="" loading="lazy"></span>` : `<span class="logo logo-ini">${esc(r.abbr)}</span>`}<strong>${esc(r.abbr)}</strong></span><span class="fn">${esc(r.name)}</span><span class="pm">+</span></button>
         <div class="body"><dl><dt>맡은 일</dt><dd>${T(r, "role")}</dd><dt>가상자산</dt><dd>${T(r, "on_crypto")}</dd><dt>웹사이트</dt><dd>${ext(r.url, (r.url || "").replace(/^https?:\/\//, "").replace(/\/$/, ""))} ${B(r)}</dd></dl></div>
       </div>`).join("");
 
@@ -202,7 +205,7 @@
     const fp = arr(NW.fp_research).slice().sort(byDateDesc).slice(0, 3).map(fpCard).join("");
 
     return `
-      ${sec("o-glance", "At a glance", "", glance)}
+      ${sec("o-glance", "At a glance", "", glance, "no-head")}
       ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", `제도 ${arr(REG.items).length}건 전체 보기`), progress)}
       ${sec("o-regulators", "규제기관", "", regs)}
       ${sec("o-licences", "라이선스", moreLink("#licences", "라이선스에서 찾기"), lics)}
@@ -224,10 +227,10 @@
     const steps = stepsBar(i);
     const tps = arr(i.topics).map((t) => `<span class="chip">${esc(TOPIC[t] || t)}</span>`).join("");
     const eff = i.effective && i.effective > TODAY ? `<span class="chip">${esc(year(i.effective))}년 ${i.effective.slice(5, 7) * 1}월 시행</span>` : "";
-    return `<div class="prog"><div class="d">${d(i.date)}</div><div>
-      <div class="tags">${stChip(i.status)}${tps}${eff}${i.bill_no ? `<span class="chip">의안 ${esc(i.bill_no)}</span>` : ""}</div>
+    return `<div class="prog rg-row"><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}${eff ? `<span class="rg-eff">${eff.replace(/<[^>]+>/g, "")}</span>` : ""}</div><div class="rg-what">
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
-      <p>${T(i, "summary")}</p>${steps}
+      <p class="rg-sum">${T(i, "summary")}</p>${steps}
+      <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.bill_no ? `<span>의안 ${esc(i.bill_no)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ""}</div>
       ${i.fp && i.fp.url ? `<div class="fp">포필러스 해설: ${ext(i.fp.url, i.fp.title)}</div>` : ""}
     </div></div>`;
   }
@@ -246,15 +249,17 @@
 
   function timeline() {
     const tl = arr(REG.timeline).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const lastPast = tl.filter((t) => !(t.future || t.date > TODAY)).slice(-1)[0];
     let nowPlaced = false;
+    const nowRow = `<li class="tl-now"><time>${d(TODAY)}</time><div class="tl-title">오늘</div></li>`;
     const items = tl.map((t) => {
       const fut = t.future || t.date > TODAY;
       let pre = "";
-      if (fut && !nowPlaced) { nowPlaced = true; pre = `<div class="now"><span>오늘 · ${d(TODAY)}</span></div>`; }
-      return `${pre}<div class="it ${fut ? "fut" : ""}"><time>${d(t.date)}</time><b>${T(t, "title")} ${B(t)}</b><p>${T(t, "detail")}</p></div>`;
+      if (fut && !nowPlaced) { nowPlaced = true; pre = nowRow; }
+      return `${pre}<li class="${fut ? "fut" : ""} ${t === lastPast ? "is-latest" : ""}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
     }).join("");
     const watch = arr(REG.watch);
-    return `<div class="tl">${items}${nowPlaced ? "" : `<div class="now"><span>오늘 · ${d(TODAY)}</span></div>`}</div>
+    return `<ol class="tl">${items}${nowPlaced ? "" : nowRow}</ol>
       ${watch.length ? `<h3 class="big-h" style="font-size:18px;margin-top:34px">What to watch</h3><ul class="watch">${watch.map((w) => `<li><time>${d(w.date)}</time><b>${T(w, "title")}</b> ${T(w, "detail")} ${B(w)}</li>`).join("")}</ul>` : ""}`;
   }
 
@@ -448,11 +453,18 @@
      (3) 규제
      ========================================================= */
   const regState = { status: null, topic: null, view: "timeline", sel: null };
+  const BOARD = [
+    { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 규칙" },
+    { id: "upcoming", name: "시행 예정", of: ["upcoming", "bill"], hint: "통과·발의됐거나 의견 수렴 중, 아직 시행 전" },
+    { id: "guidance", name: "당국 가이드", of: ["guidance"], hint: "법은 아니지만 당국이 어떻게 적용하는지" },
+    { id: "repealed", name: "폐지", of: ["repealed"], hint: "새 규정으로 대체돼 기록으로 남긴 것" },
+  ];
+  const boardOf = (id) => (BOARD.find((g) => g.id === id) || { of: [id] }).of;
   function viewRegulation(arg) {
     const items = arr(REG.items);
     const cnt = (s) => items.filter((i) => i.status === s).length;
-    const board = `<div class="board" id="board">${["in_force", "upcoming", "guidance", "bill", "repealed"].map((s) =>
-      `<button data-status="${s}" aria-pressed="${regState.status === s}"><b>${cnt(s)}</b><span><i class="dot ${s === "bill" ? "dash" : ""}" style="--c:var(--st-${s})"></i>${STATUS[s]}</span></button>`).join("")}</div>`;
+    const board = `<div class="rg-glance" id="board">${BOARD.map((g) =>
+      `<button class="rg-tile" style="--rg-c:var(--st-${g.id})" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><strong>${g.of.reduce((n, s) => n + cnt(s), 0)}</strong><span class="rg-tile-k">${g.name}</span><span class="rg-tile-hint">${g.hint}</span></button>`).join("")}</div>`;
 
     const rmap = regMap();
 
@@ -561,10 +573,10 @@
     const el = $("#docs");
     if (!el) return;
     let items = arr(REG.items).slice();
-    if (regState.status) items = items.filter((i) => i.status === regState.status);
+    if (regState.status) items = items.filter((i) => boardOf(regState.status).includes(i.status));
     if (regState.topic) items = items.filter((i) => arr(i.topics).includes(regState.topic));
     items.sort(byDateDesc);
-    $("#docStatusNote").innerHTML = regState.status ? `${STATUS[regState.status]}만 보는 중 · ${items.length}건 <button class="link" data-act="clearstatus">해제</button>` : `${items.length}건`;
+    $("#docStatusNote").innerHTML = regState.status ? `${(BOARD.find((g) => g.id === regState.status) || {}).name || STATUS[regState.status]}만 보는 중 · ${items.length}건 <button class="link" data-act="clearstatus">해제</button>` : `${items.length}건`;
     if (!items.length) { el.innerHTML = `<div class="empty">해당하는 문서가 없습니다.</div>`; return; }
     if (regState.view === "table") {
       el.innerHTML = `<table class="doc-table"><thead><tr><th>날짜</th><th>상태</th><th>제목</th><th class="hide-sm">기관</th><th class="hide-sm">시행일</th></tr></thead><tbody>
@@ -594,10 +606,9 @@
   }
   function bundleItem(g) {
     const tps = uniq(g.items.flatMap((i) => arr(i.topics))).map((t) => `<span class="chip">${esc(TOPIC[t] || t)}</span>`).join("");
-    return `<div class="prog"><div class="d">${d(g.date)}</div><div>
-      <div class="tags">${stChip("bill")}<span class="chip">${g.items.length}건</span>${tps}</div>
+    return `<div class="prog rg-row"><div class="rg-when"><time>${d(g.date)}</time>${stChip("bill")}<span class="rg-eff">${g.items.length}건</span></div><div class="rg-what">
       <h4>같은 날 함께 심사된 의원 법안 ${g.items.length}건</h4>
-      <p>정부안과 함께 병합 심사되는 법안들입니다. 단계는 모두 비슷해서 한 묶음으로 보여 줍니다.</p>
+      <p class="rg-sum">정부안과 함께 병합 심사되는 법안들입니다. 단계는 모두 비슷해서 한 묶음으로 보여 줍니다.</p><div class="rg-meta">${tps.replace(/class="chip"/g, "")}</div>
       <details class="howto" style="margin-top:8px"><summary>법안 ${g.items.length}건 보기</summary>${billList(g.items)}</details>
     </div></div>`;
   }
@@ -759,10 +770,11 @@
     `;
   }
   function newsItem(n) {
-    return `<div class="news"><time>${d(n.date)}</time><div>
+    const h = hostOf(n.url);
+    return `<div class="news"><time>${d(n.date)}</time><div class="news-src">${h ? `<img class="fav-s" src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=32" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</div><div>
       <a class="t" href="${esc(n.url || "")}" target="_blank" rel="noopener">${T(n, "title")}</a>${n.summary != null ? `<p>${T(n, "summary")}</p>` : ""}
       <div class="meta">${B(n)}<span class="kind">${esc(KIND[n.kind] || "")}</span>${arr(n.topics).map((t) => `<span class="chip">${esc(NEWS_TOPIC[t] || t)}</span>`).join("")}
-        ${arr(n.companies).map((c) => `<a class="chip" href="#news/co:${encodeURIComponent(c)}"># ${esc(c)}</a>`).join("")}<span>· ${esc(n.outlet || "")}</span></div></div></div>`;
+        ${arr(n.companies).map((c) => `<a class="chip" href="#news/co:${encodeURIComponent(c)}"># ${esc(c)}</a>`).join("")}</div></div></div>`;
   }
   function renderNews() {
     const el = $("#newsList");
@@ -825,6 +837,8 @@
     const arg = rest.join("/");
     const cur = ["overview", "companies", "regulation", "licences", "news", "plan"].includes(tab) ? tab : "overview";
     renderTabs(cur);
+    $("#hero").classList.toggle("is-sub", cur !== "overview");
+    document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
     v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
     v.innerHTML = { overview: viewOverview, companies: viewCompanies, regulation: viewRegulation, licences: viewLicences, news: viewNews, plan: viewPlan }[cur](arg);
@@ -835,19 +849,23 @@
     if (cur === "regulation") { renderMapCard(); renderDocs(); }
     if (cur === "licences") { renderFinder(); renderTrend(); }
     if (cur === "news") renderNews();
-    $$(".sb-sec a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur && a.closest(".sub-list") == null));
     const target = arg === "qa" ? $("#qa") : arg.startsWith("lic:") || arg.startsWith("co:") ? $("#licFinder") : null;
     if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-    else if (!(cur === "companies" && arg && !arg.startsWith("cat:") && arg !== "rel")) window.scrollTo({ top: Math.min(window.scrollY, $(".tabs-bar").offsetTop), behavior: "instant" in window ? "instant" : "auto" });
+    else if (!(cur === "companies" && arg && !arg.startsWith("cat:") && arg !== "rel")) window.scrollTo({ top: Math.min(window.scrollY, $(".subnav").offsetTop), behavior: "instant" in window ? "instant" : "auto" });
     $("#sidebar").classList.remove("open");
     buildRail();
   }
   function buildRail() {
     const rail = $("#rail");
     if (!rail) return;
-    const secs = $$("#view .sec").filter((x) => x.querySelector(".sec-h h2"));
+    const secs = $$("#view .sec").filter((x) => x.dataset.title || x.querySelector(".sec-h h2"));
     secs.forEach((x, k) => { if (!x.id) x.id = "s-" + k; });
-    rail.innerHTML = secs.length > 2 ? secs.map((x, k) => `<a href="javascript:void(0)" data-rail="${x.id}"><span>${String(k + 1).padStart(2, "0")}</span>${esc(x.querySelector(".sec-h h2").textContent)}</a>`).join("") : "";
+    const on = secs.length > 2;
+    rail.classList.toggle("has", on);
+    document.body.classList.toggle("has-toc", on);
+    const label = (x) => x.dataset.title || x.querySelector(".sec-h h2").textContent;
+    rail.innerHTML = on ? `<ul class="toc-dashes">${secs.map((x) => `<li data-rail-dash="${x.id}"></li>`).join("")}</ul>
+      <div class="toc-panel">${secs.map((x, k) => `<a href="javascript:void(0)" data-rail="${x.id}"><span>${String(k + 1).padStart(2, "0")}</span>${esc(label(x))}</a>`).join("")}</div>` : "";
     railSpy();
   }
   function railSpy() {
@@ -856,6 +874,7 @@
     let cur = links[0].dataset.rail;
     links.forEach((a) => { const el = document.getElementById(a.dataset.rail); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = a.dataset.rail; });
     links.forEach((a) => a.classList.toggle("on", a.dataset.rail === cur));
+    $$("#rail [data-rail-dash]").forEach((li) => li.classList.toggle("on", li.dataset.railDash === cur));
   }
   window.addEventListener("scroll", () => requestAnimationFrame(railSpy), { passive: true });
   function closeDrawerSilently() {
@@ -920,15 +939,22 @@
   tplBtn.addEventListener("click", () => { setTpl(!document.body.classList.contains("tpl-on")); route(); });
   try { if (localStorage.getItem("apc-tpl") || /tpl=1/.test(location.search)) setTpl(true); } catch (e) {}
   // 테마
-  const setTheme = (t) => { document.documentElement.dataset.theme = t; $$("#themeSw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t)); try { localStorage.setItem("apc-theme", t); } catch (e) {} };
+  const setTheme = (t) => {
+    const real = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t;
+    document.documentElement.dataset.theme = real;
+    $$("#themeSw button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
+    try { localStorage.setItem("apc-theme", t); } catch (e) {}
+  };
   $$("#themeSw button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
-  setTheme(document.documentElement.dataset.theme || "light");
+  let savedTheme = "light"; try { savedTheme = localStorage.getItem("apc-theme") || "light"; } catch (e) {}
+  setTheme(savedTheme);
+  // 사이드바 지역 펼치기
+  $$(".sb-region > .sb-region-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("is-open")));
 
   // 헤더, 인용
   $("#lede").innerHTML = KR.meta ? T(KR.meta, "headline") : "";
   const nSrc = arr(REG.items).filter((i) => i.source && i.source.url).length;
-  $("#reviewed").textContent = `검토 ${d(KR.meta && KR.meta.reviewed || TODAY)} · 1차 출처 ${nSrc}건`;
-  $("#cite").innerHTML = `인용: <code>Four Pillars Asia Digital Asset Policy Center, "대한민국 디지털자산 규제", 검토 ${d(KR.meta && KR.meta.reviewed || TODAY)}, https://policy.4pillars.io/south-korea</code><br>정보 제공용이며 법률 자문이 아닙니다. 항상 1차 출처를 확인하세요. · 이 화면은 내부 공유용 시안입니다.`;
+  $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong> · Four Pillars Asia Digital Asset Policy Center, "대한민국 디지털자산 규제", 검토 ${d(KR.meta && KR.meta.reviewed || TODAY)} (1차 출처 ${nSrc}건), https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 쓸 수 있어요. 이 화면은 내부 공유용 시안입니다.`;
 
   window.APC = {
     KR, route, reindex, pathOf, closeDrawer,

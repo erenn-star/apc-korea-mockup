@@ -17,7 +17,18 @@ html = html.replace('<link rel="stylesheet" href="assets/style.css">', f"<style>
 # 공유 파일은 보기 전용: 로더 대신 데이터와 화면 코드를 직접 넣고, 편집 기능은 뺀다
 html = html.replace('<script src="assets/loader.js"></script>', f"<script>\n{safe(data)}\n</script>\n<script>\n{safe(app)}\n</script>")
 html = html.replace('<meta name="apc-repo"', '<meta name="apc-repo-disabled"')
-assert "assets/" not in html.split("<style>")[0], "인라인 실패"
+# 로고 이미지도 파일 안에 넣기
+import base64, mimetypes
+for d in ("brand", "logos"):
+    for f in (SITE / "assets" / d).glob("*"):
+        mime = mimetypes.guess_type(f.name)[0] or ("image/svg+xml" if f.suffix == ".svg" else "application/octet-stream")
+        uri = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+        html = html.replace(f"assets/{d}/{f.name}", uri)
+html = html.replace('`<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}"', '`<span class="logo"><img src="${LOGO_URI[REG_LOGO[r.abbr]] || ""}"')
+logo_map = {f.name: f"data:{mimetypes.guess_type(f.name)[0]};base64," + base64.b64encode(f.read_bytes()).decode() for f in (SITE / "assets" / "logos").glob("*")}
+html = html.replace('<script>\n/* 자동 생성', "<script>window.LOGO_URI_MAP=" + __import__("json").dumps(logo_map) + ";</script>\n<script>\n/* 자동 생성", 1)
+assert "window.LOGO_URI_MAP=" in html, "로고 주입 실패"
+assert 'src="assets/' not in html, "인라인 실패"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 print(f"{out} {out.stat().st_size // 1024}KB")
