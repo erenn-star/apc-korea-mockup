@@ -402,7 +402,7 @@
     if (!box) return;
     box.hidden = false;
     $("#editBtn").hidden = true;
-    $("#editNote").innerHTML = `<button class="link" data-login="open">편집하기</button>`;
+    $("#editNote").innerHTML = `<button class="link" data-login="open">✎ 편집하기</button>`;
   }
   if (CFG.isLocalServer) {
     fetch("/api/ping", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (j && j.editable) enable("local", "저장 위치: 내 맥 data/*.json"); }).catch(() => {});
