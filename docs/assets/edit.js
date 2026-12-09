@@ -1,7 +1,7 @@
 /* 편집 모드
    - 내 맥(scripts/serve.py)에서: 저장하면 data/<파일>.json 이 바로 바뀜
    - 웹(GitHub Pages)에서: '편집하기'로 GitHub 토큰을 한 번 넣으면, 저장할 때마다 저장소에 커밋되고 1분쯤 뒤 모두에게 반영
-   고치는 법: 점선 밑줄 글자는 눌러서 바로, ✎ 버튼은 그 항목의 모든 칸(날짜·상태·출처 등)을 폼으로 */
+   고치는 법: 점선 밑줄 글자는 눌러서 바로, ✎ 버튼은 그 항목의 모든 칸(날짜, 상태, 출처 등)을 폼으로 */
 (function () {
   "use strict";
   const APC = window.APC;
@@ -39,7 +39,7 @@
       const res = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, data: KR[file] }) });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "저장 실패");
-      toast(`저장됨 · ${out.file} · ${out.at}`);
+      toast(`저장됨, ${out.file}, ${out.at}`);
     } catch (e) {
       toast("저장하지 못했어요: " + e.message, true);
     }
@@ -70,7 +70,7 @@
       const next = await gh("POST", "/git/commits", { message: msg, tree: tree.sha, parents: [head] });
       await gh("PATCH", `/git/refs/heads/${CFG.branch}`, { sha: next.sha });
       lastHint = "";
-      toast(`저장됨 · GitHub에 반영 · 1분쯤 뒤 모두에게 보여요`);
+      toast(`저장됨, GitHub에 반영, 1분쯤 뒤 모두에게 보여요`);
     } catch (e) {
       if (attempt < 3 && (e.status === 409 || e.status === 422)) return commitGitHub(files, attempt + 1);
       toast(e.status === 401 || e.status === 403 || e.status === 404 ? "저장 권한이 없어요. 토큰의 저장소와 'Contents: 읽기/쓰기' 권한을 확인하세요." : "저장하지 못했어요: " + e.message, true);
@@ -127,7 +127,7 @@
     // 버튼 안의 글자에서 스페이스가 버튼을 누르지 않게
     if (e.key === " ") e.stopPropagation();
   }, true);
-  // 편집 모드에서는 고칠 글자를 눌러도 링크·접기 동작이 일어나지 않게
+  // 편집 모드에서는 고칠 글자를 눌러도 링크, 접기 동작이 일어나지 않게
   document.addEventListener("click", (e) => {
     if (!document.body.classList.contains("edit-on")) return;
     const ed = e.target.closest("[data-edit]");
@@ -230,7 +230,7 @@
     const keys = Array.isArray(obj) ? null : Object.keys(obj);
     const title = obj.title || obj.name || obj.q || obj.abbr || obj.from_name && `${obj.from_name} → ${obj.to_name}` || (obj.year != null ? String(obj.year) : "") || "항목";
     $("#drawerBody").innerHTML = `
-      <div class="ed-head"><span class="chip">${esc(FILE_LABEL[cur.file] || cur.file)}</span><small class="mut mono">data/${esc(cur.file)}.json · ${esc(parts.slice(1).join(" › "))}</small></div>
+      <div class="ed-head"><span class="chip">${esc(FILE_LABEL[cur.file] || cur.file)}</span><small class="mut mono">data/${esc(cur.file)}.json, ${esc(parts.slice(1).join(" › "))}</small></div>
       <h3 class="ed-title">${esc(String(title).slice(0, 80))}</h3>
       <form id="edForm" class="ed-form" autocomplete="off">
         ${keys ? keys.map((k) => field(cur.file, k, obj[k], k, null)).join("") : field(cur.file, "items", obj, "__self", null)}
@@ -274,7 +274,7 @@
       const r = setRel(rel, v);
       if (rel === "__self") self = r;
     }
-    // 비워 둔 출처·해설은 null 로
+    // 비워 둔 출처, 해설은 null 로
     ["source", "fp"].forEach((k) => { if (out[k] && typeof out[k] === "object" && !out[k].title && !out[k].url) out[k] = null; });
     return self || out;
   }
@@ -408,8 +408,8 @@
   if (CFG.isLocalServer) {
     fetch("/api/ping", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (j && j.editable) enable("local", "저장 위치: 내 맥 data/*.json"); }).catch(() => {});
   } else if (CFG.repo && location.protocol.startsWith("http")) {
-    if (CFG.token && CFG.source === "github") enable("github", `저장 위치: GitHub · <button class="link" data-login="logout">로그아웃</button>`);
-    else if (CFG.token && CFG.loadError) { toast("GitHub에서 읽지 못했어요: " + CFG.loadError, true); enable("github", `토큰 확인 필요 · <button class="link" data-login="logout">로그아웃</button>`); }
+    if (CFG.token && CFG.source === "github") enable("github", `저장 위치: GitHub, <button class="link" data-login="logout">로그아웃</button>`);
+    else if (CFG.token && CFG.loadError) { toast("GitHub에서 읽지 못했어요: " + CFG.loadError, true); enable("github", `토큰 확인 필요, <button class="link" data-login="logout">로그아웃</button>`); }
     else offerLogin();
   }
 })();
