@@ -909,7 +909,7 @@
     const cur = ["overview", "companies", "regulation", "licences", "news", "plan"].includes(tab) ? tab : "overview";
     renderTabs(cur);
     $("#hero").classList.toggle("is-sub", cur !== "overview");
-    const WALL = { regulation: "전체 규제 가이드를 보려면 로그인하세요", licences: "모든 라이선스와 보유사를 보려면 로그인하세요", companies: "기업 지도를 보려면 로그인하세요" };
+    const WALL = { regulation: "전체 규제 가이드를 보려면 로그인하세요", companies: "기업 지도를 보려면 로그인하세요" };
     $("#view").classList.toggle("members-only", !!WALL[cur]);
     $("#members-wall-h").textContent = WALL[cur] || "";
     $("#membersWall").hidden = !WALL[cur];
