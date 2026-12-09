@@ -137,10 +137,10 @@
   /* ---------- 탭 ---------- */
   const TABS = [
     ["overview", "개요"],
-    ["regulation", "규제 진척"],
+    ["companies", "기업"],
+    ["regulation", "규제"],
     ["licences", "라이선스"],
     ["news", "뉴스"],
-    ["companies", "기업"],
   ];
   function renderTabs(cur) {
     const tplOn = document.body.classList.contains("tpl-on");
@@ -860,7 +860,7 @@
      구성안 (템플릿 보기에서만 노출)
      ========================================================= */
   function viewPlan() {
-    const groups = [["(1) 개요", "o-"], ["(2) 규제 진척", "r-"], ["(3) 라이선스", "l-"], ["(4) 뉴스", "n-"], ["(5) 기업", "c-"]];
+    const groups = [["(1) 개요", "o-"], ["(2) 기업", "c-"], ["(3) 규제", "r-"], ["(4) 라이선스", "l-"], ["(5) 뉴스", "n-"]];
     return `
       <div class="page-h"><h2>템플릿 구성안</h2><p>모든 나라가 같은 순서, 같은 블록을 쓴다. 블록마다 "방문자가 묻는 질문 하나"에 답하도록 짰고, 내용과 형식을 그 질문에 맞췄다.</p></div>
       <section class="sec"><div class="sec-h"><h2>탭과 블록</h2></div>
@@ -878,7 +878,7 @@
       </section>
       <section class="sec"><div class="sec-h"><h2>현재 사이트 대비 바뀐 점</h2></div>
         <table class="plan-table"><thead><tr><th>영역</th><th>현재 policy.4pillars.io</th><th>시안</th></tr></thead><tbody>
-          <tr><td>탭</td><td>Overview, Regulatory progress, Licences, News, Companies</td><td>같은 탭 구성 (개요, 규제 진척, 라이선스, 뉴스, 기업). 탭 안 블록은 노션 확정안</td></tr>
+          <tr><td>탭</td><td>Overview, Regulatory progress, Licences, News, Companies</td><td>개요, 기업, 규제, 라이선스, 뉴스. 탭 안 블록은 원본 구조에 노션 확정안을 더함</td></tr>
           <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 기준 공개</td></tr>
           <tr><td>규제 진척</td><td>날짜, 제목 목록</td><td>상태, 주제 라벨 + 법안 진척도 막대 + 포필러스 해설</td></tr>
           <tr><td>규제</td><td>문서 목록</td><td>현황판 숫자 + 규제 지도 + 문서(타임라인/표) + Can I do</td></tr>
