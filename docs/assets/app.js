@@ -29,7 +29,7 @@
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU·실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS = [["exchange", "거래소"], ["custody", "커스터디"], ["stablecoin_payment", "스테이블코인·결제"]];
-  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png" };
+  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", FIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png" };
   const LOGO_URI = window.LOGO_URI_MAP || {};
   const PALETTE = ["#123886", "#1f49a6", "#3a6fc4", "#5d79a8", "#d08a2e", "#2b7a6f", "#7a4fb5", "#b0483f", "#33475b", "#0e7490"];
 
@@ -698,7 +698,7 @@
         <div class="mut" style="font-size:14px">한국에서 가진 라이선스 1개</div>
         <dl>
           <dt>한국 라이선스</dt><dd><span class="chip st st-in_force">${esc(LIC_SHORT[v.licence] || v.licence)}${v.category === "krw_exchange" ? ", 원화 마켓" : ""}</span> <b style="font-weight:500">${esc(lic ? lic.name : "가상자산사업자 신고")}</b>
-            <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "KoFIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효)" : ""}</div></dd>
+            <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "FIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효)" : ""}</div></dd>
           ${v.category === "krw_exchange" || v.bank ? `<dt>원화 거래 은행</dt><dd>${esc(v.bank || "없음")} ${v.bank ? `<a class="link" href="#regulation">(1거래소 1은행)</a>` : ""}</dd>` : ""}
           <dt>해외 이전 등록</dt><dd>${v.fx_transfer_registered === true ? "외국환거래법상 가상자산이전업 등록" : v.fx_transfer_registered === false ? "미등록" : "확인 중"}${fx && fx.registered ? ` <span class="mut">· 신고 ${fx.of}곳 중 ${fx.registered}곳 등록 (${d(fx.as_of)})</span>` : ""}</dd>
           <dt>주요 주주, 제휴</dt><dd>${T(v, "major_shareholder", "확인 중")}</dd>
