@@ -51,9 +51,10 @@
   const FAV = window.FAV_MAP || {};
   const favUrl = (h, sz) => FAV[h] || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
-  const mono = (name, cls = "", url = "") => {
+  const mono = (name, cls = "", url = "", logo = "") => {
     const h = hostOf(url);
-    return `<span class="mono-logo ${cls}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${h ? `<img class="fav" alt="" loading="lazy" src="${esc(favUrl(h, 64))}">` : ""}</span>`;
+    const src = logo || (h ? favUrl(h, 64) : "");
+    return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${src ? `<img class="fav ${logo ? "real" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
   };
   const ext = (url, label, cls = "link ext") => (url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
   const stChip = (st) => `<span class="chip st st-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
@@ -102,11 +103,12 @@
     "o-progress": ["② 최근 규제 진척", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 주제, 한 줄 설명, 포필러스 해설", "목록 + 법안·시행 예정 항목은 진척도 막대(발의 → 시행)"],
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관·근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
-    "o-qa": ["⑤ Quick answers", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
-    "o-companies": ["⑥ 주요 기업", "누가 이 시장을 움직이나?", "카테고리별 기업 수, 대표 기업, 이번 달 뉴스 수", "카드. 누르면 기업 탭의 해당 카테고리로"],
-    "o-news": ["⑦ 최근 뉴스", "이번 주에 무슨 일이 있었나?", "최신 5건: 날짜, 제목, 매체, 규제/기업 구분", "목록. 전체는 뉴스 탭"],
-    "o-fp": ["⑧ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
-    "o-timeline": ["⑨ 타임라인", "어떻게 여기까지 왔고, 다음은 무엇인가?", "주요 사건과 예정 일정. 오늘 선으로 과거/미래를 나눔. 아래에 What to watch", "세로 타임라인 + 날짜 있는 체크리스트"],
+    "o-qa": ["⑨ Quick answers", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
+    "o-companies": ["⑧ 기업", "누가 이 시장을 움직이나?", "카테고리별 기업 수, 대표 기업, 이번 달 뉴스 수", "카드. 누르면 기업 탭의 해당 카테고리로"],
+    "o-watch": ["⑤ 주목할 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "화살표 목록"],
+    "o-news": ["⑥ 최근 뉴스", "이번 주에 무슨 일이 있었나?", "최신 5건: 날짜, 제목, 매체, 규제/기업 구분", "목록. 전체는 뉴스 탭"],
+    "o-fp": ["⑦ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
+    "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① Company map", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
     "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹·은행·플랫폼 ↔ 거래소·커스터디·스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
     "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "상태별 개수: 시행 중, 시행 예정, 당국 가이드, 법안, 폐지", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
@@ -131,10 +133,10 @@
   /* ---------- 탭 ---------- */
   const TABS = [
     ["overview", "개요"],
-    ["companies", "기업", () => arr(CO.companies).length],
-    ["regulation", "규제", () => arr(REG.items).length],
-    ["licences", "라이선스", () => arr(VA.licences).length],
-    ["news", "뉴스", () => arr(NW.news).length],
+    ["regulation", "규제 진척"],
+    ["licences", "라이선스"],
+    ["news", "뉴스"],
+    ["companies", "기업"],
   ];
   function renderTabs(cur) {
     const tplOn = document.body.classList.contains("tpl-on");
@@ -208,13 +210,14 @@
 
     return `
       ${sec("o-glance", "At a glance", "", glance, "no-head")}
-      ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", `제도 ${arr(REG.items).length}건 전체 보기`), progress)}
+      ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", `법·법안·규칙 ${arr(REG.items).length}건 전체 보기`), progress)}
       ${sec("o-regulators", "규제기관", "", regs)}
-      ${sec("o-licences", "라이선스", moreLink("#licences", "라이선스에서 찾기"), lics)}
-      ${sec("o-qa", "Quick answers", moreLink("#regulation/qa", "질문 전체 보기"), qa)}
-      ${sec("o-companies", "주요 기업", moreLink("#companies", `기업 ${arr(CO.companies).length}곳 보기`), coBlock)}
+      ${sec("o-licences", "라이선스", moreLink("#licences", "요건과 보유사"), lics)}
+      ${arr(REG.watch).length ? sec("o-watch", "주목할 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", `뉴스 ${arr(NW.news).length}건 보기`), `<div>${news}</div>`)}
       ${fp ? sec("o-fp", "포필러스 리서치", ext("https://research.4pillars.io/en/asia", "Asia 리서치 전체", "more"), `<div class="fp-grid">${fp}</div>`) : ""}
+      ${sec("o-companies", "기업", moreLink("#companies", `기업 ${arr(CO.companies).length}곳 보기`), coBlock)}
+      ${sec("o-qa", "Quick answers", moreLink("#regulation/qa", "질문 전체 보기"), qa)}
       ${sec("o-timeline", "타임라인", "", timeline())}
     `;
   }
@@ -249,6 +252,9 @@
     }).join("")}</ol>`;
   }
 
+  function watchList() {
+    return `<ul class="watch">${arr(REG.watch).map((w) => `<li><time>${d(w.date)}</time><b>${T(w, "title")}</b> ${T(w, "detail")} ${B(w)}</li>`).join("")}</ul>`;
+  }
   function timeline() {
     const tl = arr(REG.timeline).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
     const lastPast = tl.filter((t) => !(t.future || t.date > TODAY)).slice(-1)[0];
@@ -260,9 +266,7 @@
       if (fut && !nowPlaced) { nowPlaced = true; pre = nowRow; }
       return `${pre}<li class="${fut ? "fut" : ""} ${t === lastPast ? "is-latest" : ""}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
     }).join("");
-    const watch = arr(REG.watch);
-    return `<ol class="tl">${items}${nowPlaced ? "" : nowRow}</ol>
-      ${watch.length ? `<h3 class="big-h" style="font-size:18px;margin-top:34px">What to watch</h3><ul class="watch">${watch.map((w) => `<li><time>${d(w.date)}</time><b>${T(w, "title")}</b> ${T(w, "detail")} ${B(w)}</li>`).join("")}</ul>` : ""}`;
+    return `<ol class="tl">${items}${nowPlaced ? "" : nowRow}</ol>`;
   }
 
   /* =========================================================
@@ -283,7 +287,7 @@
     return `<a class="cat-card" href="#companies/cat:${esc(c.id)}">
       <div class="top"><h4>${esc(c.name)}</h4><span class="n">${c.n}</span></div>
       <p>${esc(c.desc || "")}</p>
-      <div class="logos">${shown.map((x) => mono(x.name, "", x.website)).join("")}${c.n > shown.length ? `<small>+${c.n - shown.length}</small>` : ""}</div>
+      <div class="logos">${shown.map((x) => mono(x.name, "", x.website, x.logo)).join("")}${c.n > shown.length ? `<small>+${c.n - shown.length}</small>` : ""}</div>
       <div class="foot"><span class="${c.news ? "live" : ""}">${c.news ? `이번 달 뉴스에 ${c.news}곳` : "이번 달 뉴스 없음"}</span><span>→</span></div></a>`;
   }
 
@@ -325,7 +329,7 @@
     $("#coGrid").innerHTML = list.length ? list.map((c) => {
       const n = arr(c.news).slice().sort(byDateDesc)[0];
       return `<button class="co-card ${coState.focus === c.id ? "on" : ""}" data-co="${esc(c.id)}">
-        <div class="hd">${mono(c.name, "lg", c.website)}<div><b>${esc(c.name)}</b><small>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(" · "))}</small></div>${recentNewsCount(c) ? `<span class="live" style="margin-left:auto" title="이번 달 뉴스"></span>` : ""}</div>
+        <div class="hd">${mono(c.name, "lg", c.website, c.logo)}<div><b>${esc(c.name)}</b><small>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(" · "))}</small></div>${recentNewsCount(c) ? `<span class="live" style="margin-left:auto" title="이번 달 뉴스"></span>` : ""}</div>
         <p>${esc(c.one_liner)}</p>
         ${arr(c.licences).length ? `<div class="lics">${c.licences.map((l) => `<span class="chip">${esc(CO_LIC[l] || LIC_SHORT[l] || l)}</span>`).join("")}</div>` : ""}
         ${n ? `<div class="nw"><time>${d(n.date)}</time>${esc(n.title)}</div>` : ""}
@@ -343,7 +347,7 @@
     const feed = arr(NW.news).filter((n) => arr(n.companies).includes(c.name));
     const news = arr(c.news).slice().sort(byDateDesc).slice(0, 3);
     $("#drawerBody").innerHTML = `
-      <div class="hd">${mono(c.name, "lg", c.website)}<div><h3>${T(c, "name")}</h3><small>${esc([c.name_en, c.operator].filter(Boolean).join(" · "))}</small></div></div>
+      <div class="hd">${mono(c.name, "lg", c.website, c.logo)}<div><h3>${T(c, "name")}</h3><small>${esc([c.name_en, c.operator].filter(Boolean).join(" · "))}</small></div></div>
       <div style="margin-top:10px">${B(c, "이 회사 편집")}</div>
       <div class="meta"><span class="chip">${esc(catName(c.category))}</span>${c.since ? `<span class="mut" style="font-size:14px">${esc(c.since)}년부터</span>` : ""}</div>
       <p class="lead">${T(c, "one_liner")}</p>
@@ -490,7 +494,7 @@
       ${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}`;
 
     return `
-      <div class="page-h"><h2>규제</h2><p>누가 무엇을 정했고, 지금 어디까지 왔는지. 숫자를 누르면 아래 문서가 걸러지고, 지도의 점을 누르면 설명이 열립니다.</p></div>
+      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 법·규칙·당국 가이드 전부: 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지. 하나하나 쉬운 말로 풀고 원문을 연결했어요.</p></div>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준 · 전체 ${items.length}건</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
       ${sec("r-docs", "제도 문서", "", docs)}
@@ -797,7 +801,7 @@
      구성안 (템플릿 보기에서만 노출)
      ========================================================= */
   function viewPlan() {
-    const groups = [["(1) 개요", "o-"], ["(2) 기업", "c-"], ["(3) 규제", "r-"], ["(4) 라이선스", "l-"], ["(5) 뉴스", "n-"]];
+    const groups = [["(1) 개요", "o-"], ["(2) 규제 진척", "r-"], ["(3) 라이선스", "l-"], ["(4) 뉴스", "n-"], ["(5) 기업", "c-"]];
     return `
       <div class="page-h"><h2>템플릿 구성안</h2><p>모든 나라가 같은 순서, 같은 블록을 씁니다. 블록마다 "방문자가 묻는 질문 하나"에 답하도록 짰고, 내용과 형식을 그 질문에 맞췄습니다.</p></div>
       <section class="sec"><div class="sec-h"><h2>탭과 블록</h2></div>
@@ -815,7 +819,7 @@
       </section>
       <section class="sec"><div class="sec-h"><h2>현재 사이트 대비 바뀐 점</h2></div>
         <table class="plan-table"><thead><tr><th>영역</th><th>현재 policy.4pillars.io</th><th>시안</th></tr></thead><tbody>
-          <tr><td>탭</td><td>Overview · Regulatory progress · Licences · News · Companies</td><td>개요 · 기업 · 규제 · 라이선스 · 뉴스 (노션 확정안)</td></tr>
+          <tr><td>탭</td><td>Overview · Regulatory progress · Licences · News · Companies</td><td>같은 탭 구성 (개요 · 규제 진척 · 라이선스 · 뉴스 · 기업). 탭 안 블록은 노션 확정안</td></tr>
           <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 기준 공개</td></tr>
           <tr><td>규제 진척</td><td>날짜·제목 목록</td><td>상태·주제 라벨 + 법안 진척도 막대 + 포필러스 해설</td></tr>
           <tr><td>규제</td><td>문서 목록</td><td>현황판 숫자 + 규제 지도 + 문서(타임라인/표) + Can I do</td></tr>
@@ -934,7 +938,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
   // 파비콘이 없거나 너무 작으면 이니셜만 남김
   document.addEventListener("error", (e) => { if (e.target.classList && e.target.classList.contains("fav")) e.target.remove(); }, true);
-  document.addEventListener("load", (e) => { const t = e.target; if (t.classList && t.classList.contains("fav")) { if (t.naturalWidth < 32) t.remove(); else t.classList.add("ok"); } }, true);
+  document.addEventListener("load", (e) => { const t = e.target; if (t.classList && t.classList.contains("fav")) { if (!t.classList.contains("real") && t.naturalWidth < 32) t.remove(); else t.classList.add("ok"); } }, true);
   $("#drawerX").addEventListener("click", closeDrawer);
   $("#drawerBg").addEventListener("click", closeDrawer);
   $("#menuBtn").addEventListener("click", () => $("#sidebar").classList.toggle("open"));

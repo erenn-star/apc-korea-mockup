@@ -19,13 +19,13 @@ html = html.replace('<script src="assets/loader.js"></script>', f"<script>\n{saf
 html = html.replace('<meta name="apc-repo"', '<meta name="apc-repo-disabled"')
 # 로고 이미지도 파일 안에 넣기
 import base64, mimetypes
-for d in ("brand", "logos"):
-    for f in (SITE / "assets" / d).glob("*"):
-        mime = mimetypes.guess_type(f.name)[0] or ("image/svg+xml" if f.suffix == ".svg" else "application/octet-stream")
+for d in ("brand", "logos", "logos/co"):
+    for f in (p for p in (SITE / "assets" / d).glob("*") if p.is_file()):
+        mime = {".svg": "image/svg+xml", ".ico": "image/x-icon"}.get(f.suffix) or mimetypes.guess_type(f.name)[0] or "application/octet-stream"
         uri = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
         html = html.replace(f"assets/{d}/{f.name}", uri)
 html = html.replace('`<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}"', '`<span class="logo"><img src="${LOGO_URI[REG_LOGO[r.abbr]] || ""}"')
-logo_map = {f.name: f"data:{mimetypes.guess_type(f.name)[0]};base64," + base64.b64encode(f.read_bytes()).decode() for f in (SITE / "assets" / "logos").glob("*")}
+logo_map = {f.name: f"data:{mimetypes.guess_type(f.name)[0]};base64," + base64.b64encode(f.read_bytes()).decode() for f in (SITE / "assets" / "logos").glob("*") if f.is_file()}
 html = html.replace('<script>\n/* 자동 생성', "<script>window.LOGO_URI_MAP=" + __import__("json").dumps(logo_map) + ";</script>\n<script>\n/* 자동 생성", 1)
 assert "window.LOGO_URI_MAP=" in html, "로고 주입 실패"
 assert 'src="assets/' not in html, "인라인 실패"

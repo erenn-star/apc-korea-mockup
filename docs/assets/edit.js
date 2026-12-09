@@ -153,7 +153,7 @@
     regulator: "감독기관", law: "근거법", law_short: "근거법(짧게)", bank: "실명계좌 은행", major_shareholder: "주요 주주", first_registered: "최초 수리일",
     renewed: "갱신일", expires: "만료일", renewal_status: "갱신 상태", fx_transfer_registered: "해외 이전 등록", notes: "메모", tags: "태그(한 줄에 하나)",
     one_line: "한 줄 요약", bullets: "불릿(한 줄에 하나)", story: "전체 이야기(문단마다 한 줄)", status_label: "상태 라벨", headline: "헤더 한 줄",
-    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", value: "값", label: "라벨", as_of: "기준일",
+    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", logo: "로고 이미지(경로 또는 링크)", value: "값", label: "라벨", as_of: "기준일",
   };
   const OPTS = {
     status: (file, parent) => (file === "vasps" ? { under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }

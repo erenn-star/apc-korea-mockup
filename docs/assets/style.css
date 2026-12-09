@@ -831,3 +831,8 @@ body.edit-on .members-only{max-height:none!important;overflow:visible!important;
 body.edit-on .members-only:after,body.edit-on .members-wall{display:none!important}
 @media (max-width:1024px){.members-wall{left:50%;width:min(920px,calc(100% - 40px))}}
 @media (max-width:720px){.members-wall{flex-direction:column;align-items:stretch;gap:14px;width:calc(100% - 24px);padding:18px;bottom:12px}.members-go{flex-direction:column}.members-google,.members-email{justify-content:center}}
+
+/* 실제 로고: 원본 .logo 처럼 흰 바탕에 맞춰 넣기 */
+.mono-logo.has-logo{background:#fff;box-shadow:0 0 0 1px #0c1c4014}
+.mono-logo .fav.real{padding:9%;background:#fff;box-shadow:none}
+.cat-card .logos .mono-logo{border-radius:7px}
