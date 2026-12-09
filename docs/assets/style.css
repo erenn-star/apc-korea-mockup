@@ -836,3 +836,5 @@ body.edit-on .members-only:after,body.edit-on .members-wall{display:none!importa
 .mono-logo.has-logo{background:#fff;box-shadow:0 0 0 1px #0c1c4014}
 .mono-logo .fav.real{padding:9%;background:#fff;box-shadow:none}
 .cat-card .logos .mono-logo{border-radius:7px}
+
+.sec-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:500;line-height:1;padding:3px 6px;border-radius:5px;color:var(--cond);background:var(--cond-bg);vertical-align:1px;white-space:nowrap}

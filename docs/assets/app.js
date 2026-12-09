@@ -57,6 +57,8 @@
     return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${src ? `<img class="fav ${logo ? "real" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
   };
   const ext = (url, label, cls = "link ext") => (url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
+  // 출처 링크: 1차가 아니면 '보도' 표시를 붙임
+  const srcLink = (src, label) => (src && src.url ? ext(src.url, label || src.title) + (src.kind === "secondary" ? ` <span class="sec-tag" title="1차 자료를 찾지 못해 언론 보도를 출처로 둔 항목">보도</span>` : "") : "");
   const stChip = (st) => `<span class="chip st st-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
   const ansCls = (s) => ({ "가능": "ok", "조건부": "cond", "불가": "no", "예정": "soon", "시행 예정": "soon", "법안 계류": "bill", "계류": "bill" }[s] || "bill");
   const ans = (o) => (o ? `<span class="ans ${ansCls(o.status)}">${esc(o.status)}</span>` : `<span class="mut">–</span>`);
@@ -166,7 +168,7 @@
             ${ratings.map((r) => `
               <div class="rating">
                 <button data-act="rating"><span class="nm">${esc(r.name)}<small>${esc(r.name_ko || r.target || "")}</small></span>${lvlTag(r.level)}</button>
-                <div class="why">${T(r, "reason")} ${r.source ? `<br>${ext(r.source.url, r.source.title)}` : ""} ${B(r)}</div>
+                <div class="why">${T(r, "reason")} ${r.source ? `<br>${srcLink(r.source)}` : ""} ${B(r)}</div>
               </div>`).join("")}
           </div>
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
@@ -235,7 +237,7 @@
     return `<div class="prog rg-row"><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}${eff ? `<span class="rg-eff">${eff.replace(/<[^>]+>/g, "")}</span>` : ""}</div><div class="rg-what">
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
       <p class="rg-sum">${T(i, "summary")}</p>${steps}
-      <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.bill_no ? `<span>의안 ${esc(i.bill_no)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ""}</div>
+      <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.bill_no ? `<span>의안 ${esc(i.bill_no)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "보도 보기" : "원문 보기"} ↗</a>` : ""}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}</div>
       ${i.fp && i.fp.url ? `<div class="fp">포필러스 해설: ${ext(i.fp.url, i.fp.title)}</div>` : ""}
     </div></div>`;
   }
@@ -360,8 +362,8 @@
       </dl>
       ${rels.length ? `<h5>관계 <span>${rels.length}</span></h5>${rels.map(relItem).join("")}` : ""}
       <h5>최근 뉴스 ${feed.length ? `<a class="link" href="#news/co:${encodeURIComponent(c.name)}">${feed.length}건 →</a>` : ""}</h5>
-      <div class="nlist">${news.length ? news.map((n) => `<div class="n"><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener">${T(n, "title")}</a><small>${esc(n.outlet || "")} ${B(n)}</small></div>`).join("") : `<div class="empty">최근 뉴스가 없습니다.</div>`}</div>
-      ${arr(c.sources).length ? `<h5>출처</h5><div style="font-size:13.5px">${c.sources.map((s) => ext(s.url, s.title)).join("<br>")}</div>` : ""}`;
+      <div class="nlist">${news.length ? news.map((n) => `<div class="n"><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener">${T(n, "title")}</a><small>${esc(n.outlet || "")}${n.kind === "secondary" ? ` <span class="sec-tag">보도</span>` : ""} ${B(n)}</small></div>`).join("") : `<div class="empty">최근 뉴스가 없습니다.</div>`}</div>
+      ${arr(c.sources).length ? `<h5>출처</h5><div style="font-size:13.5px">${c.sources.map((s) => srcLink(s)).join("<br>")}</div>` : ""}`;
     $("#drawer").classList.add("open");
     $("#drawer").setAttribute("aria-hidden", "false");
     $("#drawerBg").classList.add("open");
@@ -379,7 +381,7 @@
     return `<div class="rel-item"><div class="top"><span class="str ${esc(r.type)}"></span><b style="font-weight:500">${esc(r.from_name)} → ${esc(r.to_name)}</b><span class="chip">${esc(REL_TYPE[r.type])}${r.pct ? ` ${esc(r.pct)}` : ""}</span></div>
       <div>${T(r, "fact")}${r.date ? ` <span class="mut">(${d(r.date)})</span>` : ""}</div>
       ${r.reg_note ? `<div class="rn"><b>규제상 의미</b> · ${T(r, "reg_note")}</div>` : ""}
-      <div class="rn">${r.source ? ext(r.source.url, r.source.title) : ""}${r.reported_only ? " · 보도 기준" : ""} ${B(r)}</div></div>`;
+      <div class="rn">${r.source ? srcLink(r.source) : ""}${r.reported_only && !(r.source && r.source.kind === "secondary") ? ` <span class="sec-tag">보도</span>` : ""} ${B(r)}</div></div>`;
   }
 
   /* 관계 그리드 */
@@ -657,7 +659,7 @@
     const tabs = `<div class="subtabs" id="licStatus"><button data-st="active" aria-pressed="${st === "active"}">신고 수리<small>${active.length}</small></button><button data-st="review" aria-pressed="${st === "review"}">심사, 준비 중<small>${review.length}</small></button><button data-st="gone" aria-pressed="${st === "gone"}">말소, 종료<small>${gone.length}</small></button></div>`;
     if (st !== "active") {
       const rows = st === "review" ? review : gone;
-      el.innerHTML = tabs + (rows.length ? `<table class="lt"><thead><tr><th>회사</th><th>상태</th><th>날짜</th><th>내용</th></tr></thead><tbody>${rows.map((p) => `<tr><td>${esc(p.name)}</td><td><span class="chip">${esc({ under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }[p.status] || p.status)}</span></td><td class="mut">${d(p.date)}</td><td class="sub">${T(p, "detail")} ${p.source ? ext(p.source.url, "출처") : ""} ${B(p)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">해당 사업자가 없습니다.</div>`);
+      el.innerHTML = tabs + (rows.length ? `<table class="lt"><thead><tr><th>회사</th><th>상태</th><th>날짜</th><th>내용</th></tr></thead><tbody>${rows.map((p) => `<tr><td>${esc(p.name)}</td><td><span class="chip">${esc({ under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }[p.status] || p.status)}</span></td><td class="mut">${d(p.date)}</td><td class="sub">${T(p, "detail")} ${p.source ? srcLink(p.source, "출처") : ""} ${B(p)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">해당 사업자가 없습니다.</div>`);
       return;
     }
     // 신고 수리 목록
@@ -676,7 +678,7 @@
         <td class="hide-sm" style="white-space:nowrap">${esc(VCAT_DO[v.category] || "")}</td>
         <td class="sub" title="${esc(v.major_shareholder || "")}">${esc([shortHolder(v.major_shareholder), v.bank ? `실명계좌 ${v.bank}` : ""].filter(Boolean).join(", ")) || `<span class="mut">–</span>`}</td>
         <td class="hide-sm mut" style="white-space:nowrap">${v.expires ? `~${d(v.expires)}` : v.renewal_status === "pending" ? "갱신 심사 중" : "–"}</td></tr>`).join("")}</tbody></table>
-      ${rows.length ? `<p class="note">지분율은 2026년 언론 보도 기준이며 감사보고서 원문 대조 전입니다. 칸에 마우스를 올리면 출처 메모가 보입니다. 유효기간은 최근 수리일부터 3년(시행령 제10조의15)으로 계산했고, '갱신 심사 중'은 결정 전까지 기존 신고가 유효합니다.</p>` : `<div class="empty">해당 사업자가 없습니다.</div>`}`;
+      ${rows.length ? `<p class="note">지분율은 공시(DART·KIND)로 확인한 값과 언론 보도 값이 섞여 있어요. 회사를 누르면 출처와 보도 표시를 볼 수 있어요. 유효기간은 최근 수리일부터 3년(시행령 제10조의15)으로 계산했고, '갱신 심사 중'은 결정 전까지 기존 신고가 유효합니다.</p>` : `<div class="empty">해당 사업자가 없습니다.</div>`}`;
   }
   function renderCoFinder(el) {
     const all = arr(VA.vasps);
@@ -702,7 +704,7 @@
           <dt>주요 주주, 제휴</dt><dd>${T(v, "major_shareholder", "확인 중")}</dd>
           ${co ? `<dt>기업 프로필</dt><dd><a class="link" href="#companies/${esc(co.id)}">${esc(co.name)} 관계·뉴스 보기 →</a></dd>` : ""}
           <dt>다른 나라</dt><dd class="mut">각국 등록부를 채우면 같은 회사의 다른 나라 라이선스가 이 칸에 모입니다.</dd>
-          ${arr(v.sources).length ? `<dt>출처</dt><dd style="font-size:13.5px">${v.sources.map((s) => ext(s.url, s.title)).join("<br>")}</dd>` : ""}
+          ${arr(v.sources).length ? `<dt>출처</dt><dd style="font-size:13.5px">${v.sources.map((s) => srcLink(s)).join("<br>")}</dd>` : ""}
         </dl></div>` : ""}`;
   }
 
@@ -777,7 +779,7 @@
   }
   function newsItem(n) {
     const h = hostOf(n.url);
-    return `<div class="news"><time>${d(n.date)}</time><div class="news-src">${h ? `<img class="fav-s" src="${esc(favUrl(h, 32))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</div><div>
+    return `<div class="news"><time>${d(n.date)}</time><div class="news-src">${n.source_kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}${h ? `<img class="fav-s" src="${esc(favUrl(h, 32))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</div><div>
       <a class="t" href="${esc(n.url || "")}" target="_blank" rel="noopener">${T(n, "title")}</a>${n.summary != null ? `<p>${T(n, "summary")}</p>` : ""}
       <div class="meta">${B(n)}<span class="kind">${esc(KIND[n.kind] || "")}</span>${arr(n.topics).map((t) => `<span class="chip">${esc(NEWS_TOPIC[t] || t)}</span>`).join("")}
         ${arr(n.companies).map((c) => `<a class="chip" href="#news/co:${encodeURIComponent(c)}"># ${esc(c)}</a>`).join("")}</div></div></div>`;

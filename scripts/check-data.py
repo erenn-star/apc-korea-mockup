@@ -89,8 +89,8 @@ for i, c in enumerate(co.get("companies", [])):
     enum("companies", w, c.get("category"), cats, "category")
     if not c.get("one_liner"):
         warn("companies", w, "한 줄 소개가 비어 있음")
-    if len(c.get("news") or []) < 3:
-        warn("companies", w, f"최근 뉴스가 {len(c.get('news') or [])}건 (3건 권장)")
+    if not c.get("news"):
+        warn("companies", w, "1차 자료 최근 소식이 없음 (회사 발표·공시가 나오면 추가)")
 for i, r in enumerate(co.get("relationships", [])):
     w = f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}"
     enum("companies", w, r.get("type"), ["equity", "required_contract", "mou"], "type")
@@ -124,6 +124,25 @@ urls = Counter(n.get("url") for n in nw.get("news", []) if n.get("url"))
 for u, k in urls.items():
     if k > 1:
         warn("news", "news", f"같은 기사 링크가 {k}번 나옴: {u}")
+
+# 출처 종류 집계: 1차 자료 비율
+def count_kinds(v, acc):
+    if isinstance(v, dict):
+        if "url" in v and "title" in v and ("kind" in v or "source_kind" in v):
+            acc[v.get("kind") or v.get("source_kind")] += 1
+        if "source_kind" in v:
+            acc[v["source_kind"]] += 1
+        for x in v.values():
+            count_kinds(x, acc)
+    elif isinstance(v, list):
+        for x in v:
+            count_kinds(x, acc)
+for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", nw)):
+    acc = Counter()
+    count_kinds(d, acc)
+    if acc:
+        print(f"출처 종류 data/{name}.json: 1차 {acc.get('primary', 0)} · 언론 보도 {acc.get('secondary', 0)}")
+print()
 
 # 결과
 if not problems:

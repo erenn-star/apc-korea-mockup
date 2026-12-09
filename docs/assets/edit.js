@@ -153,20 +153,21 @@
     regulator: "감독기관", law: "근거법", law_short: "근거법(짧게)", bank: "실명계좌 은행", major_shareholder: "주요 주주", first_registered: "최초 수리일",
     renewed: "갱신일", expires: "만료일", renewal_status: "갱신 상태", fx_transfer_registered: "해외 이전 등록", notes: "메모", tags: "태그(한 줄에 하나)",
     one_line: "한 줄 요약", bullets: "불릿(한 줄에 하나)", story: "전체 이야기(문단마다 한 줄)", status_label: "상태 라벨", headline: "헤더 한 줄",
-    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", logo: "로고 이미지(경로 또는 링크)", value: "값", label: "라벨", as_of: "기준일",
+    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", source_kind: "출처 종류", press_url: "관련 기사 링크", logo: "로고 이미지(경로 또는 링크)", value: "값", label: "라벨", as_of: "기준일",
   };
   const OPTS = {
     status: (file, parent) => (file === "vasps" ? { under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }
       : parent && /individual|corporate|domestic|foreign/.test(parent) ? { "가능": "가능", "조건부": "조건부", "불가": "불가", "예정": "예정", "법안 계류": "법안 계류" }
       : file === "regulation" ? E.STATUS : null),
     level: () => Object.fromEntries(Object.entries(E.LVL).map(([k, v]) => [k, v[0]])),
-    kind: (file) => (file === "news" ? E.KIND : null),
+    kind: (file, parent) => (parent === "source" || parent === "fp" ? { primary: "1차 자료", secondary: "언론 보도" } : file === "news" ? E.KIND : null),
     type: (file) => (file === "companies" ? E.REL_TYPE : null),
     to_col: () => E.REL_COLS,
     from_type: () => E.FT,
     category: (file) => (file === "companies" ? Object.fromEntries((KR.companies.categories || []).map((c) => [c.id, c.name])) : file === "vasps" ? E.VCAT : null),
     licence: (file) => (file === "vasps" ? E.LIC_SHORT : null),
     renewal_status: () => ({ renewed: "갱신 완료", pending: "갱신 심사 중", initial: "최초 기간" }),
+    source_kind: () => ({ primary: "1차 자료", secondary: "언론 보도" }),
   };
   const MULTI = {
     topics: (file) => (file === "news" ? E.NEWS_TOPIC : file === "regulation" ? E.TOPIC : null),
