@@ -48,10 +48,12 @@
     if (/^[A-Za-z0-9]/.test(n)) { const w = n.split(/[\s\-]+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0, 2)).toUpperCase(); }
     return n.slice(0, 1);
   };
+  const FAV = window.FAV_MAP || {};
+  const favUrl = (h, sz) => FAV[h] || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   const mono = (name, cls = "", url = "") => {
     const h = hostOf(url);
-    return `<span class="mono-logo ${cls}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${h ? `<img class="fav" alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=64">` : ""}</span>`;
+    return `<span class="mono-logo ${cls}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${h ? `<img class="fav" alt="" loading="lazy" src="${esc(favUrl(h, 64))}">` : ""}</span>`;
   };
   const ext = (url, label, cls = "link ext") => (url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label));
   const stChip = (st) => `<span class="chip st st-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
@@ -771,7 +773,7 @@
   }
   function newsItem(n) {
     const h = hostOf(n.url);
-    return `<div class="news"><time>${d(n.date)}</time><div class="news-src">${h ? `<img class="fav-s" src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=32" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</div><div>
+    return `<div class="news"><time>${d(n.date)}</time><div class="news-src">${h ? `<img class="fav-s" src="${esc(favUrl(h, 32))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</div><div>
       <a class="t" href="${esc(n.url || "")}" target="_blank" rel="noopener">${T(n, "title")}</a>${n.summary != null ? `<p>${T(n, "summary")}</p>` : ""}
       <div class="meta">${B(n)}<span class="kind">${esc(KIND[n.kind] || "")}</span>${arr(n.topics).map((t) => `<span class="chip">${esc(NEWS_TOPIC[t] || t)}</span>`).join("")}
         ${arr(n.companies).map((c) => `<a class="chip" href="#news/co:${encodeURIComponent(c)}"># ${esc(c)}</a>`).join("")}</div></div></div>`;
@@ -838,6 +840,10 @@
     const cur = ["overview", "companies", "regulation", "licences", "news", "plan"].includes(tab) ? tab : "overview";
     renderTabs(cur);
     $("#hero").classList.toggle("is-sub", cur !== "overview");
+    const WALL = { regulation: "전체 규제 가이드를 보려면 로그인하세요", licences: "모든 라이선스와 보유사를 보려면 로그인하세요", companies: "기업 지도를 보려면 로그인하세요" };
+    $("#view").classList.toggle("members-only", !!WALL[cur]);
+    $("#members-wall-h").textContent = WALL[cur] || "";
+    $("#membersWall").hidden = !WALL[cur];
     document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
     v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
@@ -948,6 +954,14 @@
   $$("#themeSw button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
   let savedTheme = "light"; try { savedTheme = localStorage.getItem("apc-theme") || "light"; } catch (e) {}
   setTheme(savedTheme);
+  // 로그인 벽: 시안에서는 '로그인'을 누르면 회원 화면으로 바뀜(실제 로그인 없음)
+  const setMember = (on) => { document.documentElement.dataset.member = on ? "1" : "0"; try { localStorage.setItem("apc-member", on ? "1" : "0"); } catch (e) {} };
+  document.addEventListener("click", (e) => { const m = e.target.closest("[data-member]"); if (!m) return; e.preventDefault(); setMember(m.dataset.member === "login"); });
+  const wallBtn = $("#wallBtn");
+  const setWall = (on) => { document.body.classList.toggle("wall-on", on); wallBtn.setAttribute("aria-pressed", on); try { localStorage.setItem("apc-wall", on ? "1" : "0"); } catch (e) {} };
+  wallBtn.addEventListener("click", () => { const on = !document.body.classList.contains("wall-on"); setWall(on); if (on) setMember(false); });
+  let wallSaved = "1"; try { wallSaved = localStorage.getItem("apc-wall") || "1"; } catch (e) {}
+  setWall(wallSaved === "1");
   // 사이드바 지역 펼치기
   $$(".sb-region > .sb-region-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("is-open")));
 

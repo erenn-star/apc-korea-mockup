@@ -800,3 +800,34 @@ body.sub-tab .subnav{margin-top:40px}
 :root[data-theme=dark] .btn{color:#fff}
 :root[data-theme=dark] .btn.ghost{color:var(--blue)}
 .sb-label{letter-spacing:.14em}
+
+
+/* =====================================================================
+   로그인 벽 (원본 members-wall): 규제·라이선스·기업 탭, 비회원일 때
+   ===================================================================== */
+.sb-acct button{flex:1;text-align:center;font-size:14px;padding:7px 0;border-radius:999px}
+.sb-out{box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--ink-3)}
+html[data-member="1"] .sb-in,html[data-member="1"] .sb-up{display:none}
+html[data-member="1"] .sb-out{display:block!important}
+.members-wall{display:none}
+html[data-member="0"] body.wall-on .members-only{position:relative;max-height:max(1400px,170vh);overflow:hidden;pointer-events:none;user-select:none}
+html[data-member="0"] body.wall-on .members-only:after{content:"";position:absolute;inset:620px 0 0;z-index:50;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--paper) 55%,transparent) 45%,var(--paper) 90%);-webkit-mask-image:linear-gradient(#0000,#000 200px);mask-image:linear-gradient(#0000,#000 200px)}
+html[data-member="0"] body.wall-on:has(.members-only) .members-wall{display:flex}
+html[data-member="0"] body.wall-on:has(.members-only) .nd-btn{display:none}
+.members-wall{position:fixed;z-index:1000;bottom:20px;left:calc(var(--sb-w) + (100% - var(--sb-w)) / 2);transform:translateX(-50%);width:min(920px,calc(100% - var(--sb-w) - 40px));align-items:center;gap:24px;padding:18px 20px 18px 24px;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--rule-2),0 30px 80px -30px #00000080}
+.members-text{flex:1;min-width:0}
+.members-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.members-wall h2{margin-top:2px;font-size:18px;letter-spacing:-.015em}
+.members-lead{margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.members-go{flex:none;display:flex;gap:8px}
+.members-google,.members-email{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap}
+.members-google{background:var(--blue);color:#fff}
+.members-google svg{box-sizing:content-box;padding:3px;border-radius:50%;background:#fff}
+.members-google:hover{background:var(--blue-600)}
+.members-email{box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--ink)}
+.members-email:hover{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+/* 편집할 때는 벽 없이 */
+body.edit-on .members-only{max-height:none!important;overflow:visible!important;pointer-events:auto!important;user-select:auto!important}
+body.edit-on .members-only:after,body.edit-on .members-wall{display:none!important}
+@media (max-width:1024px){.members-wall{left:50%;width:min(920px,calc(100% - 40px))}}
+@media (max-width:720px){.members-wall{flex-direction:column;align-items:stretch;gap:14px;width:calc(100% - 24px);padding:18px;bottom:12px}.members-go{flex-direction:column}.members-google,.members-email{justify-content:center}}

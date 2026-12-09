@@ -29,6 +29,46 @@ logo_map = {f.name: f"data:{mimetypes.guess_type(f.name)[0]};base64," + base64.b
 html = html.replace('<script>\n/* 자동 생성', "<script>window.LOGO_URI_MAP=" + __import__("json").dumps(logo_map) + ";</script>\n<script>\n/* 자동 생성", 1)
 assert "window.LOGO_URI_MAP=" in html, "로고 주입 실패"
 assert 'src="assets/' not in html, "인라인 실패"
+
+# 국기와 회사·매체 아이콘도 파일 안에 넣기 (인터넷 없이 열어도 보이게)
+import json, re, urllib.parse, urllib.request
+CACHE = ROOT / ".cache" / "img"
+CACHE.mkdir(parents=True, exist_ok=True)
+def fetch(url):
+    f = CACHE / urllib.parse.quote(url, safe="")[:180]
+    if not f.exists():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if r.status != 200:
+                    return None
+                f.write_bytes(r.read())
+        except Exception:
+            return None
+    raw = f.read_bytes()
+    mime = "image/png" if raw[:4] == b"\x89PNG" else "image/jpeg" if raw[:2] == b"\xff\xd8" else "image/x-icon"
+    return f"data:{mime};base64," + base64.b64encode(raw).decode()
+for url in sorted(set(re.findall(r"https://flagcdn\.com/w\d+/[a-z]{2}\.png", html))):
+    uri = fetch(url)
+    if uri:
+        html = html.replace(url, uri)
+kr = json.loads(data[data.index("window.KR = ") + len("window.KR = "):].rstrip().rstrip(";"))
+hosts = set()
+for c in kr["companies"].get("companies", []):
+    if c.get("website"):
+        hosts.add((urllib.parse.urlparse(c["website"]).hostname or "").removeprefix("www."))
+for n in kr["news"].get("news", []):
+    if n.get("url"):
+        hosts.add((urllib.parse.urlparse(n["url"]).hostname or "").removeprefix("www."))
+fav = {}
+for h in sorted(x for x in hosts if x):
+    raw_uri = fetch(f"https://www.google.com/s2/favicons?domain={h}&sz=64")
+    # 구글이 기본 아이콘(16px)만 주면 넣지 않음: 화면에서 이니셜로 대신 보여 줌
+    if raw_uri and len(raw_uri) > 600:
+        fav[h] = raw_uri
+html = html.replace("<script>window.LOGO_URI_MAP=", "<script>window.FAV_MAP=" + json.dumps(fav) + ";window.LOGO_URI_MAP=", 1)
+left = re.findall(r"https://flagcdn\.com/[^\"' )]+", html)
+print(f"국기 {'모두 넣음' if not left else f'{len(left)}개 못 넣음'} · 회사·매체 아이콘 {len(fav)}/{len(hosts)}곳 넣음 (나머지는 원래도 이니셜로 표시)")
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 print(f"{out} {out.stat().st_size // 1024}KB")
