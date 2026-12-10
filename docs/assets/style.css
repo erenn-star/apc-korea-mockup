@@ -1294,3 +1294,5 @@ ul.regs{list-style:none;margin:0;padding:0}
 .dec-opts li{margin:3px 0}
 .dec-cur{margin-top:10px;font-size:14px;color:var(--ink-3)}
 .dec-cur b{font-weight:600;color:var(--ink-2);margin-right:6px}
+.dec-pin .dec-block{font-weight:600;color:var(--ink)}
+.dec-pin .dec-block:after{content:":";margin-right:2px}

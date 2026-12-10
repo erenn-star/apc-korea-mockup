@@ -41,15 +41,29 @@ def strings(d, f):
 TOK = re.compile(r"\d[\d,.]*|[A-Za-z][A-Za-z0-9&.\-]*")
 
 
-def guard(a, b):
+def sents(t):
+    return [x.strip() for x in re.split(r"(?<=[.?!])\s+", t.strip()) if x.strip()]
+
+
+HEDGE = ("입장", "검토", "예정", "방침", "계획", "보인다", "가능성", "수 있다")
+
+
+def guard(a, b, key=""):
     why = []
+    sa, sb = sents(a), sents(b)
+    if len(sb) > len(sa) and any(len(x) < 15 and x not in sa for x in sb):
+        why.append("짧은 꼬리 문장 생성")
+    if any(h in a and h not in b for h in HEDGE):
+        why.append("단정 강도 변경")
+    if key.endswith(".q") and a.rstrip().endswith("하기") and not b.rstrip().endswith("하기"):
+        why.append("질문 형식 변경")
     if sorted(TOK.findall(a)) != sorted(TOK.findall(b)):
         why.append("숫자/영문 토큰 변경")
     if len(b) > len(a) * 1.2 + 4:
         why.append("길이 증가")
     if re.search(r"[·—–]|습니다|합니다", b):
         why.append("문체 규칙 위반")
-    if a.rstrip().endswith(".") != b.rstrip().endswith("."):
+    if a.rstrip().endswith(".") != b.rstrip().endswith(".") and not (b.rstrip().endswith("?") and a.rstrip().endswith("요.")):
         why.append("마침표 형식 변경")
     if not b.strip():
         why.append("빈 값")
@@ -95,7 +109,7 @@ def imp():
             w = b.get(k)
             if w is None or w == v:
                 same += 1; continue
-            why = guard(v, w)
+            why = guard(v, w, k)
             if why:
                 bad += 1; log.append({"key": k, "before": v, "codex": w, "rejected": why}); continue
             setp(data[k.split(".")[0]], k, w); ok += 1

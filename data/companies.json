@@ -1,10 +1,10 @@
 {
   "as_of": "2026-12-10",
   "inclusion_criteria": [
-    "① FIU에 가상자산사업자 신고가 수리된 원화 거래소와 보관, 지갑 사업자.",
+    "① FIU가 가상자산사업자 신고를 수리한 원화 거래소와 보관 및 지갑 사업자.",
     "② 수탁사 지분, 스테이블코인, 토큰증권 사업을 공식 발표한 금융그룹, 은행, 증권사와 원화 거래소에 실명계좌를 주는 은행.",
     "③ 원화 스테이블코인, 토큰증권 컨소시엄, 실증, 장외거래소 인가 절차에 참여한 기업.",
-    "④ 위 기준에 해당하지 않지만 2026-06~12 가상자산 규제, 정책 뉴스에 2회 이상 나온 빅테크, 플랫폼, 통신사."
+    "④ 위 기준 밖에서 2026-06~12 가상자산 규제와 정책 뉴스에 2회 이상 나온 빅테크, 플랫폼, 통신사."
   ],
   "categories": [
     {
@@ -20,12 +20,12 @@
     {
       "id": "stablecoin_payment",
       "name": "스테이블코인, 결제",
-      "desc": "스테이블코인 발행과 유통을 준비하거나 가상자산 결제와 송금을 하는 결제사, 핀테크."
+      "desc": "스테이블코인 발행과 유통을 준비하거나 가상자산을 결제와 송금에 쓰는 결제사와 핀테크."
     },
     {
       "id": "sto_rwa",
       "name": "토큰증권, RWA",
-      "desc": "토큰증권, 조각투자의 발행, 유통, 전자등록 인프라를 맡는 기업."
+      "desc": "토큰증권과 조각투자 발행, 유통, 전자등록 인프라를 맡는 기업."
     },
     {
       "id": "bank_group",
@@ -40,7 +40,7 @@
     {
       "id": "bigtech_platform",
       "name": "빅테크, 플랫폼, 통신",
-      "desc": "거래소, 수탁사 지분이나 스테이블코인 사업으로 가상자산 시장에 들어온 대형 IT, 통신 기업."
+      "desc": "거래소나 수탁사 지분, 스테이블코인 사업으로 가상자산 시장에 진출한 대형 IT와 통신사."
     },
     {
       "id": "infra_security",
@@ -69,7 +69,7 @@
     {
       "id": "required_contract",
       "name": "필수 계약",
-      "desc": "원화 거래소의 실명계좌처럼 인가, 영업에 꼭 필요한 계약이다."
+      "desc": "원화 거래소 실명계좌처럼 인가와 영업에 꼭 필요한 계약이다."
     },
     {
       "id": "mou",
@@ -108,7 +108,7 @@
         },
         {
           "date": "2026-12-07",
-          "title": "아세안 10개국 금융, 보안 당국, 업비트 방문해 자금세탁방지, 온체인 추적 기술 확인",
+          "title": "아세안 10개국 금융 및 보안 당국, 업비트 방문해 자금세탁방지와 온체인 추적 기술 확인",
           "outlet": "두나무 보도자료",
           "url": "https://www.dunamu.com/news/2058",
           "kind": "primary"
@@ -775,7 +775,7 @@
       "name_en": "Infinite Block",
       "operator": "인피닛블록",
       "category": "custody_wallet",
-      "one_liner": "법인 대상 가상자산 수탁, 지갑 기업. Sh수협은행이 지분 14.95%를 가졌다",
+      "one_liner": "법인용 가상자산 수탁과 지갑 기업. Sh수협은행이 지분 14.95%를 가졌다",
       "since": null,
       "website": "https://inbl.io",
       "licences": [
@@ -790,7 +790,7 @@
       "news": [
         {
           "date": "2026-12-02",
-          "title": "국경 간 가상자산 이전거래 내역의 한국은행 보고 안내",
+          "title": "국경 간 가상자산 이전거래 내역 한국은행 보고 안내",
           "outlet": "인피닛블록 공지사항",
           "url": "https://inbl.io/infinite_notice/%ec%95%88%eb%82%b4%ea%b5%ad%ea%b2%bd-%ea%b0%84-%ea%b0%80%ec%83%81%ec%9e%90%ec%82%b0-%ec%9d%b4%ec%a0%84%ea%b1%b0%eb%9e%98-%eb%82%b4%ec%97%ad%ec%9d%98-%ed%95%9c%ea%b5%ad%ec%9d%80%ed%96%89-%eb%b3%b4/",
           "kind": "primary"
@@ -834,7 +834,7 @@
       "name_en": "Custella",
       "operator": "마인드시프트",
       "category": "custody_wallet",
-      "one_liner": "마인드시프트가 운영하는 개인용과 법인용 가상자산 보관 서비스",
+      "one_liner": "마인드시프트가 운영하는 개인과 법인용 가상자산 보관 서비스",
       "since": 2020,
       "website": "https://www.custellax.com",
       "licences": [
@@ -897,7 +897,7 @@
       "news": [
         {
           "date": "2026-12-10",
-          "title": "람다256, 금융기관용 디지털 자산 FDS, AML 플랫폼 'CLAIR FRAML' 출시",
+          "title": "람다256, 금융기관용 디지털 자산 FDS와 AML 플랫폼 'CLAIR FRAML' 출시",
           "outlet": "람다256 보도자료",
           "url": "https://www.lambda256.io/news/press-release/lambda256-clair-framl-launch-ko",
           "kind": "primary"
@@ -992,7 +992,7 @@
       "name_en": "Kakao Pay",
       "operator": "카카오페이",
       "category": "stablecoin_payment",
-      "one_liner": "카카오 계열 간편결제사. 2026-09 스테이블코인을 담는 지갑 실증을 마쳤다",
+      "one_liner": "카카오 계열 간편결제사. 2026-09 스테이블코인 지갑 실증을 마쳤다",
       "since": 2017,
       "website": "https://www.kakaopay.com",
       "licences": [
@@ -1011,7 +1011,7 @@
         },
         {
           "date": "2026-11-25",
-          "title": "카카오페이, 코리아 핀테크 위크 2026에서 AI, 스테이블코인 구상 공개",
+          "title": "카카오페이, 코리아 핀테크 위크 2026에서 AI와 스테이블코인 구상 공개",
           "outlet": "카카오페이 보도자료",
           "url": "https://www.kakaopay.com/news/pr_detail/?id=858",
           "kind": "primary"
@@ -1146,7 +1146,7 @@
       "news": [
         {
           "date": "2026-11-10",
-          "title": "네이버파이낸셜-두나무 기업결합 건 심의 절차 개시",
+          "title": "네이버파이낸셜-두나무 기업결합 심의 절차 개시",
           "outlet": "공정거래위원회",
           "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=48208",
           "kind": "primary"
@@ -1215,7 +1215,7 @@
       "name_en": "Danal",
       "operator": "다날",
       "category": "stablecoin_payment",
-      "one_liner": "휴대폰결제, PG사. 계열사 페이프로토콜이 페이코인을 운영한다",
+      "one_liner": "휴대폰결제와 PG 사업자. 계열사 페이프로토콜이 페이코인을 운영한다",
       "since": 1997,
       "website": "https://www.danal.co.kr",
       "licences": [
@@ -1241,7 +1241,7 @@
         },
         {
           "date": "2026-09-04",
-          "title": "다날-비토즈, 디지털자산 결제, 정산 상용화 협력",
+          "title": "다날-비토즈, 디지털자산 결제와 정산 상용화 협력",
           "outlet": "다날 보도자료",
           "url": "https://www.danal.co.kr/pr/news/detail/NEWS2026100800001503",
           "kind": "primary"
@@ -1291,7 +1291,7 @@
       "news": [
         {
           "date": "2026-11-10",
-          "title": "네이버파이낸셜-두나무 기업결합 건 심의 절차 개시",
+          "title": "네이버파이낸셜-두나무 기업결합 심의 절차 개시",
           "outlet": "공정거래위원회",
           "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=48208",
           "kind": "primary"
@@ -1513,7 +1513,7 @@
       "news": [
         {
           "date": "2026-10-13",
-          "title": "한국투자증권, 카카오그룹과 디지털자산 발행, 유통 서비스 MOU",
+          "title": "한국투자증권, 카카오그룹과 디지털자산 발행과 유통 서비스 MOU",
           "outlet": "한국투자증권 보도자료",
           "url": "https://securities.koreainvestment.com/main/company/pr/Pr.jsp?cmd=TF08da000002&num=3529",
           "kind": "primary"
@@ -1563,7 +1563,7 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권, 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
           "outlet": "NH투자증권",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
@@ -1627,7 +1627,7 @@
         },
         {
           "date": "2026-12-01",
-          "title": "한화투자증권, KB증권과 토큰증권 협력 위한 업무협약 체결",
+          "title": "한화투자증권, KB증권과 토큰증권 협력 업무협약 체결",
           "outlet": "한화투자증권",
           "url": "https://www.hanwhawm.com/main/bbs/indexView.cmd?vc_bid=hanwha1&mode=&cc_gubun=&nn_id=47868&pageVal=1",
           "kind": "primary"
@@ -1684,7 +1684,7 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권, 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
           "outlet": "NH투자증권",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
@@ -1729,14 +1729,14 @@
       "news": [
         {
           "date": "2026-10-01",
-          "title": "토큰증권 관련 전자증권법, 자본시장법 하위법규 개정안 입법예고",
+          "title": "토큰증권 관련 전자증권법과 자본시장법 하위법규 개정안 입법예고",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87838",
           "kind": "primary"
         },
         {
           "date": "2026-09-04",
-          "title": "토큰증권 정책방향 발표 - 민관 합동 토큰증권 협의체 3차회의 개최",
+          "title": "민관 합동 토큰증권 협의체 3차회의 개최, 토큰증권 정책방향 발표",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87650",
           "kind": "primary"
@@ -1784,14 +1784,14 @@
       "news": [
         {
           "date": "2026-10-01",
-          "title": "토큰증권 관련 전자증권법, 자본시장법 하위법규 개정안 입법예고",
+          "title": "토큰증권 관련 전자증권법과 자본시장법 하위법규 개정안 입법예고",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87838",
           "kind": "primary"
         },
         {
           "date": "2026-09-04",
-          "title": "토큰증권 정책방향 발표 - 민관 합동 토큰증권 협의체 3차회의 개최",
+          "title": "민관 합동 토큰증권 협의체 3차회의 개최, 토큰증권 정책방향 발표",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87650",
           "kind": "primary"
@@ -1956,7 +1956,7 @@
       "name_en": "Korea Securities Depository (KSD)",
       "operator": "한국예탁결제원",
       "category": "sto_rwa",
-      "one_liner": "토큰증권 전자등록과 발행, 유통 총량관리를 맡는 전자등록기관",
+      "one_liner": "토큰증권 전자등록과 발행 및 유통 총량관리를 맡는 전자등록기관",
       "since": null,
       "website": "https://www.ksd.or.kr",
       "licences": [
@@ -1968,14 +1968,14 @@
       "news": [
         {
           "date": "2026-10-01",
-          "title": "토큰증권 관련 전자증권법, 자본시장법 하위법규 개정안 입법예고",
+          "title": "토큰증권 관련 전자증권법과 자본시장법 하위법규 개정안 입법예고",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87838",
           "kind": "primary"
         },
         {
           "date": "2026-09-04",
-          "title": "토큰증권 정책방향 발표 - 민관 합동 토큰증권 협의체 3차회의 개최",
+          "title": "민관 합동 토큰증권 협의체 3차회의 개최, 토큰증권 정책방향 발표",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87650",
           "kind": "primary"
@@ -2025,21 +2025,21 @@
       "news": [
         {
           "date": "2026-10-23",
-          "title": "하나금융그룹, 두나무와 스테이블코인 결제 생태계 구축 박차",
+          "title": "하나금융그룹, 두나무와 스테이블코인 결제 생태계 구축 속도",
           "outlet": "하나금융그룹",
           "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10020239",
           "kind": "primary"
         },
         {
           "date": "2026-10-01",
-          "title": "하나카드, 테더와 MOU 체결...국내 스테이블코인 사업 기회 확대",
+          "title": "하나카드, 테더와 MOU 체결로 국내 스테이블코인 사업 기회 확대",
           "outlet": "하나금융그룹",
           "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10020196",
           "kind": "primary"
         },
         {
           "date": "2026-09-22",
-          "title": "하나은행, 업비트 글로벌과 트래블룰 기반 디지털자산 이전 인프라 협력 나선다",
+          "title": "하나은행, 업비트 글로벌과 트래블룰 기반 디지털자산 이전 인프라 협력 추진",
           "outlet": "하나금융그룹",
           "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10020188",
           "kind": "primary"
@@ -2102,7 +2102,7 @@
       "news": [
         {
           "date": "2026-11-27",
-          "title": "KB국민은행, 예금토큰으로 구현하는 미래 지급결제 서비스 선보여",
+          "title": "KB국민은행, 예금토큰 기반 미래 지급결제 서비스 공개",
           "outlet": "KB국민은행 보도자료",
           "url": "https://omoney.kbstar.com/quics?page=C017648&boardId=647&compId=b031438&articleId=147549&bbsMode=view&viewPage=1&articleClass=&searchCondition=title&searchStr=",
           "kind": "primary"
@@ -2116,7 +2116,7 @@
         },
         {
           "date": "2026-10-06",
-          "title": "KB국민은행, 美 뉴욕멜론은행과 국경간 디지털 지급결제, 송금 협력 MOU",
+          "title": "KB국민은행, 美 뉴욕멜론은행과 국경간 디지털 지급결제와 송금 협력 MOU",
           "outlet": "KB국민은행 보도자료",
           "url": "https://omoney.kbstar.com/quics?page=C017648&boardId=647&compId=b031438&articleId=146615&bbsMode=view&viewPage=1&articleClass=&searchCondition=title&searchStr=",
           "kind": "primary"
@@ -2219,7 +2219,7 @@
       "name_en": "Woori Financial Group",
       "operator": "우리금융지주",
       "category": "bank_group",
-      "one_liner": "우리은행을 둔 금융그룹. 은행이 2026-07 쿠팡과 스테이블코인 결제, 정산 실증을 마쳤다",
+      "one_liner": "우리은행을 둔 금융그룹. 은행이 2026-07 쿠팡과 스테이블코인 결제와 정산 실증을 마쳤다",
       "since": 2019,
       "website": "https://www.woorifg.com",
       "licences": [
@@ -2266,7 +2266,7 @@
       "name_en": "NongHyup Financial Group",
       "operator": "농협금융지주",
       "category": "bank_group",
-      "one_liner": "NH농협은행, NH투자증권을 둔 금융그룹. 수탁사 KDAC 지분 5.4%를 가졌다",
+      "one_liner": "NH농협은행과 NH투자증권을 둔 금융그룹. 수탁사 KDAC 지분 5.4%를 가졌다",
       "since": 2012,
       "website": "https://www.nhfngroup.com",
       "licences": [
@@ -2280,7 +2280,7 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권, 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
           "outlet": "NH농협금융지주",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
@@ -2432,7 +2432,7 @@
       "name_en": "JB Financial Group",
       "operator": "JB금융지주",
       "category": "bank_group",
-      "one_liner": "전북은행을 둔 금융그룹. 은행이 고팍스에 실명계좌를 제공한다",
+      "one_liner": "전북은행을 둔 금융그룹. 전북은행은 고팍스에 실명계좌를 제공한다",
       "since": 2013,
       "website": "https://www.jbfg.com",
       "licences": [
@@ -2560,7 +2560,7 @@
       "pct": "10.0%",
       "pct_as_of": "2025-12-31",
       "date": "2024-05-07",
-      "reg_note": "수탁사 지분이라 제정안의 거래소 대주주 20% 한도 대상이 아니다.",
+      "reg_note": "수탁사 지분에는 제정안의 거래소 대주주 20% 한도가 적용되지 않는다.",
       "reported_only": false,
       "notes": "SK텔레콤 사업보고서(2025.12) 타법인출자 현황의 Bitgo Korea JV 항목 기준(1,000주, 장부가 2,500만 원). 분기보고서(2026.09)는 타법인출자 상세를 싣지 않는다.",
       "source": {
@@ -2602,7 +2602,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "equity",
-      "fact": "한화투자증권은 카카오인베스트먼트가 가진 두나무 주식 136만1,050주를 약 5,978억 원에 사 지분율을 9.84%로 높였다.",
+      "fact": "한화투자증권은 카카오인베스트먼트의 두나무 주식 136만1,050주를 약 5,978억 원에 샀다. 지분율은 9.84%로 올랐다.",
       "pct": "9.84%",
       "pct_as_of": "2026-06-30",
       "date": "2026-05-20",
@@ -2629,7 +2629,7 @@
       "pct": "2.00%",
       "pct_as_of": "2026-05-28",
       "date": "2026-05-28",
-      "reg_note": "제정안의 한도는 특수관계인 합산 기준이다. 삼성 계열사 지분을 합쳐 본다.",
+      "reg_note": "제정안은 특수관계인 지분을 합산해 한도를 적용한다. 삼성 계열사 지분을 합쳐 본다.",
       "reported_only": false,
       "notes": "취득금액 306,372,559,724원, 취득예정일 2026-06-19. 매도자는 카카오인베스트먼트, 카카오벤처스, 카카오 청년창업펀드, KIF-카카오 우리은행 기술금융투자펀드(공시). 삼성SDS·삼성카드와 합쳐 4.0%라는 보도(디지털데일리 2026-05-28)는 두 회사 공시를 찾지 못해 확인 못 함. id 'samsung-securities'는 companies 배열에 없는 id.",
       "source": {
@@ -2675,7 +2675,7 @@
       "pct": "98.13%",
       "pct_as_of": "2027-01-15",
       "date": "2026-11-16",
-      "reg_note": "제정안의 거래소 대주주 한도 20%를 넘는다. 거래소로 지정될 때 한도를 넘는 지분은 3년 유예 뒤 의결권이 제한된다.",
+      "reg_note": "제정안의 거래소 대주주 한도 20%를 넘는다. 거래소 지정 당시 한도 초과 지분의 의결권은 3년 유예 뒤 제한된다.",
       "reported_only": false,
       "notes": "pct_as_of는 공시상 납입 예정일. 2026-07-22 91.73%, 07-24 5.42%를 더 사 97.15%가 됐다(주당 4,961원, DART 최대주주 등의 주식보유 변동 https://dart.fss.or.kr/report/viewer.do?rcpNo=20260731000124&dcmNo=11503561&eleId=1&offset=574&length=23848&dtd=dart4.xsd). 매도자는 NXC 45.40%, Simple Capital Future 14.90%와 기타 주주. 2026-08-27 500억 원 증자로 10,078,614주를 더 받았다(미래에셋컨설팅 공시 2026-08-20). 공정위 기업결합 심사는 2026-07-09 끝났다(미래에셋증권 사보 2026-08호).",
       "source": {
@@ -2744,7 +2744,7 @@
       "pct": "4.28%",
       "pct_as_of": "2025-12-31",
       "date": "2025-11-21",
-      "reg_note": "인가를 받아야 하는 쪽은 KODA다. 주주인 한화투자증권에는 별도 인가 의무가 없다.",
+      "reg_note": "KODA는 인가를 받아야 한다. 주주인 한화투자증권에는 별도 인가 의무가 없다.",
       "reported_only": false,
       "notes": "한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세): 한국디지털에셋(KODA) RCPS 16,634주, 지분율 4.28%, 최초취득 2025-11-21, 취득금액 20억 원. 같은 날 KB국민은행도 제2종 상환전환우선주를 취득했다. IBK캐피탈·교보증권 동반 투자는 보도(타이거리서치) 기준.",
       "source": {
@@ -2790,7 +2790,7 @@
       "pct": "5.4%",
       "pct_as_of": "2026-09-30",
       "date": null,
-      "reg_note": "제정안의 보관업 인가 요건에는 대주주, 임원 요건이 들어 있다.",
+      "reg_note": "제정안의 보관업 인가 요건에는 대주주와 임원 요건이 포함된다.",
       "reported_only": false,
       "notes": "농협금융지주 분기보고서(2026-09-30) 연결 주석 기준이며 어느 계열사가 보유하는지는 나오지 않는다. NH농협은행이 카르도 설립 때 출자했고 카르도가 KDAC에 합병되면서 주주가 됐다는 보도(타이거리서치, 블록미디어 2026-06-02). 기존 from id nh-bank를 nh-financial로 바꿨다.",
       "source": {
@@ -2947,7 +2947,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "mou",
-      "fact": "하나금융은 두나무 지분 투자와 함께 전략적 업무협약을 맺었다. 협약에는 해외송금, 원화 스테이블코인, 업비트 연계 자산관리 협력이 들어 있다.",
+      "fact": "하나금융은 두나무 지분 투자와 함께 전략적 업무협약을 맺었다. 협약 범위는 해외송금, 원화 스테이블코인, 업비트 연계 자산관리 협력이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-05-15",
