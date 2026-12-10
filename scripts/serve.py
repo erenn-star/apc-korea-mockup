@@ -18,7 +18,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 DATA = ROOT / "data"
-FILES = {"meta", "regulation", "companies", "vasps", "news"}
+FILES = {"meta", "regulation", "companies", "vasps", "news", "decisions"}
 
 
 def rebuild():

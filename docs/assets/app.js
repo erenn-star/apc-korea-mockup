@@ -7,6 +7,7 @@
   const CO = KR.companies || {};
   const VA = KR.vasps || {};
   const NW = KR.news || {};
+  const DEC = KR.decisions || {};
   const TODAY = KR.meta && KR.meta.today ? KR.meta.today : "2026-12-08";
 
   /* ---------- 공통 사전 ---------- */
@@ -859,9 +860,30 @@
   /* =========================================================
      구성안 (템플릿 보기에서만 노출)
      ========================================================= */
+  const TAB_KO = { overview: "개요", companies: "기업", regulation: "규제", licences: "라이선스", news: "뉴스" };
+  const PRI_KO = { high: "높음", medium: "보통", low: "낮음" };
+  function decisionsBlock() {
+    const items = arr(DEC.items);
+    if (!items.length) return "";
+    const open = items.filter((x) => x.status !== "decided");
+    const order = ["high", "medium", "low"];
+    const byTab = Object.keys(TAB_KO).map((t) => ({ t, list: items.filter((x) => x.tab === t).sort((a, b) => order.indexOf(a.priority) - order.indexOf(b.priority)) })).filter((g) => g.list.length);
+    return `<section class="sec dec-wrap" id="decisions"><div class="page-h"><h2>결정이 필요한 것</h2><p>조사하면서 시안이 임의로 정하지 않고 남겨 둔 질문이다. 지금 화면은 '지금 시안' 칸대로 되어 있다. 정하면 편집 모드에서 상태를 '결정함'으로 바꾸고 결정 내용을 적는다.</p></div>
+      <p class="dec-count">남은 질문 ${open.length}개, 결정한 질문 ${items.length - open.length}개</p>
+      ${byTab.map((g) => `<div class="dec-group"><h3 class="dec-tab">${TAB_KO[g.t]} <span>${g.list.length}</span></h3><ol class="dec-list">${g.list.map((x) => `
+        <li class="dec ${x.status === "decided" ? "is-done" : ""}"><div class="dec-head"><span class="dec-pri dec-${esc(x.priority || "medium")}">${PRI_KO[x.priority] || "보통"}</span><span class="dec-block">${esc(x.block || "")}</span>${x.status === "decided" ? `<span class="rg-status rg-s-in_force">결정함</span>` : ""} ${B(x)}</div>
+          <p class="dec-q">${T(x, "question")}</p>
+          ${x.why ? `<p class="dec-why">${T(x, "why")}</p>` : ""}
+          ${arr(x.options).length ? `<ul class="dec-opts">${x.options.map((o, k) => `<li>${T(x.options, k)}</li>`).join("")}</ul>` : ""}
+          ${x.current ? `<p class="dec-cur"><b>지금 시안</b> ${T(x, "current")}</p>` : ""}
+          ${x.decision ? `<p class="dec-cur"><b>결정</b> ${T(x, "decision")}</p>` : ""}
+        </li>`).join("")}</ol></div>`).join("")}
+    </section>`;
+  }
   function viewPlan() {
     const groups = [["(1) 개요", "o-"], ["(2) 기업", "c-"], ["(3) 규제", "r-"], ["(4) 라이선스", "l-"], ["(5) 뉴스", "n-"]];
     return `
+      ${decisionsBlock()}
       <div class="page-h"><h2>템플릿 구성안</h2><p>모든 나라가 같은 순서, 같은 블록을 쓴다. 블록마다 "방문자가 묻는 질문 하나"에 답하도록 짰고, 내용과 형식을 그 질문에 맞췄다.</p></div>
       <section class="sec"><div class="sec-h"><h2>탭과 블록</h2></div>
       ${groups.map(([g, p]) => `<h3 style="font-size:18px;margin:26px 0 0">${g}</h3><table class="plan-table"><thead><tr><th>블록</th><th>답하는 질문</th><th>내용</th><th>형식</th></tr></thead><tbody>
@@ -916,7 +938,8 @@
     document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
     v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
-    v.innerHTML = { overview: viewOverview, companies: viewCompanies, regulation: viewRegulation, licences: viewLicences, news: viewNews, plan: viewPlan }[cur](arg);
+    const decHere = arr(DEC.items).filter((x) => x.tab === cur && x.status !== "decided");
+    v.innerHTML = (decHere.length ? `<aside class="dec-pin"><b>이 탭에서 결정이 필요한 것 ${decHere.length}개</b><ul>${decHere.map((x) => `<li><span class="dec-block">${esc(x.block || "")}</span> ${esc(x.question)}</li>`).join("")}</ul><a class="more" href="#plan">구성안에서 자세히 →</a></aside>` : "") + { overview: viewOverview, companies: viewCompanies, regulation: viewRegulation, licences: viewLicences, news: viewNews, plan: viewPlan }[cur](arg);
     closeDrawerSilently();
     if (cur === "companies") {
       renderCm(); applyRelHighlight();
@@ -1051,6 +1074,7 @@
   const nSrc = arr(REG.items).filter((i) => i.source && i.source.url).length;
   $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong>: Four Pillars Asia Digital Asset Policy Center, "대한민국 디지털자산 규제", 검토 ${d(KR.meta && KR.meta.reviewed || TODAY)} (1차 출처 ${nSrc}건), https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 인용할 수 있다. 이 화면은 내부 공유용 시안이다.`;
 
+  { const n = arr(DEC.items).filter((x) => x.status !== "decided").length; const l = $("#decLink"); if (l && n) { l.hidden = false; $("#decN").textContent = n; } }
   window.APC = {
     KR, route, go, reindex, pathOf, closeDrawer,
     ENUMS: { STATUS, TOPIC, LVL, NEWS_TOPIC, KIND, VCAT, LIC_SHORT, CO_LIC, REL_TYPE, REL_COLS: Object.fromEntries(REL_COLS_ALL), FT: { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" } },

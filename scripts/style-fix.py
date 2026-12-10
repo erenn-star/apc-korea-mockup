@@ -6,8 +6,8 @@ import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIS = {"title", "summary", "one_liner", "fact", "reg_note", "detail", "text", "reason", "role", "on_crypto",
        "shareholders", "major_shareholder", "covers", "one_line", "headline", "q", "desc", "status_label",
-       "name", "label", "law", "law_short", "regulator", "issuer", "outlet"}
-LISTS = {"bullets", "story", "requirements", "inclusion_criteria"}
+       "name", "label", "law", "law_short", "regulator", "issuer", "outlet", "question", "why", "current", "decision", "block"}
+LISTS = {"bullets", "story", "requirements", "inclusion_criteria", "options"}
 
 # 쉼표로 바꾸면 어색한 짝은 먼저 통째로 바꾼다
 SPECIAL = [
@@ -60,7 +60,7 @@ def walk(v, key=None, in_src=False, changes=None):
 
 check = "--check" in sys.argv
 total = 0
-for f in ("meta", "regulation", "vasps", "companies", "news"):
+for f in ("meta", "regulation", "vasps", "companies", "news", "decisions"):
     p = ROOT / "data" / f"{f}.json"
     d = json.loads(p.read_text())
     ch = []

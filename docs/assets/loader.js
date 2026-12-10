@@ -18,7 +18,7 @@
   });
 
   async function fromGitHub() {
-    const files = ["meta", "regulation", "companies", "vasps", "news"];
+    const files = ["meta", "regulation", "companies", "vasps", "news", "decisions"];
     const out = {};
     await Promise.all(files.map(async (f) => {
       const r = await fetch(`https://api.github.com/repos/${REPO}/contents/data/${f}.json?ref=${BRANCH}&t=${Date.now()}`, {

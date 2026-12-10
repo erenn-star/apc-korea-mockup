@@ -19,6 +19,7 @@ bundle = {
     "companies": load("companies"),
     "vasps": load("vasps"),
     "news": load("news"),
+    "decisions": load("decisions"),
 }
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("/* 자동 생성: scripts/build-data.py. 직접 고치지 말고 data/*.json 을 고치세요. */\nwindow.KR = "

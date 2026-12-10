@@ -12,7 +12,7 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const E = APC.ENUMS;
-  const FILES = ["meta", "regulation", "companies", "vasps", "news"];
+  const FILES = ["meta", "regulation", "companies", "vasps", "news", "decisions"];
 
   let backend = null; // "local" | "github"
 
@@ -20,7 +20,7 @@
   const split = (path) => String(path).split(".").map((k) => (/^\d+$/.test(k) ? Number(k) : k));
   const getAt = (parts) => parts.reduce((o, k) => (o == null ? o : o[k]), KR);
   const setAt = (parts, val) => { const o = getAt(parts.slice(0, -1)); o[parts[parts.length - 1]] = val; };
-  const FILE_LABEL = { meta: "기본 정보", regulation: "규제", companies: "기업", vasps: "라이선스", news: "뉴스" };
+  const FILE_LABEL = { meta: "기본 정보", regulation: "규제", companies: "기업", vasps: "라이선스", news: "뉴스", decisions: "결정 메모" };
 
   /* ---------- 저장 ---------- */
   const pending = new Set();
@@ -153,10 +153,10 @@
     regulator: "감독기관", law: "근거법", law_short: "근거법(짧게)", bank: "실명계좌 은행", major_shareholder: "주요 주주", first_registered: "최초 수리일",
     renewed: "갱신일", expires: "만료일", renewal_status: "갱신 상태", fx_transfer_registered: "해외 이전 등록", notes: "메모", tags: "태그(한 줄에 하나)",
     one_line: "한 줄 요약", bullets: "불릿(한 줄에 하나)", story: "전체 이야기(문단마다 한 줄)", status_label: "상태 라벨", headline: "헤더 한 줄",
-    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", source_kind: "출처 종류", press_url: "관련 기사 링크", logo: "로고 이미지(경로 또는 링크)", value: "값", label: "라벨", as_of: "기준일",
+    future: "미래 일정", year: "연도", new: "신규", cancelled: "말소", holders: "보유", partial: "진행 중인 해", desc: "설명", question: "질문", why: "왜 필요한가", options: "선택지(한 줄에 하나)", current: "지금 시안", priority: "우선순위", decision: "결정 내용", block: "화면 블록", tab: "탭", source_kind: "출처 종류", press_url: "관련 기사 링크", logo: "로고 이미지(경로 또는 링크)", value: "값", label: "라벨", as_of: "기준일",
   };
   const OPTS = {
-    status: (file, parent) => (file === "vasps" ? { under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }
+    status: (file, parent) => (file === "decisions" ? { open: "결정 필요", decided: "결정함" } : file === "vasps" ? { under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }
       : parent && /individual|corporate|domestic|foreign/.test(parent) ? { "가능": "가능", "조건부": "조건부", "불가": "불가", "예정": "예정", "법안 계류": "법안 계류" }
       : file === "regulation" ? E.STATUS : null),
     level: () => Object.fromEntries(Object.entries(E.LVL).map(([k, v]) => [k, v[0]])),
@@ -168,6 +168,8 @@
     licence: (file) => (file === "vasps" ? E.LIC_SHORT : null),
     renewal_status: () => ({ renewed: "갱신 완료", pending: "갱신 심사 중", initial: "최초 기간" }),
     source_kind: () => ({ primary: "1차 자료", secondary: "언론 보도" }),
+    priority: () => ({ high: "높음", medium: "보통", low: "낮음" }),
+    tab: (file) => (file === "decisions" ? { overview: "개요", companies: "기업", regulation: "규제", licences: "라이선스", news: "뉴스" } : null),
   };
   const MULTI = {
     topics: (file) => (file === "news" ? E.NEWS_TOPIC : file === "regulation" ? E.TOPIC : null),
