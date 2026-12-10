@@ -396,7 +396,7 @@
     card.className = "cm-card"; card.id = "cmCard"; card.setAttribute("role", "dialog");
     card.innerHTML = `
       <div class="cm-card-head">${mono(c.name, "lg", c.website, c.logo)}<div><strong>${T(c, "name")}</strong><em>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(", "))}</em></div><button class="cm-card-x" data-act="cmclose" aria-label="닫기">×</button></div>
-      <div class="cm-card-meta"><span class="tag">${esc(catName(c.category))}</span>${c.since ? `<span>${esc(c.since)}년부터</span>` : ""}${B(c, "편집")}</div>
+      <div class="cm-card-meta"><span class="tag">${esc(catName(c.category))}</span>${c.since ? `<span>운영 법인 ${esc(c.since)}년 설립</span>` : ""}${B(c, "편집")}</div>
       <p class="cm-card-what">${T(c, "one_liner")}</p>
       ${facts.length ? `<ul class="cm-card-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
       <div class="cm-card-news"><h4>최근 소식${news.length ? ` <span>${arr(c.news).length}건</span>` : ""}</h4>
@@ -737,7 +737,7 @@
         <td><span class="chip">${esc(LIC_SHORT[v.licence] || v.licence)}${v.category === "krw_exchange" ? ", 원화" : ""}</span></td>
         <td class="hide-sm" style="white-space:nowrap">${esc(VCAT_DO[v.category] || "")}</td>
         <td class="sub" title="${esc(v.major_shareholder || "")}">${esc([shortHolder(v.major_shareholder), v.bank ? `실명계좌 ${v.bank}` : ""].filter(Boolean).join(", ")) || `<span class="mut">-</span>`}</td>
-        <td class="hide-sm mut" style="white-space:nowrap">${v.expires ? `~${d(v.expires)}` : v.renewal_status === "pending" ? "갱신 심사 중" : "-"}</td></tr>`).join("")}</tbody></table>
+        <td class="hide-sm mut" style="white-space:nowrap">${v.expires ? `~${d(v.expires)}` : v.renewal_status === "pending" ? "갱신 심사 중<br><small>새 만료일 미공개</small>" : "-"}</td></tr>`).join("")}</tbody></table>
       ${rows.length ? `<p class="note">지분율은 DART, KIND 공시 기준이며, 공시가 없는 값은 회사 상세에 '보도'로 표시했다. 유효기간은 최근 수리일부터 3년(시행령 제10조의15)으로 계산했다. 갱신 심사 중인 사업자는 결정 전까지 기존 신고가 유효하다.</p>` : `<div class="empty">해당 사업자가 없다.</div>`}`;
   }
   function renderCoFinder(el) {
@@ -758,7 +758,7 @@
         <div class="mut" style="font-size:14px">한국에서 가진 라이선스 1개</div>
         <dl>
           <dt>한국 라이선스</dt><dd><span class="chip st st-in_force">${esc(LIC_SHORT[v.licence] || v.licence)}${v.category === "krw_exchange" ? ", 원화 마켓" : ""}</span> <b style="font-weight:500">${esc(lic ? lic.name : "가상자산사업자 신고")}</b>
-            <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "FIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효)" : ""}</div></dd>
+            <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "FIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효, 새 만료일 미공개)" : ""}</div></dd>
           ${v.category === "krw_exchange" || v.bank ? `<dt>원화 거래 은행</dt><dd>${esc(v.bank || "없음")} ${v.bank ? `<a class="link" href="#regulation">(1거래소 1은행)</a>` : ""}</dd>` : ""}
           <dt>해외 이전 등록</dt><dd>${v.fx_transfer_registered === true ? "외국환거래법상 가상자산이전업 등록" : v.fx_transfer_registered === false ? "미등록" : "확인 중"}${fx && fx.registered ? ` <span class="mut">, 신고 ${fx.of}곳 중 ${fx.registered}곳 등록 (${d(fx.as_of)})</span>` : ""}</dd>
           <dt>주요 주주, 제휴</dt><dd>${T(v, "major_shareholder", "확인 중")}</dd>

@@ -118,9 +118,10 @@
         "'MOU와 실증'으로 바꾸고 비댁스 보도자료를 출처로 사용",
         "관계를 삭제"
       ],
-      "current": "type equity, pct null, reported_only true, 출처 SBS Biz(secondary).",
+      "current": "type mou, pct null, reported_only false, 출처 비댁스 공식 발표(primary).",
       "priority": "medium",
-      "status": "open",
+      "status": "decided",
+      "decision": "지분 관계를 삭제하고 비댁스 공식 발표로 확인되는 전략적 파트너십으로 바꾼다. 우리은행과 우리금융지주 공시에서 지분 보유를 확인하지 못했으므로 지분으로 표시하지 않는다.",
       "id": "companies-8"
     },
     {
@@ -398,9 +399,9 @@
       "tab": "overview",
       "block": "7항목 등급",
       "question": "Crypto Taxation을 Developing으로 둘까, Limited로 둘까?",
-      "why": "과세 규정은 소득세법에 있다. 시행일은 네 번째로 미뤄져 2029-01-01이다. 지금은 개인의 양도와 대여 소득에 세금이 없다. 법과 실제 과세 중 무엇을 기준으로 삼느냐에 따라 다르다.",
+      "why": "과세 규정은 소득세법에 있고 현행 시행일은 2027-01-01이다. 2029년 유예안은 본회의를 통과했지만 2026-12-10 기준 공포되지 않았다. 법적 근거와 실제 과세 여부 중 무엇을 등급 기준으로 삼느냐에 따라 달라진다.",
       "options": [
-        "Developing 유지(법이 있고 시행일 확정)",
+        "Developing 유지(법에 과세 규정이 있고 유예 개정안이 본회의를 통과함)",
         "Limited로 하향(실제 과세 없음, 반복 유예)"
       ],
       "current": "Developing",
@@ -450,7 +451,8 @@
       ],
       "current": "모든 카드가 운영 법인 설립일을 쓰고, 서비스 출시일은 일부 회사 notes에만 있다.",
       "priority": "medium",
-      "status": "open",
+      "status": "decided",
+      "decision": "법인 설립일을 유지하고 화면 라벨을 '운영 법인 YYYY년 설립'으로 바꾼다. 한 필드에 법인 설립과 서비스 출시를 섞지 않는다.",
       "id": "companies-11"
     },
     {
@@ -465,7 +467,8 @@
       ],
       "current": "8곳은 '회사 발표나 공시로 확인한 최근 소식이 없다'고 표시한다.",
       "priority": "medium",
-      "status": "open",
+      "status": "decided",
+      "decision": "빈 상태를 유지한다. 최근 소식 칸은 회사 발표와 공시만 쓰고, 빈칸을 채우기 위해 기간을 임의로 늘리거나 언론 보도를 넣지 않는다.",
       "id": "companies-12"
     },
     {
@@ -495,7 +498,8 @@
       ],
       "current": "renewal_status는 pending, expires는 비워 두고 종전 유효기간은 original_term_end에만 저장한다.",
       "priority": "high",
-      "status": "open",
+      "status": "decided",
+      "decision": "'갱신 심사 중, 새 만료일 미공개'로 표시한다. 종전 유효기간은 계산과 감사용 데이터에만 두고 새 만료일처럼 노출하지 않는다.",
       "id": "licences-6"
     },
     {
@@ -512,6 +516,21 @@
       "priority": "medium",
       "status": "open",
       "id": "regulation-3"
+    },
+    {
+      "tab": "regulation",
+      "block": "제도 문서 목록, 날짜",
+      "question": "제도 문서 목록의 대표 날짜를 제안일, 최근 심사일, 시행일 중 무엇으로 통일할까?",
+      "why": "현재 법률은 시행일, 계류 법안은 제안일이나 최근 공청회일을 섞어 쓴다. 같은 날짜 열에서 기준이 달라지면 법안이 언제 발의됐고 어디까지 진행됐는지 오해할 수 있다.",
+      "options": [
+        "대표 날짜는 문서가 처음 공개된 날로 통일하고 최근 심사일과 시행일은 별도 표시",
+        "대표 날짜는 가장 최근 공식 절차일로 통일하고 제안일은 상세에 표시",
+        "문서 유형별로 제안일, 공포일, 시행일을 각각 별도 열로 표시"
+      ],
+      "current": "법률과 정책은 시행일 또는 발표일, 계류 법안은 제안일과 최근 공식 절차일을 혼용한다.",
+      "priority": "high",
+      "status": "open",
+      "id": "regulation-4"
     }
   ]
 }
