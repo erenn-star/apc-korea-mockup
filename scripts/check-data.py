@@ -6,6 +6,7 @@ import pathlib
 import re
 import sys
 from collections import Counter
+from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -50,8 +51,8 @@ def dup_ids(file, items, where):
             warn(file, where, f"ID {k!r}가 {n}번 나옴")
 
 
-reg, co, va, nw, meta = (load(n) for n in ("regulation", "companies", "vasps", "news", "meta"))
-for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", nw), ("meta", meta)):
+reg, co, va, nw, meta, dec = (load(n) for n in ("regulation", "companies", "vasps", "news", "meta", "decisions"))
+for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", nw), ("meta", meta), ("decisions", dec)):
     walk_dates(name, d)
 
 # 규제
@@ -91,6 +92,9 @@ for i, c in enumerate(co.get("companies", [])):
         warn("companies", w, "한 줄 소개가 비어 있음")
     if not c.get("news"):
         warn("companies", w, "1차 자료 최근 소식이 없음 (회사 발표·공시가 나오면 추가)")
+    dates = [n.get("date") or "" for n in c.get("news", [])]
+    if dates != sorted(dates, reverse=True):
+        warn("companies", w, "최근 소식이 날짜 내림차순이 아님")
 for i, r in enumerate(co.get("relationships", [])):
     w = f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}"
     enum("companies", w, r.get("type"), ["equity", "required_contract", "mou"], "type")
@@ -107,10 +111,47 @@ for i, v in enumerate(va.get("vasps", [])):
     w = f"vasps[{i}] {v.get('name')}"
     enum("vasps", w, v.get("category"), ["krw_exchange", "coin_exchange", "custody", "wallet", "other"], "category")
     enum("vasps", w, v.get("licence"), [l["id"] for l in va.get("licences", [])], "licence")
+    enum("vasps", w, v.get("renewal_status"), ["renewed", "pending", "not_due"], "renewal_status")
+    rs = v.get("renewal_status")
+    if rs == "renewed" and not (v.get("renewed") and v.get("expires")):
+        warn("vasps", w, "갱신 완료인데 renewed 또는 expires가 비어 있음")
+    if rs == "pending" and (v.get("renewed") or v.get("expires")):
+        warn("vasps", w, "갱신 심사 중인데 새 갱신일 또는 만료일이 들어 있음")
+    if rs == "not_due" and not v.get("expires"):
+        warn("vasps", w, "갱신 전인데 최초 만료일(expires)이 없음")
 cnt = Counter(v.get("licence") for v in va.get("vasps", []))
 for l in va.get("licences", []):
     if l.get("holders_count") and cnt.get(l["id"], 0) != l["holders_count"]:
         warn("vasps", f"licences {l['id']}", f"보유사 수 {l['holders_count']}와 명단 수 {cnt.get(l['id'], 0)}가 다름")
+
+# 기업 카드와 VASP 등록부의 중복 사실
+vasp_by_id = {v.get("id"): v for v in va.get("vasps", [])}
+for c in co.get("companies", []):
+    vid = c.get("vasp_id")
+    if not vid:
+        continue
+    v = vasp_by_id.get(vid)
+    w = f"companies {c.get('name')} ↔ vasps {vid}"
+    if not v:
+        warn("cross", w, "vasp_id에 해당하는 등록부 항목이 없음")
+        continue
+    detail = c.get("licence_detail") or {}
+    for ck, vk, label in (("vasp_registered", "first_registered", "최초 수리일"),
+                          ("vasp_renewed", "renewed", "갱신일"),
+                          ("krw_bank", "bank", "실명계좌 은행")):
+        if detail.get(ck) != v.get(vk):
+            warn("cross", w, f"{label} 불일치: companies={detail.get(ck)!r}, vasps={v.get(vk)!r}")
+    if c.get("shareholders") != v.get("major_shareholder"):
+        warn("cross", w, "주요 주주 문자열이 companies와 vasps에서 다름")
+
+# 연도별 추이 산술
+for series in ("exchange", "custody_wallet"):
+    prev = None
+    for row in va.get("trend", {}).get(series, []):
+        expected = (prev or 0) + int(row.get("new") or 0) - int(row.get("cancelled") or 0)
+        if int(row.get("holders") or 0) != expected:
+            warn("vasps", f"trend.{series}.{row.get('year')}", f"보유 수 산식 불일치: {prev or 0}+{row.get('new') or 0}-{row.get('cancelled') or 0}={expected}, 표시는 {row.get('holders')}")
+        prev = int(row.get("holders") or 0)
 
 # 뉴스
 for i, n in enumerate(nw.get("news", [])):
@@ -120,10 +161,32 @@ for i, n in enumerate(nw.get("news", [])):
         enum("news", w, t, ["exchange", "stablecoin", "sto", "etf", "tax"], "topics")
     if not n.get("url"):
         warn("news", w, "기사 링크가 없음")
+news_dates = [n.get("date") or "" for n in nw.get("news", [])]
+if news_dates != sorted(news_dates, reverse=True):
+    warn("news", "news", "최근 뉴스가 날짜 내림차순이 아님")
 urls = Counter(n.get("url") for n in nw.get("news", []) if n.get("url"))
 for u, k in urls.items():
     if k > 1:
         warn("news", "news", f"같은 기사 링크가 {k}번 나옴: {u}")
+
+# 결정 메모
+dup_ids("decisions", dec.get("items", []), "items")
+for i, x in enumerate(dec.get("items", [])):
+    w = f"items[{i}] {x.get('id')}"
+    enum("decisions", w, x.get("status"), ["open", "decided"], "status")
+    enum("decisions", w, x.get("priority"), ["high", "medium", "low"], "priority")
+    enum("decisions", w, x.get("tab"), ["overview", "companies", "regulation", "licences", "news"], "tab")
+    if x.get("status") == "decided" and not x.get("decision"):
+        warn("decisions", w, "결정함 상태인데 decision이 비어 있음")
+
+# 기준일과 미래 수치
+today = date.fromisoformat(meta["today"])
+for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", nw), ("decisions", dec)):
+    if d.get("as_of") and date.fromisoformat(d["as_of"]) > today:
+        warn(name, "as_of", f"기준일 {d['as_of']}이 meta.today {meta['today']}보다 미래임")
+for i, r in enumerate(co.get("relationships", [])):
+    if r.get("pct_as_of") and date.fromisoformat(r["pct_as_of"]) > today:
+        warn("companies", f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}", "현재 관계의 지분 기준일이 미래임")
 
 # 출처 종류 집계: 1차 자료 비율
 def count_kinds(v, acc):

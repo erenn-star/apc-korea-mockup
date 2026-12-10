@@ -70,7 +70,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._json(500, {"ok": False, "error": str(e)})
 
     def log_message(self, fmt, *args):
-        if "/api/" in (args[0] if args else ""):
+        request_line = str(args[0]) if args else ""
+        if "/api/" in request_line:
             return
         if os.environ.get("APC_VERBOSE"):
             super().log_message(fmt, *args)
