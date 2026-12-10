@@ -95,6 +95,14 @@ for i, c in enumerate(co.get("companies", [])):
     dates = [n.get("date") or "" for n in c.get("news", [])]
     if dates != sorted(dates, reverse=True):
         warn("companies", w, "최근 소식이 날짜 내림차순이 아님")
+    # 결제 기업의 전자금융업 칩은 회사 공시만으로 추정하지 않고
+    # 금융위원회의 법인별 등록 공고가 있을 때만 표시한다.
+    if c.get("category") == "stablecoin_payment" and "e_money_payment" in (c.get("licences") or []):
+        source_urls = [s.get("url", "") for s in c.get("sources", [])]
+        if not any("fsc.go.kr/po040200/" in u for u in source_urls):
+            warn("companies", w, "전자금융업 칩이 있지만 금융위원회 등록 공고 출처가 없음")
+        if any("등록 원문" in str(x) for x in (c.get("unverified") or [])):
+            warn("companies", w, "금융위원회 등록 공고가 있는데도 등록 원문 미확인으로 표시됨")
 for i, r in enumerate(co.get("relationships", [])):
     w = f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}"
     enum("companies", w, r.get("type"), ["equity", "required_contract", "mou"], "type")
@@ -104,6 +112,10 @@ for i, r in enumerate(co.get("relationships", [])):
             warn("companies", w, f"{k} {r[k]!r}에 해당하는 기업 카드가 없음")
     if not (r.get("source") or {}).get("url"):
         warn("companies", w, "출처 링크가 없음")
+    if (r.get("source") or {}).get("kind") == "secondary" and not r.get("reported_only"):
+        warn("companies", w, "언론 보도 출처인데 reported_only가 false임")
+    if (r.get("source") or {}).get("kind") == "primary" and r.get("reported_only"):
+        warn("companies", w, "1차 출처인데 reported_only가 true임")
 
 # 라이선스
 dup_ids("vasps", va.get("vasps", []), "vasps")
