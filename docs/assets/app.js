@@ -645,7 +645,7 @@
         <svg viewBox="0 0 100 100" aria-hidden="true">${used.map((k, i) => `<circle cx="50" cy="50" r="${R[i]}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}"/>`).join("")}</svg>
         <div class="ro-c">${mono(name, "", c && c.website, (c && c.logo) || relLogo(id))}</div>
         ${used.map((k, i) => `<span class="ro-l" style="top:${(50 - R[i]).toFixed(2)}%">${REL_RINGS[k]} ${rels.filter((r) => ring(r) === k).length}</span>`).join("")}
-        ${inner.map((x) => `<button class="ro-n" data-o="${esc(x.oid)}" style="left:${pos[x.oid][0].toFixed(2)}%;top:${pos[x.oid][1].toFixed(2)}%" aria-label="${esc(nmOf(x.r))}">${logoOf(x.oid, nmOf(x.r))}<span><b>${esc(nmOf(x.r))}</b>${named ? "" : `<small>${esc(x.t)}</small>`}</span></button>`).join("")}
+        ${inner.map((x) => `<button class="ro-n" data-rmgo="${esc(x.oid)}" data-o="${esc(x.oid)}" style="left:${pos[x.oid][0].toFixed(2)}%;top:${pos[x.oid][1].toFixed(2)}%" aria-label="${esc(nmOf(x.r))}">${logoOf(x.oid, nmOf(x.r))}<span><b>${esc(nmOf(x.r))}</b>${named ? "" : `<small>${esc(x.t)}</small>`}</span></button>`).join("")}
       </div>`;
 
     // 목록
@@ -655,13 +655,13 @@
     $("#rmList").innerHTML = groups.map(([t, s2, l]) => {
       const os = uniq(l.slice().sort((x, y) => when(y).localeCompare(when(x))).map(oidOf));
       return `<section class="rl-g"><h4>${t}<span>${l.length}</span>${s2 ? `<small>${esc(s2)}</small>` : ""}</h4>${os.map((oid) => {
-        const rs = l.filter((r) => oidOf(r) === oid).sort((x, y) => when(y).localeCompare(when(x))), nm = nmOf(rs[0]), more = relsOf(oid).length > rels.filter((r) => oidOf(r) === oid).length;
-        return `<article class="rl" data-o="${esc(oid)}">${logoOf(oid, nm)}<div class="rl-b">${more ? `<button class="rl-n" data-rmgo="${esc(oid)}">${esc(nm)}<i aria-hidden="true">→</i></button>` : `<p class="rl-n">${esc(nm)}</p>`}${rs.map(fact).join("")}</div></article>`;
+        const rs = l.filter((r) => oidOf(r) === oid).sort((x, y) => when(y).localeCompare(when(x))), nm = nmOf(rs[0]);
+        return `<article class="rl" data-o="${esc(oid)}">${logoOf(oid, nm)}<div class="rl-b"><button class="rl-n" data-rmgo="${esc(oid)}">${esc(nm)}<i aria-hidden="true">→</i></button>${rs.map(fact).join("")}</div></article>`;
       }).join("")}</section>`;
     }).join("") || `<p class="sub">기록된 관계가 없다.</p>`;
     $("#rmList").scrollTop = 0; const box = $("#relm .rm"); if (box) box.scrollTop = 0;
   }
-  // 그림과 목록을 서로 비춘다: 한쪽에 올리면 다른 쪽이 밝아지고, 로고를 고르면 목록이 그 회사로 간다
+  // 그림과 목록을 서로 비춘다: 한쪽에 올리면 다른 쪽이 밝아진다. 로고나 목록 칸을 고르면 그 회사의 관계도로 간다
   function relLight(oid) {
     $$("#relm [data-o]").forEach((x) => x.classList.toggle("on", !!oid && x.dataset.o === oid));
     const o = $("#rmOrb"); if (o) o.classList.toggle("lit", !!oid);
@@ -669,10 +669,9 @@
   document.addEventListener("mouseover", (e) => { if (!$("#relm") || !e.target.closest) return; const b = e.target.closest("#relm [data-o]"); relLight(b ? b.dataset.o : ""); });
   document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("#relm [data-o]"); if (b) relLight(b.dataset.o); });
   document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("#relm .ro-n"); if (!b) return;
-    const x = $$("#rmList .rl").find((y) => y.dataset.o === b.dataset.o);
-    if (x) x.scrollIntoView({ block: "center", behavior: "smooth" });
-    relLight(b.dataset.o);
+    // 단추(로고, 이름)는 data-rmgo 로 처리된다. 여기는 목록 칸의 나머지 자리
+    const b = e.target.closest && e.target.closest("#relm .rl"); if (!b || e.target.closest("a, button") || String(getSelection())) return;
+    openRelMap(b.dataset.o, true); relLight("");
   });
 
   function relChips(rs) {

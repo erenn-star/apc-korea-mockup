@@ -1754,3 +1754,6 @@ body.rm-open{overflow:hidden}
 }
 @media (max-width:900px){.rl-g h4 small{display:none}}
 .ro-n .mono-logo{outline:1.5px solid #ffffffd9;outline-offset:-.5px}
+.rl,.ro-n{cursor:pointer}
+.rl:hover .rl-n,.rl:hover .rl-n i{color:var(--blue)}
+.rl:hover .rl-n i{transform:translateX(4px)}
