@@ -1338,3 +1338,18 @@ body.rm-open{overflow:hidden}
 .rm-chip-t b{display:block;font-weight:500;font-size:14.5px;line-height:1.3}
 .rm-chip-t small{display:block;font-size:12px;line-height:1.3;color:var(--ink-3)}
 .rm-chip:not([data-rmgo]){cursor:default}
+/* 개요 마켓맵: 로고 줄 + 아래로 펼치는 회사 상자 */
+.ov-cats>li>button{display:flex;flex-direction:column;gap:14px;width:100%;padding:18px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);text-align:left;transition:border-color .2s,box-shadow .2s}
+.ov-cats>li>button:hover,.ov-cats>li.is-open>button{border-color:var(--blue);box-shadow:0 6px 18px -12px #0c1c4055}
+.ov-cat-top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
+.ov-cat-top span{font-size:16px}
+.ov-cat-top b{font-size:24px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums}
+.ov-cat-logos{display:flex;align-items:center;gap:6px}
+.ov-cat-logos .cm-ocard-more{font-size:13px;color:var(--ink-3);margin-left:2px}
+.ov-cat-panel{grid-column:1/-1;padding:6px 0 10px}
+.ov-cat-panel ul{list-style:none;margin:0;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;border-radius:14px;background:var(--paper-2)}
+.ov-cat-panel button{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;height:100%;padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);color:var(--ink);transition:border-color .2s}
+.ov-cat-panel button:hover{border-color:var(--blue)}
+.ov-cat-panel .mono-logo{width:32px;height:32px;border-radius:8px}
+.ov-cat-panel b{display:block;font-weight:500;font-size:15px}
+.ov-cat-panel small{display:block;color:var(--ink-2);font-size:13px;line-height:1.5;margin-top:2px}

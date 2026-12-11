@@ -250,7 +250,7 @@
     }).join("");
 
     const news = `<ul class="ov-peek">${arr(NW.news).slice().sort(byDateDesc).slice(0, 4).map((n) => `<li><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><strong>${T(n, "title")} <span aria-hidden="true">↗</span></strong><span>${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${esc(n.outlet || "")}</span></a></li>`).join("")}</ul>`;
-    const coMini = `<ul class="ov-cats">${catStats().map((c) => `<li><a href="#companies/cat:${esc(c.id)}"><span>${esc(c.name)}</span><b>${c.n}</b></a></li>`).join("")}</ul>`;
+    const coMini = `<ul class="ov-cats" id="ovCats">${catStats().map((c) => `<li data-ovcat="${esc(c.id)}"><button data-act="ovcat" aria-expanded="false"><span class="ov-cat-top"><span>${esc(c.name)}</span><b>${c.n}</b></span><span class="ov-cat-logos">${cmLogos(c.list, 6)}</span></button></li>`).join("")}</ul>`;
 
     return `
       ${sec("o-glance", "규제 현황", "", glance, "no-head")}
@@ -260,7 +260,7 @@
       ${arr(REG.watch).length ? sec("o-watch", "다가오는 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", "전체 뉴스"), news)}
       ${sec("o-companies", "마켓맵", moreLink("#companies", "마켓맵 바로 가기"), coMini)}
-      ${sec("o-qa", "자주 묻는 질문", moreLink("#regulation/qa", "자주 묻는 질문 전체 보기"), quickAnswers())}
+      ${sec("o-qa", "자주 묻는 질문", moreLink("#regulation/qa", "자주 묻는 질문 바로 가기"), quickAnswers())}
       ${sec("o-timeline", "타임라인", "", timeline())}
     `;
   }
@@ -279,6 +279,22 @@
     return `<div class="qa-list">${arr(REG.faq).map((f, k) => qa(T(REG.faq[k], "q"), `<p>${T(REG.faq[k], "a")}</p>${faqSources(f.sources_from).map((x) => `<p class="qa-src">${srcLink(x)}</p>`).join("")}`)).join("")}</div>`;
   }
 
+  /* 개요 마켓맵: 카테고리를 누르면 그 줄 바로 아래로 회사 상자가 펼쳐진다 */
+  function toggleOvCat(li) {
+    const ul = $("#ovCats"); if (!ul || !li) return;
+    const was = li.classList.contains("is-open");
+    $$(".ov-cat-panel", ul).forEach((p) => p.remove());
+    $$("li.is-open", ul).forEach((x) => { x.classList.remove("is-open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+    if (was) return;
+    li.classList.add("is-open"); li.querySelector("button").setAttribute("aria-expanded", "true");
+    const items = $$("li[data-ovcat]", ul), top = li.offsetTop;
+    const last = items.filter((x) => x.offsetTop === top).pop();
+    const list = arr(CO.companies).filter((c) => c.category === li.dataset.ovcat);
+    const p = document.createElement("li");
+    p.className = "ov-cat-panel";
+    p.innerHTML = `<ul>${list.map((c) => `<li><button data-co="${esc(c.id)}">${mono(c.name, "", c.website, c.logo)}<span><b>${esc(c.name)}</b><small>${esc(c.one_liner || "")}</small></span></button></li>`).join("")}</ul>`;
+    last.after(p);
+  }
   function glanceTitle(s) {
     if (s.title) return s.title;
     const first = arr(s.story)[0] || "";
@@ -411,7 +427,7 @@
     const c = companyById(id);
     const cm = $("#cm");
     if (!c || !cm) return;
-    coState.open = id;
+    coState.open = id; cmByHover = false;
     $$(".cm-co", cm).forEach((b) => b.classList.toggle("is-open", b.dataset.co === id));
     const old = $("#cmCard"); if (old) old.remove();
     const rels = arr(CO.relationships).filter((r) => r.to === id || r.from === id || r.from_company === id || r.to_company === id);
@@ -447,17 +463,17 @@
   }
   /* 마우스가 있는 화면에서는 회사 카드에 올리면 바로 상세가 열린다. 팝업 안으로 옮겨도 유지, 둘 다 벗어나면 닫힘 */
   const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let cmHoverT = null;
+  let cmHoverT = null, cmByHover = false;
   document.addEventListener("mouseover", (e) => {
     if (!canHover() || !e.target.closest) return;
     const b = e.target.closest("#cm .cm-co");
     if (e.target.closest("#cmCard")) { clearTimeout(cmHoverT); return; }
     if (b) {
       clearTimeout(cmHoverT);
-      if (coState.open !== b.dataset.co) cmHoverT = setTimeout(() => { setHash("#companies/" + b.dataset.co); openCompany(b.dataset.co); }, 150);
+      if (coState.open !== b.dataset.co) cmHoverT = setTimeout(() => { setHash("#companies/" + b.dataset.co); openCompany(b.dataset.co); cmByHover = true; }, 150);
       return;
     }
-    if (coState.open && $("#cmCard")) { clearTimeout(cmHoverT); cmHoverT = setTimeout(closeCompany, 250); }
+    if (cmByHover && coState.open && $("#cmCard")) { clearTimeout(cmHoverT); cmHoverT = setTimeout(closeCompany, 250); }
   });
   function closeCompany() {
     const card = $("#cmCard"); if (card) card.remove();
@@ -1112,6 +1128,7 @@
     const t = e.target.closest("button, [data-act], tr[data-act]");
     if (!t) return;
     const act = t.dataset.act;
+    if (act === "ovcat") { toggleOvCat(t.closest("li")); return; }
     if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = s.classList.contains("open") ? "접기 <span>−</span>" : "자세히 보기 <span>+</span>"; return; }
     if (act === "rating") { t.parentElement.classList.toggle("open"); return; }
     if (act === "acc") { t.parentElement.classList.toggle("open"); return; }
