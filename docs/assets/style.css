@@ -1263,12 +1263,23 @@ ul.regs{list-style:none;margin:0;padding:0}
 .ind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
 .rating.ind{border-top:1px solid var(--rule-2);border-bottom:0}
 .rating.ind .nm{font-size:15px}
-.ind-bar{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px;max-width:none}
+.ind-bar{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;max-width:none}
 .ind-bar small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:inherit}
 .ind-dl{margin:0;border-top:1px solid var(--rule)}
-.ind-dl>div{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.ind-dl dt{flex:none;width:32px;color:var(--ink-3)}
+.ind-dl>div{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.ind-dl dt{flex:none;width:56px;color:var(--ink-3)}
 .ind-dl dd{margin:0;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .rating.ind .why{padding-top:12px}
 @media (max-width:1180px){.ind-grid{grid-template-columns:1fr;gap:28px}}
 .ov-progress .rg-status{margin-right:8px;font-size:14px;color:var(--ink-2)}
+
+/* 참고 지표 머리: 누를 수 없는 제목 줄 */
+.rating.ind .ind-h{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:15px 0 14px}
+/* 개요 마켓맵 축약판: 카테고리 이름과 기업 수만 */
+.ov-cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ov-cats a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.ov-cats a:hover{border-color:var(--blue);box-shadow:0 6px 18px -12px #0c1c4055}
+.ov-cats span{font-size:16px}
+.ov-cats b{font-size:24px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.ov-cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ov-cats{grid-template-columns:1fr}}

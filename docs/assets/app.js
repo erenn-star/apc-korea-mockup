@@ -27,21 +27,21 @@
   // 보조 지표: 제도 등급(LVL)과 다른 잣대. 왼쪽이 느슨하고 오른쪽이 엄격하다. now는 지금, next는 확정된 법이 시행된 뒤
   const IND = {
     entry: {
-      open: ["Open", "쉬움", "현지 법인이나 인허가 없이 영업할 수 있음"],
+      open: ["Open", "낮음", "현지 법인이나 인허가 없이 영업할 수 있음"],
       moderate: ["Moderate", "보통", "인허가를 받으면 해외 법인도 영업할 수 있음"],
-      demanding: ["Demanding", "까다로움", "인허가에 더해 현지 은행 제휴나 현지 법인 같은 조건이 붙음"],
-      closed: ["Closed", "막힘", "해외 법인의 영업을 금지하거나 허용한 사례가 없음"],
+      demanding: ["Demanding", "높음", "인허가에 더해 현지 은행 제휴나 현지 법인 같은 조건이 붙음"],
+      closed: ["Closed", "진입 불가", "해외 법인의 영업을 금지하거나 허용한 사례가 없음"],
     },
     retail: {
-      friendly: ["Friendly", "친화적", "현물과 파생상품, 현물 ETF까지 폭넓게 허용"],
+      friendly: ["Friendly", "넓음", "현물과 파생상품, 현물 ETF까지 폭넓게 허용"],
       moderate: ["Moderate", "보통", "현물은 자유롭게 사고팔고 파생상품이나 ETF는 제한"],
       restrictive: ["Restrictive", "제한적", "자격이나 한도를 갖춰야 현물을 살 수 있음"],
       prohibited: ["Prohibited", "금지", "개인의 매매를 금지"],
     },
     tax: {
       none: ["None", "없음", "개인의 가상자산 매매 차익에 소득세를 매기지 않음"],
-      reasonable: ["Reasonable", "합리적", "다른 투자소득과 세율이 비슷하고 손실 공제를 인정"],
-      heavy: ["Heavy", "무거움", "다른 투자소득보다 세율이 높거나 손실 공제를 더 제한"],
+      reasonable: ["Reasonable", "보통", "다른 투자소득과 세율이 비슷하고 손실 공제를 인정"],
+      heavy: ["Heavy", "높음", "다른 투자소득보다 세율이 높거나 손실 공제를 더 제한"],
       punitive: ["Punitive", "징벌적", "세율이 높고 손실 공제를 막으며 거래액에서도 세금을 뗌"],
     },
   };
@@ -57,7 +57,7 @@
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS_ALL = [["exchange", "거래소"], ["custody", "수탁"], ["stablecoin_payment", "스테이블코인, 결제"]];
   const relCols = () => REL_COLS_ALL.filter(([c]) => arr(CO.relationships).some((r) => r.to_col === c));
-  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", FIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png" };
+  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", FIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png", MOEF: "moef.go.kr-952f9e.png" };
   const LOGO_URI = window.LOGO_URI_MAP || {};
   const PALETTE = ["#123886", "#1f49a6", "#3a6fc4", "#5d79a8", "#d08a2e", "#2b7a6f", "#7a4fb5", "#b0483f", "#33475b", "#0e7490"];
 
@@ -99,9 +99,9 @@
   };
   const indTag = (id, k) => {
     const sched = k === "scheduled", keys = Object.keys(IND[id]);
-    return `<span class="lvl"><span class="dot ${sched ? "hollow" : ""}" style="--c:var(--ind-${sched ? "sched" : Math.max(0, keys.indexOf(k))})"></span>${esc((sched ? IND_SCHEDULED : IND[id][k] || [k])[0])}</span>`;
+    return `<span class="lvl"><span class="dot ${sched ? "hollow" : ""}" style="--c:var(--ind-${sched ? "sched" : Math.max(0, keys.indexOf(k))})"></span>${esc((sched ? IND_SCHEDULED : IND[id][k] || [k, k])[1])}</span>`;
   };
-  const indBar = (t) => `<ol class="stage-bar ind-bar">${Object.entries(IND[t.id]).map(([k, v]) => `<li class="${k === t.now ? "cur" : t.next && k === t.next ? "sched" : ""}"><i></i><span>${esc(v[1])}${k === t.now ? "<small>지금</small>" : t.next && k === t.next ? "<small>시행 후</small>" : ""}</span></li>`).join("")}</ol>`;
+  const indBar = (t) => `<ol class="stage-bar ind-bar">${Object.entries(IND[t.id]).map(([k, v]) => `<li class="${k === t.now ? "cur" : t.next && k === t.next ? "sched" : ""}"><i></i><span>${esc(v[1])}${t.next && k === t.now ? "<small>현재</small>" : t.next && k === t.next ? "<small>시행 후</small>" : ""}</span></li>`).join("")}</ol>`;
   const indCriteria = (id) => {
     const [first, ...rest] = Object.entries(IND[id]);
     const row = ([k, v]) => `<tr><td>${indTag(id, k)}</td><td class="sub">${esc(v[1])}: ${esc(v[2])}${id === "tax" && k === "punitive" ? TAX_EX : ""}</td></tr>`;
@@ -110,13 +110,12 @@
   const indList = () => arr(REG.indicators).filter((t) => IND[t.id]);
   const indBlock = () => (!indList().length ? "" : `
       <div class="inds">
-        <h3 class="h-small">보조 지표</h3>
+        <h3 class="h-small">참고 지표</h3>
         <div class="ind-grid">${indList().map((t) => `
           <div class="rating ind">
-            <button data-act="rating"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${indTag(t.id, t.next ? "scheduled" : t.now)}</button>
+            <div class="ind-h"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${indTag(t.id, t.next ? "scheduled" : t.now)}</div>
             ${indBar(t)}
             <dl class="ind-dl">${[[t.key_label, "key"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${esc(l)}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
-            <div class="why">${T(t, "reason")} ${arr(t.sources).map((x) => `<br>${srcLink(x)}`).join("")} ${B(t)}</div>
           </div>`).join("")}
         </div>
       </div>`);
@@ -154,21 +153,21 @@
 
   /* ---------- 템플릿 설명 (템플릿 보기) ---------- */
   const TPL = {
-    "o-glance": ["① At a glance", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 보조 지표 3개(해외 법인 시장 진입 난이도, 개인 투자 친화도, 세금 강도)", "글 + 등급 리스트(누르면 근거와 출처) + 보조 지표 막대 3칸. 기준은 부록 토글"],
+    "o-glance": ["① 규제 현황", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 보조 지표 3개(해외 법인 시장 진입 난이도, 개인 투자 친화도, 세금 강도)", "글 + 등급 리스트(누르면 근거와 출처) + 보조 지표 막대 3칸. 기준은 부록 토글"],
     "o-progress": ["② 최근 규제 진척", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 주제, 한 줄 설명, 포필러스 해설", "목록 + 법안, 시행 예정 항목은 진척도 막대(발의 → 시행)"],
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
-    "o-qa": ["⑨ Quick answers", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
+    "o-qa": ["⑨ 자주 묻는 질문", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
     "o-companies": ["⑧ 기업", "누가 이 시장을 움직이나?", "카테고리별 기업 수, 대표 기업, 이번 달 뉴스 수", "카드. 누르면 기업 탭의 해당 카테고리로"],
-    "o-watch": ["⑤ 주목할 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "화살표 목록"],
+    "o-watch": ["⑤ 다가오는 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "화살표 목록"],
     "o-news": ["⑥ 최근 뉴스", "이번 주에 무슨 일이 있었나?", "최신 5건: 날짜, 제목, 매체, 규제/기업 구분", "목록. 전체는 뉴스 탭"],
     "o-fp": ["⑦ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
-    "c-map": ["① Company map", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
+    "c-map": ["① 마켓맵", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
     "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 수탁, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
     "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
     "r-map": ["② 규제 지도", "주제별로 언제 무엇이 시행되나?", "5개 주제 × 시간축. 상태별 점, 오늘 선", "인터랙티브 타임라인. 점을 누르면 설명 카드"],
-    "r-qa": ["③ Quick answers (Can I do?)", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
+    "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
     "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "타임라인(기본)과 표 전환, 주제 필터"],
     "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "라이선스로 찾기(상태, 종류 필터 표) / 기업으로 찾기(검색, 기업별 라이선스 카드)", "표 + 검색. 기업 칸은 나라를 넘어 같은 회사의 라이선스를 모으는 자리"],
     "l-list": ["② 라이선스 목록", "각 라이선스는 무엇을 요구하나?", "감독기관, 근거법, 다루는 업무, 요건, 보유사 수, 공식 등록부", "카드 목록(기존 유지)"],
@@ -216,7 +215,7 @@
           ${arr(s.story).length ? `<button class="more-btn" data-act="story">자세히 보기 <span>+</span></button>` : ""}
         </div>
         <div>
-          <h3 class="h-small">At a glance</h3>
+          <h3 class="h-small">규제 현황</h3>
           <div class="ratings">
             ${ratings.map((r) => `
               <div class="rating">
@@ -240,7 +239,7 @@
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
         <button data-act="acc"><span class="reg-id">${REG_LOGO[r.abbr] ? `<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}" alt="" loading="lazy"></span>` : `<span class="logo logo-ini">${esc(r.abbr)}</span>`}<strong>${esc(r.abbr)}</strong></span><span class="fn">${esc(r.name)}</span><span class="pm">+</span></button>
-        <div class="body reg-body"><div><p class="reg-k">역할</p><p>${T(r, "role")}</p></div><div><p class="reg-k">디지털자산</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
+        <div class="body reg-body"><div><p class="reg-k">역할</p><p>${T(r, "role")}</p></div><div><p class="reg-k">디지털 자산 관련</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
       </li>`).join("")}</ul>`;
 
     const lics = arr(VA.licences).map((l) => {
@@ -251,42 +250,33 @@
     }).join("");
 
     const news = `<ul class="ov-peek">${arr(NW.news).slice().sort(byDateDesc).slice(0, 4).map((n) => `<li><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><strong>${T(n, "title")} <span aria-hidden="true">↗</span></strong><span>${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${esc(n.outlet || "")}</span></a></li>`).join("")}</ul>`;
-    const fp = arr(NW.fp_research).slice().sort(byDateDesc).slice(0, 3).map(fpCard).join("");
-    const cta = `<a class="ov-cta" href="#companies"><span><strong>Company map</strong>하는 일별로 정리한 대한민국 가상자산 기업 ${arr(CO.companies).length}곳</span><span aria-hidden="true">→</span></a>`;
+    const coMini = `<ul class="ov-cats">${catStats().map((c) => `<li><a href="#companies/cat:${esc(c.id)}"><span>${esc(c.name)}</span><b>${c.n}</b></a></li>`).join("")}</ul>`;
 
     return `
-      ${sec("o-glance", "At a glance", "", glance, "no-head")}
-      ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", "규제 전체 보기"), progress)}
+      ${sec("o-glance", "규제 현황", "", glance, "no-head")}
+      ${sec("o-progress", "최근 규제 진전", moreLink("#regulation", "규제 전체 보기"), progress)}
       ${sec("o-regulators", "규제기관", "", regs)}
       ${sec("o-licences", "라이선스", moreLink("#licences", "요건과 보유사"), lics)}
-      ${arr(REG.watch).length ? sec("o-watch", "주목할 일정", "", watchList()) : ""}
+      ${arr(REG.watch).length ? sec("o-watch", "다가오는 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", "전체 뉴스"), news)}
-      ${fp ? sec("o-fp", "포필러스 리서치", ext("https://research.4pillars.io/en/asia", "Asia 리서치 전체", "more"), `<div class="fp-grid">${fp}</div>`) : ""}
-      ${sec("o-companies", "기업", "", cta, "no-head")}
-      ${sec("o-qa", "Quick answers", moreLink("#regulation/qa", "Can I do 표 보기"), quickAnswers())}
+      ${sec("o-companies", "마켓맵", moreLink("#companies", "마켓맵 바로 가기"), coMini)}
+      ${sec("o-qa", "자주 묻는 질문", moreLink("#regulation/qa", "자주 묻는 질문 전체 보기"), quickAnswers())}
       ${sec("o-timeline", "타임라인", "", timeline())}
     `;
   }
 
-  /* 개요 Quick answers: 원본처럼 질문과 글 답변. 답은 등급 근거, 규제기관, 최근 진척, 주목할 일정에서 가져옴 */
-  const QA_Q = {
-    exchange: "거래소를 운영하려면 라이선스가 필요한가?", stablecoin: "스테이블코인은 규제되나?", tokenisation: "실물자산을 토큰화할 수 있나?",
-    investor_protection: "이용자는 어떻게 보호받나?", institutional: "법인도 가상자산을 거래할 수 있나?", tax: "가상자산에 세금이 붙나?", custody: "가상자산 수탁은 어떻게 규제되나?",
-  };
+  /* 개요 자주 묻는 질문: 질문과 답은 regulation.json faq. sources_from으로 등급, 지표, 제도 문서의 출처를 붙인다 */
+  function faqSources(key) {
+    if (!key) return [];
+    const [kind, id, kw] = key.split(":");
+    if (kind === "rating") { const r = arr(REG.ratings).find((x) => x.id === id); return r ? (r.sources || [r.source]).filter(Boolean) : []; }
+    if (kind === "indicator") { const t = arr(REG.indicators).find((x) => x.id === id); return t ? arr(t.sources) : []; }
+    if (kind === "item") { const it = arr(REG.items).find((x) => x.date === id && (!kw || String(x.title).includes(kw))); return it && it.source ? [it.source] : []; }
+    return [];
+  }
   function quickAnswers() {
-    const R = Object.fromEntries(arr(REG.ratings).map((r) => [r.id, r]));
-    const taxInd = indList().find((t) => t.id === "tax");
-    if (taxInd) R.tax = taxInd;
-    const regs = arr(REG.regulators);
-    const latest = arr(REG.items).filter((i) => i.date && i.date <= TODAY && i.status !== "repealed").sort(byDateDesc)[0];
-    const qa = (q, body) => `<details><summary><h3>${esc(q)}</h3></summary><div class="qa-a">${body}</div></details>`;
-    const fromRating = (id) => R[id] ? qa(QA_Q[id], `<p>${T(R[id], "reason")}</p>${(R[id].sources || [R[id].source]).filter(Boolean).map((x) => `<p class="qa-src">${srcLink(x)}</p>`).join("")}`) : "";
-    return `<div class="qa-list">
-      ${regs.length ? qa("누가 가상자산을 규제하나?", `<p>${regs.map((r) => esc(r.name)).join(", ")} ${regs.length}곳이 나눠 맡는다. 법과 정책은 금융위가 만들고, 사업자 신고는 FIU가 받는다.</p>`) : ""}
-      ${fromRating("exchange")}${fromRating("stablecoin")}${fromRating("tax")}${fromRating("tokenisation")}${fromRating("institutional")}${fromRating("custody")}${fromRating("investor_protection")}
-      ${latest ? qa("최근에 무엇이 바뀌었나?", `<p>${d(latest.date)}: ${T(latest, "title")}. ${T(latest, "summary")}</p>`) : ""}
-      ${arr(REG.watch).length ? qa("기업은 다음에 무엇을 봐야 하나?", `<p>${arr(REG.watch).map((w) => `${d(w.date)} ${esc(w.title)}`).join(". ")}.</p>`) : ""}
-    </div>`;
+    const qa = (q, body) => `<details><summary><h3>${q}</h3></summary><div class="qa-a">${body}</div></details>`;
+    return `<div class="qa-list">${arr(REG.faq).map((f, k) => qa(T(REG.faq[k], "q"), `<p>${T(REG.faq[k], "a")}</p>${faqSources(f.sources_from).map((x) => `<p class="qa-src">${srcLink(x)}</p>`).join("")}`)).join("")}</div>`;
   }
 
   function glanceTitle(s) {
@@ -355,8 +345,8 @@
     else if (arg && arg !== "rel") { const c = companyById(arg); if (c) { coState.cat = c.category; coState.open = c.id; coState.q = ""; } }
     else if (!arg) coState.cat = "all";
     return `
-      <div class="page-h"><h2>Company map</h2><p>대한민국 가상자산 업계를 하는 일별로 정리했다. 카테고리를 고르면 그 회사들과 관련 소식이, 회사를 누르면 상세가 열린다.</p></div>
-      ${sec("c-map", "Company map", "", `<div class="cm" id="cm"></div>`, "no-head")}
+      <div class="page-h"><h2>마켓맵</h2><p>대한민국 가상자산 업계를 하는 일별로 정리했다. 카테고리를 고르면 그 회사들과 관련 소식이, 회사를 누르면 상세가 열린다.</p></div>
+      ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
       ${sec("c-rel", "Relationship map", "", `<p class="sub rel-lead">금융그룹, 은행, 플랫폼이 거래소와 수탁사에 어떤 관계로 묶여 있는지, 그 관계가 어떤 규제와 닿는지.</p>${relGrid()}`, 'id="relSec"')}`;
   }
   function cmLogos(list, k = 5) {
@@ -455,6 +445,20 @@
     }
     requestAnimationFrame(() => card.classList.add("is-in"));
   }
+  /* 마우스가 있는 화면에서는 회사 카드에 올리면 바로 상세가 열린다. 팝업 안으로 옮겨도 유지, 둘 다 벗어나면 닫힘 */
+  const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let cmHoverT = null;
+  document.addEventListener("mouseover", (e) => {
+    if (!canHover() || !e.target.closest) return;
+    const b = e.target.closest("#cm .cm-co");
+    if (e.target.closest("#cmCard")) { clearTimeout(cmHoverT); return; }
+    if (b) {
+      clearTimeout(cmHoverT);
+      if (coState.open !== b.dataset.co) cmHoverT = setTimeout(() => { setHash("#companies/" + b.dataset.co); openCompany(b.dataset.co); }, 150);
+      return;
+    }
+    if (coState.open && $("#cmCard")) { clearTimeout(cmHoverT); cmHoverT = setTimeout(closeCompany, 250); }
+  });
   function closeCompany() {
     const card = $("#cmCard"); if (card) card.remove();
     coState.open = null;
@@ -583,7 +587,7 @@
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
-      ${sec("r-qa", "Quick answers (Can I do?)", "", qa, 'id="qa"')}
+      ${sec("r-qa", "자주 묻는 질문", "", qa, 'id="qa"')}
       ${sec("r-docs", "제도 문서", "", docs)}
     `;
   }
@@ -1038,7 +1042,7 @@
       const c = companyById(t.dataset.co);
       if (!c) return;
       if (!t.closest("#cm")) { go("#companies/" + c.id); return; }
-      if (coState.open === c.id) { closeCompany(); return; }
+      if (coState.open === c.id) { if (!canHover()) closeCompany(); return; }
       setHash("#companies/" + c.id); openCompany(c.id); return;
     }
     if (t.dataset.relfocus) { const id = t.dataset.relfocus; closeCompany(); const isRow = arr(CO.relationships).some((r) => (r.from_company || r.from) === id); relState.row = isRow ? id : null; relState.to = isRow ? null : (arr(CO.relationships).find((r) => r.to_company === id || r.to === id) || {}).to || null; applyRelHighlight(); $("#relSec").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
