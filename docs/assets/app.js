@@ -16,11 +16,11 @@
   const TOPIC = { exchange_custody: "거래소, 수탁", stablecoin: "스테이블코인", sto_etf: "토큰증권, ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
-    established: ["Established", "명시적인 제도가 마련되어 시행 중"],
-    developing: ["Developing", "입법 또는 제도 정비가 공식적으로 진행 중"],
-    limited: ["Limited", "일부 규정만 존재하거나 기존 법률에 의존"],
-    absent: ["Absent", "관련 제도도, 구체적인 제도화 움직임도 없음"],
-    prohibited: ["Prohibited", "해당 활동이 명시적으로 금지됨"],
+    established: ["시행", "명시적인 제도가 마련되어 시행 중"],
+    developing: ["추진 중", "입법 또는 제도 정비가 공식적으로 진행 중"],
+    limited: ["제한적", "일부 규정만 존재하거나 기존 법률에 의존"],
+    absent: ["없음", "관련 제도 및 구체적인 제도화 움직임 없음"],
+    prohibited: ["금지", "법이나 정부 방침으로 해당 활동이 명시적으로 금지됨"],
   };
   // 법안 막대: 모든 나라에 같은 다섯 단계를 쓴다. 데이터의 stage.current는 이 목록의 순번(0부터)
   const STAGES = ["발의", "심사", "통과", "공포", "시행"];
@@ -220,7 +220,7 @@
           <div class="ratings">
             ${ratings.map((r) => `
               <div class="rating">
-                <button data-act="rating"><span class="nm" title="${esc(r.name_ko || r.target || "")}">${esc(r.name)}</span>${lvlTag(r.level)}</button>
+                <button data-act="rating"><span class="nm" title="${esc(r.name || "")}">${esc(r.name_ko || r.name)}</span>${lvlTag(r.level)}</button>
                 <div class="why">${T(r, "reason")} ${r.source ? `<br>${srcLink(r.source)}` : ""} ${B(r)}</div>
               </div>`).join("")}
           </div>

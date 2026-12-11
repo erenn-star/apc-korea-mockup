@@ -74,7 +74,7 @@
     {
       "id": "stablecoin",
       "name": "Stablecoin Regulation",
-      "name_ko": "스테이블코인 규제",
+      "name_ko": "스테이블코인 발행",
       "target": "스테이블코인 발행, 유통, 준비자산 규제",
       "level": "developing",
       "reason": "스테이블코인 발행 근거 법은 아직 없다. 발행업 인가제를 담은 디지털자산법 제정안(의안 2223314)이 2026-11-26 발의돼 정무위에 있다.",
@@ -87,7 +87,7 @@
     {
       "id": "tokenisation",
       "name": "Tokenisation & RWA",
-      "name_ko": "토큰화와 실물자산",
+      "name_ko": "실물자산 토큰화",
       "target": "토큰증권 관련 제도",
       "level": "developing",
       "reason": "토큰증권을 도입하는 전자증권법과 자본시장법 개정안이 국회를 통과해 2027-02-04 시행된다. 하위법규 입법예고는 2026-11-11 끝났다.",
@@ -126,7 +126,7 @@
     {
       "id": "tax",
       "name": "Crypto Taxation",
-      "name_ko": "가상자산 과세",
+      "name_ko": "과세",
       "target": "과세 체계",
       "level": "developing",
       "reason": "과세 규정은 소득세법에 있지만 아직 시행 전이다. 시행일을 2029-01-01로 미루는 개정안은 본회의를 통과했지만 2026-12-10 기준 공포되지 않았다.",
@@ -139,7 +139,7 @@
     {
       "id": "custody",
       "name": "Digital Asset Custody",
-      "name_ko": "수탁과 보관",
+      "name_ko": "디지털 자산 수탁",
       "target": "수탁 및 보관 관련 규제",
       "level": "established",
       "reason": "수탁업과 지갑업도 FIU 신고 대상이고, 10곳이 신고돼 있다. 이용자보호법의 분리 보관과 콜드월렛 의무가 적용된다. 보관업 인가제는 디지털자산법 제정안(의안 2223314)에 들어 있다.",
