@@ -147,6 +147,8 @@
   let observer;
   function scan() {
     if (!state.on) return;
+    // 다른 탭으로 옮기면 앞 탭에서 고르던 글을 놓는다(요청에 엉뚱한 탭이 적히지 않게)
+    if (state.sel && state.selTab !== tabNow()) { state.sel = null; renderEditor(); }
     observer.disconnect();
     const list = [], seen = new Map();
     ROOTS.forEach((q) => $$(q).forEach((r) => collect(r, list)));
@@ -195,7 +197,7 @@
 
   /* ---------- 글이 아닌 곳(로고, 그래프, 섹션) ---------- */
   function areaOf(t) {
-    const logo = t.closest(".mono-logo, img"), svg = t.closest("svg"), sec = sectionOf(t);
+    const logo = t.closest(".mono-logo") || t.closest("img"), svg = t.closest("svg"), sec = sectionOf(t);
     let el, label;
     if (logo) {
       const box = logo.closest("li,button,a,tr,.cm-card-head,.rm-center") || logo.parentElement;
@@ -209,10 +211,11 @@
   /* ---------- 고르기 ---------- */
   function selectText(el) {
     const i = info.get(el);
+    state.selTab = tabNow();
     state.sel = { kind: "text", key: i.key, orig: i.orig, path: i.path, cands: i.cands, sec: i.sec, el };
     mark(); renderEditor(true);
   }
-  function selectArea(a) { state.sel = a; mark(); renderEditor(true); }
+  function selectArea(a) { state.selTab = tabNow(); state.sel = a; mark(); renderEditor(true); }
   let passing = false;
   // 이미 펼쳐진 줄을 또 눌러 접히지 않게: 고치려고 누른 것으로 본다
   function isOpenToggle(t) {
@@ -443,7 +446,7 @@
         const a = r.kind === "area" ? $$("#view [data-tpl], #view .mono-logo, #view img, #view svg").map(areaOf).find((x) => x.key === r.key) : null;
         if (a) { selectArea(a); reveal(a.el); }
         // 접힌 목록이나 팝업 안이라 지금 화면에 없을 때도 내용은 고칠 수 있게
-        else { state.sel = { kind: r.kind, key: r.key, orig: r.orig, path: r.path, sec: { name: r.section }, label: r.label, tab: r.tab, el: r.kind === "area" && r.section === "화면" ? $("#view") : null }; mark(); renderEditor(true); }
+        else { state.selTab = tabNow(); state.sel = { kind: r.kind, key: r.key, orig: r.orig, path: r.path, sec: { name: r.section }, label: r.label, tab: r.tab, el: r.kind === "area" && r.section === "화면" ? $("#view") : null }; mark(); renderEditor(true); }
       }
       renderList();
     };
