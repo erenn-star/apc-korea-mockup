@@ -785,7 +785,7 @@
       <div class="rp-row rp-head" aria-hidden="true"><span></span><ol>${PROG.map((x) => `<li>${x}</li>`).join("")}</ol></div>
       ${rows.map(({ r, i }) => {
         const n = progLevel(i), when = n === 4 ? `${year(i.effective || i.date)}년 시행` : n === 3 && i.effective ? `${d(i.effective)} 시행 예정` : "";
-        return `<details class="rp-d"><summary class="rp-row"><strong>${T(r, "name")}</strong><div class="rp-track" aria-label="${PROG[n - 1]}"><div class="rp-bar l${n}"><span>${T(r, "label")}</span>${n === 4 && when ? `<small>${when}</small>` : ""}</div>${n < 4 && (when || r.note) ? `<small class="rp-note">${[when ? esc(when) : "", r.note ? T(r, "note") : ""].filter(Boolean).join("<br>")}</small>` : ""}</div><span class="pm" aria-hidden="true">+</span></summary><ul class="rp-list">${arr(r.items).map(item).filter(Boolean).map(progDoc).join("")}</ul></details>`;
+        return `<details class="rp-d"><summary class="rp-row"><strong>${T(r, "name")}</strong><div class="rp-track" aria-label="${PROG[n - 1]}"><div class="rp-t"><span>${T(r, "label")}</span>${when || r.note ? `<small>${[esc(when), r.note ? T(r, "note") : ""].filter(Boolean).join(", ")}</small>` : ""}</div><i class="rp-bar l${n}"></i></div><span class="pm" aria-hidden="true">+</span></summary><ul class="rp-list">${arr(r.items).map(item).filter(Boolean).map(progDoc).join("")}</ul></details>`;
       }).join("")}</div>`;
   }
   /* 제도 문서 한 줄: 왼쪽에 날짜와 상태, 오른쪽에 제목, 설명, 그리고 기관부터 원문 링크까지 한 줄 */

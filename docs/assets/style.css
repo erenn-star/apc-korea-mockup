@@ -1455,11 +1455,10 @@ body.rm-open{overflow:hidden}
 .tl li.is-now .tl-title{font-size:16px;font-weight:500}
 
 /* 규제 지도: 제도마다 막대 한 줄 */
-.rp{--l4:#123886;--l3:#4f7fdc;--l2:#cfddf6;--l1:#e3e6ea;--on:#fff;--lb:168px}
-:root[data-theme=dark] .rp{--l4:#2f62b8;--l3:#3d5f9e;--l2:#2b3b57;--l1:#333}
+.rp{--lb:168px}
 .rp-lead{padding:24px 0 30px;font-size:22px;line-height:1.5;letter-spacing:-.02em;max-width:none}
 .rp ul,.rp ol{list-style:none;margin:0;padding:0}
-.rp-row{display:grid;grid-template-columns:var(--lb) minmax(0,1fr) 32px;align-items:center}
+.rp-row{display:grid;grid-template-columns:var(--lb) minmax(0,1fr) 32px;align-items:baseline}
 .rp-d>summary{list-style:none;cursor:pointer}.rp summary::-webkit-details-marker{display:none}
 .rp-d>summary>strong{transition:color .15s}.rp-d>summary:hover>strong,.rp-d[open]>summary>strong{color:var(--blue)}
 .rp-row .pm{justify-self:end;font-size:22px;line-height:1;color:var(--ink-3);transition:transform .2s}.rp-d[open]>summary .pm{transform:rotate(45deg)}
@@ -1473,21 +1472,19 @@ body.rm-open{overflow:hidden}
 .rp-row>strong{font-size:17px;font-weight:500}
 .rp-head ol{display:grid;grid-template-columns:repeat(4,1fr)}
 .rp-head li{padding:0 0 12px 12px;font-size:14px;line-height:1.2;color:var(--ink-3);border-left:1px solid var(--rule)}
-.rp-track{display:flex;align-items:center;padding:5px 0;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
-.rp-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;padding:0 16px;border-radius:6px;font-size:16px;white-space:nowrap}
-.rp-bar small{font-size:14px;opacity:.8}
-.rp-bar.l4{width:100%;background:var(--l4);color:var(--on)}
-.rp-bar.l3{width:75%;background:var(--l3);color:var(--on)}
-.rp-bar.l2{width:50%;background:var(--l2)}
-.rp-bar.l1{width:25%;background:var(--l1)}
-.rp-note{padding-left:14px;font-size:14px;line-height:1.4;color:var(--ink-3)}
+.rp-track{padding:13px 0 12px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%)}
+.rp-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-left:12px}
+.rp-t>span{font-size:16px;color:var(--ink-2)}
+.rp-t small{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rp-bar{display:block;height:4px;margin-top:9px;border-radius:2px}
+.rp-bar.l4{width:100%;background:var(--st-in_force)}
+.rp-bar.l3{width:75%;background:var(--st-upcoming)}
+.rp-bar.l2{width:50%;background:var(--st-bill)}
+.rp-bar.l1{width:25%;background:var(--st-guidance)}
 @media (max-width:720px){
   .rp-lead{font-size:19px;padding:18px 0 22px}
   .rp-row{grid-template-columns:minmax(0,1fr) 28px}.rp-d>summary>strong{grid-column:1/-1}.rp-head ol{grid-column:1}.rp .rp-list{margin:6px 0 18px}
   .rp-head>span{display:none}.rp-head li{padding:0 0 8px 6px;font-size:12px}
   .rp-row>strong{padding:8px 0 0;font-size:15px}
-  .rp-track{flex-wrap:wrap;background:none}
-  .rp-bar{height:40px;padding:0 12px;font-size:14px}.rp-bar small{font-size:12.5px}
-  .rp-bar.l1{min-width:max-content}
-  .rp-note{padding-left:10px;font-size:12.5px;flex:1 1 0;min-width:0}
+  .rp-track{padding:3px 0 10px;background:none}.rp-t{padding-left:0}.rp-t>span{font-size:14px}.rp-t small{font-size:12.5px;text-align:right}.rp-bar{margin-top:6px}
 }
