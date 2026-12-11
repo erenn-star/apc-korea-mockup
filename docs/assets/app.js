@@ -17,7 +17,7 @@
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
     established: ["시행", "명시적인 제도가 마련되어 시행 중"],
-    developing: ["추진 중", "입법 또는 제도 정비가 공식적으로 진행 중"],
+    developing: ["도입 중", "입법 또는 제도 정비가 공식적으로 진행 중"],
     limited: ["제한적", "일부 규정만 존재하거나 기존 법률에 의존"],
     absent: ["없음", "관련 제도 및 구체적인 제도화 움직임 없음"],
     prohibited: ["금지", "법이나 정부 방침으로 해당 활동이 명시적으로 금지됨"],
