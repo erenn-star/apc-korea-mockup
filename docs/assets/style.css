@@ -729,9 +729,6 @@ body.sub-tab .subnav{margin-top:40px}
 .tl time{font-size:14px;color:var(--ink-3);padding-top:3px;font-variant-numeric:tabular-nums}
 .tl-title{font-size:19px;line-height:1.4;letter-spacing:-.01em}
 .tl-detail{margin-top:4px;max-width:760px;font-size:15px;line-height:1.55;color:var(--ink-3)}
-.tl li.tl-now{padding:6px 0}
-.tl li.tl-now:before{left:131px;top:12px;width:18px;height:2px;border:0;border-radius:0;background:var(--ink)}
-.tl li.tl-now time,.tl li.tl-now .tl-title{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
 
 /* 규제 현황판: 원본 rg-tile */
 .rg-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
@@ -779,7 +776,6 @@ body.sub-tab .subnav{margin-top:40px}
   .tl:before{left:5px}
   .tl li{grid-template-columns:1fr;gap:2px;padding-left:28px}
   .tl li:before{left:0}
-  .tl li.tl-now:before{left:-3px}
 }
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;border:0;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--blue-600)}

@@ -321,15 +321,11 @@
   function timeline() {
     const tl = arr(REG.timeline).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
     const lastPast = tl.filter((t) => !(t.future || t.date > TODAY)).slice(-1)[0];
-    let nowPlaced = false;
-    const nowRow = `<li class="tl-now"><time>${d(TODAY)}</time><div class="tl-title">오늘</div></li>`;
     const items = tl.map((t) => {
       const fut = t.future || t.date > TODAY;
-      let pre = "";
-      if (fut && !nowPlaced) { nowPlaced = true; pre = nowRow; }
-      return `${pre}<li class="${fut ? "fut" : ""} ${t === lastPast ? "is-latest" : ""}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
+      return `<li class="${fut ? "fut" : ""} ${t === lastPast ? "is-latest" : ""}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
     }).join("");
-    return `<ol class="tl">${items}${nowPlaced ? "" : nowRow}</ol>`;
+    return `<ol class="tl">${items}</ol>`;
   }
 
   /* =========================================================
