@@ -36,7 +36,7 @@
       catch (e) { window.APC_CONFIG.loadError = String(e.message || e); }
     }
     if (!window.KR) await load("data/kr.js?t=" + Date.now());
-    await load("assets/app.js");
-    await load("assets/edit.js");
+    await load("assets/app.js?t=" + Date.now());
+    await load("assets/edit.js?t=" + Date.now());
   })();
 })();

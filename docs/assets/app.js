@@ -931,10 +931,6 @@
     const cur = ["overview", "companies", "regulation", "licences", "news", "plan"].includes(tab) ? tab : "overview";
     renderTabs(cur);
     $("#hero").classList.toggle("is-sub", cur !== "overview");
-    const WALL = { regulation: "전체 규제 가이드를 보려면 로그인하세요", companies: "기업 지도를 보려면 로그인하세요" };
-    $("#view").classList.toggle("members-only", !!WALL[cur]);
-    $("#members-wall-h").textContent = WALL[cur] || "";
-    $("#membersWall").hidden = !WALL[cur];
     document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
     v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
@@ -1058,14 +1054,9 @@
   $$("#themeSw button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
   let savedTheme = "light"; try { savedTheme = localStorage.getItem("apc-theme") || "light"; } catch (e) {}
   setTheme(savedTheme);
-  // 로그인 벽: 시안에서는 '로그인'을 누르면 회원 화면으로 바뀜(실제 로그인 없음)
+  // 사이드바 로그인 버튼: 누르면 로그아웃 버튼으로만 바뀐다(실제 로그인 없음). 모든 탭은 로그인 없이 다 보인다
   const setMember = (on) => { document.documentElement.dataset.member = on ? "1" : "0"; try { localStorage.setItem("apc-member", on ? "1" : "0"); } catch (e) {} };
   document.addEventListener("click", (e) => { const m = e.target.closest("[data-member]"); if (!m) return; e.preventDefault(); setMember(m.dataset.member === "login"); });
-  const wallBtn = $("#wallBtn");
-  const setWall = (on) => { document.body.classList.toggle("wall-on", on); wallBtn.setAttribute("aria-pressed", on); try { localStorage.setItem("apc-wall", on ? "1" : "0"); } catch (e) {} };
-  wallBtn.addEventListener("click", () => { const on = !document.body.classList.contains("wall-on"); setWall(on); if (on) setMember(false); });
-  let wallSaved = "1"; try { wallSaved = localStorage.getItem("apc-wall") || "1"; } catch (e) {}
-  setWall(wallSaved === "1");
   // 사이드바 지역 펼치기
   $$(".sb-region > .sb-region-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("is-open")));
 
