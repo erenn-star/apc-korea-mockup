@@ -1482,3 +1482,6 @@ body.rm-open{overflow:hidden}
 .lt td.sub,.lt .ty{font-size:15px}
 @media (max-width:720px){.licrow .cnt{min-width:96px;max-width:130px}}
 .cm-ocard-foot{flex-wrap:wrap}.cm-overview>li,.cm-cards>li,.rel-pick li{min-width:0}
+
+/* 등급: 동그라미를 같은 세로줄에 맞춘다 */
+.rating .lvl{flex:none;min-width:62px;justify-content:flex-start}
