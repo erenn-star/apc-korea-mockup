@@ -17,11 +17,11 @@
   const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
-    established: ["시행", "제도가 마련돼 시행 중이다"],
-    developing: ["추진 중", "입법이나 제도 정비가 진행 중이다. 법이 통과됐지만 시행 전인 경우도 포함한다"],
-    limited: ["제한적", "일부 규정만 있거나 기존 법률에 기댄다"],
-    absent: ["없음", "관련 제도가 없고 제도화 움직임도 없다"],
-    prohibited: ["금지", "법이나 정부 방침으로 금지돼 있다"],
+    established: ["시행", "제도가 마련돼 시행 중"],
+    developing: ["추진 중", "입법이나 제도 정비가 진행 중. 법이 통과됐지만 시행 전인 경우도 포함"],
+    limited: ["제한적", "일부 규정만 있거나 기존 법률을 적용함"],
+    absent: ["없음", "관련 제도가 없고 제도화 움직임도 없음"],
+    prohibited: ["금지", "법이나 정부 방침으로 금지"],
   };
   // 법안 막대: 모든 나라에 같은 다섯 단계를 쓴다. 데이터의 stage.current는 이 목록의 순번(0부터)
   const STAGES = ["발의", "심사", "통과", "공포", "시행"];
@@ -172,7 +172,7 @@
     "c-map": ["① 마켓맵", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "카테고리 글자 탭 + 회사 목록 + 눌러서 뜨는 상세. 포함 기준은 토글로 공개"],
     "c-rel": ["② 관계도", "누가 누구와 이어져 있나?", "국내 금융사, 거래소, 체인, 글로벌 기업의 지분, 인수, 계약, 실증, 협약과 출처", "묶음 탭 10개. 회사를 누르면 관계 종류별 또는 상대별 관계도가 열림"],
     "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "상태 이름과 개수. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
-    "r-map": ["② 규제 지도", "주제별로 어디에 규제가 몰려 있고 어디가 비었나?", "5개 주제마다 한 줄 요약과 시행 중, 시행 예정, 입법 중, 당국 지침 제도", "왼쪽 주제 목록 + 오른쪽 단계별 줄 목록"],
+    "r-map": ["② 규제 지도", "규제가 어디까지 왔고 무엇이 시행 중인가?", "핵심 제도 8가지의 진척: 당국 방침, 국회 심사, 법 통과, 시행", "제도마다 막대 한 줄. 막대가 길수록 시행에 가깝다"],
     "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
     "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "연도별(기본)과 주제별 전환. 묶음마다 5건을 먼저 보여 줌"],
     "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "신고 사업자 전체 로고, 라이선스로 찾기(상태, 종류 필터 표), 기업으로 찾기", "표 + 검색"],
@@ -218,7 +218,7 @@
         <div class="story-text">
           <p class="sl-lead">${T(s, "title", glanceTitle(s))} ${B(s)}</p>
           <ul class="sl-lines">${arr(s.bullets).map((b, k) => `<li class="sl-line">${T(s.bullets, k)}</li>`).join("")}</ul>
-          <div class="story story-para" id="story">${arr(s.story).map((p, k) => `<p>${T(s.story, k)}</p>`).join("")}</div>
+          <ul class="sl-lines story" id="story">${arr(s.story).map((p, k) => `<li class="sl-line">${T(s.story, k)}</li>`).join("")}</ul>
           ${arr(s.story).length ? `<button class="more-btn" data-act="story">자세히 보기 <span>+</span></button>` : ""}
         </div>
         <div>
@@ -722,7 +722,7 @@
   /* =========================================================
      (3) 규제
      ========================================================= */
-  const regState = { status: null, topic: null, view: "timeline", sel: null };
+  const regState = { status: null, topic: null, view: "timeline" };
   const BOARD = [
     { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 법과 규칙" },
     { id: "upcoming", name: "시행 예정", of: ["upcoming"], hint: "확정돼 시행일을 기다리는 법과 규칙" },
@@ -761,57 +761,34 @@
     `;
   }
 
-  /* 규제 지도: 왼쪽에서 주제를 고르면 오른쪽에 그 주제의 제도가 단계 순으로 선다 */
-  function rmxItems(topic, status) {
-    const list = arr(REG.items).filter((i) => arr(i.topics).includes(topic) && i.status === status);
-    const when = (i) => String(i.effective || i.date || "");
-    const stage = (i) => (i.stage ? Number(i.stage.current) || 0 : 0);
-    if (status === "upcoming") return list.sort((x, y) => when(x).localeCompare(when(y)));
-    // 법안은 많이 진행된 것부터, 같은 단계면 정부 제정안부터
-    if (status === "bill") return list.sort((x, y) => stage(y) - stage(x) || (y.id === "dabl-gov-bill") - (x.id === "dabl-gov-bill"));
-    return list.sort((x, y) => when(y).localeCompare(when(x)));
+  /* 규제 지도: 제도마다 방침, 심사, 통과, 시행 가운데 어디까지 왔는지 막대 길이로 보인다.
+     단계와 시행일은 제도 문서(items)에서 읽으므로 문서를 고치면 막대도 따라 바뀐다 */
+  const PROG = ["당국 방침", "국회 심사", "법 통과", "시행"];
+  function progLevel(i) {
+    if (i.status === "in_force") return 4;
+    if (i.status === "upcoming") return 3;
+    if (i.status === "bill") return Number(i.stage && i.stage.current) >= 2 ? 3 : 2;
+    return 1;
   }
-  function rmxWhen(i) {
-    if (i.status === "bill") return i.effective ? `${d(i.effective)} 시행 예정` : stageLabel(i) === "통과" ? "본회의 통과" : stageLabel(i) ? `국회 ${stageLabel(i)}` : d(i.date);
-    return i.status === "guidance" ? d(i.date) : `${d(i.effective || i.date)} 시행`;
+  function progWhen(i) {
+    if (i.status === "bill") return stageLabel(i) === "통과" ? "본회의 통과" : stageLabel(i) ? `국회 ${stageLabel(i)}` : i.effective ? `${d(i.effective)} 시행 예정` : d(i.date);
+    if (i.status === "guidance") return `당국 지침, ${d(i.effective || i.date)}`;
+    return `${d(i.effective || i.date)} 시행${i.status === "upcoming" ? " 예정" : ""}`;
   }
-  const mapTopics = () => TOPIC_ORDER.map((id) => arr(REG.topics).find((t) => t.id === id) || { id, name: TOPIC[id] });
-  const mapTopic = (id) => mapTopics().find((t) => t.id === id);
-  // 칸 하나에 든 제도. 법안은 아니지만 시행일이 정해진 현행법(세금)은 note로 넣는다
-  function mapCell(tid, gid) {
-    const t = mapTopic(tid), g = BOARD.find((x) => x.id === gid);
-    const note = gid === "upcoming" && t.upcoming_note;
-    return (note ? [{ id: `note:${tid}`, note }] : []).concat(g.of.flatMap((st) => rmxItems(tid, st)));
+  function progDoc(i) {
+    const links = [i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : "", i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" target="_blank" rel="noopener">포필러스 해설 ↗</a>` : ""].join("");
+    return `<li><details><summary><span>${esc(i.short || i.title)}</span><time>${esc(progWhen(i))}</time></summary><div class="rp-i"><p>${T(i, "summary")} ${B(i)}</p><p class="rmx-links">${links}</p></div></details></li>`;
   }
-  const mapName = (i) => (i.note ? i.note.short : i.short || i.title);
-
-  function mapDetail(i) {
-    if (i.note) return "";
-    return `<div class="rmap-d"><p>${T(i, "summary")} ${B(i)}</p>${stepsBar(i)}<p class="rmx-links">${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : ""}${i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" target="_blank" rel="noopener">포필러스 해설 ↗</a>` : ""}</p></div>`;
-  }
-  const MAP_MAX = 4; // 단계마다 먼저 보여 주는 제도 수
   function regMap() {
-    if (!regState.mt) regState.mt = TOPIC_ORDER[0];
-    return `<div class="rmap"><ul class="rmap-t" role="tablist">${mapTopics().map((t) => `<li><button data-mt="${t.id}" role="tab">${`<b>${esc(t.name)}</b>`}<small>${BOARD.map((g) => [g.name, mapCell(t.id, g.id).length]).filter((x) => x[1]).map(([n, k]) => `${n} ${k}`).join(", ")}</small></button></li>`).join("")}</ul><div id="mapSide"></div></div>`;
+    const pg = REG.progress || {}, item = (id) => arr(REG.items).find((x) => x.id === id);
+    const rows = arr(pg.rows).map((r) => ({ r, i: item(r.item) })).filter((x) => x.i);
+    return `<div class="rp">${pg.lead ? `<p class="rp-lead">${T(pg, "lead")}</p>` : ""}
+      <div class="rp-row rp-head" aria-hidden="true"><span></span><ol>${PROG.map((x) => `<li>${x}</li>`).join("")}</ol></div>
+      ${rows.map(({ r, i }) => {
+        const n = progLevel(i), when = n === 4 ? `${year(i.effective || i.date)}년 시행` : n === 3 && i.effective ? `${d(i.effective)} 시행 예정` : "";
+        return `<details class="rp-d"><summary class="rp-row"><strong>${T(r, "name")}</strong><div class="rp-track" aria-label="${PROG[n - 1]}"><div class="rp-bar l${n}"><span>${T(r, "label")}</span>${n === 4 && when ? `<small>${when}</small>` : ""}</div>${n < 4 && (when || r.note) ? `<small class="rp-note">${[when ? esc(when) : "", r.note ? T(r, "note") : ""].filter(Boolean).join("<br>")}</small>` : ""}</div><span class="pm" aria-hidden="true">+</span></summary><ul class="rp-list">${arr(r.items).map(item).filter(Boolean).map(progDoc).join("")}</ul></details>`;
+      }).join("")}</div>`;
   }
-  function renderMapCard() {
-    const side = $("#mapSide"); if (!side) return;
-    const t = mapTopic(regState.mt);
-    $$(".rmap-t button").forEach((b) => b.setAttribute("aria-selected", b.dataset.mt === t.id));
-    side.innerHTML = `<p class="rmap-lead">${T(t, "one_line")}</p>${BOARD.map((g) => {
-      const l = mapCell(t.id, g.id); if (!l.length) return "";
-      const open = regState.open === t.id + g.id || l.findIndex((i) => i.id === regState.sel) >= MAP_MAX, show = open ? l : l.slice(0, MAP_MAX);
-      return `<div class="rmap-st"><h4>${g.name}<span>${l.length}</span></h4><div><ul>${show.map((i) => {
-        const on = regState.sel === i.id;
-        return `<li class="${on ? "is-on" : ""}"><button data-pt="${esc(i.id)}" aria-expanded="${on}"><span>${i.note ? T(i.note, "short") : esc(mapName(i))}</span><time>${esc(i.note ? i.note.when : rmxWhen(i))}</time></button>${on ? mapDetail(i) : ""}</li>`;
-      }).join("")}</ul>${l.length > show.length ? `<button class="rmap-more" data-mapmore="${t.id + g.id}">${l.length - show.length}건 더 보기</button>` : ""}</div></div>`;
-    }).join("")}`;
-  }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-mt],[data-mapmore]"); if (!b) return;
-    if (b.dataset.mt) { regState.mt = b.dataset.mt; regState.sel = null; regState.open = null; } else regState.open = b.dataset.mapmore;
-    renderMapCard();
-  });
   /* 제도 문서 한 줄: 왼쪽에 날짜와 상태, 오른쪽에 제목, 설명, 그리고 기관부터 원문 링크까지 한 줄 */
   function rgRow(i, hide) {
     const st = stageLabel(i);
@@ -943,7 +920,7 @@
       ${rows.map((v, k) => `<tr ${k >= LT_MAX && !licState.more ? "hidden" : ""}><td>${B(v)} <a class="co" href="#licences/co:${esc(v.id)}">${vaspMono(v, "sm")}<span>${esc(v.name)}${vaspOp(v) ? ` <span class="mut">(${esc(vaspOp(v))})</span>` : ""}</span></a></td>
         <td class="ty">${vaspType(v)}</td>
         <td class="sub">${v.holders_state ? `<span class="mut">${esc(v.holders_state)}</span>` : esc(v.major_shareholder || "")}</td>
-        <td class="hide-sm mut exp">${expBar(v)}</td></tr>`).join("")}</tbody></table>${rows.length > LT_MAX && !licState.more ? `<button class="rmap-more" data-ltmore>${rows.length - LT_MAX}곳 더 보기</button>` : ""}
+        <td class="hide-sm mut exp">${expBar(v)}</td></tr>`).join("")}</tbody></table>${rows.length > LT_MAX && !licState.more ? `<button class="rmx-more" data-ltmore>${rows.length - LT_MAX}곳 더 보기</button>` : ""}
       ${rows.length ? `<p class="note">${T(VA, "table_note")}</p><p class="note">${T(VA, "type_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`}`;
   }
   function renderCoFinder(el) {
@@ -1175,7 +1152,7 @@
       if (arg === "rel") setTimeout(() => $("#relSec") && $("#relSec").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       if (coState.open) setTimeout(() => { const b = $(`.cm-co[data-co="${CSS.escape(coState.open)}"]`); if (b) b.scrollIntoView({ block: "center", behavior: "instant" }); openCompany(coState.open); }, 60);
     }
-    if (cur === "regulation") { renderMapCard(); renderDocs(); }
+    if (cur === "regulation") renderDocs();
     if (cur === "licences") { renderFinder(); renderTrend(); }
     if (cur === "news") renderNews();
     const target = arg === "qa" ? $("#qa") : arg.startsWith("lic:") || arg.startsWith("co:") ? $("#licFinder") : null;
@@ -1250,7 +1227,6 @@
     if (t.dataset.status) { regState.status = regState.status === t.dataset.status ? null : t.dataset.status; $$("#board button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.status === regState.status)); renderDocs(); $("#docs").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (t.dataset.topic !== undefined && t.closest("#docTopics")) { regState.topic = t.dataset.topic || null; $$("#docTopics .fbtn").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderDocs(); return; }
     if (t.dataset.view) { regState.view = t.dataset.view; $$("#docView button").forEach((b) => b.classList.toggle("is-on", b === t)); renderDocs(); return; }
-    if (t.dataset.pt) { regState.sel = regState.sel === t.dataset.pt ? null : t.dataset.pt; renderMapCard(); return; }
     if (act === "rmxmore") { $$("li[hidden]", t.parentNode).forEach((li) => { li.hidden = false; }); t.remove(); return; }
     // 라이선스
     if (t.dataset.mode) { licState.mode = t.dataset.mode; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderFinder(); return; }

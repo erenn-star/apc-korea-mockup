@@ -73,6 +73,10 @@ for i, it in enumerate(reg.get("items", [])):
         warn("regulation", w, "stage.current 는 0(발의)부터 4(시행)까지")
     if it.get("status") == "upcoming" and not it.get("effective"):
         warn("regulation", w, "시행 예정인데 시행일(effective)이 없음")
+for r in (reg.get("progress") or {}).get("rows", []):
+    for x in [r.get("item"), *r.get("items", [])]:
+        if x not in {it.get("id") for it in reg.get("items", [])}:
+            warn("regulation", f"progress {r.get('name')}", f"제도 문서(items)에 없는 id: {x}")
 for t in reg.get("topics", []):
     enum("regulation", f"topics {t.get('name')}", t.get("status"), ST, "status")
 for i, r in enumerate(reg.get("ratings", [])):
