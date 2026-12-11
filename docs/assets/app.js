@@ -936,7 +936,7 @@
         <td class="ty">${vaspType(v)}</td>
         <td class="sub">${v.holders_state ? `<span class="mut">${esc(v.holders_state)}</span>` : esc(v.major_shareholder || "")}</td>
         <td class="hide-sm mut exp">${expBar(v)}</td></tr>`).join("")}</tbody></table>${rows.length > LT_MAX && !licState.more ? `<button class="rmx-more" data-ltmore>${rows.length - LT_MAX}곳 더 보기</button>` : ""}
-      ${rows.length ? `<p class="note">${T(VA, "table_note")}</p><p class="note">${T(VA, "type_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`}`;
+      ${rows.length ? "" : `<div class="empty">해당 사업자가 없다.</div>`}`;
   }
   function renderCoFinder(el) {
     const all = arr(VA.vasps).map((v) => ({ id: v.id, name: v.name, operator: v.operator, st: v.renewal_status === "pending" ? "갱신 심사 중" : "신고 수리" }))
@@ -1020,7 +1020,7 @@
     const lastK = rows.length - 1;
     const names = { exchange: "거래소 신고", custody_wallet: "수탁, 지갑 신고" };
     el.innerHTML = `
-      <div class="lh-head"><p>해마다 신고가 새로 수리된 곳과 유효기간이 끝난 곳, 연말에 남은 곳을 셌다.</p></div>
+      <div class="lh-head"><p>연도별 신규 수리, 유효기간 만료, 연말 사업자 수</p></div>
       <div class="lh-pick" id="trendTabs">${["exchange", "custody_wallet"].filter((k) => arr((VA.trend || {})[k]).length).map((k) => `<button data-tl="${k}" class="${trendState.lic === k ? "is-active" : ""}">${names[k] || k}</button>`).join("")}</div>
       <dl class="lh-stats">
         <div><dt><i class="lh-key lh-key-line"></i>지금 남은 곳</dt><dd>${last.holders}</dd></div>
