@@ -453,8 +453,8 @@
       <div class="cm-card-meta"><span class="tag">${esc(catName(c.category))}</span>${c.since ? `<span>운영 법인 ${esc(c.since)}년 설립</span>` : ""}${B(c, "편집")}</div>
       <p class="cm-card-what">${T(c, "one_liner")}</p>
       ${facts.length ? `<ul class="cm-card-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
-      ${c.review === "pending" && !news.length ? `<p class="cm-card-none">소개와 주주, 소식은 1차 출처로 확인하기 전이다.</p>` : `<div class="cm-card-news"><h4>최근 소식${news.length ? ` <span>${coNews(c).length}건</span>` : ""}</h4>
-        ${news.length ? `<ul>${news.map((n) => `<li><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><time>${d(n.date)}</time><span>${T(n, "title")}</span></a></li>`).join("")}</ul>` : `<p class="cm-card-none">회사 발표나 공시로 확인한 최근 소식이 없다.</p>`}</div>`}
+      ${news.length ? `<div class="cm-card-news"><h4>최근 소식 <span>${coNews(c).length}건</span></h4>
+        <ul>${news.map((n) => `<li><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><time>${d(n.date)}</time><span>${T(n, "title")}${n.kind === "secondary" ? ` <em class="sec-tag">보도</em>` : ""}</span></a></li>`).join("")}</ul></div>` : ""}
       <div class="cm-card-foot">${c.website ? `<a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} ↗</a>` : "<span></span>"}${rels.length ? `<button class="link" data-relfocus="${esc(id)}">관계 ${rels.length}건 보기 →</button>` : ""}</div>
       ${arr(c.sources).length ? `<details class="cm-card-src"><summary>출처 ${c.sources.length}건</summary>${c.sources.map((x) => `<p>${srcLink(x)}</p>`).join("")}</details>` : ""}`;
     cm.appendChild(card);

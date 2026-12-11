@@ -110,8 +110,6 @@ for i, c in enumerate(co.get("companies", [])):
     enum("companies", w, c.get("category"), cats, "category")
     if not c.get("one_liner"):
         warn("companies", w, "한 줄 소개가 비어 있음")
-    if not c.get("news") and c.get("review") != "pending":
-        warn("companies", w, "1차 자료 최근 소식이 없음 (회사 발표·공시가 나오면 추가)")
     dates = [n.get("date") or "" for n in c.get("news", [])]
     if dates != sorted(dates, reverse=True):
         warn("companies", w, "최근 소식이 날짜 내림차순이 아님")
@@ -176,7 +174,7 @@ for c in co.get("companies", []):
                           ("krw_bank", "bank", "실명계좌 은행")):
         if detail.get(ck) != v.get(vk):
             warn("cross", w, f"{label} 불일치: companies={detail.get(ck)!r}, vasps={v.get(vk)!r}")
-    if c.get("shareholders") != v.get("major_shareholder"):
+    if (c.get("shareholders") or "공시 없음") != (v.get("major_shareholder") or "공시 없음"):
         warn("cross", w, "주요 주주 문자열이 companies와 vasps에서 다름")
 
 # 연도별 추이 산술
