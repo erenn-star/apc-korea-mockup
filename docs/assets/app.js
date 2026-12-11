@@ -453,8 +453,7 @@
     const gap = 8, edge = 12, cr = cm.getBoundingClientRect(), br = btn.getBoundingClientRect(), nav = $(".subnav");
     const top = Math.max(0, nav ? nav.getBoundingClientRect().bottom : 0) + edge, bottom = document.documentElement.clientHeight - edge;
     const below = bottom - br.bottom - gap, above = br.top - gap - top;
-    const rqW = document.body.classList.contains("rq-on") && window.innerWidth > 900 ? 360 : 0; // 문구 편집 패널이 가리는 폭
-    const roomR = document.documentElement.clientWidth - rqW - edge - br.right - gap, roomL = br.left - gap - cr.left;
+    const roomR = document.documentElement.clientWidth - edge - br.right - gap, roomL = br.left - gap - cr.left;
     const w = card.offsetWidth;
     let side = card.offsetHeight <= below ? "below" : card.offsetHeight <= above ? "above" : Math.max(roomR, roomL) >= 320 ? (roomR >= Math.min(w, roomL) ? "right" : "left") : "over";
     if (side === "right" || side === "left") card.style.width = `${Math.min(w, side === "right" ? roomR : roomL)}px`;

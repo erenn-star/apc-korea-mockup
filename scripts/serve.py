@@ -4,6 +4,7 @@
 사용: python3 scripts/serve.py [포트]   (포트 기본값: $CONDUCTOR_PORT 또는 8000)
 
 - docs/ 를 그대로 보여 준다.
+- '메모 남기기'로 쓴 메모를 .context/requests.json 에 남기고, 보내기를 누르면 .context/memo-signal 을 만든다.
 - 화면의 '편집 모드'에서 고친 내용을 POST /api/save 로 받아 data/<파일>.json 에 쓰고
   docs/data/kr.js 를 다시 만든다. 내 컴퓨터(127.0.0.1)에서만 열린다.
 """
@@ -13,11 +14,15 @@ import os
 import pathlib
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 DATA = ROOT / "data"
+MEMO = ROOT / ".context" / "requests.json"  # 저장소에 올라가지 않는다
+SIGNAL = ROOT / ".context" / "memo-signal"
+LOCK = threading.Lock()
 FILES = {"meta", "regulation", "companies", "vasps", "news", "decisions"}
 
 
@@ -43,12 +48,27 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _mine(self):
+        """이 서버가 띄운 화면에서 온 요청인지. 다른 웹사이트가 내 맥 서버를 부르지 못하게 막는다."""
+        host = self.headers.get("Host", "")
+        origin = self.headers.get("Origin")
+        name = host.rsplit(":", 1)[0]
+        return name in ("localhost", "127.0.0.1") and (origin is None or origin == f"http://{host}") \
+            and self.headers.get("Sec-Fetch-Site", "same-origin") in ("same-origin", "none")
+
     def do_GET(self):
+        if self.path == "/api/requests":
+            if not self._mine():
+                return self._json(403, {"ok": False})
+            doc = json.loads(MEMO.read_text(encoding="utf-8")) if MEMO.exists() else {"requests": []}
+            return self._json(200, doc)
         if self.path == "/api/ping":
             return self._json(200, {"ok": True, "editable": True})
         return super().do_GET()
 
     def do_POST(self):
+        if not self._mine():
+            return self._json(403, {"ok": False, "error": "다른 곳에서 온 요청"})
         if self.path == "/api/requests":
             return self._save_requests()
         if self.path != "/api/save":
@@ -72,17 +92,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._json(500, {"ok": False, "error": str(e)})
 
     def _save_requests(self):
-        """문구 편집에서 보낸 수정 요청을 docs/data/requests.json 에 합친다."""
+        """화면에서 남긴 메모를 .context/requests.json 에 합친다. signal 이면 Claude에게 신호를 남긴다."""
         try:
             n = int(self.headers.get("Content-Length", "0"))
-            new = json.loads(self.rfile.read(n).decode("utf-8")).get("requests")
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            new = body.get("requests")
             if not isinstance(new, list):
                 return self._json(400, {"ok": False, "error": "요청 형식이 맞지 않음"})
-            path = SITE / "data" / "requests.json"
-            doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"requests": []}
-            by_id = {r["id"]: r for r in doc["requests"]}
-            by_id.update({r["id"]: r for r in new})
-            path.write_text(json.dumps({"requests": list(by_id.values())}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            with LOCK:
+                MEMO.parent.mkdir(exist_ok=True)
+                doc = json.loads(MEMO.read_text(encoding="utf-8")) if MEMO.exists() else {"requests": []}
+                by_id = {r["id"]: r for r in doc["requests"]}
+                for r in new:
+                    old = by_id.get(r["id"])
+                    # 이미 반영한 메모는 그 뒤에 다시 고친 것만 되살린다
+                    if old and old.get("status") == "done" and r.get("at", "") <= old.get("doneAt", ""):
+                        continue
+                    by_id[r["id"]] = r
+                tmp = MEMO.with_suffix(".tmp")
+                tmp.write_text(json.dumps({"requests": [r for r in by_id.values() if r.get("status") != "cancelled"]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                tmp.replace(MEMO)
+                if body.get("signal"):
+                    SIGNAL.write_text(time.strftime("%Y-%m-%d %H:%M:%S") + "\n", encoding="utf-8")
             return self._json(200, {"ok": True})
         except Exception as e:  # noqa: BLE001
             return self._json(500, {"ok": False, "error": str(e)})

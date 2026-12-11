@@ -1,7 +1,7 @@
-/* 문구 편집: 화면의 글을 눌러 고치거나 메모를 남기면 '수정 요청'으로 모인다.
-   - 고친 내용은 이 브라우저(localStorage)에 바로 저장되고, 내 화면에는 고친 대로 보인다
-   - 보내기: GitHub 토큰이 있으면 docs/data/requests.json 에 커밋, 내 맥 서버면 파일로 저장, 둘 다 없으면 글로 복사
-   - 반영: scripts/requests.py 로 목록을 보고 고친 뒤 done 으로 표시하면 화면 목록에서 빠진다
+/* 메모 남기기: 화면의 글을 누르면 바로 옆에 메모 칸이 뜬다. 글을 끌어서 고르면 그 부분에만 메모가 달린다
+   - 메모는 쓰는 대로 저장된다(브라우저 localStorage, 내 맥 서버면 .context/requests.json 에도)
+   - 보내기: 내 맥 서버면 Claude에게 바로 신호(.context/memo-signal), GitHub 토큰이 있으면 docs/data/requests.json 에 커밋, 둘 다 없으면 글로 복사
+   - 반영: scripts/requests.py 로 목록을 보고 고친 뒤 done 으로 표시하면 화면에서 빠진다
    data/*.json 을 곧장 고치는 예전 편집 모드는 edit.js */
 (function () {
   "use strict";
@@ -30,6 +30,7 @@
   const flag = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   const live = () => reqs.filter((r) => !r.cancelled);
   const byKey = (key) => live().find((r) => r.key === key);
+  const onBlock = (key) => live().filter((r) => (r.base || r.key) === key); // 한 글에 달린 메모 모두
   const unsent = () => reqs.filter((r) => (r.cancelled ? r.sentAt : !r.sentAt || r.updatedAt > r.sentAt));
   const newId = () => Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 5);
 
@@ -142,13 +143,36 @@
     const text = r && r.kind === "text" && r.text !== r.orig ? r.text : null;
     if (text != null) { if (norm(el.textContent) !== norm(text)) el.textContent = text; }
     else if (norm(el.textContent) !== i.orig) el.innerHTML = i.html;
-    el.classList.toggle("rq-edited", !!r);
+    const all = onBlock(i.key), list = live();
+    el.classList.toggle("rq-edited", all.some((x) => !x.quote));
+    tint();
+    if (all.length) { el.dataset.rqN = all.map((x) => list.indexOf(x) + 1).join(", "); el.title = all.map((x) => x.memo || (x.kind === "text" ? `고침: ${x.text || "(지움)"}` : "")).filter(Boolean).join("\n"); }
+    else if (el.dataset.rqN) { tint(); delete el.dataset.rqN; el.removeAttribute("title"); }
+  }
+  // 끌어서 고른 부분만 칠한다(글자를 감싸지 않으니 화면이 흔들리지 않는다)
+  let tintT;
+  function tint() { clearTimeout(tintT); tintT = setTimeout(tintNow, 20); }
+  function tintNow() {
+    if (!window.CSS || !CSS.highlights) return;
+    const hl = new Highlight();
+    if (state.on) live().filter((r) => r.quote).forEach((r) => (blocks.get(r.base) || []).forEach((el) => {
+      const w = document.createTreeWalker(el, 4), at = [];
+      let all = "", n;
+      while ((n = w.nextNode())) { at.push([all.length, n]); all += n.data; }
+      const m = new RegExp(r.quote.split(" ").map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")).exec(all);
+      if (!m) return;
+      const spot = (k) => { const [o, t] = at.filter(([x]) => x <= k).pop(); return [t, Math.min(k - o, t.length)]; };
+      const g = document.createRange();
+      g.setStart(...spot(m.index)); g.setEnd(...spot(m.index + m[0].length));
+      hl.add(g);
+    }));
+    CSS.highlights.set("rq-q", hl);
   }
   let observer;
   function scan() {
     if (!state.on) return;
     // 다른 탭으로 옮기면 앞 탭에서 고르던 글을 놓는다(요청에 엉뚱한 탭이 적히지 않게)
-    if (state.sel && state.selTab !== tabNow()) { state.sel = null; renderEditor(); }
+    if (state.sel && state.selTab !== tabNow()) closePop();
     observer.disconnect();
     const list = [], seen = new Map();
     ROOTS.forEach((q) => $$(q).forEach((r) => collect(r, list)));
@@ -173,7 +197,7 @@
     }
     mark();
     observer.observe(document.body, { childList: true, subtree: true });
-    renderStatus();
+    renderBar();
   }
   let scanT;
   observer = new MutationObserver((ms) => {
@@ -182,7 +206,7 @@
   });
   function unscan() {
     observer.disconnect();
-    $$(".rq-b").forEach((el) => { const i = info.get(el); if (i && norm(el.textContent) !== i.orig) el.innerHTML = i.html; el.classList.remove("rq-b", "rq-edited", "rq-sel"); info.delete(el); });
+    $$(".rq-b").forEach((el) => { const i = info.get(el); if (i && norm(el.textContent) !== i.orig) el.innerHTML = i.html; el.classList.remove("rq-b", "rq-edited", "rq-sel"); if (el.dataset.rqN) { delete el.dataset.rqN; el.removeAttribute("title"); } info.delete(el); });
     $$(".rq-t").forEach((s) => s.replaceWith(...s.childNodes));
     $$(".rq-area-on,.rq-area-sel").forEach((x) => x.classList.remove("rq-area-on", "rq-area-sel"));
     blocks = new Map();
@@ -191,7 +215,7 @@
     $$(".rq-sel,.rq-area-sel").forEach((x) => x.classList.remove("rq-sel", "rq-area-sel"));
     const s = state.sel;
     if (!s) return;
-    if (s.kind === "text") (blocks.get(s.key) || []).forEach((x) => x.classList.add("rq-sel"));
+    if (s.kind === "text") (blocks.get(s.base || s.key) || []).forEach((x) => x.classList.add("rq-sel"));
     else if (s.el && s.el.isConnected) s.el.classList.add("rq-area-sel");
   }
 
@@ -209,13 +233,13 @@
   }
 
   /* ---------- 고르기 ---------- */
-  function selectText(el) {
+  function selectText(el, at, quote) {
     const i = info.get(el);
     state.selTab = tabNow();
-    state.sel = { kind: "text", key: i.key, orig: i.orig, path: i.path, cands: i.cands, sec: i.sec, el };
-    mark(); renderEditor(true);
+    state.sel = { kind: "text", key: quote ? `${i.key}|${quote}` : i.key, base: quote ? i.key : undefined, quote, orig: i.orig, path: i.path, cands: i.cands, sec: i.sec, el };
+    mark(); openPop(at);
   }
-  function selectArea(a) { state.selTab = tabNow(); state.sel = a; mark(); renderEditor(true); }
+  function selectArea(a, at) { state.selTab = tabNow(); state.sel = a; mark(); openPop(at); }
   let passing = false;
   // 이미 펼쳐진 줄을 또 눌러 접히지 않게: 고치려고 누른 것으로 본다
   function isOpenToggle(t) {
@@ -230,26 +254,39 @@
     return $$(".rq-b", t).filter((el) => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; })
       .sort((m, n) => m.offsetWidth * m.offsetHeight - n.offsetWidth * n.offsetHeight)[0] || null;
   }
+  // 끌어서 고른 부분
+  function picked() {
+    const s = window.getSelection(), t = s && !s.isCollapsed ? norm(s.toString()) : "";
+    if (t.length < 2) return null;
+    const n = s.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement), b = el && el.closest(".rq-b");
+    return b && b.contains(s.focusNode) && t !== info.get(b).orig ? { el: b, quote: t } : null;
+  }
   window.addEventListener("click", (e) => {
     if (!state.on || !state.pick || passing || e.altKey || !e.target.closest) return;
     const t = e.target;
-    if (t.closest("#rqPanel,#sidebar,.subnav,.toc-float,.nd-btn,.drawer,.drawer-bg,.menu-btn,.ed-toast")) return;
+    if (t.closest("#rqPanel")) return;
+    closeList();
+    if (t.closest("#sidebar,.subnav,.toc-float,.nd-btn,.drawer,.drawer-bg,.menu-btn,.ed-toast")) { closePop(); return; }
+    const at = { x: e.clientX, y: e.clientY };
     const stop = () => { e.preventDefault(); e.stopPropagation(); };
+    const q = picked();
+    if (q) { stop(); selectText(q.el, at, q.quote); return; }
     const act = t.closest("button,summary,tr[data-act]"), link = t.closest("a"), b = t.closest(".rq-b") || nearBlock(t, e.clientX, e.clientY);
     if (b) {
-      selectText(b);
+      selectText(b, at);
       if (act && !link && !isOpenToggle(act)) return; // 접힌 줄이나 필터는 고르면서 동작도 한다
       stop(); return;
     }
-    const logo = t.closest(".mono-logo");
-    if (t.closest("input,select,textarea") || (act && !logo)) return;
-    if (!act || isOpenToggle(act)) stop();
-    selectArea(areaOf(t));
+    const pic = t.closest(".mono-logo,img,svg");
+    if (t.closest("input,select,textarea") || (act && !t.closest(".mono-logo")) || !pic) { closePop(); return; }
+    stop(); selectArea(areaOf(t), at);
   }, true);
   // 편집하는 동안에는 마우스만 올려도 뜨는 팝업을 막는다(눌러서 연다)
   window.addEventListener("mouseover", (e) => { if (state.on && state.pick && e.target.closest && !e.target.closest(".rm-wrap")) e.stopPropagation(); }, true);
 
-  /* ---------- 요청 만들고 고치기 ---------- */
+  /* ---------- 메모 만들고 고치기 ---------- */
+  const canSend = () => (CFG.isLocalServer ? "local" : CFG.token && CFG.repo ? "github" : "");
+  const repaint = (r) => { if (r.kind === "text") (blocks.get(r.base || r.key) || []).forEach(paint); else { clearTimeout(scanT); scanT = setTimeout(scan, 30); } };
   function upsert(patch) {
     const s = state.sel;
     if (!s) return;
@@ -257,100 +294,108 @@
     const text = patch.text != null ? patch.text : r ? r.text : s.orig;
     const memo = patch.memo != null ? patch.memo : r ? r.memo : "";
     const empty = !memo.trim() && (s.kind === "area" || norm(text) === norm(s.orig));
-    if (empty) { if (r) drop(r); }
-    else {
-      const now = Date.now();
-      if (!r) {
-        r = { id: newId(), key: s.key, kind: s.kind, tab: tabNow(), hash: location.hash || "#overview", section: s.sec.name, label: s.label || null, path: s.path || null, cands: s.cands && s.cands.length ? s.cands : undefined, orig: s.orig || "", createdAt: now };
-        reqs.push(r);
-      }
-      if (s.kind === "text") r.text = norm(text);
-      r.memo = memo.trim(); r.updatedAt = now;
+    if (empty) { if (r) drop(r); return; }
+    const now = Date.now();
+    if (!r) {
+      r = { id: newId(), key: s.key, base: s.base, quote: s.quote, kind: s.kind, tab: tabNow(), hash: location.hash || "#overview", section: s.sec.name, label: s.label || null, path: s.path || null, cands: s.cands && s.cands.length ? s.cands : undefined, orig: s.orig || "", createdAt: now };
+      reqs.push(r);
     }
-    persist();
-    if (s.kind === "text") (blocks.get(s.key) || []).forEach(paint); else if (s.el) s.el.classList.toggle("rq-area-on", !!byKey(s.key));
-    renderStatus(); renderList(); renderFoot();
+    if (s.kind === "text") r.text = norm(text);
+    r.memo = memo.trim(); r.updatedAt = now;
+    after(r);
   }
   function drop(r) {
-    if (r.sentAt) { r.cancelled = true; r.updatedAt = Date.now(); } else reqs = reqs.filter((x) => x !== r);
-    persist();
-    if (r.kind === "text") (blocks.get(r.key) || []).forEach(paint); else clearTimeout(scanT), scanT = setTimeout(scan, 30);
+    if (r.sentAt || canSend() === "local") { r.cancelled = true; r.updatedAt = Date.now(); } else reqs = reqs.filter((x) => x !== r);
+    after(r);
+    live().forEach(repaint); // 번호를 다시 매긴다
   }
+  function after(r) { persist(); repaint(r); renderBar(); renderList(); autosave(); }
 
-  /* ---------- 패널 ---------- */
-  let panel;
-  function buildPanel() {
-    panel = document.createElement("aside");
-    panel.id = "rqPanel"; panel.setAttribute("aria-label", "문구 편집");
-    panel.innerHTML = `
-      <div class="rq-top"><b>문구 편집</b><button class="rq-btn" data-rq="pick"></button><button class="rq-x" data-rq="off" aria-label="닫기">×</button></div>
-      <p class="rq-status" id="rqStatus" aria-live="polite"></p>
-      <div class="rq-scroll"><div id="rqEditor"></div><div id="rqList"></div></div>
-      <div class="rq-foot" id="rqFoot"></div>`;
-    document.body.appendChild(panel);
-    // 패널 안의 동작이 앱(팝업 닫기, Esc)으로 새지 않게
-    ["click", "keydown", "input", "mouseover", "focusin"].forEach((n) => panel.addEventListener(n, (e) => e.stopPropagation()));
-    panel.addEventListener("click", onPanelClick);
-    panel.addEventListener("input", (e) => {
-      if (e.target.id === "rqText") upsert({ text: e.target.value });
-      if (e.target.id === "rqMemo") upsert({ memo: e.target.value });
-    });
-    panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { state.sel = null; mark(); renderEditor(); } });
-  }
-  function renderStatus() {
-    if (!panel) return;
-    const n = Array.from(blocks.values()).reduce((a, b) => a + b.length, 0);
-    const p = $('[data-rq="pick"]', panel);
-    p.textContent = state.pick ? "편집 켜짐" : "편집 꺼짐";
-    p.classList.toggle("is-on", state.pick);
-    p.title = state.pick ? "누르면 평소처럼 화면을 둘러볼 수 있어요" : "누르면 다시 글을 골라 고칠 수 있어요";
-    $("#rqStatus").innerHTML = `<span>이 화면의 글 ${n}</span><span>요청 ${live().length}</span><span>${storeOk ? (savedAt ? `저장됨 ${savedAt}` : "자동 저장") : `<b class="rq-bad">이 브라우저에 저장하지 못해요</b>`}</span>`;
-  }
+  /* ---------- 화면: 아래 막대, 메모 칸, 목록 ---------- */
+  let panel, note = "", noteBad = false, done = [];
   const crumb = (o) => [TAB[o.tab || tabNow()], o.section || (o.sec && o.sec.name)].filter(Boolean).join(" › ");
-  function renderEditor(focus) {
-    const box = $("#rqEditor"), s = state.sel;
-    if (!s) {
-      box.innerHTML = `<div class="rq-hint"><p>고칠 글을 화면에서 누르세요. 로고나 빈 곳을 누르면 메모로 요청할 수 있어요.</p><button class="rq-btn" data-rq="page">이 화면 전체에 메모 남기기</button></div>`;
-      return;
-    }
-    const r = byKey(s.key), el = s.el && s.el.isConnected ? s.el : (blocks.get(s.key) || [])[0];
-    const go = el && el.closest && s.kind === "text" && el.closest("a");
-    const n = s.kind === "text" ? (blocks.get(s.key) || []).length : 0;
-    box.innerHTML = `<div class="rq-card">
-      <p class="rq-crumb">${esc(crumb(s))}${s.label ? ` › ${esc(s.label)}` : ""}</p>
-      ${s.kind === "text" ? `<p class="rq-src">${s.path ? `${esc(fileOf(s.path))}${n > 1 ? `, 이 화면 ${n}곳에 같이 나와요` : ""}` : "화면에 적힌 문구"}</p>
-      <textarea id="rqText" rows="${Math.min(12, Math.max(3, Math.ceil(s.orig.length / 24)))}" aria-label="고칠 글">${esc(r ? r.text : s.orig)}</textarea>` : ""}
-      <textarea id="rqMemo" rows="${s.kind === "text" ? 2 : 5}" aria-label="메모" placeholder="${s.kind === "text" ? "메모 (Claude에게 남길 말)" : "여기를 어떻게 바꿀까요? (Claude에게 남길 말)"}">${esc(r ? r.memo : "")}</textarea>
-      <div class="rq-row"><button class="rq-btn" data-rq="revert">${s.kind === "text" ? "원래대로" : "메모 지우기"}</button><button class="rq-btn" data-rq="close">닫기</button>${go ? `<button class="rq-btn" data-rq="press">링크 열기</button>` : ""}</div>
-      ${s.kind === "text" ? `<details><summary>원래 글</summary><p>${esc(s.orig)}</p></details>` : ""}</div>`;
-    if (focus) { const t = $("#rqText") || $("#rqMemo"); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); $(".rq-scroll").scrollTop = 0; }
+  function build() {
+    panel = document.createElement("div");
+    panel.id = "rqPanel";
+    panel.innerHTML = `<div class="rq-pop" role="dialog" aria-label="메모" hidden></div><div class="rq-list" hidden></div><div class="rq-bar" role="toolbar" aria-label="메모 남기기"></div>`;
+    document.body.appendChild(panel);
+    // 여기서 한 동작이 앱(팝업 닫기, Esc)으로 새지 않게
+    ["click", "keydown", "input", "mouseover", "focusin"].forEach((n) => panel.addEventListener(n, (e) => e.stopPropagation()));
+    panel.addEventListener("click", onClick);
+    panel.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.id === "rqMemo") upsert({ memo: t.value });
+      if (t.id === "rqText") upsert({ text: t.value });
+      fit(t); place();
+    });
+    panel.addEventListener("keydown", (e) => {
+      if (e.isComposing) return; // 한글 조합 중의 Enter
+      if (e.key === "Escape" || (e.key === "Enter" && !e.shiftKey && e.target.tagName === "TEXTAREA")) { e.preventDefault(); closePop(); closeList(); }
+    });
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
   }
-  // 보낸 뒤 원문이 달라졌는지
-  function drift(r) {
-    if (r.kind !== "text" || !r.path) return "";
-    const v = resolve(r.path);
-    return typeof v === "string" && norm(v) !== r.orig ? "원문이 바뀌었어요" : "";
+  const fit = (t) => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 220) + "px"; };
+  const pop = () => panel && $(".rq-pop", panel);
+  function openPop(at) {
+    const s = state.sel, r = byKey(s.key), box = pop();
+    const el = s.el && s.el.isConnected ? s.el : null, b = el ? el.getBoundingClientRect() : { left: innerWidth / 2 - 170, top: innerHeight / 2, bottom: innerHeight / 2 };
+    at = at || { x: b.left + 20, y: b.bottom };
+    s.at = { dx: at.x - b.left, dy: at.y - b.top };
+    const editing = s.kind === "text" && !s.quote && r && norm(r.text) !== r.orig;
+    const link = el && el.closest("a[href]");
+    box.innerHTML = `${s.quote || s.label ? `<p class="rq-q">${esc(s.quote || s.label)}</p>` : ""}
+      <textarea id="rqMemo" rows="2" placeholder="메모" aria-label="메모">${esc(r ? r.memo : "")}</textarea>
+      ${s.kind === "text" && !s.quote ? (editing ? editBox(r.text) : `<button class="rq-a" data-rq="edit">글 직접 고치기</button>`) : ""}
+      <div class="rq-row">${link ? `<button class="rq-a" data-rq="press">링크 열기</button>` : ""}<span></span>${r ? `<button class="rq-a" data-rq="del">삭제</button>` : ""}<button class="rq-btn rq-main" data-rq="close">완료</button></div>`;
+    box.hidden = false;
+    $$("textarea", box).forEach(fit); place();
+    const t = $("#rqMemo"); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length);
   }
+  const editBox = (v) => `<textarea id="rqText" rows="3" aria-label="고칠 글">${esc(v)}</textarea>`;
+  // 메모 칸을 고른 글 옆에 붙여 둔다
+  function place() {
+    const box = pop(), s = state.sel;
+    if (!box || box.hidden || !s) return;
+    const el = s.el && s.el.isConnected ? s.el : null, W = box.offsetWidth, H = box.offsetHeight;
+    const b = el ? el.getBoundingClientRect() : { left: 0, top: 0 };
+    const x = b.left + s.at.dx, y = b.top + s.at.dy;
+    // 고른 글을 가리지 않게 글 아래, 자리가 없으면 글 위에 둔다. 아주 긴 글이나 일부만 고른 때는 누른 곳 아래에 둔다
+    const own = el && !s.quote && b.height < 260;
+    let top = (own ? b.bottom : y) + (own ? 10 : 18);
+    if (top + H > innerHeight - 76) top = (own ? b.top - 10 : y - 18) - H;
+    box.style.left = Math.max(12, Math.min(x - 24, innerWidth - W - 12)) + "px";
+    box.style.top = Math.max(12, Math.min(top, innerHeight - H - 76)) + "px";
+  }
+  function closePop() { const box = pop(); if (!box || box.hidden) return; box.hidden = true; state.sel = null; mark(); }
+  function closeList() { const l = panel && $(".rq-list", panel); if (l && !l.hidden) { l.hidden = true; renderBar(); } }
+  function renderBar() {
+    if (!panel) return;
+    const n = live().length, u = unsent().length, how = canSend(), open = !$(".rq-list", panel).hidden;
+    const msg = !storeOk ? "이 브라우저에 저장하지 못해요" : note;
+    $(".rq-bar", panel).innerHTML = `<div class="rq-seg"><button data-rq="pick" aria-pressed="${state.pick}">메모</button><button data-rq="look" aria-pressed="${!state.pick}">둘러보기</button></div>
+      <button class="rq-a" data-rq="list" aria-expanded="${open}">목록 ${n}</button>
+      ${msg ? `<span class="rq-msg ${noteBad || !storeOk ? "rq-bad" : ""}" role="status">${esc(msg)}</span>` : ""}
+      ${done.length ? `<button class="rq-btn" data-rq="reload">새로고침</button>` : ""}
+      <button class="rq-btn rq-main" data-rq="${how ? "send" : "copy"}" ${(how ? u : n) ? "" : "disabled"}>${how ? `Claude에게 보내기${u ? ` ${u}` : ""}` : `복사하기${n ? ` ${n}` : ""}`}</button>
+      <button class="rq-x" data-rq="off" aria-label="닫기">×</button>`;
+  }
+  const say = (m, bad) => { note = m || ""; noteBad = !!bad; renderBar(); };
   function renderList() {
-    const list = live().slice().sort((a, b) => b.updatedAt - a.updatedAt);
-    $("#rqList").innerHTML = list.length ? `<h4>요청 ${list.length}</h4>${list.map((r) => {
-      const st = drift(r) || (!r.sentAt ? "" : r.updatedAt > r.sentAt ? "보낸 뒤 고침" : "보냄");
-      return `<div class="rq-item ${state.sel && state.sel.key === r.key ? "is-sel" : ""}"><button data-rq-go="${esc(r.id)}"><span class="rq-crumb">${esc(crumb(r))}${st ? `<em>${esc(st)}</em>` : ""}</span><span class="rq-new">${r.kind === "text" ? esc(r.text) || "(지움)" : esc(r.label)}</span>${r.memo ? `<span class="rq-memo">메모: ${esc(r.memo)}</span>` : ""}</button><button class="rq-del" data-rq-del="${esc(r.id)}" aria-label="이 요청 지우기">×</button></div>`;
-    }).join("")}` : "";
-  }
-  const canSend = () => (CFG.isLocalServer ? "local" : CFG.token && CFG.repo ? "github" : "");
-  function renderFoot(msg, bad) {
-    const n = unsent().length, how = canSend();
-    $("#rqFoot").innerHTML = `${msg ? `<p class="rq-msg ${bad ? "rq-bad" : ""}" role="status">${esc(msg)}</p>` : ""}
-      ${how ? `<button class="rq-btn rq-main" data-rq="send" ${n ? "" : "disabled"}>${n ? `요청 ${n}건 Claude에게 보내기` : "보낼 요청 없음"}</button><button class="rq-btn" data-rq="copy" ${live().length ? "" : "disabled"}>복사</button>`
-        : `<button class="rq-btn rq-main" data-rq="copy" ${live().length ? "" : "disabled"}>${live().length ? `요청 ${live().length}건 복사하기` : "보낼 요청 없음"}</button><p class="rq-tip">복사해서 Claude 채팅에 붙여 넣으세요. <button class="rq-link" data-rq="login">GitHub를 연결</button>하면 복사 없이 바로 보낼 수 있어요.</p>`}`;
+    if (!panel) return;
+    const list = live();
+    $(".rq-list", panel).innerHTML = `${done.map((r) => `<div class="rq-item is-done"><p><b>반영됨</b> ${esc(r.memo || r.text || r.orig)}${r.say ? `<small>${esc(r.say)}</small>` : ""}</p></div>`).join("")}
+      ${list.map((r, k) => `<div class="rq-item"><button data-rq-go="${esc(r.id)}"><i>${k + 1}</i><span><small>${esc(crumb(r))}${r.sentAt && r.updatedAt <= r.sentAt ? ", 보냄" : ""}</small>${r.memo ? `<b>${esc(r.memo)}</b>` : ""}${r.kind === "text" && !r.quote && norm(r.text) !== r.orig ? `<b>고침: ${esc(r.text) || "(지움)"}</b>` : ""}<em>${esc(r.quote || r.label || r.orig)}</em></span></button><button class="rq-x" data-rq-del="${esc(r.id)}" aria-label="삭제">×</button></div>`).join("")}
+      ${list.length ? "" : `<p class="rq-none">아직 메모가 없어요.</p>`}
+      <div class="rq-lf"><button class="rq-a" data-rq="page">화면 전체에 메모</button>${canSend() ? `<button class="rq-a" data-rq="copy">복사하기</button>` : ""}</div>`;
   }
 
-  /* ---------- 요청 글로 만들기 ---------- */
+  /* ---------- 메모를 글로 ---------- */
   function asText(list) {
     const one = (r, k) => [`${k + 1}. [${crumb(r)}${r.label ? " › " + r.label : ""}] #${r.id}`,
       r.path ? `   위치: ${r.path}` : r.kind === "text" ? `   위치: 화면 문구${r.cands ? ` (후보: ${r.cands.join(", ")})` : ""}` : "",
       r.kind === "text" ? `   원래: ${r.orig}` : "",
+      r.quote ? `   고른 부분: ${r.quote}` : "",
       r.kind === "text" && norm(r.text) !== r.orig ? `   고침: ${r.text || "(지움)"}` : "",
       r.memo ? `   메모: ${r.memo}` : ""].filter(Boolean).join("\n");
     return `대한민국 시안 수정 요청 ${list.length}건이야. 반영해 줘.\n\n${list.map(one).join("\n\n")}\n`;
@@ -363,11 +408,12 @@
       try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
     }
     if (ok && !canSend()) { const now = Date.now(); list.forEach((r) => { r.sentAt = now; }); reqs = reqs.filter((r) => !r.cancelled); persist(); renderList(); }
-    renderFoot(ok ? "복사했어요. Claude 채팅에 붙여 넣으세요." : "복사하지 못했어요.", !ok);
+    say(ok ? "복사했어요. Claude 채팅에 붙여 넣으세요." : "복사하지 못했어요.", !ok);
   }
 
   /* ---------- 보내기 ---------- */
-  const strip = (r) => ({ id: r.id, status: r.cancelled ? "cancelled" : "open", kind: r.kind, tab: r.tab, hash: r.hash, section: r.section, label: r.label || undefined, path: r.path || undefined, cands: r.cands, orig: r.orig, text: r.kind === "text" ? r.text : undefined, memo: r.memo || undefined, at: new Date(r.updatedAt).toISOString() });
+  const strip = (r) => ({ id: r.id, status: r.cancelled ? "cancelled" : "open", kind: r.kind, tab: r.tab, hash: r.hash, section: r.section, label: r.label || undefined, path: r.path || undefined, cands: r.cands, orig: r.orig, quote: r.quote, text: r.kind === "text" ? r.text : undefined, memo: r.memo || undefined, at: new Date(r.updatedAt).toISOString(),
+    ...(canSend() === "local" ? { key: r.key, base: r.base, createdAt: r.createdAt, sentAt: r.sentAt } : {}) });
   function merge(doc, list) {
     const out = doc && Array.isArray(doc.requests) ? doc : { requests: [] };
     list.forEach((r) => { const k = out.requests.findIndex((x) => x.id === r.id), v = strip(r); if (k < 0) { if (!r.cancelled) out.requests.push(v); } else out.requests[k] = v; });
@@ -386,44 +432,62 @@
     if ((p.status === 409 || p.status === 422) && attempt < 3) return sendGitHub(list, attempt + 1);
     if (!p.ok) throw Object.assign(new Error(`GitHub 응답 ${p.status}`), { status: p.status });
   }
-  async function sendLocal(list) {
-    const p = await fetch("/api/requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requests: list.map(strip) }) });
+  async function sendLocal(list, signal) {
+    const p = await fetch("/api/requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requests: list.map(strip), signal }) });
     const j = await p.json();
     if (!j.ok) throw new Error(j.error || "저장 실패");
+  }
+  // 내 맥에서는 쓰는 대로 파일에 남긴다. 보내기를 누르지 않아도 Claude가 읽을 수 있다
+  let saveT;
+  function autosave() {
+    if (canSend() !== "local") return;
+    clearTimeout(saveT);
+    saveT = setTimeout(async () => {
+      try { await sendLocal(reqs); reqs = reqs.filter((r) => !r.cancelled); persist(); if (noteBad) say(""); }
+      catch (e) { say("내 맥 서버에 저장하지 못했어요", true); }
+    }, 500);
   }
   let sending = false;
   async function send() {
     const list = unsent();
     if (!list.length || sending) return;
-    sending = true;
+    sending = true; clearTimeout(saveT); closePop();
     const stamp = Date.now();
-    renderFoot("보내는 중이에요.");
+    list.forEach((r) => { r.was = r.sentAt; r.sentAt = stamp; });
+    say("보내는 중");
     try {
-      await (canSend() === "local" ? sendLocal(list) : sendGitHub(list));
-      list.forEach((r) => { r.sentAt = stamp; });
+      await (canSend() === "local" ? sendLocal(reqs, true) : sendGitHub(list));
       reqs = reqs.filter((r) => !r.cancelled);
-      persist(); renderList(); renderFoot("보냈어요. Claude에게 '요청 반영해 줘'라고 하면 돼요.");
+      say(canSend() === "local" ? "보냈어요. Claude가 확인하고 있어요." : "보냈어요. Claude에게 알려 주세요.");
     } catch (e) {
-      renderFoot([401, 403, 404].includes(e.status) ? "보낼 권한이 없어요. 복사해서 붙여 넣거나 GitHub를 다시 연결하세요." : "보내지 못했어요. 요청은 그대로 남아 있어요.", true);
+      list.forEach((r) => { r.sentAt = r.was; });
+      say([401, 403, 404].includes(e.status) ? "보낼 권한이 없어요" : "보내지 못했어요. 메모는 남아 있어요.", true);
     }
-    sending = false;
+    list.forEach((r) => { delete r.was; });
+    sending = false; persist(); renderList(); renderBar();
   }
-  // 반영이 끝난 요청을 목록에서 뺀다
+  // 반영이 끝난 메모를 화면에서 뺀다
   async function sync() {
     try {
-      const r = canSend() === "github"
+      const how = canSend();
+      const r = how === "github"
         ? await fetch(`${ghUrl}?ref=${CFG.branch}&t=${Date.now()}`, { headers: { ...ghHead(), Accept: "application/vnd.github.raw+json" }, cache: "no-store" })
-        : await fetch("data/requests.json?t=" + Date.now(), { cache: "no-store" });
-      if (r.ok) {
-        const done = new Map(((await r.json()).requests || []).filter((x) => x.status === "done").map((x) => [x.id, x]));
-        reqs = reqs.filter((q) => !(done.has(q.id) && (q.updatedAt || 0) <= (q.sentAt || 0)));
-      }
+        : await fetch(how === "local" ? "/api/requests" : "data/requests.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const all = (await r.json()).requests || [], fin = new Map(all.filter((x) => x.status === "done").map((x) => [x.id, x]));
+      const gone = reqs.filter((q) => fin.has(q.id) && (q.updatedAt || 0) <= (q.sentAt || Date.parse(fin.get(q.id).doneAt) || 0));
+      let more = 0;
+      if (how === "local") all.forEach((x) => { // 다른 창에서 남긴 메모
+        if (x.status === "open" && x.key && !reqs.some((q) => q.id === x.id)) { reqs.push({ ...x, updatedAt: Date.parse(x.at) }); more++; }
+      });
+      if (!gone.length && !more) return;
+      reqs = reqs.filter((q) => !gone.includes(q));
+      persist();
+      if (gone.length) { done.push(...gone.map((q) => ({ ...q, say: fin.get(q.id).say }))); say(`메모 ${done.length}건이 반영됐어요.`); }
+      if (state.on) { gone.forEach(repaint); live().forEach(repaint); renderList(); renderBar(); }
     } catch (e) {}
-    // 메모 없이 글만 고친 요청은 원본이 이미 그 글이면 반영된 것
-    reqs = reqs.filter((q) => !(q.kind === "text" && q.path && !q.memo && norm(resolve(q.path)) === norm(q.text)));
-    persist();
-    if (state.on) { scan(); renderList(); renderFoot(); }
   }
+  setInterval(() => { if (state.on && canSend() === "local" && !document.hidden) sync(); }, 4000);
 
   /* ---------- 요청 자리로 가기 ---------- */
   function reveal(el) {
@@ -440,35 +504,36 @@
   function goTo(r) {
     const open = () => {
       scan();
-      const el = (blocks.get(r.key) || [])[0];
-      if (el) { selectText(el); reveal(el); }
-      else {
-        const a = r.kind === "area" ? $$("#view [data-tpl], #view .mono-logo, #view img, #view svg").map(areaOf).find((x) => x.key === r.key) : null;
-        if (a) { selectArea(a); reveal(a.el); }
-        // 접힌 목록이나 팝업 안이라 지금 화면에 없을 때도 내용은 고칠 수 있게
-        else { state.selTab = tabNow(); state.sel = { kind: r.kind, key: r.key, orig: r.orig, path: r.path, sec: { name: r.section }, label: r.label, tab: r.tab, el: r.kind === "area" && r.section === "화면" ? $("#view") : null }; mark(); renderEditor(true); }
-      }
-      renderList();
+      const el = (blocks.get(r.base || r.key) || [])[0];
+      const at = (x) => { reveal(x); setTimeout(() => { if (r.kind === "text" && el) selectText(el, null, r.quote); else { state.selTab = tabNow(); state.sel = { ...r, sec: { name: r.section }, el: x }; mark(); openPop(); } }, 450); };
+      if (el) return at(el);
+      const a = r.kind === "area" ? $$("#view [data-tpl], #view .mono-logo, #view img, #view svg").map(areaOf).find((x) => x.key === r.key) : null;
+      // 접힌 목록이나 팝업 안이라 지금 화면에 없을 때도 메모는 고칠 수 있게
+      if (a) at(a.el); else { state.selTab = tabNow(); state.sel = { ...r, sec: { name: r.section }, el: null }; mark(); openPop(); }
     };
     if ((location.hash || "#overview") !== r.hash) { APC.go(r.hash); setTimeout(open, 350); } else open();
   }
-  function onPanelClick(e) {
+  function onClick(e) {
     const b = e.target.closest("button");
     if (!b) return;
     const find = (id) => reqs.find((r) => r.id === id);
-    if (b.dataset.rqGo) { const r = find(b.dataset.rqGo); if (r) goTo(r); return; }
-    if (b.dataset.rqDel) { const r = find(b.dataset.rqDel); if (r) { drop(r); renderStatus(); renderList(); renderEditor(); renderFoot(); } return; }
-    const s = state.sel;
+    if (b.dataset.rqGo) { const r = find(b.dataset.rqGo); closeList(); if (r) goTo(r); return; }
+    if (b.dataset.rqDel) { const r = find(b.dataset.rqDel); if (r) drop(r); return; }
+    const s = state.sel, l = $(".rq-list", panel);
+    const pick = (on) => { state.pick = on; document.body.classList.toggle("rq-pick", on); closePop(); renderBar(); };
     switch (b.dataset.rq) {
       case "off": return toggle(false);
-      case "pick": state.pick = !state.pick; document.body.classList.toggle("rq-pick", state.pick); return renderStatus();
-      case "page": return selectArea({ kind: "area", el: $("#view"), label: "화면 전체", sec: { id: "page", name: "화면" }, key: `a:${tabNow()}:page:화면 전체` });
-      case "close": state.sel = null; mark(); renderEditor(); return renderList();
-      case "revert": { const r = s && byKey(s.key); if (r) drop(r); renderStatus(); renderEditor(true); renderList(); return renderFoot(); }
+      case "pick": return pick(true);
+      case "look": return pick(false);
+      case "list": closePop(); l.hidden = !l.hidden; renderList(); return renderBar();
+      case "page": closeList(); return selectArea({ kind: "area", el: null, label: "화면 전체", sec: { id: "page", name: "화면" }, key: `a:${tabNow()}:page:화면 전체` });
+      case "edit": { b.outerHTML = editBox(s.orig); const t = $("#rqText"); fit(t); place(); return t.focus(); }
+      case "close": return closePop();
+      case "del": { const r = s && byKey(s.key); if (r) drop(r); return closePop(); }
       case "press": { const a = s && s.el && s.el.closest("a"); if (a) { passing = true; a.click(); passing = false; } return; }
       case "copy": return copy();
       case "send": return send();
-      case "login": if (window.APC_LOGIN) window.APC_LOGIN(); return;
+      case "reload": return location.reload();
     }
   }
 
@@ -483,18 +548,18 @@
     if (on) {
       const old = $("#editBtn"); // 예전 '바로 저장' 편집과 동시에 켜지지 않게
       if (document.body.classList.contains("edit-on") && old) old.click();
-      if (!panel) buildPanel();
+      if (!panel) build();
       panel.hidden = false;
-      scan(); renderEditor(); renderList(); renderFoot(); sync();
-    } else { state.sel = null; unscan(); if (panel) panel.hidden = true; }
+      scan(); renderList(); renderBar(); sync();
+    } else { closePop(); closeList(); unscan(); if (panel) panel.hidden = true; }
   }
-  window.addEventListener("hashchange", () => { if (state.on) { state.sel = null; renderEditor(); } });
+  window.addEventListener("hashchange", () => { if (state.on) closePop(); });
 
   const tools = $(".sb-tools");
   if (tools) {
     const b = document.createElement("button");
     b.className = "tpl-switch"; b.id = "rqBtn"; b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `<span><b>문구 편집</b><br>글을 눌러 고치고 요청 남기기</span><span class="toggle"></span>`;
+    b.innerHTML = `<span><b>메모 남기기</b><br>글을 눌러 메모하고 보내기</span><span class="toggle"></span>`;
     b.addEventListener("click", () => toggle(!state.on));
     tools.insertBefore(b, tools.children[1] || null);
   }
