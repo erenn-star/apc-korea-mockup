@@ -368,7 +368,7 @@
     else if (arg && arg !== "rel") { const c = companyById(arg); if (c) { coState.cat = c.category; coState.open = c.id; coState.q = ""; } }
     else if (!arg) coState.cat = "all";
     return `
-      <div class="page-h"><h2>디지털 자산 사업</h2></div>
+      <div class="page-h"><h2>디지털자산 생태계</h2></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
       ${sec("c-rel", "관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 체인, 글로벌 기업이 서로 맺은 관계 ${arr(CO.relationships).length}건. 지분과 인수, 사업 계약, 공동 실증, 업무협약을 원문과 대조했다.</p>${relPicker()}`, 'id="relSec"')}`;
   }
@@ -515,7 +515,7 @@
   const relState = { row: null, to: null };
   // 관계도에만 나오는 상대(체인, 글로벌 기업, 기관)는 partners 에 있다. 마켓맵의 기업 수에는 넣지 않는다
   const relEnt = (id) => { const c = companyById(id); if (c) return c; const p = arr(CO.partners).find((x) => x.id === id); return p || null; };
-  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰 증권"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 빅테크"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 규제 준수, 데이터"], ["etc", "기관, 그 외"]];
+  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰 증권"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 빅테크"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 컴플라이언스, 데이터"], ["etc", "기관, 그 외"]];
   const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sto", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "secd" };
   const REL_FIX = { kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "etc", ksd: "etc", kftc: "etc" };
   const relGroup = (id) => { if (REL_FIX[id]) return REL_FIX[id]; const c = companyById(id); if (c) return REL_CAT[c.category] || "etc"; const p = relEnt(id); return p && REL_GROUPS.some(([g]) => g === p.group) ? p.group : "etc"; };

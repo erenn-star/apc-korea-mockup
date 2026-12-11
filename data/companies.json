@@ -4,7 +4,7 @@
     "① 한국에서 가상자산 사업을 하거나 지분, 계약, 실증으로 참여하는 기업과 기관.",
     "② 거래소와 수탁, 지갑은 FIU가 신고를 수리한 사업자를 중심으로 넣고, 국내 거래소 지분을 가진 해외 거래소도 포함한다.",
     "③ 은행, 증권, 카드, 결제, 플랫폼은 스테이블코인, 토큰증권, 예금토큰 사업을 발표했거나 실증에 참여한 곳.",
-    "④ 인프라, 보안, 게임, 투자, 미디어, 협회는 한국 가상자산 시장에서 활동하는 곳.",
+    "④ 인프라, 보안, 게임, 투자, 미디어는 한국 가상자산 시장에서 활동하는 곳.",
     "⑤ 가상자산 사업을 직접 발표했거나 지분이나 계약의 당사자인 법인 단위로 싣는다. 은행은 지주 카드에 묶고 카드에 은행 이름을 적는다. 서비스를 끝낸 곳은 뺀다."
   ],
   "categories": [
@@ -65,18 +65,13 @@
     },
     {
       "id": "security_data",
-      "name": "보안, 규제 준수, 데이터",
+      "name": "보안, 컴플라이언스, 데이터",
       "desc": "보안 감사, 자금세탁방지, 트래블룰, 시장 데이터를 공급하는 기업"
     },
     {
       "id": "media_research",
       "name": "미디어, 리서치",
       "desc": "가상자산 시장을 다루는 매체, 리서치 기업, 행사 기획사"
-    },
-    {
-      "id": "association",
-      "name": "협회",
-      "desc": "업계 의견을 모으고 자율규제를 맡는 협회와 협의체"
     }
   ],
   "licence_glossary": {
@@ -5890,7 +5885,7 @@
       "name_en": "Four Pillars",
       "operator": null,
       "category": "media_research",
-      "one_liner": "한국과 아시아 시장을 다루는 블록체인 리서치 기업",
+      "one_liner": "블록체인 리서치 기업",
       "since": null,
       "website": "https://research.4pillars.io",
       "licences": [],
@@ -5926,7 +5921,7 @@
       "name_en": "Tiger Research",
       "operator": null,
       "category": "media_research",
-      "one_liner": "아시아 가상자산 시장을 다루는 리서치 기업",
+      "one_liner": "블록체인 리서치 기업",
       "since": null,
       "website": "https://tiger-research.com",
       "licences": [],
@@ -6106,7 +6101,7 @@
       "name_en": "Bloomingbit",
       "operator": "한경미디어그룹",
       "category": "media_research",
-      "one_liner": "한경미디어그룹의 가상자산 뉴스와 시세 앱",
+      "one_liner": "한경미디어그룹의 디지털자산 뉴스와 시세 앱",
       "since": null,
       "website": "https://bloomingbit.io",
       "licences": [],
@@ -6143,7 +6138,7 @@
       "name_en": "Coinness",
       "operator": null,
       "category": "media_research",
-      "one_liner": "실시간 가상자산 속보 서비스",
+      "one_liner": "실시간 디지털자산 속보 서비스",
       "since": null,
       "website": "https://coinness.com",
       "licences": [],
@@ -6172,79 +6167,6 @@
       "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
       "review": "pending",
       "logo": "assets/logos/co/coinness.png"
-    },
-    {
-      "id": "coinreaders",
-      "name": "코인리더스",
-      "name_en": "Coinreaders",
-      "operator": null,
-      "category": "media_research",
-      "one_liner": "가상자산 전문 매체",
-      "since": null,
-      "website": "https://coinreaders.com",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "코인리더스 공식 사이트",
-          "url": "https://coinreaders.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/coinreaders.png"
-    },
-    {
-      "id": "despread",
-      "name": "디스프레드",
-      "name_en": "Despread",
-      "operator": null,
-      "category": "media_research",
-      "one_liner": "웹3 리서치와 한국 시장 진출 컨설팅 기업",
-      "since": null,
-      "website": "https://despread.io",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "디스프레드 공식 사이트",
-          "url": "https://despread.io",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/despread.png",
-      "logo_fit": "full"
     },
     {
       "id": "factblock",
@@ -6281,331 +6203,6 @@
       "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
       "review": "pending",
       "logo": "assets/logos/co/factblock.png"
-    },
-    {
-      "id": "daxa",
-      "name": "닥사",
-      "name_en": "DAXA",
-      "operator": "디지털자산거래소 공동협의체",
-      "category": "association",
-      "one_liner": "원화 거래소 5곳의 자율규제 협의체",
-      "since": null,
-      "website": "https://kdaxa.org",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "닥사 공식 사이트",
-          "url": "https://kdaxa.org",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/daxa.png"
-    },
-    {
-      "id": "kba",
-      "name": "한국블록체인협회",
-      "name_en": "Korea Blockchain Association",
-      "operator": null,
-      "category": "association",
-      "one_liner": "블록체인과 가상자산 기업의 협회",
-      "since": null,
-      "website": "https://kblockchain.org",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "한국블록체인협회 공식 사이트",
-          "url": "https://kblockchain.org",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/kba.png"
-    },
-    {
-      "id": "korfin",
-      "name": "한국핀테크산업협회",
-      "name_en": "KORFIN",
-      "operator": null,
-      "category": "association",
-      "one_liner": "핀테크 기업의 협회",
-      "since": null,
-      "website": "https://korfin.kr",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "한국핀테크산업협회 공식 사이트",
-          "url": "https://korfin.kr",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/korfin.png"
-    },
-    {
-      "id": "kbipa",
-      "name": "한국블록체인산업진흥협회",
-      "name_en": "KBIPA",
-      "operator": null,
-      "category": "association",
-      "one_liner": "블록체인 산업 진흥을 맡는 협회",
-      "since": null,
-      "website": "https://kbipa.org",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "한국블록체인산업진흥협회 공식 사이트",
-          "url": "https://kbipa.org",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/kbipa.png"
-    },
-    {
-      "id": "kinternet",
-      "name": "한국인터넷기업협회",
-      "name_en": "Korea Internet Corporations Association",
-      "operator": null,
-      "category": "association",
-      "one_liner": "네이버, 카카오 등 인터넷 기업의 협회",
-      "since": null,
-      "website": "https://www.kinternet.org",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "한국인터넷기업협회 공식 사이트",
-          "url": "https://www.kinternet.org",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/kinternet.png"
-    },
-    {
-      "id": "kofia",
-      "name": "금융투자협회",
-      "name_en": "KOFIA",
-      "operator": null,
-      "category": "association",
-      "one_liner": "증권사와 자산운용사의 자율규제 협회",
-      "since": null,
-      "website": "https://www.kofia.or.kr",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "금융투자협회 공식 사이트",
-          "url": "https://www.kofia.or.kr",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/kofia.png"
-    },
-    {
-      "id": "kfb",
-      "name": "은행연합회",
-      "name_en": "Korea Federation of Banks",
-      "operator": null,
-      "category": "association",
-      "one_liner": "은행의 협회",
-      "since": null,
-      "website": "https://www.kfb.or.kr",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "은행연합회 공식 사이트",
-          "url": "https://www.kfb.or.kr",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/kfb.png",
-      "logo_fit": "full"
-    },
-    {
-      "id": "crefia",
-      "name": "여신금융협회",
-      "name_en": "CREFIA",
-      "operator": null,
-      "category": "association",
-      "one_liner": "카드사와 캐피탈사의 협회",
-      "since": null,
-      "website": "https://www.crefia.or.kr",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "여신금융협회 공식 사이트",
-          "url": "https://www.crefia.or.kr",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending"
-    },
-    {
-      "id": "asa",
-      "name": "아시아 스테이블코인 얼라이언스",
-      "name_en": "Asia Stablecoin Alliance",
-      "operator": null,
-      "category": "association",
-      "one_liner": "아시아의 스테이블코인 도입을 돕는 산업 네트워크",
-      "since": null,
-      "website": "https://asiastablecoin.vercel.app",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "아시아 스테이블코인 얼라이언스 공식 사이트",
-          "url": "https://asiastablecoin.vercel.app",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/asa.png",
-      "logo_fit": "full"
     },
     {
       "id": "btx",
@@ -7852,32 +7449,6 @@
       }
     },
     {
-      "from": "hana-card",
-      "from_name": "하나카드",
-      "from_type": "bank",
-      "from_company": "hana-financial",
-      "to": "crefia",
-      "to_name": "여신금융협회",
-      "to_col": "other",
-      "to_company": "crefia",
-      "type": "mou",
-      "kind": "poc",
-      "label": "카드사 공동 실증",
-      "short": "카드사 공동 실증",
-      "fact": "하나카드는 2026년 여신금융협회, 다른 카드사 8곳과 원화 스테이블코인을 카드 결제망에 잇는 공동 기술검증을 했다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 여신금융협회와 삼성·신한·KB국민·현대·롯데·하나·우리·BC·NH농협카드 등 9개 카드사는 올해 원화 스테이블코인을 기존 카드 결제망과 연계하는 공동 기술검증(PoC)을 진행했다.",
-      "source": {
-        "title": "뉴스웨이: 하나카드, 스테이블코인 결제사업 속도, 테더와 맞손 (2026.10.02)",
-        "url": "https://www.newsway.co.kr/news/view?ud=2026100115525834893",
-        "kind": "secondary"
-      }
-    },
-    {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
       "from_type": "bank",
@@ -9071,32 +8642,6 @@
         "title": "신한카드: 두나무 기와체인 활용한 토큰 결제 실증 (2026.10.27)",
         "url": "https://www.shinhangroup.com/kr/archive/press/detail/1027",
         "kind": "primary"
-      }
-    },
-    {
-      "from": "shinhan-card",
-      "from_name": "신한카드",
-      "from_type": "other",
-      "from_company": "shinhan-card",
-      "to": "crefia",
-      "to_name": "여신금융협회",
-      "to_col": "other",
-      "to_company": "crefia",
-      "type": "mou",
-      "kind": "poc",
-      "label": "카드사 공동 실증",
-      "short": "카드사 공동 실증",
-      "fact": "신한카드는 2026년 여신금융협회, 다른 카드사 8곳과 원화 스테이블코인을 카드 결제망에 잇는 공동 기술검증을 했다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 여신금융협회와 삼성·신한·KB국민·현대·롯데·하나·우리·BC·NH농협카드 등 9개 카드사는 올해 원화 스테이블코인을 기존 카드 결제망과 연계하는 공동 기술검증(PoC)을 진행했다.",
-      "source": {
-        "title": "뉴스웨이: 하나카드, 스테이블코인 결제사업 속도, 테더와 맞손 (2026.10.02)",
-        "url": "https://www.newsway.co.kr/news/view?ud=2026100115525834893",
-        "kind": "secondary"
       }
     },
     {
@@ -18932,32 +18477,6 @@
       "from_name": "람다256",
       "from_type": "other",
       "from_company": "lambda256",
-      "to": "crefia",
-      "to_name": "여신금융협회",
-      "to_col": "other",
-      "to_company": "crefia",
-      "type": "mou",
-      "kind": "poc",
-      "label": "카드업권 공동 실증",
-      "short": "카드업권 공동 실증",
-      "fact": "람다256은 여신금융협회, 9개 카드사와 함께한 카드업권 스테이블코인 실증을 마쳤다고 2026년 7월 24일 밝혔다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-07-24",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: 두나무 자회사이자 블록체인 전문기업 람다256이 여신금융협회, 9개 카드사와 함께 진행한 '카드업권 스테이블코인 공동 PoC(개념검증)'를 완료했다고 밝혔다.",
-      "source": {
-        "title": "람다256 보도자료: 람다256, 여신금융협회, 9개 카드사와 스테이블코인 결제, 정산 공동 PoC 완료 (2026.07.24)",
-        "url": "https://www.lambda256.io/news/press-release/lambda256-credit-card-industry-stablecoin-poc-ko",
-        "kind": "primary"
-      }
-    },
-    {
-      "from": "lambda256",
-      "from_name": "람다256",
-      "from_type": "other",
-      "from_company": "lambda256",
       "to": "im-bank",
       "to_name": "iM뱅크",
       "to_col": "other",
@@ -22540,7 +22059,7 @@
     }
   ],
   "notes": [
-    "범위: 총 147곳. 2026-12-11 사용자 요청으로 운영 사이트 기업 목록(151곳)에 맞춰 넓혔다. 운영 목록과 겹치는 곳은 기존 카드로 합쳤다(KB국민, 신한, 하나, 우리, NH농협은행은 금융그룹, 네이버페이, 미래에셋, 웨이브릿지, 안랩블록체인컴퍼니, 비트고, 루센트블록, 넥스트레이드). 서비스를 끝냈거나 가상자산과 관련이 없어진 카사, 펀블, 코인데스크 코리아, 스토리(데이터 재단으로 전환), 네오위즈(인텔라X 종료), 토스증권은 뺐다. review가 pending인 곳은 1차 출처로 확인하기 전이다.",
+    "범위: 총 145곳. 2026-12-11 사용자 요청으로 협회 9곳과 디스프레드, 코인리더스를 뺐다. 2026-12-11 사용자 요청으로 운영 사이트 기업 목록(151곳)에 맞춰 넓혔다. 운영 목록과 겹치는 곳은 기존 카드로 합쳤다(KB국민, 신한, 하나, 우리, NH농협은행은 금융그룹, 네이버페이, 미래에셋, 웨이브릿지, 안랩블록체인컴퍼니, 비트고, 루센트블록, 넥스트레이드). 서비스를 끝냈거나 가상자산과 관련이 없어진 카사, 펀블, 코인데스크 코리아, 스토리(데이터 재단으로 전환), 네오위즈(인텔라X 종료), 토스증권은 뺐다. review가 pending인 곳은 1차 출처로 확인하기 전이다.",
     "디지털자산법 제정안(2026-11-24 금융위 공개, 2026-11-26 유동수 의원 등 발의)은 디지털자산플랫폼운영자 주식 소유 한도를 특수관계인 합산 20%로 정한다. 금융위 승인을 받으면 시행령으로 최대 34%까지 허용할 예정이다. 지정 뒤 3년간 적용을 유예하며 중소형 거래소는 최대 3년을 추가로 연장할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "같은 제정안은 도입 초기 은행이 과반 지분을 보유한 컨소시엄부터 원화 스테이블코인 발행을 허용할 계획이다. 핀테크와 기술기업도 최대주주로 참여할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "네이버파이낸셜-두나무 주식교환(2026-12-08 기준): 공정위 전원회의가 2026-11-18·12-02 결론을 못 냈다. 교환일은 세 차례 연기돼 2027-03-31, 두나무 주총 2027-02-26. 2026-12-03 김형년 부회장 사임 보도, 양사는 딜을 예정대로 진행한다는 입장.",
