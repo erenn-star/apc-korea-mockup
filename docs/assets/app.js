@@ -160,23 +160,23 @@
   /* ---------- 템플릿 설명 (템플릿 보기) ---------- */
   const TPL = {
     "o-glance": ["① 규제 현황", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 보조 지표 3개(해외 법인 시장 진입 난이도, 개인 투자 친화도, 세금 강도)", "글 + 등급 리스트(누르면 근거와 출처) + 보조 지표 막대 3칸. 기준은 부록 토글"],
-    "o-progress": ["② 최근 규제 진척", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 주제, 한 줄 설명, 포필러스 해설", "목록 + 법안, 시행 예정 항목은 진척도 막대(발의 → 시행)"],
+    "o-progress": ["② 최근 규제 진전", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 제목, 발의 기관", "2×2 판 + 진척 막대(발의 → 시행)"],
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
     "o-qa": ["⑨ 자주 묻는 질문", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
     "o-companies": ["⑧ 마켓맵", "누가 이 시장을 움직이나?", "카테고리별 기업 수와 로고. 펼치면 회사마다 한 줄 소개", "접히는 줄. 회사 상자를 누르면 기업 탭의 상세로"],
-    "o-watch": ["⑤ 다가오는 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "날짜, 제목, 설명 목록"],
+    "o-watch": ["⑤ 다가오는 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "남은 날 수를 크게 적은 가로 축"],
     "o-news": ["⑥ 최근 뉴스", "이번 주에 무슨 일이 있었나?", "최신 5건: 날짜, 제목, 매체, 규제/기업 구분", "목록. 전체는 뉴스 탭"],
     "o-fp": ["⑦ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① 마켓맵", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "카테고리 글자 탭 + 회사 목록 + 눌러서 뜨는 상세. 포함 기준은 토글로 공개"],
-    "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 수탁, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
+    "c-rel": ["② 관계도", "누가 누구와 이어져 있나?", "국내 금융사, 거래소, 체인, 글로벌 기업의 지분, 인수, 계약, 실증, 협약과 출처", "묶음 탭 10개. 회사를 누르면 관계 종류별 또는 상대별 관계도가 열림"],
     "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "상태 이름과 개수. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
-    "r-map": ["② 규제 지도", "주제별로 지금 무엇이 적용되고 무엇이 바뀌나?", "5개 주제 × 상태 4칸. 칸마다 제도 이름과 날짜", "표. 제도를 누르면 그 줄 아래에 설명이 열림"],
+    "r-map": ["② 규제 지도", "주제별로 어디에 규제가 몰려 있고 어디가 비었나?", "5개 주제 × 상태 4칸. 한 층이 제도 하나", "입체 지도. 기둥이나 이름을 누르면 오른쪽에 제도 목록과 설명. 다른 두 안은 #regmap"],
     "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
     "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "연도별(기본)과 주제별 전환. 묶음마다 5건을 먼저 보여 줌"],
-    "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "라이선스로 찾기(상태, 종류 필터 표) / 기업으로 찾기(검색, 기업별 라이선스 카드)", "표 + 검색. 기업 칸은 나라를 넘어 같은 회사의 라이선스를 모으는 자리"],
-    "l-list": ["② 라이선스 목록", "각 라이선스는 무엇을 요구하나?", "감독기관, 근거법, 다루는 업무, 요건, 보유사 수, 공식 등록부", "줄 목록(기존 유지)"],
+    "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "신고 사업자 전체 로고, 라이선스로 찾기(상태, 종류 필터 표), 기업으로 찾기", "로고 벽 + 표(지분, 유효기간 막대) + 검색"],
+    "l-list": ["② 라이선스 목록", "각 라이선스는 무엇을 요구하나?", "보유사 수, 감독기관, 근거법, 다루는 업무, 요건, 공식 등록부", "판 목록. 요건은 펼쳐서"],
     "l-trend": ["③ 라이선스 추이", "시장에 들어오고 나가는 속도는?", "연도별 신규, 만료, 남은 곳 수", "막대(신규/만료) + 선(남은 곳). 숫자 표 토글"],
     "n-asa": ["① ASA 뉴스", "파트너(Asia Stablecoin Alliance) 소식은?", "한국 관련 ASA 공지, 행사", "로고 + 최신 3건"],
     "n-feed": ["② 최근 뉴스", "무슨 일이 있었나?", "날짜, 제목, 매체, 한 줄 요약, 기업 태그", "월별 목록 + 필터(전체/기업/규제, 주제 5개). 기업 이름은 필터가 아닌 기사 태그"],
@@ -360,9 +360,9 @@
     else if (arg && arg !== "rel") { const c = companyById(arg); if (c) { coState.cat = c.category; coState.open = c.id; coState.q = ""; } }
     else if (!arg) coState.cat = "all";
     return `
-      <div class="page-h"><h2>마켓맵</h2><p>한국 가상자산 업계의 회사를 하는 일별로 정리했다. 카테고리를 고르면 그 회사들과 관련 소식이 나오고, 회사를 누르면 상세가 열린다.</p></div>
+      <div class="page-h"><h2>마켓맵</h2><p>한국 가상자산 업계의 회사를 하는 일별로 정리했다.</p></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "관계도", "", `<p class="sub rel-lead">회사를 고르면 그 회사를 가운데 두고 지분, 인수와 계열사, 사업 계약, 공동 실증, 업무협약으로 묶은 관계가 열린다.</p>${relPicker()}`, 'id="relSec"')}`;
+      ${sec("c-rel", "관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 체인, 글로벌 기업이 서로 맺은 관계 ${arr(CO.relationships).length}건. 지분과 인수, 사업 계약, 공동 실증, 업무협약을 원문과 대조했다.</p>${relPicker()}`, 'id="relSec"')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
@@ -518,20 +518,20 @@
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
     const order = ["bank", "sec", "pay", "plat", "exch", "cust", "infra", "chain", "global", "etc"];
     const by = {};
-    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n && !(g === "etc" && n < 2) && !(g === "infra" && !companyById(id))) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
+    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n && (companyById(id) || g === "chain" || g === "global" || n >= 3) && !(g === "etc" && n < 2)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.fromEntries(REL_GROUPS);
-    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
+    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
       const l = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko")), more = l.length - REL_MAX;
-      return `<section class="rel-sec" id="rel-${g}"><h3>${nm[g]}</h3><ul class="rel-pick">${l.map(({ id, e, n }, k) => {
+      return `<section class="rel-sec" id="rel-${g}" ${g === (relState.group || gs[0]) ? "" : "hidden"}><ul class="rel-pick">${l.map(({ id, e, n }, k) => {
         const os = uniq(relsOf(id).map((r) => relOther(r, id))).filter((o) => o !== id);
         return `<li ${k >= REL_MAX ? "hidden" : ""}><button data-relfocus="${esc(id)}"><span class="rel-top">${mono(e.name, "", e.website, relLogo(id))}<b>${esc(e.name)}</b><em>${n}</em></span><span class="rel-with">${os.slice(0, 7).map((o) => { const x = relEnt(o), r = relsOf(id).find((y) => relOther(y, id) === o); return mono(x ? x.name : relSideName(r, relKey(r, "from") === o ? "from" : "to"), "sm", x && x.website, relLogo(o)); }).join("")}${os.length > 7 ? `<span class="cm-ocard-more">+${os.length - 7}</span>` : ""}</span></button></li>`;
       }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}</section>`;
     }).join("")}`;
   }
-  const REL_MAX = 9;
+  const REL_MAX = 18;
   document.addEventListener("click", (e) => {
     const j = e.target.closest && e.target.closest("[data-reljump]"), m = e.target.closest && e.target.closest("[data-relmore]"), v = e.target.closest && e.target.closest("[data-relview]");
-    if (j) { const t = $("#rel-" + j.dataset.reljump); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+    if (j) { relState.group = j.dataset.reljump; $$(".rel-jump button").forEach((b) => b.classList.toggle("is-active", b === j)); $$(".rel-sec").forEach((x) => { x.hidden = x.id !== "rel-" + relState.group; }); }
     if (m) { $$(`#rel-${m.dataset.relmore} li[hidden]`).forEach((x) => { x.hidden = false; }); m.remove(); }
     if (v) { relmState.view = v.dataset.relview; renderRelMap(); }
   });
@@ -547,7 +547,7 @@
     }).sort((a, b) => b.score - a.score);
     const FT = { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" };
     return `
-      <p class="sub" style="margin-top:16px;max-width:760px">행은 지분이나 계약으로 뒤에 선 금융그룹, 은행, 플랫폼, 열은 사업 영역이다. 회사 이름을 누르면 그 회사를 가운데 둔 관계 지도가 열린다.</p>
+      <p class="sub" style="margin-top:16px;max-width:760px">행은 지분이나 계약으로 뒤에 선 금융그룹, 은행, 플랫폼, 열은 사업 영역이다.</p>
       <div class="rel-legend"><span><i class="str equity"></i>지분</span><span><i class="str required_contract"></i>인가에 필요한 계약(실명계좌 등)</span><span><i class="str mou"></i>MOU, 실증, 컨소시엄</span><button class="link" data-act="relreset" style="margin-left:auto;font-size:13.5px">전체 보기</button></div>
       <div class="rel-wrap">
         <div style="overflow-x:auto"><table class="rel-grid" id="relGrid">
@@ -572,13 +572,15 @@
     let m = $("#relm");
     if (!m) {
       m = document.createElement("div"); m.id = "relm"; m.className = "rm-wrap";
-      m.innerHTML = `<div class="rm-bg" data-act="rmclose"></div><div class="rm" role="dialog" aria-modal="true" aria-label="관계도"><div class="rm-top"><div class="rm-path" id="rmPath"></div><div class="rm-view" id="rmView"></div><button class="rm-x" data-act="rmclose" aria-label="닫기">×</button></div><div class="rm-map" id="rmMap"></div><div class="rm-detail" id="rmDetail"></div></div>`;
+      m.innerHTML = `<div class="rm-bg" data-act="rmclose"></div><div class="rm" role="dialog" aria-modal="true" aria-label="관계도"><div class="rm-orb" id="rmOrb"></div><div class="rm-side"><div class="rm-top"><div class="rm-view" id="rmView"></div><button class="rm-x" data-act="rmclose" aria-label="닫기">×</button></div><div class="rm-list" id="rmList"></div></div></div>`;
       document.body.appendChild(m);
     }
     document.body.classList.add("rm-open");
     renderRelMap();
   }
   function closeRelMap() { const m = $("#relm"); if (m) m.remove(); document.body.classList.remove("rm-open"); relmState.path = []; }
+  // 왼쪽은 회사를 가운데 두고 관계가 깊은 순서(지분, 계약, 실증, 협약)로 궤도를 두른 그림, 오른쪽은 관계마다 내용, 날짜, 출처를 적은 목록
+  const REL_RINGS = ["지분", "사업 계약", "공동 실증", "업무협약"];
   function renderRelMap() {
     const id = relmState.path[relmState.path.length - 1];
     const rels = relsOf(id);
@@ -587,60 +589,91 @@
     const name = c ? c.name : ((relKey(r0, "from") === id || r0.from === id ? r0.from_name : r0.to_name) || id);
     const isTo = (r) => relKey(r, "to") === id || r.to === id;
     const byWho = relmState.view === "who";
-    const chip = (r, side) => {
-      const oid = relKey(r, side), oc = relEnt(oid), nm = relChipName(r, side);
-      const more = relsOf(oid).some((x) => x !== r);
-      return `<button class="rm-co" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${arr(CO.relationships).indexOf(r)}">${mono(nm, "", oc && oc.website, relLogo(oid))}<span><b>${esc(nm)}</b>${r.short || byWho ? `<small>${esc([byWho ? REL_KIND[kindOf(r)] : "", r.short].filter(Boolean).join(", "))}</small>` : ""}</span></button>`;
-    };
     // 운영사가 따로 있는 회사(업비트와 두나무)는 주주와 계열사의 주체를 운영사로 적는다
     const op = c && c.category !== "bank_group" && c.operator && c.category && opName(c.operator) !== c.name.replace(/\(.*\)$/, "") ? opName(c.operator) : "";
     const josa = (w) => { const x = w.charCodeAt(w.length - 1) - 0xac00; return x >= 0 && x < 11172 ? w + (x % 28 ? "이" : "가") : "이 회사가"; };
-    const other = (r) => (isTo(r) ? "from" : "to");
+    const side = (r) => (isTo(r) ? "from" : "to");
+    const oidOf = (r) => relKey(r, side(r));
+    const nmOf = (r) => relChipName(r, side(r));
     const kindOf = (r) => r.kind || (r.type === "required_contract" ? "contract" : r.type);
     const pctN = (r) => parseFloat(String(r.pct || "").replace(/[^\d.]/g, "")) || 0;
     const own = (r) => (kindOf(r) === "equity" || kindOf(r) === "subsidiary");
+    const ring = (r) => (own(r) ? 0 : { contract: 1, poc: 2 }[kindOf(r)] || 3);
+    const logoOf = (oid, nm, cls) => { const oc = relEnt(oid); return mono(nm, cls || "", oc && oc.website, relLogo(oid)); };
     // 실제 보유자가 계열사이면(하나은행, 미래에셋컨설팅 등) 이 회사가 직접 가진 것처럼 적지 않는다
     const viaAff = !op && rels.some((r) => own(r) && !isTo(r) && relChipName(r, "from") !== name);
     const ownSub = viaAff ? "계열사가 가진 지분 포함" : `${op ? josa(op) : "이 회사가"} 지분을 가진 회사`;
-    const groups = byWho ? REL_GROUPS.map(([g, t]) => [t, "", rels.filter((r) => relGroup(relKey(r, other(r))) === g)]).map(([t, sub, l]) => [t, sub, l.map((r) => chip(r, other(r)))]).filter((g) => g[2].length) : [
-      ["지분", op ? `${name} 운영사 ${op}의 주주` : "이 회사의 주주", rels.filter((r) => own(r) && isTo(r))],
-      ["인수, 계열사", ownSub, rels.filter((r) => own(r) && !isTo(r) && (kindOf(r) === "subsidiary" || pctN(r) > 50))],
+    const groups = (byWho ? REL_GROUPS.map(([g, t]) => [t, "", rels.filter((r) => relGroup(oidOf(r)) === g)]) : [
+      ["주주", op ? `${name} 운영사 ${op}의 주주` : "", rels.filter((r) => own(r) && isTo(r))],
+      ["인수, 계열사", "", rels.filter((r) => own(r) && !isTo(r) && (kindOf(r) === "subsidiary" || pctN(r) > 50))],
       ["지분 투자", ownSub, rels.filter((r) => own(r) && !isTo(r) && !(kindOf(r) === "subsidiary" || pctN(r) > 50))],
-      ["사업 계약", "계좌, 기술 도입처럼 대가가 오가는 계약", rels.filter((r) => kindOf(r) === "contract")],
-      ["공동 실증", "PoC와 시범사업", rels.filter((r) => kindOf(r) === "poc")],
-      ["업무협약", "구속력 없는 협약과 파트너십", rels.filter((r) => kindOf(r) === "mou")],
-    ].map(([t, sub, list]) => [t, sub, list.map((r) => chip(r, other(r)))]).filter((g) => g[2].length);
+      ["사업 계약", "", rels.filter((r) => kindOf(r) === "contract")],
+      ["공동 실증", "", rels.filter((r) => kindOf(r) === "poc")],
+      ["업무협약", "", rels.filter((r) => kindOf(r) === "mou")],
+    ]).filter((g) => g[2].length);
+    const oids = uniq(rels.map(oidOf));
+
+    // 궤도 그림
+    const inner = oids.map((oid) => { const l = rels.filter((r) => oidOf(r) === oid); return { oid, r: l[0], n: l.length, k: Math.min(...l.map(ring)), t: uniq(l.slice().sort((x, y) => ring(x) - ring(y)).map((r) => r.short || REL_KIND[kindOf(r)])).slice(0, 2).join(", ") }; });
+    const used = [0, 1, 2, 3].filter((k) => inner.some((x) => x.k === k));
+    const cnt = used.map((k) => inner.filter((x) => x.k === k).length);
+    // 식구가 많은 궤도는 넓게, 나머지는 바깥 끝까지 고르게 벌린다
+    const base = { 1: [34], 2: [24, 42], 3: [20, 32, 44.5], 4: [17, 26.5, 36, 45.5] }[used.length] || [34];
+    const R = []; cnt.forEach((n, i) => { R.push(Math.max(base[i], ((n + 1) * 8.4) / (2 * Math.PI), i ? R[i - 1] + 8.6 : 0)); });
+    const over = Math.max(...R, 1) / 45.5; if (over > 1) R.forEach((x, i) => { R[i] = x / over; });
+    const size = Math.min(oids.length > 18 ? 7.4 : 8.8, ...cnt.map((n, i) => (2 * Math.PI * R[i]) / (n + 1) / 1.1));
+    const named = oids.length <= 8;
+    const pos = {}, put = [];
+    // 맨 위는 궤도 이름 자리로 비우고, 안쪽 궤도 로고와 가장 멀어지는 각도를 고른다
+    used.forEach((k, i) => {
+      const l = inner.filter((x) => x.k === k), n = l.length, gap = 360 / (n + 1);
+      const at = (t) => l.map((x, j) => { const g = ((-90 + gap * (j + 1) + t) * Math.PI) / 180; return [50 + R[i] * Math.cos(g), 50 + R[i] * Math.sin(g)]; });
+      let best = null;
+      for (let f = -0.45; f <= 0.451; f += 0.05) {
+        const ps = at(f * gap);
+        let m = 99; ps.forEach((p) => { put.forEach((q) => { m = Math.min(m, Math.hypot(p[0] - q[0], (p[1] - q[1]) * (named ? 0.7 : 1))); }); used.forEach((_, z) => { m = Math.min(m, Math.hypot((p[0] - 50) * 0.8, p[1] - (50 - R[z]))); }); });
+        m = Math.min(m, 13) - Math.abs(f) * 0.5;
+        if (!best || m > best.m) best = { m, ps };
+      }
+      l.forEach((x, j) => { pos[x.oid] = best.ps[j]; put.push(best.ps[j]); });
+    });
     const prevId = relmState.path[relmState.path.length - 2];
-    $("#rmPath").innerHTML = prevId ? `<button class="link" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : `<span class="rm-kicker">관계도</span>`;
-    const vw = $("#rmView"); if (vw) vw.innerHTML = [["kind", "관계 종류별"], ["who", "상대별"]].map(([k, t]) => `<button data-relview="${k}" aria-pressed="${(relmState.view || "kind") === k}">${t}</button>`).join("");
-    $("#rmMap").innerHTML = `
-      <div class="rm-center">${mono(name, "lg", c && c.website, c && c.logo)}<h3>${esc(name)}</h3><p>${esc(c ? [op ? "운영사 " + op : "", c.category ? catName(c.category) : Object.fromEntries(REL_GROUPS)[c.group]].filter(Boolean).join(", ") : "")}</p></div>
-      <svg class="rm-lines" aria-hidden="true"></svg>
-      <div class="rm-groups">${groups.map(([t, sub, chips]) => `<div class="rm-g"><div class="rm-gh"><strong>${t} <span>${chips.length}</span></strong><small>${sub}</small></div><div class="rm-cos">${chips.join("")}</div></div>`).join("") || `<p class="sub">기록된 관계가 없다.</p>`}</div>`;
-    $("#rmDetail").innerHTML = `<p class="rm-tip">회사에 마우스를 올리면 관계 내용과 출처가 나오고, 누르면 그 회사의 관계도로 넘어간다.</p>`;
-    drawRelLines(); requestAnimationFrame(drawRelLines);
+    const sub = c ? [op ? "운영사 " + op : "", c.category ? catName(c.category) : Object.fromEntries(REL_GROUPS)[c.group]].filter(Boolean).join(", ") : "";
+    $("#rmOrb").innerHTML = `
+      <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p></div><p class="ro-sum"><b>${rels.length}</b>건의 관계, <b>${oids.length}</b>곳</p>
+      <div class="ro ${named ? "named" : ""}" style="--sz:${size.toFixed(2)}cqw">
+        <svg viewBox="0 0 100 100" aria-hidden="true">${used.map((k, i) => `<circle cx="50" cy="50" r="${R[i]}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}"/>`).join("")}</svg>
+        <div class="ro-c">${mono(name, "", c && c.website, (c && c.logo) || relLogo(id))}</div>
+        ${used.map((k, i) => `<span class="ro-l" style="top:${(50 - R[i]).toFixed(2)}%">${REL_RINGS[k]} ${rels.filter((r) => ring(r) === k).length}</span>`).join("")}
+        ${inner.map((x) => `<button class="ro-n" data-o="${esc(x.oid)}" style="left:${pos[x.oid][0].toFixed(2)}%;top:${pos[x.oid][1].toFixed(2)}%" aria-label="${esc(nmOf(x.r))}">${logoOf(x.oid, nmOf(x.r))}<span><b>${esc(nmOf(x.r))}</b>${named ? "" : `<small>${esc(x.t)}</small>`}</span></button>`).join("")}
+      </div>`;
+
+    // 목록
+    const vw = $("#rmView"); vw.innerHTML = [["kind", "관계 종류"], ["who", "상대 업종"]].map(([k, t]) => `<button data-relview="${k}" aria-pressed="${(relmState.view || "kind") === k}">${t}</button>`).join("");
+    const when = (r) => String(r.date || "");
+    const fact = (r) => `<div class="rl-f"><p class="rl-k"><b>${esc([byWho && !own(r) ? REL_KIND[kindOf(r)] : "", r.short || REL_KIND[kindOf(r)]].filter(Boolean).join(", "))}</b>${r.date ? `<time>${d(r.date)}</time>` : ""}</p><p>${esc(r.fact || "")}</p>${r.reg_note ? `<p class="rl-r">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rl-s">${srcLink(r.source)}</p>` : ""}</div>`;
+    $("#rmList").innerHTML = groups.map(([t, s2, l]) => {
+      const os = uniq(l.slice().sort((x, y) => when(y).localeCompare(when(x))).map(oidOf));
+      return `<section class="rl-g"><h4>${t}<span>${l.length}</span>${s2 ? `<small>${esc(s2)}</small>` : ""}</h4>${os.map((oid) => {
+        const rs = l.filter((r) => oidOf(r) === oid).sort((x, y) => when(y).localeCompare(when(x))), nm = nmOf(rs[0]), more = relsOf(oid).length > rels.filter((r) => oidOf(r) === oid).length;
+        return `<article class="rl" data-o="${esc(oid)}">${logoOf(oid, nm)}<div class="rl-b">${more ? `<button class="rl-n" data-rmgo="${esc(oid)}">${esc(nm)}<i aria-hidden="true">→</i></button>` : `<p class="rl-n">${esc(nm)}</p>`}${rs.map(fact).join("")}</div></article>`;
+      }).join("")}</section>`;
+    }).join("") || `<p class="sub">기록된 관계가 없다.</p>`;
+    $("#rmList").scrollTop = 0; const box = $("#relm .rm"); if (box) box.scrollTop = 0;
   }
-  function drawRelLines() {
-    const map = $("#rmMap"), svg = $("#rmMap .rm-lines"), ctr = $("#rmMap .rm-center");
-    if (!map || !svg || !ctr) return;
-    const mr = map.getBoundingClientRect(), cr = ctr.getBoundingClientRect();
-    svg.setAttribute("width", mr.width); svg.setAttribute("height", mr.height);
-    const x0 = cr.right - mr.left + 8, y0 = cr.top - mr.top + cr.height / 2;
-    svg.innerHTML = $$("#rmMap .rm-gh").map((g) => {
-      const r = g.getBoundingClientRect(), x1 = r.left - mr.left - 10, y1 = r.top - mr.top + r.height / 2, mx = (x0 + x1) / 2;
-      return `<path d="M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}" />`;
-    }).join("");
+  // 그림과 목록을 서로 비춘다: 한쪽에 올리면 다른 쪽이 밝아지고, 로고를 고르면 목록이 그 회사로 간다
+  function relLight(oid) {
+    $$("#relm [data-o]").forEach((x) => x.classList.toggle("on", !!oid && x.dataset.o === oid));
+    const o = $("#rmOrb"); if (o) o.classList.toggle("lit", !!oid);
   }
-  window.addEventListener("resize", () => { if ($("#relm")) drawRelLines(); });
-  function relDetail(k) {
-    const r = arr(CO.relationships)[k], box = $("#rmDetail");
-    if (!r || !box) return;
-    $$("#relm .rm-co").forEach((b) => b.classList.toggle("on", +b.dataset.rmi === k));
-    box.innerHTML = `<p class="rm-d-h">${[REL_KIND[r.kind] || REL_KIND[r.type] || "", r.date ? d(r.date) : ""].filter(Boolean).join(", ")}</p>
-      <p class="rm-d-t">${esc(r.fact || "")}</p>${r.reg_note ? `<p class="sub">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rm-d-src">${srcLink(r.source)}</p>` : ""}`;
-  }
-  document.addEventListener("mouseover", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-co"); if (b) relDetail(+b.dataset.rmi); });
-  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-co"); if (b) relDetail(+b.dataset.rmi); });
+  document.addEventListener("mouseover", (e) => { if (!$("#relm") || !e.target.closest) return; const b = e.target.closest("#relm [data-o]"); relLight(b ? b.dataset.o : ""); });
+  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("#relm [data-o]"); if (b) relLight(b.dataset.o); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("#relm .ro-n"); if (!b) return;
+    const x = $$("#rmList .rl").find((y) => y.dataset.o === b.dataset.o);
+    if (x) x.scrollIntoView({ block: "center", behavior: "smooth" });
+    relLight(b.dataset.o);
+  });
 
   function relChips(rs) {
     const by = {};
@@ -726,7 +759,7 @@
       <div class="page-h"><h2>주요 규제 진척</h2><p>한국의 가상자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
-      ${sec("r-map", "규제 지도", "", rmap)}
+      ${sec("r-map", "규제 지도", moreLink("#regmap", "다른 두 가지 안 보기"), rmap)}
       ${sec("r-qa", "자주 묻는 질문", `<button class="more" data-act="cidall">답 모두 펼치기</button>`, qa, 'id="qa"')}
       ${sec("r-docs", "제도 문서", "", docs)}
     `;
@@ -1244,7 +1277,7 @@
   /* =========================================================
      라우터와 이벤트
      ========================================================= */
-  let curHash = (() => { try { return location.hash || "#overview"; } catch (e) { return "#overview"; } })();
+  let curHash = (() => { try { return location.hash || window.APC_START || "#overview"; } catch (e) { return window.APC_START || "#overview"; } })();
   function setHash(h, push) {
     curHash = h;
     try { if (location.hash !== h) history[push ? "pushState" : "replaceState"](null, "", h); } catch (e) { /* 미리보기 창 등 주소를 못 바꾸는 환경 */ }
@@ -1266,7 +1299,7 @@
     if (cur === "companies") {
       renderCm(); applyRelHighlight();
       if (arg === "rel") setTimeout(() => $("#relSec") && $("#relSec").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-      if (coState.open) setTimeout(() => { const b = $(`.cm-co[data-co="${CSS.escape(coState.open)}"]`); if (b) b.scrollIntoView({ block: "center" }); openCompany(coState.open); }, 60);
+      if (coState.open) setTimeout(() => { const b = $(`.cm-co[data-co="${CSS.escape(coState.open)}"]`); if (b) b.scrollIntoView({ block: "center", behavior: "instant" }); openCompany(coState.open); }, 60);
     }
     if (cur === "regulation") { renderMapCard(); renderDocs(); }
     if (cur === "regmap") renderMapCard();
