@@ -59,7 +59,7 @@ for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", 
 ST = ["in_force", "upcoming", "guidance", "bill", "repealed"]
 TP = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"]
 LV = ["established", "developing", "limited", "absent", "prohibited"]
-ANS = ["가능", "조건부", "불가", "예정", "법안 계류"]
+ANS = ["가능", "조건부", "불가", "시행 예정", "입법 중"]
 dup_ids("regulation", reg.get("items", []), "items")
 for i, it in enumerate(reg.get("items", [])):
     w = f"items[{i}] {it.get('title', '')[:30]}"
@@ -73,6 +73,8 @@ for i, it in enumerate(reg.get("items", [])):
         warn("regulation", w, "stage.current 는 0(발의)부터 4(시행)까지")
     if it.get("status") == "upcoming" and not it.get("effective"):
         warn("regulation", w, "시행 예정인데 시행일(effective)이 없음")
+for t in reg.get("topics", []):
+    enum("regulation", f"topics {t.get('name')}", t.get("status"), ST, "status")
 for i, r in enumerate(reg.get("ratings", [])):
     enum("regulation", f"ratings[{i}] {r.get('name')}", r.get("level"), LV, "level")
 INDS = {"entry": ["open", "moderate", "demanding", "closed"],

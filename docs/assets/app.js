@@ -11,7 +11,8 @@
   const TODAY = KR.meta && KR.meta.today ? KR.meta.today : "2026-12-08";
 
   /* ---------- 공통 사전 ---------- */
-  const STATUS = { in_force: "시행 중", upcoming: "시행 예정", guidance: "당국 가이드", bill: "법안", repealed: "폐지" };
+  // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 지침(법 아님). 폐기는 기록용
+  const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 지침", repealed: "폐기" };
   const TOPIC = { exchange_custody: "거래소, 커스터디", stablecoin: "스테이블코인", sto_etf: "토큰증권, ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
@@ -87,8 +88,8 @@
   const ext = (url, label, cls = "link ext") => (url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(noDot(label))}</a>` : esc(noDot(label)));
   // 출처 링크: 1차가 아니면 '보도' 표시를 붙임
   const srcLink = (src, label) => (src && src.url ? ext(src.url, label || src.title) + (src.kind === "secondary" ? ` <span class="sec-tag" title="1차 자료를 찾지 못해 언론 보도를 출처로 둔 항목">보도</span>` : "") : "");
-  const stChip = (st) => `<span class="rg-status rg-s-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
-  // 답 표시: 채운 점 가능, 반만 채운 점 조건부, 빈 점 불가, 점선 아직(예정, 법안 계류)
+  const stChip = (st) => `<span class="rg-status"><span class="dot" style="--c:var(--st-${esc(st)})"></span>${esc(STATUS[st] || st)}</span>`;
+  // 답 표시: 채운 점 가능, 반만 채운 점 조건부, 빈 점 불가, 점선 아직(시행 예정, 입법 중)
   const ansCls = (s) => ({ "가능": "", "조건부": "half", "불가": "hollow" }[s] == null ? "dash" : { "가능": "", "조건부": "half", "불가": "hollow" }[s]);
   const ans = (o) => (o ? `<span class="ans"><span class="dot ${ansCls(o.status)}"></span>${esc(o.status)}</span>` : "");
   const lvlTag = (lv) => {
@@ -166,7 +167,7 @@
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① Company map", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
     "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 커스터디, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
-    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "상태별 개수: 시행 중, 시행 예정, 당국 가이드, 법안, 폐지", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
+    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
     "r-map": ["② 규제 지도", "주제별로 언제 무엇이 시행되나?", "5개 주제 × 시간축. 상태별 점, 오늘 선", "인터랙티브 타임라인. 점을 누르면 설명 카드"],
     "r-docs": ["③ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 가이드, 법안 전체와 1차 출처, 입법 단계", "타임라인(기본)과 표 전환, 주제 필터"],
     "r-qa": ["④ Quick answers (Can I do?)", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
@@ -236,7 +237,7 @@
     pool.forEach((i) => { const t = arr(i.topics)[0]; if (recent.length < 4 && !seen.has(t)) { seen.add(t); recent.push(i); } });
     pool.forEach((i) => { if (recent.length < 4 && !recent.includes(i)) recent.push(i); });
     recent.sort(byDateDesc);
-    const progress = `<ul class="ov-peek ov-progress">${recent.map((i) => `<li><time>${d(i.date)}</time><div><a href="#regulation"><strong>${T(i, "title")}</strong><span><em class="src-status src-${esc(i.status)}">${esc(STATUS[i.status] || i.status)}</em>${esc(i.issuer || "")} ${B(i)}</span></a>${stepsBar(i)}</div></li>`).join("")}</ul>`;
+    const progress = `<ul class="ov-peek ov-progress">${recent.map((i) => `<li><time>${d(i.date)}</time><div><a href="#regulation"><strong>${T(i, "title")}</strong><span>${stChip(i.status)} ${esc(i.issuer || "")} ${B(i)}</span></a>${stepsBar(i)}</div></li>`).join("")}</ul>`;
 
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
@@ -556,10 +557,10 @@
      ========================================================= */
   const regState = { status: null, topic: null, view: "timeline", sel: null };
   const BOARD = [
-    { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 규칙" },
-    { id: "upcoming", name: "시행 예정", of: ["upcoming", "bill"], hint: "통과, 발의됐거나 의견 수렴 중, 아직 시행 전" },
-    { id: "guidance", name: "당국 가이드", of: ["guidance"], hint: "법은 아니지만 당국이 어떻게 적용하는지" },
-    { id: "repealed", name: "폐지", of: ["repealed"], hint: "새 규정으로 대체돼 기록으로 남긴 것" },
+    { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 법과 규칙" },
+    { id: "upcoming", name: "시행 예정", of: ["upcoming"], hint: "확정돼 시행일을 기다리는 법과 규칙" },
+    { id: "bill", name: "입법 중", of: ["bill"], hint: "발의됐거나 입법예고된 법과 규칙" },
+    { id: "guidance", name: "당국 지침", of: ["guidance"], hint: "법은 아니지만 당국이 밝힌 기준과 방침" },
   ];
   const boardOf = (id) => (BOARD.find((g) => g.id === id) || { of: [id] }).of;
   function viewRegulation(arg) {
@@ -584,9 +585,9 @@
       ${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}`;
 
     return `
-      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 관련 법, 규칙, 당국 가이드를 모았다. 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지 쉬운 말로 풀고 원문을 연결했다.</p></div>
+      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 관련 법, 규칙, 당국 지침을 모았다. 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지 쉬운 말로 풀고 원문을 연결했다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
-      ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건</span>`, board)}
+      ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
       ${sec("r-docs", "제도 문서", "", docs)}
       ${sec("r-qa", "Quick answers (Can I do?)", "", qa, 'id="qa"')}
@@ -631,22 +632,15 @@
     }
     const lc = (s) => `var(--st-${s})`;
     return `
-      <div class="rmap-legend"><span><i class="dot" style="--c:${lc("in_force")}"></i>시행 중</span><span><i class="dot" style="--c:${lc("upcoming")}"></i>시행 예정</span><span><i class="dot" style="--c:${lc("guidance")}"></i>당국 가이드</span><span><i class="dot dash" style="--c:${lc("bill")}"></i>법안 (날짜 미정은 '계류')</span></div>
-      <details class="howto"><summary>읽는 법</summary><p>한 줄이 한 주제다. 점 하나가 법, 시행령, 가이드, 법안 하나이고, 가로 위치는 시행일이다. 점선이 오늘이라 오른쪽 점은 앞으로 바뀔 일이다. 시행일이 정해지지 않은 법안은 맨 오른쪽 계류 칸에 모았다.</p></details>
+      <div class="rmap-legend"><span><i class="dot" style="--c:${lc("in_force")}"></i>시행 중</span><span><i class="dot" style="--c:${lc("upcoming")}"></i>시행 예정</span><span><i class="dot" style="--c:${lc("bill")}"></i>입법 중</span><span><i class="dot" style="--c:${lc("guidance")}"></i>당국 지침</span></div>
+      <details class="howto"><summary>읽는 법</summary><p>한 줄이 한 주제다. 점 하나가 법, 시행령, 법안, 지침 하나이고, 가로 위치는 시행일이다. 점선이 오늘이라 오른쪽 점은 앞으로 바뀔 일이다. 시행일이 정해지지 않은 법안은 맨 오른쪽 계류 칸에 모았고, 원 안의 숫자가 법안 수다.</p></details>
       <div class="rmap">
         <div class="axis"><div class="lab"></div><div class="scale">${scale}</div></div>
-        ${topics.map((t) => `<div class="row"><div class="lab"><b>${esc(t.name || TOPIC[t.id])}</b>${t.status_label ? `<span class="rg-status ${labelCls(t.status_label)}">${esc(t.status_label)}</span>` : ""} ${B(t)}<p>${T(t, "one_line")}</p></div>
-          <div class="track" style="height:${44 + 26 * Math.max(0, ...mapPoints(t.id).map((p) => Math.abs(p.lane || 0)))}px"><span class="today" style="left:${today}%"></span>${mapPoints(t.id).map((p) => `<button class="pt ${p.i.status === "bill" ? "dash" : ""} ${p.agg ? "agg" : ""} ${regState.sel === p.i.id ? "on" : ""}" style="left:${p.x}%;top:calc(50% + ${(p.lane || 0) * 13}px);--c:${lc(p.i.status)}" data-pt="${esc(p.i.id)}" title="${esc((p.i.date ? d(p.i.date) + " " : "") + p.i.title)}" aria-label="${esc(p.i.title)}">${p.agg ? p.agg.length : ""}</button>`).join("")}</div></div>`).join("")}
+        ${topics.map((t) => `<div class="row"><div class="lab"><b>${esc(t.name || TOPIC[t.id])}</b>${t.status ? stChip(t.status) : ""} ${B(t)}<p>${T(t, "one_line")}</p></div>
+          <div class="track" style="height:${44 + 26 * Math.max(0, ...mapPoints(t.id).map((p) => Math.abs(p.lane || 0)))}px"><span class="today" style="left:${today}%"></span>${mapPoints(t.id).map((p) => `<button class="pt ${p.agg ? "dash agg" : ""} ${regState.sel === p.i.id ? "on" : ""}" style="left:${p.x}%;top:calc(50% + ${(p.lane || 0) * 13}px);--c:${lc(p.i.status)}" data-pt="${esc(p.i.id)}" title="${esc((p.i.date ? d(p.i.date) + " " : "") + p.i.title)}" aria-label="${esc(p.i.title)}">${p.agg ? p.agg.length : ""}</button>`).join("")}</div></div>`).join("")}
         <div class="foot"><div class="lab"></div><div class="scale"><span style="left:${today}%">오늘</span></div></div>
       </div>
       <div class="rmap-card" id="rmapCard"></div>`;
-  }
-  function labelCls(l) {
-    if (/시행 중/.test(l)) return "rg-s-in_force";
-    if (/예정|단계/.test(l)) return "rg-s-upcoming";
-    if (/가이드/.test(l)) return "rg-s-guidance";
-    if (/계류|법안|없음/.test(l)) return "rg-s-bill";
-    return "";
   }
   function renderMapCard() {
     const el = $("#rmapCard");
@@ -666,7 +660,7 @@
       ${i.fp && i.fp.url ? `<div class="fp">포필러스 해설: ${ext(i.fp.url, i.fp.title)}</div>` : ""}`;
     $$(".rmap .pt").forEach((b) => b.classList.toggle("on", b.dataset.pt === regState.sel));
   }
-  const MEANS = { in_force: "지금 적용", upcoming: "시행 전", guidance: "법은 아님", bill: "국회 계류", repealed: "기록용" };
+  const MEANS = { in_force: "지금 적용", upcoming: "시행 전", guidance: "법은 아님", bill: "확정 전", repealed: "기록용" };
   function rgRow(i) {
     const st = stageLabel(i);
     return `<li class="rg-row rg-is-${esc(i.status)}"><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}<span class="rg-means">${MEANS[i.status] || ""}</span></div><div class="rg-what">
@@ -713,7 +707,7 @@
   }
   function stageLabel(i) { return i.stage ? STAGES[i.stage.current] || "" : ""; }
   function billList(list) {
-    return `<table class="doc-table" style="margin-top:12px"><tbody>${list.map((b) => `<tr><td style="white-space:normal">${b.source && b.source.url ? `<a href="${esc(b.source.url)}" target="_blank" rel="noopener">${T(b, "title")}</a>` : T(b, "title")} ${B(b)}<div class="mut" style="font-size:13px;margin-top:3px">${T(b, "summary")}</div></td><td class="hide-sm" style="white-space:nowrap">${b.bill_no ? `의안 ${esc(b.bill_no)}` : ""}</td><td style="white-space:nowrap"><span class="chip">${esc(stageLabel(b))}</span></td></tr>`).join("")}</tbody></table>`;
+    return `<table class="doc-table" style="margin-top:12px"><tbody>${list.map((b) => `<tr><td style="white-space:normal">${b.source && b.source.url ? `<a href="${esc(b.source.url)}" target="_blank" rel="noopener">${T(b, "title")}</a>` : T(b, "title")} ${B(b)}<div class="mut" style="font-size:13px;margin-top:3px">${T(b, "summary")}</div></td><td class="hide-sm" style="white-space:nowrap">${b.bill_no ? `의안 ${esc(b.bill_no)}` : ""}</td><td style="white-space:nowrap">${esc(stageLabel(b))}</td></tr>`).join("")}</tbody></table>`;
   }
   function bundleItem(g) {
     const tps = uniq(g.items.flatMap((i) => arr(i.topics))).map((t) => `<span class="chip">${esc(TOPIC[t] || t)}</span>`).join("");
@@ -941,7 +935,7 @@
           <li><b>인터랙션은 "관계와 시간"에만.</b> 규제 지도(주제×시간), 관계 그리드(뒷배×사업), 라이선스 탐색처럼 표로는 한눈에 안 읽히는 곳에만 썼다.</li>
           <li><b>표는 "찾아보는 정보"에만.</b> 라이선스 보유사, Can I do, 제도 문서(표 보기)처럼 줄을 따라 읽는 정보이다.</li>
           <li><b>글은 "판단"에.</b> 국가 요약, 등급 근거, 규제상 의미는 짧은 문장으로 쓴다.</li>
-          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 법안, 가능, 조건부, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
+          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 입법 중, 당국 지침, 가능, 조건부, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
           <li><b>모든 숫자와 사실에 1차 출처.</b> 등급, 관계, 라이선스, 문서마다 출처 링크가 붙는다.</li>
         </ul>
       </section>

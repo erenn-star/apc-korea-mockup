@@ -42,7 +42,7 @@
 | 7항목 등급(Established 등)과 근거 | 개요 → 등급 줄을 펼친 뒤 ✎ |
 | 보조 지표 3개(진입 난이도, 투자 친화도, 세금 강도) | 개요 → 보조 지표 이름을 눌러 펼친 뒤 ✎ |
 | 규제 항목의 상태·시행일·입법 단계·출처 | 규제 탭 → 제도 문서에서 ✎ |
-| 규제 지도 주제 라벨(시행 중, 법안 계류 등) | 규제 지도 주제 이름 옆 ✎ |
+| 규제 지도 주제 라벨(시행 중, 입법 중 등) | 규제 지도 주제 이름 옆 ✎ |
 | Can I do 답(가능/조건부/불가…) | Can I do 표의 질문 옆 ✎ |
 | 기업 소개·주주·라이선스·최근 뉴스 3건 | 기업 카드를 눌러 연 패널에서 **이 회사 편집** |
 | 관계(지분율, 규제상 의미, 출처) | Relationship map에서 칩을 누른 뒤 옆 패널의 ✎ |
@@ -55,10 +55,10 @@
 
 ✎ 폼에서는 아래 값을 고르기만 하면 돼요. JSON을 직접 고칠 때만 참고하세요.
 
-- 규제 상태 `status`: `in_force` 시행 중 · `upcoming` 시행 예정 · `guidance` 당국 가이드 · `bill` 법안 · `repealed` 폐지
+- 규제 상태 `status`: `in_force` 시행 중 · `upcoming` 시행 예정 · `bill` 입법 중 · `guidance` 당국 지침 · `repealed` 폐기
 - 규제 주제 `topics`: `exchange_custody` · `stablecoin` · `sto_etf` · `tax` · `institutional`
 - 등급 `level`: `established` · `developing` · `limited` · `absent` · `prohibited`
-- Can I do 답: `가능` · `조건부` · `불가` · `예정` · `법안 계류`
+- Can I do 답: `가능` · `조건부` · `불가` · `시행 예정` · `입법 중`
 - 뉴스 `kind`: `regulation` 규제 · `company` 기업 / 주제: `exchange` · `stablecoin` · `sto` · `etf` · `tax`
 - 관계 `type`: `equity` 지분 · `required_contract` 인가에 필요한 계약 · `mou` MOU·실증 / 열 `to_col`: `exchange` · `custody` · `stablecoin_payment`
 - 날짜는 모두 `YYYY-MM-DD` 형식이에요.
