@@ -1353,3 +1353,9 @@ body.rm-open{overflow:hidden}
 .ov-cat-panel .mono-logo{width:32px;height:32px;border-radius:8px}
 .ov-cat-panel b{display:block;font-weight:500;font-size:15px}
 .ov-cat-panel small{display:block;color:var(--ink-2);font-size:13px;line-height:1.5;margin-top:2px}
+/* 간격 넓힘 (12-11 사용자): 최근 규제 진전의 제목, 상태 줄, 단계 막대 사이 / 참고 지표 막대와 아래 표 사이 */
+.ov-progress li{padding:22px 0}
+.ov-progress a{gap:10px}
+.ov-progress .stage-bar{margin-top:20px}
+.ind-bar{margin-bottom:40px}
+.ind-dl>div{padding:15px 0}
