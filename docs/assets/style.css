@@ -1329,7 +1329,7 @@ body.rm-open{overflow:hidden}
 .rel-pick b{display:block;font-weight:500;font-size:15px}
 .rel-pick small{color:var(--ink-3);font-size:12.5px}
 .rel-pick em{font-style:normal;color:var(--blue);font-size:18px}
-/* 개요 마켓맵: 한 줄에 세 칸, 로고는 겹쳐서 5개까지. 누르면 그 줄 바로 밑으로 회사 상자가 열린다.
+/* 개요 마켓맵: 한 줄에 세 칸, 로고는 겹쳐서 모두. 누르면 그 줄 바로 밑으로 회사 상자가 열린다.
    dense 배치라서 펼친 칸(가로 전체)이 끼어도 같은 줄의 나머지 칸은 제자리에 남는다 */
 .mm,.mm-cos{list-style:none;margin:0;padding:0}
 .mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;column-gap:40px}
@@ -1343,7 +1343,7 @@ body.rm-open{overflow:hidden}
 .mm .mono-logo{width:34px;height:34px;border-radius:9px;font-size:12px}
 .mm-logos .mono-logo,.cm-ocard-logos .mono-logo{margin-right:-6px;box-shadow:0 0 0 2px var(--paper)}
 .cm-ocard-logos .mono-logo{box-shadow:0 0 0 2px var(--surface)}
-.mm-logos .cm-ocard-more,.cm-ocard-logos .cm-ocard-more{margin-left:16px;font-size:15px;color:var(--ink-3)}
+.cm-ocard-logos .cm-ocard-more{margin-left:16px;font-size:15px;color:var(--ink-3)}
 .mm .pm{font-size:22px;line-height:1;color:var(--ink-3);transition:transform .2s}
 .mm>li.open .pm{transform:rotate(45deg)}
 .mm-body{grid-column:1/-1;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .25s var(--ease),visibility .25s}
