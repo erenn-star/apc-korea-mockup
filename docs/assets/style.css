@@ -1282,7 +1282,7 @@ ul.regs{list-style:none;margin:0;padding:0}
 .tax-bar{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}
 .tax-bar small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:inherit}
 .tax-ind{margin:0;border-top:1px solid var(--rule)}
-.tax-ind>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.tax-ind dt{flex:none;color:var(--ink-3)}
-.tax-ind dd{margin:0;text-align:right;color:var(--ink-2)}
+.tax-ind>div{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.tax-ind dt{flex:none;width:40px;color:var(--ink-3)}
+.tax-ind dd{margin:0;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .legend-lvl .legend-k{margin-top:18px;font-size:13.5px;font-weight:600;color:var(--ink-2)}

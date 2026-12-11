@@ -88,14 +88,14 @@
     return [none, ["scheduled", TAX_SCHEDULED], ...rest].map(row).join("");
   };
   const taxBlock = (t) => (!t ? "" : `
-          <h3 class="h-small tax-h">보조 지표: 세금 강도</h3>
+          <h3 class="h-small tax-h">보조 지표</h3>
           <div class="ratings tax-burden">
             <div class="rating">
-              <button data-act="rating"><span class="nm" title="${esc(t.name_ko || "")}">${esc(t.name)}</span>${taxTag(t.next ? "scheduled" : t.now)}</button>
+              <button data-act="rating"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${taxTag(t.next ? "scheduled" : t.now)}</button>
               <div class="why">${T(t, "reason")} ${arr(t.sources).map((x) => `<br>${srcLink(x)}`).join("")} ${B(t)}</div>
             </div>
             ${taxBar(t)}
-            <dl class="tax-ind">${arr(t.indicators).map((x) => `<div><dt>${T(x, "name")}</dt><dd>${T(x, "value")}</dd></div>`).join("")}</dl>
+            <dl class="tax-ind">${[["세율", "rate"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${l}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
           </div>`);
   const opName = (s) => String(s || "").replace(/주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
   const shortHolder = (s) => String(s || "").replace(/\s*\([^()]*(보도|미확인|공시|인용|미공개|기준)[^()]*\)/g, "").trim();
@@ -131,7 +131,7 @@
 
   /* ---------- 템플릿 설명 (템플릿 보기) ---------- */
   const TPL = {
-    "o-glance": ["① At a glance", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 6항목 등급과 근거, 세금 강도(보조 지표)", "글 + 등급 리스트(누르면 근거와 출처) + 세금 강도 막대. 기준은 부록 토글"],
+    "o-glance": ["① At a glance", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 세금 강도(보조 지표)", "글 + 등급 리스트(누르면 근거와 출처) + 세금 강도 막대. 기준은 부록 토글"],
     "o-progress": ["② 최근 규제 진척", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 주제, 한 줄 설명, 포필러스 해설", "목록 + 법안, 시행 예정 항목은 진척도 막대(발의 → 시행)"],
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
@@ -931,7 +931,7 @@
       <section class="sec"><div class="sec-h"><h2>현재 사이트 대비 바뀐 점</h2></div>
         <table class="plan-table"><thead><tr><th>영역</th><th>현재 policy.4pillars.io</th><th>시안</th></tr></thead><tbody>
           <tr><td>탭</td><td>Overview, Regulatory progress, Licences, News, Companies</td><td>개요, 기업, 규제, 라이선스, 뉴스. 탭 안 블록은 원본 구조에 노션 확정안을 더함</td></tr>
-          <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>6항목, Established/Developing/Limited/Absent/Prohibited + 세금 강도(보조 지표) + 기준 공개</td></tr>
+          <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 세금 강도(보조 지표) + 기준 공개</td></tr>
           <tr><td>규제 진척</td><td>날짜, 제목 목록</td><td>상태, 주제 라벨 + 법안 진척도 막대 + 포필러스 해설</td></tr>
           <tr><td>규제</td><td>문서 목록</td><td>현황판 숫자 + 규제 지도 + 문서(타임라인/표) + Can I do</td></tr>
           <tr><td>라이선스</td><td>보유사 수만</td><td>보유사 이름, 주주, 은행 표, 기업으로 찾기, 연도별 추이</td></tr>
