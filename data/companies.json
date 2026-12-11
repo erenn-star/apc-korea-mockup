@@ -2756,7 +2756,7 @@
       },
       "label": "비트고와 공동 설립, 지분 24.7%",
       "kind": "equity",
-      "short": "24.7%"
+      "short": "지분 24.7%"
     },
     {
       "from": "skt",
@@ -2782,7 +2782,7 @@
       },
       "label": "지분 10.0% 투자",
       "kind": "equity",
-      "short": "10.0%"
+      "short": "지분 10.0%"
     },
     {
       "from": "hana-bank",
@@ -2808,7 +2808,7 @@
       },
       "label": "카카오인베스트먼트 보유 지분 6.55% 인수",
       "kind": "equity",
-      "short": "6.55%"
+      "short": "지분 6.55%"
     },
     {
       "from": "hanwha-investment",
@@ -2834,7 +2834,7 @@
       },
       "label": "지분 9.84% 보유",
       "kind": "equity",
-      "short": "9.84%"
+      "short": "지분 9.84%"
     },
     {
       "from": "samsung-securities",
@@ -2860,7 +2860,7 @@
       },
       "label": "지분 2.00% 보유",
       "kind": "equity",
-      "short": "2.00%"
+      "short": "지분 2.00%"
     },
     {
       "from": "naver-financial",
@@ -2912,7 +2912,7 @@
       },
       "label": "최대주주, 지분 97.15% 이상",
       "kind": "subsidiary",
-      "short": "97.15%"
+      "short": "지분 97.15%"
     },
     {
       "from": "korea-investment",
@@ -2938,7 +2938,7 @@
       },
       "label": "지분 20.00% 보유",
       "kind": "equity",
-      "short": "20.00%"
+      "short": "지분 20.00%"
     },
     {
       "from": "kb-bank",
@@ -2964,7 +2964,7 @@
       },
       "label": "지분 4.75% 투자",
       "kind": "equity",
-      "short": "4.75%"
+      "short": "지분 4.75%"
     },
     {
       "from": "hanwha-investment",
@@ -2990,7 +2990,7 @@
       },
       "label": "지분 4.28% 투자",
       "kind": "equity",
-      "short": "4.28%"
+      "short": "지분 4.28%"
     },
     {
       "from": "shinhan-bank",
@@ -3016,7 +3016,7 @@
       },
       "label": "지분 2.23% 투자",
       "kind": "equity",
-      "short": "2.23%"
+      "short": "지분 2.23%"
     },
     {
       "from": "nh-financial",
@@ -3042,7 +3042,7 @@
       },
       "label": "지분 5.4% 보유",
       "kind": "equity",
-      "short": "5.4%"
+      "short": "지분 5.4%"
     },
     {
       "from": "woori-bank",
@@ -3094,7 +3094,7 @@
       },
       "label": "원화 실명계좌 제공",
       "kind": "contract",
-      "short": "원화 계좌"
+      "short": "원화 실명계좌"
     },
     {
       "from": "kb-bank",
@@ -3120,7 +3120,7 @@
       },
       "label": "원화 실명계좌 제공",
       "kind": "contract",
-      "short": "원화 계좌"
+      "short": "원화 실명계좌"
     },
     {
       "from": "kakaobank",
@@ -3146,7 +3146,7 @@
       },
       "label": "원화 실명계좌 제공",
       "kind": "contract",
-      "short": "원화 계좌"
+      "short": "원화 실명계좌"
     },
     {
       "from": "shinhan-bank",
@@ -3172,7 +3172,7 @@
       },
       "label": "원화 실명계좌 제공",
       "kind": "contract",
-      "short": "원화 계좌"
+      "short": "원화 실명계좌"
     },
     {
       "from": "jeonbuk-bank",
@@ -3198,7 +3198,7 @@
       },
       "label": "원화 실명계좌 제공",
       "kind": "contract",
-      "short": "원화 계좌"
+      "short": "원화 실명계좌"
     },
     {
       "from": "hana-financial",
@@ -3276,7 +3276,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": "59.31%"
+      "short": "지분 59.31%"
     },
     {
       "from": "upbit",
@@ -3302,7 +3302,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "벤처투자"
     },
     {
       "from": "upbit",
@@ -3328,7 +3328,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "투자일임"
     },
     {
       "from": "upbit",
@@ -3354,7 +3354,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "핀테크"
     },
     {
       "from": "upbit",
@@ -3380,7 +3380,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "명품 시계 거래"
     },
     {
       "from": "upbit",
@@ -3406,7 +3406,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": "합작"
+      "short": "하이브 합작법인"
     },
     {
       "from": "upbit",
@@ -3432,7 +3432,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "해외 사업"
     },
     {
       "from": "upbit",
@@ -3458,7 +3458,7 @@
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
       },
-      "short": ""
+      "short": "투자, 경영 관리"
     },
     {
       "from": "shinhan-bank",

@@ -531,19 +531,9 @@
   /* 관계 지도 팝업: 회사를 가운데 두고 관계 유형별 줄기에 상대 회사를 단다. 상대를 누르면 그 회사가 가운데로 온다 */
   const relKey = (r, side) => (side === "from" ? (r.from_company || r.from) : (r.to_company || r.to));
   const relSideName = (r, side) => { const c = companyById(relKey(r, side)); return c ? c.name : (side === "from" ? r.from_name : r.to_name); };
-  const BIG_CO = ["naver-financial", "kakaopay", "posco-international"];
-  // 알약에 적는 이름: 주주와 계약 당사자는 실제 법인명(하나은행 등), 괄호 설명은 뺀다
+  // 관계도에 적는 이름: 주주와 계약 당사자는 실제 법인명(하나은행 등), 괄호 설명은 뺀다
   const relChipName = (r, side) => (side === "from" && relKey(r, "from") !== "upbit" ? r.from_name.replace(/\s*\(.*\)$/, "") : relSideName(r, side).replace(/\s*\(가칭\)$/, ""));
-  const relKind = (id, r, side) => {
-    if (BIG_CO.includes(id)) return "big";
-    const c = companyById(id), cat = c ? c.category : "";
-    if (cat === "bank_group" || cat === "securities_am") return "fin";
-    if (cat === "bigtech_platform") return "big";
-    if (cat) return "crypto";
-    const ft = side === "from" ? r.from_type : "";
-    return ft === "platform" || ft === "telco" ? "big" : side === "from" ? "fin" : "crypto";
-  };
-  const RM_KIND = { fin: "은행, 금융", big: "대기업, 빅테크, 통신", crypto: "크립토 기업", sub: "계열사" };
+  const REL_KIND = { equity: "지분", subsidiary: "계열사", contract: "사업 계약", poc: "공동 실증", mou: "업무협약" };
   const relmState = { path: [] };
   function relsOf(id) { return arr(CO.relationships).filter((r) => relKey(r, "from") === id || r.from === id || relKey(r, "to") === id || r.to === id); }
   function openRelMap(id, push) {
@@ -567,13 +557,11 @@
     const r0 = rels[0] || {};
     const name = c ? c.name : ((relKey(r0, "from") === id || r0.from === id ? r0.from_name : r0.to_name) || id);
     const isTo = (r) => relKey(r, "to") === id || r.to === id;
-    const chip = (r, side, sub) => {
-      const oid = relKey(r, side), kind = sub ? "sub" : relKind(oid, r, side), k = arr(CO.relationships).indexOf(r), oc = companyById(oid);
+    const chip = (r, side) => {
+      const oid = relKey(r, side), oc = companyById(oid), nm = relChipName(r, side);
       const more = relsOf(oid).some((x) => x !== r);
-      kinds.add(kind);
-      return `<button class="rm-chip k-${kind}" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${k}">${mono(relChipName(r, side), "", oc && oc.website, (oc && oc.logo) || (CO.partner_logos || {})[oid] || "")}<span>${esc(relChipName(r, side))}${r.short ? ` <small>${esc(r.short)}</small>` : ""}</span></button>`;
+      return `<button class="rm-co" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${arr(CO.relationships).indexOf(r)}">${mono(nm, "", oc && oc.website, (oc && oc.logo) || (CO.partner_logos || {})[oid] || "")}<span><b>${esc(nm)}</b>${r.short ? `<small>${esc(r.short)}</small>` : ""}</span></button>`;
     };
-    const kinds = new Set();
     // 운영사가 따로 있는 회사(업비트와 두나무)는 주주와 계열사의 주체를 운영사로 적는다
     const op = c && c.category !== "bank_group" && c.operator && opName(c.operator) !== c.name.replace(/\(.*\)$/, "") ? opName(c.operator) : "";
     const josa = (w) => { const x = w.charCodeAt(w.length - 1) - 0xac00; return x >= 0 && x < 11172 ? w + (x % 28 ? "이" : "가") : "이 회사가"; };
@@ -591,14 +579,14 @@
       ["사업 계약", "계좌, 기술 도입처럼 대가가 오가는 계약", rels.filter((r) => kindOf(r) === "contract")],
       ["공동 실증", "PoC와 시범사업", rels.filter((r) => kindOf(r) === "poc")],
       ["업무협약", "구속력 없는 협약과 파트너십", rels.filter((r) => kindOf(r) === "mou")],
-    ].map(([t, sub, list]) => [t, sub, list.map((r) => chip(r, other(r), t === "인수, 계열사"))]).filter((g) => g[2].length);
+    ].map(([t, sub, list]) => [t, sub, list.map((r) => chip(r, other(r)))]).filter((g) => g[2].length);
     const prevId = relmState.path[relmState.path.length - 2];
     $("#rmPath").innerHTML = prevId ? `<button class="link" data-act="rmback">← ${esc((companyById(prevId) || { name: prevId }).name)}</button>` : `<span class="rm-kicker">관계도</span>`;
     $("#rmMap").innerHTML = `
       <div class="rm-center">${mono(name, "lg", c && c.website, c && c.logo)}<h3>${esc(name)}</h3><p>${esc(c ? [op ? "운영사 " + op : "", catName(c.category)].filter(Boolean).join(", ") : "")}</p></div>
       <svg class="rm-lines" aria-hidden="true"></svg>
-      <div class="rm-groups">${groups.map(([t, sub, chips]) => `<div class="rm-g"><div class="rm-gh"><strong>${t} <span>${chips.length}</span></strong><small>${sub}</small></div><div class="rm-chips">${chips.join("")}</div></div>`).join("") || `<p class="sub">기록된 관계가 없다.</p>`}</div>`;
-    $("#rmDetail").innerHTML = `<div class="rm-legend">${Object.keys(RM_KIND).filter((k) => kinds.has(k)).map((k) => `<span><i class="k-${k}"></i>${RM_KIND[k]}</span>`).join("")}</div><p class="rm-tip">회사에 마우스를 올리면 관계 내용과 출처가 나오고, 누르면 그 회사의 관계도로 넘어간다.</p>`;
+      <div class="rm-groups">${groups.map(([t, sub, chips]) => `<div class="rm-g"><div class="rm-gh"><strong>${t} <span>${chips.length}</span></strong><small>${sub}</small></div><div class="rm-cos">${chips.join("")}</div></div>`).join("") || `<p class="sub">기록된 관계가 없다.</p>`}</div>`;
+    $("#rmDetail").innerHTML = `<p class="rm-tip">회사에 마우스를 올리면 관계 내용과 출처가 나오고, 누르면 그 회사의 관계도로 넘어간다.</p>`;
     drawRelLines(); requestAnimationFrame(drawRelLines);
   }
   function drawRelLines() {
@@ -616,11 +604,12 @@
   function relDetail(k) {
     const r = arr(CO.relationships)[k], box = $("#rmDetail");
     if (!r || !box) return;
-    box.innerHTML = `<p class="rm-d-h"><span class="tag">${esc(REL_TYPE[r.type] || r.type)}</span><strong>${esc(r.from_name)} → ${esc(r.to_name)}</strong>${r.date ? `<time>${d(r.date)}</time>` : ""}</p>
-      <p>${esc(r.fact || "")}</p>${r.reg_note ? `<p class="sub">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rm-d-src">${srcLink(r.source)}</p>` : ""}`;
+    $$("#relm .rm-co").forEach((b) => b.classList.toggle("on", +b.dataset.rmi === k));
+    box.innerHTML = `<p class="rm-d-h">${[REL_KIND[r.kind] || REL_KIND[r.type] || "", r.date ? d(r.date) : ""].filter(Boolean).join(", ")}</p>
+      <p class="rm-d-t">${esc(r.fact || "")}</p>${r.reg_note ? `<p class="sub">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rm-d-src">${srcLink(r.source)}</p>` : ""}`;
   }
-  document.addEventListener("mouseover", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-chip"); if (b) relDetail(+b.dataset.rmi); });
-  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-chip"); if (b) relDetail(+b.dataset.rmi); });
+  document.addEventListener("mouseover", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-co"); if (b) relDetail(+b.dataset.rmi); });
+  document.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest("#relm .rm-co"); if (b) relDetail(+b.dataset.rmi); });
 
   function relChips(rs) {
     const by = {};
