@@ -79,11 +79,15 @@
   const FAV = window.FAV_MAP || {};
   const favUrl = (h, sz) => FAV[h] || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+  // 자체 배경이 있는 아이콘(logo_fit: "full")은 여백 없이 칸을 꽉 채운다
+  const LOGO_FULL = new Set(arr(CO.companies).filter((c) => c.logo_fit === "full").map((c) => c.logo));
   const mono = (name, cls = "", url = "", logo = "") => {
     const h = hostOf(url);
     const src = logo || (h ? favUrl(h, 64) : "");
-    return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${src ? `<img class="fav ${logo ? "real" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
+    return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" aria-hidden="true">${esc(initials(name))}${src ? `<img class="fav ${logo ? "real" : ""} ${LOGO_FULL.has(logo) ? "full" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
   };
+  // 날짜, 수치, 괄호가 든 어절이 줄 끝에서 쪼개지지 않게 묶기
+  const keepTok = (x) => esc(x || "").split(" ").map((w) => (/[\d)]/.test(w) && w.length < 18 ? `<span class="nb">${w}</span>` : w)).join(" ");
   const noDot = (x) => String(x == null ? "" : x).replace(/\s*·\s*/g, ", ");
   const ext = (url, label, cls = "link ext") => (url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(noDot(label))}</a>` : esc(noDot(label)));
   // 출처 링크: 1차가 아니면 '보도' 표시를 붙임
@@ -158,7 +162,7 @@
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
     "o-qa": ["⑨ 자주 묻는 질문", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
-    "o-companies": ["⑧ 기업", "누가 이 시장을 움직이나?", "카테고리별 기업 수, 대표 기업, 이번 달 뉴스 수", "카드. 누르면 기업 탭의 해당 카테고리로"],
+    "o-companies": ["⑧ 마켓맵", "누가 이 시장을 움직이나?", "카테고리별 기업 수와 로고. 펼치면 회사마다 한 줄 소개", "접히는 줄. 회사 상자를 누르면 기업 탭의 상세로"],
     "o-watch": ["⑤ 다가오는 일정", "다음에 무엇이 바뀌나?", "날짜가 있는 다가오는 이벤트 3~4개", "화살표 목록"],
     "o-news": ["⑥ 최근 뉴스", "이번 주에 무슨 일이 있었나?", "최신 5건: 날짜, 제목, 매체, 규제/기업 구분", "목록. 전체는 뉴스 탭"],
     "o-fp": ["⑦ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
@@ -250,7 +254,10 @@
     }).join("");
 
     const news = `<ul class="ov-peek">${arr(NW.news).slice().sort(byDateDesc).slice(0, 4).map((n) => `<li><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><strong>${T(n, "title")} <span aria-hidden="true">↗</span></strong><span>${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${esc(n.outlet || "")}</span></a></li>`).join("")}</ul>`;
-    const coMini = `<ul class="ov-cats" id="ovCats">${catStats().map((c) => `<li data-ovcat="${esc(c.id)}"><button data-act="ovcat" aria-expanded="false"><span class="ov-cat-top"><span>${esc(c.name)}</span><b>${c.n}</b></span><span class="ov-cat-logos">${cmLogos(c.list, 6)}</span></button></li>`).join("")}</ul>`;
+    const coMini = `<ul class="mm">${catStats().map((c) => `<li>
+      <button data-act="mm" aria-expanded="false"><span class="mm-nm">${esc(c.name)}<b>${c.n}</b></span><span class="mm-logos">${cmLogos(c.list, c.n)}</span><span class="pm" aria-hidden="true">+</span></button>
+      <div class="mm-body" inert><ul class="mm-cos">${c.list.map((x) => `<li><a href="#companies/${esc(x.id)}"><span class="mm-co">${mono(x.name, "", x.website, x.logo)}<strong>${esc(x.name)}</strong></span><span class="mm-what">${keepTok(x.one_liner)}</span></a></li>`).join("")}</ul></div>
+    </li>`).join("")}</ul>`;
 
     return `
       ${sec("o-glance", "규제 현황", "", glance, "no-head")}
@@ -279,22 +286,6 @@
     return `<div class="qa-list">${arr(REG.faq).map((f, k) => qa(T(REG.faq[k], "q"), `<p>${T(REG.faq[k], "a")}</p>${arr(f.sources).map((x) => `<p class="qa-src">${srcLink(x)}</p>`).join("")}`)).join("")}</div>`;
   }
 
-  /* 개요 마켓맵: 카테고리를 누르면 그 줄 바로 아래로 회사 상자가 펼쳐진다 */
-  function toggleOvCat(li) {
-    const ul = $("#ovCats"); if (!ul || !li) return;
-    const was = li.classList.contains("is-open");
-    $$(".ov-cat-panel", ul).forEach((p) => p.remove());
-    $$("li.is-open", ul).forEach((x) => { x.classList.remove("is-open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
-    if (was) return;
-    li.classList.add("is-open"); li.querySelector("button").setAttribute("aria-expanded", "true");
-    const items = $$("li[data-ovcat]", ul), top = li.offsetTop;
-    const last = items.filter((x) => x.offsetTop === top).pop();
-    const list = arr(CO.companies).filter((c) => c.category === li.dataset.ovcat);
-    const p = document.createElement("li");
-    p.className = "ov-cat-panel";
-    p.innerHTML = `<ul>${list.map((c) => `<li><button data-co="${esc(c.id)}">${mono(c.name, "", c.website, c.logo)}<span><b>${esc(c.name)}</b><small>${esc(c.one_liner || "")}</small></span></button></li>`).join("")}</ul>`;
-    last.after(p);
-  }
   function glanceTitle(s) {
     if (s.title) return s.title;
     const first = arr(s.story)[0] || "";
@@ -453,13 +444,27 @@
     cm.appendChild(card);
     const btn = $(`.cm-co[data-co="${CSS.escape(id)}"]`, cm);
     if (window.innerWidth < 720 || !btn) { card.classList.add("is-sheet"); }
-    else {
-      const cr = cm.getBoundingClientRect(), br = btn.getBoundingClientRect();
-      const w = Math.min(400, cr.width - 24);
-      card.style.top = `${br.bottom - cr.top + 8}px`;
-      card.style.left = `${Math.max(0, Math.min(br.left - cr.left, cr.width - w))}px`;
-    }
+    else placeCard(card, btn, cm);
     requestAnimationFrame(() => card.classList.add("is-in"));
+  }
+  /* 상세 팝업 자리: 아래, 위, 옆 순서로 잘리지 않고 다 보이는 쪽에 띄운다.
+     셋 다 안 되면 회사 카드를 덮더라도 화면 안에 다 보이게 하고, 화면보다 길 때만 안에서 스크롤한다 */
+  function placeCard(card, btn, cm) {
+    const gap = 8, edge = 12, cr = cm.getBoundingClientRect(), br = btn.getBoundingClientRect(), nav = $(".subnav");
+    const top = Math.max(0, nav ? nav.getBoundingClientRect().bottom : 0) + edge, bottom = document.documentElement.clientHeight - edge;
+    const below = bottom - br.bottom - gap, above = br.top - gap - top;
+    const roomR = document.documentElement.clientWidth - edge - br.right - gap, roomL = br.left - gap - cr.left;
+    const w = card.offsetWidth;
+    let side = card.offsetHeight <= below ? "below" : card.offsetHeight <= above ? "above" : Math.max(roomR, roomL) >= 320 ? (roomR >= Math.min(w, roomL) ? "right" : "left") : "over";
+    if (side === "right" || side === "left") card.style.width = `${Math.min(w, side === "right" ? roomR : roomL)}px`;
+    const H = card.offsetHeight, W = card.offsetWidth;
+    const x = side === "right" ? br.right + gap : side === "left" ? br.left - gap - W : Math.min(br.left, cr.right - W);
+    const y = side === "below" ? br.bottom + gap : side === "above" ? br.top - gap - H : Math.max(top, Math.min(br.top, bottom - H));
+    card.dataset.side = side;
+    card.style.left = `${Math.max(0, x - cr.left)}px`;
+    // 위에 뜬 팝업은 아래를 고정해 '출처'를 펼쳐도 회사 카드를 덮지 않는다
+    if (side === "above") card.style.bottom = `${cr.bottom - br.top + gap}px`; else card.style.top = `${y - cr.top}px`;
+    card.style.maxHeight = `${(side === "above" ? above : bottom - y) + 2}px`; // 2px: 소수점 반올림 때문에 스크롤바가 생기지 않게
   }
   /* 마우스가 있는 화면에서는 회사 카드에 올리면 바로 상세가 열린다. 팝업 안으로 옮겨도 유지, 둘 다 벗어나면 닫힘 */
   const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -1128,7 +1133,7 @@
     const t = e.target.closest("button, [data-act], tr[data-act]");
     if (!t) return;
     const act = t.dataset.act;
-    if (act === "ovcat") { toggleOvCat(t.closest("li")); return; }
+    if (act === "mm") { const on = t.parentElement.classList.toggle("open"); t.setAttribute("aria-expanded", on); t.nextElementSibling.inert = !on; return; }
     if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = s.classList.contains("open") ? "접기 <span>−</span>" : "자세히 보기 <span>+</span>"; return; }
     if (act === "rating") { t.parentElement.classList.toggle("open"); return; }
     if (act === "acc") { t.parentElement.classList.toggle("open"); return; }
@@ -1180,7 +1185,7 @@
     if (e.target.id === "licSearch") { licState.q = e.target.value; const pos = e.target.selectionStart; renderFinder(); const s = $("#licSearch"); s.focus(); s.setSelectionRange(pos, pos); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeCompany(); closeRelMap(); } });
-  document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest("[data-co]")) closeCompany(); });
+  document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest('[data-co], a[href^="#companies/"]')) closeCompany(); });
   // 파비콘이 없거나 너무 작으면 이니셜만 남김
   document.addEventListener("error", (e) => { if (e.target.classList && e.target.classList.contains("fav")) e.target.remove(); }, true);
   document.addEventListener("load", (e) => { const t = e.target; if (t.classList && t.classList.contains("fav")) { if (!t.classList.contains("real") && t.naturalWidth < 32) t.remove(); else t.classList.add("ok"); } }, true);

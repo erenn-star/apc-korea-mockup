@@ -14,8 +14,9 @@ app = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
 safe = lambda s: s.replace("</script", "<\\/script")
 
 import re
-html = re.sub(r"(assets/(?:style\.css|loader\.js))\?v=\w+", r"\1", html)  # 캐시 방지용 버전 표시 제거
-html = html.replace('<link rel="stylesheet" href="assets/style.css">', f"<style>\n{css}\n</style>")
+html = re.sub(r"(assets/loader\.js)\?v=\w+", r"\1", html)  # 캐시 방지용 버전 표시 제거
+html, n_css = re.subn(r"<script>document\.write\('<link rel=\"stylesheet\".*?</script>", lambda m: f"<style>\n{css}\n</style>", html)
+assert n_css == 1, "CSS 교체 실패"
 # 공유 파일은 보기 전용: 로더 대신 데이터와 화면 코드를 직접 넣고, 편집 기능은 뺀다
 assert '<script src="assets/loader.js"></script>' in html, "로더 교체 실패"
 html = html.replace('<script src="assets/loader.js"></script>', f"<script>\n{safe(data)}\n</script>\n<script>\n{safe(app)}\n</script>")
