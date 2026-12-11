@@ -516,7 +516,7 @@
   function relPicker() {
     const ids = uniq(arr(CO.relationships).flatMap((r) => [relKey(r, "from"), relKey(r, "to")])).filter((id) => relEnt(id));
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
-    const order = ["bank", "sec", "pay", "plat", "exch", "cust", "infra", "chain", "global", "etc"];
+    const order = ["bank", "sec", "sto", "pay", "plat", "exch", "cust", "infra", "secd", "chain", "global", "etc"];
     const by = {};
     ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n && (companyById(id) || g === "chain" || g === "global" || n >= 3) && !(g === "etc" && n < 2)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.fromEntries(REL_GROUPS);
