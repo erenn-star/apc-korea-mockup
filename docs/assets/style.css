@@ -1270,7 +1270,5 @@ ul.regs{list-style:none;margin:0;padding:0}
 .ind-dl dt{flex:none;width:32px;color:var(--ink-3)}
 .ind-dl dd{margin:0;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .rating.ind .why{padding-top:12px}
-.inds .legend-lvl .ind-grid{margin-top:16px}
-.ind-k{font-size:13.5px;font-weight:600;color:var(--ink-2)}
 @media (max-width:1180px){.ind-grid{grid-template-columns:1fr;gap:28px}}
 .ov-progress .rg-status{margin-right:8px;font-size:14px;color:var(--ink-2)}

@@ -119,7 +119,6 @@
             <div class="why">${T(t, "reason")} ${arr(t.sources).map((x) => `<br>${srcLink(x)}`).join("")} ${B(t)}</div>
           </div>`).join("")}
         </div>
-        <details class="legend-lvl"><summary>지표 기준 보기</summary><div class="ind-grid">${indList().map((t) => `<div><p class="ind-k">${esc(t.name_ko || t.name)}</p><table>${indCriteria(t.id)}</table></div>`).join("")}</div></details>
       </div>`);
   const opName = (s) => String(s || "").replace(/주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
   const shortHolder = (s) => String(s || "").replace(/\s*\([^()]*(보도|미확인|공시|인용|미공개|기준)[^()]*\)/g, "").trim();
