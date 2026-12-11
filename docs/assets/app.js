@@ -21,15 +21,31 @@
     absent: ["Absent", "관련 제도도, 구체적인 제도화 움직임도 없음"],
     prohibited: ["Prohibited", "해당 활동이 명시적으로 금지됨"],
   };
-  // 세금 강도: 제도 등급(LVL)과 다른 잣대. now는 지금 강도, next는 시행 예정일 때 시행 후 강도
-  const TAX = {
-    none: ["None", "없음", "개인의 가상자산 매매 차익에 소득세를 매기지 않음"],
-    reasonable: ["Reasonable", "합리적", "다른 투자소득과 세율이 비슷하고 손실 공제를 인정"],
-    heavy: ["Heavy", "무거움", "다른 투자소득보다 세율이 높거나 손실 공제를 더 제한"],
-    punitive: ["Punitive", "징벌적", "세율이 높고 손실 공제를 막으며 거래액에서도 세금을 뗌"],
+  // 법안 막대: 모든 나라에 같은 다섯 단계를 쓴다. 데이터의 stage.current는 이 목록의 순번(0부터)
+  const STAGES = ["발의", "심사", "통과", "공포", "시행"];
+  // 보조 지표: 제도 등급(LVL)과 다른 잣대. 왼쪽이 느슨하고 오른쪽이 엄격하다. now는 지금, next는 확정된 법이 시행된 뒤
+  const IND = {
+    entry: {
+      open: ["Open", "쉬움", "현지 법인이나 인허가 없이 영업할 수 있음"],
+      moderate: ["Moderate", "보통", "인허가를 받으면 해외 법인도 영업할 수 있음"],
+      demanding: ["Demanding", "까다로움", "인허가에 더해 현지 은행 제휴나 현지 법인 같은 조건이 붙음"],
+      closed: ["Closed", "막힘", "해외 법인의 영업을 금지하거나 허용한 사례가 없음"],
+    },
+    retail: {
+      friendly: ["Friendly", "친화적", "현물과 파생상품, 현물 ETF까지 폭넓게 허용"],
+      moderate: ["Moderate", "보통", "현물은 자유롭게 사고팔고 파생상품이나 ETF는 제한"],
+      restrictive: ["Restrictive", "제한적", "자격이나 한도를 갖춰야 현물을 살 수 있음"],
+      prohibited: ["Prohibited", "금지", "개인의 매매를 금지"],
+    },
+    tax: {
+      none: ["None", "없음", "개인의 가상자산 매매 차익에 소득세를 매기지 않음"],
+      reasonable: ["Reasonable", "합리적", "다른 투자소득과 세율이 비슷하고 손실 공제를 인정"],
+      heavy: ["Heavy", "무거움", "다른 투자소득보다 세율이 높거나 손실 공제를 더 제한"],
+      punitive: ["Punitive", "징벌적", "세율이 높고 손실 공제를 막으며 거래액에서도 세금을 뗌"],
+    },
   };
-  const TAX_SCHEDULED = ["Scheduled", "시행 예정", "과세 규정은 법에 있지만 시행 전. 시행 후 강도를 함께 표시"];
-  const TAX_EX = { punitive: `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)` };
+  const IND_SCHEDULED = ["Scheduled", "시행 예정", "과세 규정은 법에 있지만 시행 전. 시행 후 강도를 함께 표시"];
+  const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
   const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰증권", etf: "ETF", tax: "세금" };
   const KIND = { regulation: "규제", company: "기업" };
   const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "커스터디", wallet: "지갑", other: "그 외 신고 사업자" };
@@ -79,25 +95,30 @@
     const hollow = lv === "developing" || lv === "limited";
     return `<span class="lvl"><span class="dot ${hollow ? "hollow" : ""}" style="--c:${c}"></span>${esc((LVL[lv] || [lv])[0])}</span>`;
   };
-  const taxTag = (k) => `<span class="lvl"><span class="dot ${k === "scheduled" ? "hollow" : ""}" style="--c:var(--tax-${esc(k)})"></span>${esc((k === "scheduled" ? TAX_SCHEDULED : TAX[k] || [k])[0])}</span>`;
-  const taxBar = (t) => `<ol class="stage-bar tax-bar">${Object.entries(TAX).map(([k, v]) => `<li class="${k === t.now ? "cur" : k === t.next ? "sched" : ""}"><i></i><span>${esc(v[1])}${k === t.now ? "<small>지금</small>" : k === t.next ? "<small>시행 후</small>" : ""}</span></li>`).join("")}</ol>`;
-  // 강도 기준표: 없음, 시행 예정, 합리적, 무거움, 징벌적 순서
-  const taxCriteria = () => {
-    const [none, ...rest] = Object.entries(TAX);
-    const row = ([k, v]) => `<tr><td>${taxTag(k)}</td><td class="sub">${esc(v[1])}: ${esc(v[2])}${TAX_EX[k] || ""}</td></tr>`;
-    return [none, ["scheduled", TAX_SCHEDULED], ...rest].map(row).join("");
+  const indTag = (id, k) => {
+    const sched = k === "scheduled", keys = Object.keys(IND[id]);
+    return `<span class="lvl"><span class="dot ${sched ? "hollow" : ""}" style="--c:var(--ind-${sched ? "sched" : Math.max(0, keys.indexOf(k))})"></span>${esc((sched ? IND_SCHEDULED : IND[id][k] || [k])[0])}</span>`;
   };
-  const taxBlock = (t) => (!t ? "" : `
-          <h3 class="h-small tax-h">보조 지표</h3>
-          <div class="ratings tax-burden">
-            <div class="rating">
-              <button data-act="rating"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${taxTag(t.next ? "scheduled" : t.now)}</button>
-              <div class="why">${T(t, "reason")} ${arr(t.sources).map((x) => `<br>${srcLink(x)}`).join("")} ${B(t)}</div>
-            </div>
-            ${taxBar(t)}
-            <dl class="tax-ind">${[["세율", "rate"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${l}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
-          </div>
-          <details class="legend-lvl"><summary>강도 기준 보기</summary><table>${taxCriteria()}</table></details>`);
+  const indBar = (t) => `<ol class="stage-bar ind-bar">${Object.entries(IND[t.id]).map(([k, v]) => `<li class="${k === t.now ? "cur" : t.next && k === t.next ? "sched" : ""}"><i></i><span>${esc(v[1])}${k === t.now ? "<small>지금</small>" : t.next && k === t.next ? "<small>시행 후</small>" : ""}</span></li>`).join("")}</ol>`;
+  const indCriteria = (id) => {
+    const [first, ...rest] = Object.entries(IND[id]);
+    const row = ([k, v]) => `<tr><td>${indTag(id, k)}</td><td class="sub">${esc(v[1])}: ${esc(v[2])}${id === "tax" && k === "punitive" ? TAX_EX : ""}</td></tr>`;
+    return [first, ...(id === "tax" ? [["scheduled", IND_SCHEDULED]] : []), ...rest].map(row).join("");
+  };
+  const indList = () => arr(REG.indicators).filter((t) => IND[t.id]);
+  const indBlock = () => (!indList().length ? "" : `
+      <div class="inds">
+        <h3 class="h-small">보조 지표</h3>
+        <div class="ind-grid">${indList().map((t) => `
+          <div class="rating ind">
+            <button data-act="rating"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${indTag(t.id, t.next ? "scheduled" : t.now)}</button>
+            ${indBar(t)}
+            <dl class="ind-dl">${[[t.key_label, "key"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${esc(l)}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
+            <div class="why">${T(t, "reason")} ${arr(t.sources).map((x) => `<br>${srcLink(x)}`).join("")} ${B(t)}</div>
+          </div>`).join("")}
+        </div>
+        <details class="legend-lvl"><summary>지표 기준 보기</summary><div class="ind-grid">${indList().map((t) => `<div><p class="ind-k">${esc(t.name_ko || t.name)}</p><table>${indCriteria(t.id)}</table></div>`).join("")}</div></details>
+      </div>`);
   const opName = (s) => String(s || "").replace(/주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
   const shortHolder = (s) => String(s || "").replace(/\s*\([^()]*(보도|미확인|공시|인용|미공개|기준)[^()]*\)/g, "").trim();
   const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
@@ -132,7 +153,7 @@
 
   /* ---------- 템플릿 설명 (템플릿 보기) ---------- */
   const TPL = {
-    "o-glance": ["① At a glance", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 세금 강도(보조 지표)", "글 + 등급 리스트(누르면 근거와 출처) + 세금 강도 막대. 기준은 부록 토글"],
+    "o-glance": ["① At a glance", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 보조 지표 3개(해외 법인 시장 진입 난이도, 개인 투자 친화도, 세금 강도)", "글 + 등급 리스트(누르면 근거와 출처) + 보조 지표 막대 3칸. 기준은 부록 토글"],
     "o-progress": ["② 최근 규제 진척", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 주제, 한 줄 설명, 포필러스 해설", "목록 + 법안, 시행 예정 항목은 진척도 막대(발의 → 시행)"],
     "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
@@ -205,10 +226,9 @@
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
             <table>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td class="sub">${esc(v[1])}</td></tr>`).join("")}</table>
           </details>
-          ${taxBlock(REG.tax)}
           <a class="more glance-more" href="#">다른 마켓과 비교 <span aria-hidden="true">→</span></a>
         </div>
-      </div>`;
+      </div>${indBlock()}`;
 
     const pool = arr(REG.items).filter((i) => i.date && i.date <= TODAY && i.status !== "repealed").sort(byDateDesc);
     const recent = [], seen = new Set();
@@ -220,7 +240,7 @@
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
         <button data-act="acc"><span class="reg-id">${REG_LOGO[r.abbr] ? `<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}" alt="" loading="lazy"></span>` : `<span class="logo logo-ini">${esc(r.abbr)}</span>`}<strong>${esc(r.abbr)}</strong></span><span class="fn">${esc(r.name)}</span><span class="pm">+</span></button>
-        <div class="body reg-body"><div><p class="reg-k">맡은 일</p><p>${T(r, "role")}</p></div><div><p class="reg-k">가상자산</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
+        <div class="body reg-body"><div><p class="reg-k">역할</p><p>${T(r, "role")}</p></div><div><p class="reg-k">디지털자산</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
       </li>`).join("")}</ul>`;
 
     const lics = arr(VA.licences).map((l) => {
@@ -255,7 +275,8 @@
   };
   function quickAnswers() {
     const R = Object.fromEntries(arr(REG.ratings).map((r) => [r.id, r]));
-    if (REG.tax) R.tax = REG.tax;
+    const taxInd = indList().find((t) => t.id === "tax");
+    if (taxInd) R.tax = taxInd;
     const regs = arr(REG.regulators);
     const latest = arr(REG.items).filter((i) => i.date && i.date <= TODAY && i.status !== "repealed").sort(byDateDesc)[0];
     const qa = (q, body) => `<details><summary><h3>${esc(q)}</h3></summary><div class="qa-a">${body}</div></details>`;
@@ -287,15 +308,9 @@
   }
   function stepsBar(i) {
     const st = i.stage;
-    if (!st || !arr(st.steps).length) return "";
+    if (!st) return "";
     const cur = Number(st.current) || 0;
-    const last = st.steps.length - 1;
-    return `<ol class="stage-bar" aria-label="입법 단계: ${esc(st.steps[cur] || "")}">${st.steps.map((s, k) => {
-      let c = k < cur ? "done" : k === cur ? "cur" : "";
-      let label = s;
-      if (k === last && k > cur && i.effective && (i.status === "upcoming" || cur === last - 1)) { c = "sched"; label = `${d(i.effective).slice(0, 7)} 시행`; }
-      return `<li class="${c}"><i></i><span>${esc(label)}</span></li>`;
-    }).join("")}</ol>`;
+    return `<ol class="stage-bar" aria-label="입법 단계: ${esc(STAGES[cur] || "")}">${STAGES.map((s, k) => `<li class="${k < cur ? "done" : k === cur ? "cur" : ""}"><i></i><span>${esc(s)}</span></li>`).join("")}</ol>`;
   }
 
   function watchList() {
@@ -558,8 +573,8 @@
       <div class="rg-bar"><div class="rg-view" id="docView"><button data-view="timeline" class="${regState.view === "timeline" ? "is-on" : ""}">타임라인</button><button data-view="topic" class="${regState.view === "topic" ? "is-on" : ""}">주제별</button></div><p class="rg-count" id="docStatusNote"></p></div>
       <div id="docs"></div>`;
 
-    const cid = (rows, cols, keys) => `<table class="cid"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>
-      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")}<span class="pm">+</span> ${B(r)}</td>${keys.map((k) => r[k] ? `<td ${!r[keys[1]] && k === keys[0] ? 'colspan="2"' : ""}>${ans(r[k])}<div class="t">${T(r[k], "text")}${r.source && k === keys[0] ? ` <span class="mut">, ${ext(r.source.url, "출처")}</span>` : ""}</div></td>` : "").join("")}</tr>`).join("")}</tbody></table>`;
+    const cid = (rows, cols, keys) => `<table class="cid"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}<th class="pmc"></th></tr></thead><tbody>
+      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k) => r[k] ? `<td ${!r[keys[1]] && k === keys[0] ? 'colspan="2"' : ""}>${ans(r[k])}<div class="t">${T(r[k], "text")}${r.source && k === keys[0] ? ` ${ext(r.source.url, "출처")}` : ""}</div></td>` : "").join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>`).join("")}</tbody></table>`;
     const qa = `
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="link" data-act="cidall" style="font-size:14px">답 모두 펼치기</button></div>
       ${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"])}
@@ -694,7 +709,7 @@
     });
     return out;
   }
-  function stageLabel(i) { const st = i.stage; return st && arr(st.steps)[st.current] ? st.steps[st.current] : ""; }
+  function stageLabel(i) { return i.stage ? STAGES[i.stage.current] || "" : ""; }
   function billList(list) {
     return `<table class="doc-table" style="margin-top:12px"><tbody>${list.map((b) => `<tr><td style="white-space:normal">${b.source && b.source.url ? `<a href="${esc(b.source.url)}" target="_blank" rel="noopener">${T(b, "title")}</a>` : T(b, "title")} ${B(b)}<div class="mut" style="font-size:13px;margin-top:3px">${T(b, "summary")}</div></td><td class="hide-sm" style="white-space:nowrap">${b.bill_no ? `의안 ${esc(b.bill_no)}` : ""}</td><td style="white-space:nowrap"><span class="chip">${esc(stageLabel(b))}</span></td></tr>`).join("")}</tbody></table>`;
   }
@@ -790,7 +805,7 @@
           <dt>한국 라이선스</dt><dd><span class="chip st st-in_force">${esc(LIC_SHORT[v.licence] || v.licence)}${v.category === "krw_exchange" ? ", 원화 마켓" : ""}</span> <b style="font-weight:500">${esc(lic ? lic.name : "가상자산사업자 신고")}</b>
             <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "FIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효, 새 만료일 미공개)" : ""}</div></dd>
           ${v.category === "krw_exchange" || v.bank ? `<dt>원화 거래 은행</dt><dd>${esc(v.bank || "없음")} ${v.bank ? `<a class="link" href="#regulation">(1거래소 1은행)</a>` : ""}</dd>` : ""}
-          <dt>해외 이전 등록</dt><dd>${v.fx_transfer_registered === true ? "외국환거래법상 가상자산이전업 등록" : v.fx_transfer_registered === false ? "미등록" : "확인 중"}${fx && fx.registered ? ` <span class="mut">, 신고 ${fx.of}곳 중 ${fx.registered}곳 등록 (${d(fx.as_of)})</span>` : ""}</dd>
+          <dt>해외 이전 등록</dt><dd>${v.fx_transfer_registered === true ? "외국환거래법상 가상자산이전업 등록" : v.fx_transfer_registered === false ? "미등록" : "확인 중"}${fx && fx.registered ? ` <span class="mut">(신고 ${fx.of}곳 중 ${fx.registered}곳 등록, ${d(fx.as_of)})</span>` : ""}</dd>
           <dt>주요 주주, 제휴</dt><dd>${T(v, "major_shareholder", "확인 중")}</dd>
           ${co ? `<dt>기업 프로필</dt><dd><a class="link" href="#companies/${esc(co.id)}">${esc(co.name)} 관계, 뉴스 보기 →</a></dd>` : ""}
           <dt>다른 나라</dt><dd class="mut">다른 나라 등록부가 채워지면 같은 회사의 해외 라이선스가 여기에 모인다.</dd>
@@ -931,7 +946,7 @@
       <section class="sec"><div class="sec-h"><h2>현재 사이트 대비 바뀐 점</h2></div>
         <table class="plan-table"><thead><tr><th>영역</th><th>현재 policy.4pillars.io</th><th>시안</th></tr></thead><tbody>
           <tr><td>탭</td><td>Overview, Regulatory progress, Licences, News, Companies</td><td>개요, 기업, 규제, 라이선스, 뉴스. 탭 안 블록은 원본 구조에 노션 확정안을 더함</td></tr>
-          <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 세금 강도(보조 지표) + 기준 공개</td></tr>
+          <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 보조 지표 3개 + 기준 공개</td></tr>
           <tr><td>규제 진척</td><td>날짜, 제목 목록</td><td>상태, 주제 라벨 + 법안 진척도 막대 + 포필러스 해설</td></tr>
           <tr><td>규제</td><td>문서 목록</td><td>현황판 숫자 + 규제 지도 + 문서(타임라인/표) + Can I do</td></tr>
           <tr><td>라이선스</td><td>보유사 수만</td><td>보유사 이름, 주주, 은행 표, 기업으로 찾기, 연도별 추이</td></tr>
@@ -942,7 +957,7 @@
       <section class="sec"><div class="sec-h"><h2>등급 기준 (부록)</h2></div>
         <table class="plan-table"><thead><tr><th>등급</th><th>판단 기준</th></tr></thead><tbody>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td>${esc(v[1])}</td></tr>`).join("")}</tbody></table>
         <table class="plan-table" style="margin-top:20px"><thead><tr><th>평가 항목</th><th>평가 대상</th></tr></thead><tbody>${arr(REG.ratings).map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.target || r.name_ko || "")}</td></tr>`).join("")}</tbody></table>
-        ${REG.tax ? `<table class="plan-table" style="margin-top:20px"><thead><tr><th>세금 강도</th><th>판단 기준</th></tr></thead><tbody>${taxCriteria()}</tbody></table>` : ""}
+        ${indList().map((t) => `<table class="plan-table" style="margin-top:20px"><thead><tr><th>${esc(t.name_ko || t.name)}</th><th>판단 기준</th></tr></thead><tbody>${indCriteria(t.id)}</tbody></table>`).join("")}
       </section>`;
   }
 
@@ -1019,8 +1034,8 @@
     if (act === "acc") { t.parentElement.classList.toggle("open"); return; }
     if (act === "qa") { t.parentElement.classList.toggle("open"); return; }
     if (act === "cid" && document.body.classList.contains("edit-on") && e.target.closest("[data-edit], .ed-btn")) return;
-    if (act === "cid") { t.classList.toggle("open"); const pm = t.querySelector(".pm"); if (pm) pm.textContent = t.classList.contains("open") ? "−" : "+"; return; }
-    if (act === "cidall") { const rows = $$("tr[data-act=cid]"); const open = !rows.every((r) => r.classList.contains("open")); rows.forEach((r) => { r.classList.toggle("open", open); const pm = r.querySelector(".pm"); if (pm) pm.textContent = open ? "−" : "+"; }); t.textContent = open ? "답 모두 접기" : "답 모두 펼치기"; return; }
+    if (act === "cid") { t.classList.toggle("open"); return; }
+    if (act === "cidall") { const rows = $$("tr[data-act=cid]"); const open = !rows.every((r) => r.classList.contains("open")); rows.forEach((r) => { r.classList.toggle("open", open); }); t.textContent = open ? "답 모두 접기" : "답 모두 펼치기"; return; }
     if (act === "relreset") { relState.row = null; relState.to = null; applyRelHighlight(); return; }
     if (act === "clearstatus") { regState.status = null; $$("#board button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderDocs(); return; }
     if (act === "clearlic") { licState.lic = null; renderFinder(); return; }
@@ -1099,7 +1114,7 @@
   { const n = arr(DEC.items).filter((x) => x.status !== "decided").length; const l = $("#decLink"); if (l && n) { l.hidden = false; $("#decN").textContent = n; } }
   window.APC = {
     KR, route, go, reindex, pathOf, closeDrawer,
-    ENUMS: { STATUS, TOPIC, LVL, TAX, NEWS_TOPIC, KIND, VCAT, LIC_SHORT, CO_LIC, REL_TYPE, REL_COLS: Object.fromEntries(REL_COLS_ALL), FT: { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" } },
+    ENUMS: { STATUS, TOPIC, LVL, IND, NEWS_TOPIC, KIND, VCAT, LIC_SHORT, CO_LIC, REL_TYPE, REL_COLS: Object.fromEntries(REL_COLS_ALL), FT: { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" } },
     rerenderHeader() { $("#lede").innerHTML = KR.meta ? T(KR.meta, "headline") : ""; },
   };
   window.addEventListener("hashchange", () => { curHash = location.hash || "#overview"; route(); });

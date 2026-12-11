@@ -69,20 +69,26 @@ for i, it in enumerate(reg.get("items", [])):
     if not (it.get("source") or {}).get("url"):
         warn("regulation", w, "1차 출처 링크(source.url)가 없음")
     st = it.get("stage")
-    if st and not (0 <= int(st.get("current", 0)) < len(st.get("steps", []))):
-        warn("regulation", w, "stage.current 가 단계 수를 벗어남")
+    if st and not (0 <= int(st.get("current", 0)) < 5):  # 발의, 심사, 통과, 공포, 시행
+        warn("regulation", w, "stage.current 는 0(발의)부터 4(시행)까지")
     if it.get("status") == "upcoming" and not it.get("effective"):
         warn("regulation", w, "시행 예정인데 시행일(effective)이 없음")
 for i, r in enumerate(reg.get("ratings", [])):
     enum("regulation", f"ratings[{i}] {r.get('name')}", r.get("level"), LV, "level")
-tax = reg.get("tax") or {}
-if tax:
-    TX = ["none", "reasonable", "heavy", "punitive"]
-    enum("regulation", "tax", tax.get("now"), TX, "now")
-    if tax.get("next"):
-        enum("regulation", "tax", tax.get("next"), TX, "next")
-    if not tax.get("sources"):
-        warn("regulation", "tax", "세금 강도에 1차 출처(sources)가 없음")
+INDS = {"entry": ["open", "moderate", "demanding", "closed"],
+        "retail": ["friendly", "moderate", "restrictive", "prohibited"],
+        "tax": ["none", "reasonable", "heavy", "punitive"]}
+for t in reg.get("indicators", []):
+    w = f"indicators {t.get('name_ko')}"
+    scale = INDS.get(t.get("id"))
+    if not scale:
+        warn("regulation", w, f"화면에 없는 보조 지표 id: {t.get('id')}")
+        continue
+    enum("regulation", w, t.get("now"), scale, "now")
+    if t.get("next"):
+        enum("regulation", w, t.get("next"), scale, "next")
+    if not t.get("sources"):
+        warn("regulation", w, "1차 출처(sources)가 없음")
 for grp, keys in (("qa_users", ("individual", "corporate")), ("qa_business", ("domestic", "foreign"))):
     for i, q in enumerate(reg.get(grp, [])):
         for k in keys:
