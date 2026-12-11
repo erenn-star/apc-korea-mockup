@@ -281,8 +281,8 @@
     if (t.closest("input,select,textarea") || (act && !t.closest(".mono-logo")) || !pic) { closePop(); return; }
     stop(); selectArea(areaOf(t), at);
   }, true);
-  // 편집하는 동안에는 마우스만 올려도 뜨는 팝업을 막는다(눌러서 연다)
-  window.addEventListener("mouseover", (e) => { if (state.on && state.pick && e.target.closest && !e.target.closest(".rm-wrap")) e.stopPropagation(); }, true);
+  // 메모를 쓰는 동안에는 마우스를 올려 뜨는 팝업이 새로 열리거나 닫히지 않게 한다
+  window.addEventListener("mouseover", (e) => { if (state.on && state.pick && state.sel && e.target.closest && !e.target.closest(".rm-wrap")) e.stopPropagation(); }, true);
 
   /* ---------- 메모 만들고 고치기 ---------- */
   const canSend = () => (CFG.isLocalServer ? "local" : CFG.token && CFG.repo ? "github" : "");
