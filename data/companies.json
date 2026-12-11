@@ -5005,42 +5005,6 @@
       "logo": "assets/logos/co/com2us-holdings.png"
     },
     {
-      "id": "krafton",
-      "name": "크래프톤",
-      "name_en": "Krafton",
-      "operator": null,
-      "category": "web3_gaming",
-      "one_liner": "블록체인 게임을 시도한 적이 있는 배틀그라운드 제작 게임사",
-      "since": null,
-      "website": "https://www.krafton.com",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "크래프톤 공식 사이트",
-          "url": "https://www.krafton.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/krafton.png"
-    },
-    {
       "id": "metabora",
       "name": "메타보라",
       "name_en": "Metabora",
@@ -5622,42 +5586,6 @@
       "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
       "review": "pending",
       "logo": "assets/logos/co/code.png"
-    },
-    {
-      "id": "verifyvasp",
-      "name": "베리파이바스프",
-      "name_en": "VerifyVASP",
-      "operator": "람다256",
-      "category": "security_data",
-      "one_liner": "람다256에서 시작해 업비트 등이 쓰는 트래블룰 솔루션",
-      "since": null,
-      "website": "https://www.verifyvasp.com",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "Four Pillars 기업 목록(South Korea)",
-          "url": "https://policy.4pillars.io/south-korea/companies",
-          "kind": "internal"
-        },
-        {
-          "title": "베리파이바스프 공식 사이트",
-          "url": "https://www.verifyvasp.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "one_liner"
-      ],
-      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
-      "review": "pending",
-      "logo": "assets/logos/co/verifyvasp.png"
     },
     {
       "id": "chainalysis",
@@ -20111,58 +20039,6 @@
       }
     },
     {
-      "from": "verifyvasp",
-      "from_name": "베리파이바스프",
-      "from_type": "other",
-      "from_company": "verifyvasp",
-      "to": "bonanza-factory",
-      "to_name": "보난자팩토리",
-      "to_col": "other",
-      "to_company": null,
-      "type": "mou",
-      "kind": "mou",
-      "label": "규제 준수 협력",
-      "short": "규제 준수 협력",
-      "fact": "베리파이바스프는 보난자팩토리와 손잡고 국내 금융사에 디지털자산 규제 준수 인프라를 공급하기로 했다고 2026년 8월 3일 밝혔다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-08-03",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: have expanded their strategic partnership and entered into an agreement to deliver digital asset compliance infrastructure for financial institutions in South Korea.",
-      "source": {
-        "title": "베리파이바스프 보도자료: VerifyVASP and Bonanza Factory Announce Strategic Partnership to Deliver Digital Asset Compliance Infrastructure for Financial Institutions in Korea (2026.08.03)",
-        "url": "https://www.verifyvasp.com/en/news/verifyvasp-and-bonanza-factory-announce-strategic-partnership-to-deliver-digital-asset-compliance-infrastructure-for-financial-institutions-in-korea",
-        "kind": "primary"
-      }
-    },
-    {
-      "from": "verifyvasp",
-      "from_name": "베리파이바스프",
-      "from_type": "other",
-      "from_company": "verifyvasp",
-      "to": "sygna",
-      "to_name": "시그나",
-      "to_col": "other",
-      "to_company": null,
-      "type": "equity",
-      "kind": "subsidiary",
-      "label": "트래블룰 회사 인수",
-      "short": "트래블룰 회사 인수",
-      "fact": "베리파이바스프는 2026년 4월 30일 일본의 트래블룰 회사 시그나를 인수했다고 밝혔다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-04-30",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: VerifyVASP, a leading Travel Rule solution provider, today announced the acquisition of Sygna, a prominent Japan-based provider.",
-      "source": {
-        "title": "베리파이바스프 보도자료: VerifyVASP Acquires Sygna, Consolidating the Global Travel Rule Network (2026.04.30)",
-        "url": "https://www.verifyvasp.com/en/news/verifyvasp-cquires-sygna-consolidating-the-global-travel-rule-network",
-        "kind": "primary"
-      }
-    },
-    {
       "from": "ahnlab",
       "from_name": "안랩",
       "from_type": "other",
@@ -22059,7 +21935,7 @@
     }
   ],
   "notes": [
-    "범위: 총 145곳. 2026-12-11 사용자 요청으로 협회 9곳과 디스프레드, 코인리더스를 뺐다. 2026-12-11 사용자 요청으로 운영 사이트 기업 목록(151곳)에 맞춰 넓혔다. 운영 목록과 겹치는 곳은 기존 카드로 합쳤다(KB국민, 신한, 하나, 우리, NH농협은행은 금융그룹, 네이버페이, 미래에셋, 웨이브릿지, 안랩블록체인컴퍼니, 비트고, 루센트블록, 넥스트레이드). 서비스를 끝냈거나 가상자산과 관련이 없어진 카사, 펀블, 코인데스크 코리아, 스토리(데이터 재단으로 전환), 네오위즈(인텔라X 종료), 토스증권은 뺐다. review가 pending인 곳은 1차 출처로 확인하기 전이다.",
+    "범위: 총 143곳. 2026-12-11 사용자 요청으로 협회 9곳과 디스프레드, 코인리더스, 크래프톤, 베리파이바스프를 뺐다. 2026-12-11 사용자 요청으로 운영 사이트 기업 목록(151곳)에 맞춰 넓혔다. 운영 목록과 겹치는 곳은 기존 카드로 합쳤다(KB국민, 신한, 하나, 우리, NH농협은행은 금융그룹, 네이버페이, 미래에셋, 웨이브릿지, 안랩블록체인컴퍼니, 비트고, 루센트블록, 넥스트레이드). 서비스를 끝냈거나 가상자산과 관련이 없어진 카사, 펀블, 코인데스크 코리아, 스토리(데이터 재단으로 전환), 네오위즈(인텔라X 종료), 토스증권은 뺐다. review가 pending인 곳은 1차 출처로 확인하기 전이다.",
     "디지털자산법 제정안(2026-11-24 금융위 공개, 2026-11-26 유동수 의원 등 발의)은 디지털자산플랫폼운영자 주식 소유 한도를 특수관계인 합산 20%로 정한다. 금융위 승인을 받으면 시행령으로 최대 34%까지 허용할 예정이다. 지정 뒤 3년간 적용을 유예하며 중소형 거래소는 최대 3년을 추가로 연장할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "같은 제정안은 도입 초기 은행이 과반 지분을 보유한 컨소시엄부터 원화 스테이블코인 발행을 허용할 계획이다. 핀테크와 기술기업도 최대주주로 참여할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "네이버파이낸셜-두나무 주식교환(2026-12-08 기준): 공정위 전원회의가 2026-11-18·12-02 결론을 못 냈다. 교환일은 세 차례 연기돼 2027-03-31, 두나무 주총 2027-02-26. 2026-12-03 김형년 부회장 사임 보도, 양사는 딜을 예정대로 진행한다는 입장.",

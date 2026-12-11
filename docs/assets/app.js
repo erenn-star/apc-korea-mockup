@@ -375,10 +375,12 @@
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
   }
+  // 상자에는 영문 이름 하나만. 운영사는 상세에서 보여준다
+  const coSub = (c) => [c.name_en, c.operator].find((x) => x && x !== c.name) || "";
   function cmCo(c) {
     const n = coNews(c)[0];
     return `<li><button class="cm-co ${coState.open === c.id ? "is-open" : ""}" data-co="${esc(c.id)}">
-      ${isNew(c) ? newDot : ""}<span class="cm-co-head">${mono(c.name, "lg", c.website, c.logo)}<span class="cm-name"><span>${esc(c.name)}</span><em>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(", "))}</em></span></span>
+      ${isNew(c) ? newDot : ""}<span class="cm-co-head">${mono(c.name, "lg", c.website, c.logo)}<span class="cm-name"><span>${esc(c.name)}</span>${coSub(c) ? `<em>${esc(coSub(c))}</em>` : ""}</span></span>
       <span class="cm-co-what">${esc(c.one_liner || "")}</span>
       ${n ? `<span class="cm-co-news"><span><time>${d(n.date)}</time>${esc(n.title)}</span></span>` : ""}
     </button></li>`;
