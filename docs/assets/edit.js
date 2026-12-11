@@ -88,6 +88,7 @@
 
   /* ---------- 켜고 끄기 ---------- */
   function setEdit(on) {
+    if (on && document.body.classList.contains("rq-on")) { const r = $("#rqBtn"); if (r) r.click(); }
     document.body.classList.toggle("edit-on", on);
     const b = $("#editBtn");
     if (b) b.setAttribute("aria-pressed", on);
@@ -362,6 +363,7 @@
     $("#drawerBg").classList.add("open");
     setTimeout(() => $("#ghTok") && $("#ghTok").focus(), 50);
   }
+  window.APC_LOGIN = openLogin;
   document.addEventListener("submit", async (e) => {
     if (e.target.id !== "loginForm") return;
     e.preventDefault();
@@ -372,7 +374,7 @@
       const r = await fetch(`https://api.github.com/repos/${CFG.repo}/contents/data/meta.json?ref=${CFG.branch}`, { headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, cache: "no-store" });
       if (!r.ok) throw new Error(r.status === 401 ? "토큰이 맞지 않아요." : r.status === 404 ? "이 저장소에 접근할 수 없는 토큰이에요." : `GitHub 응답 ${r.status}`);
       localStorage.setItem("apc-gh-token", tok);
-      localStorage.setItem("apc-edit", "1");
+      if (!localStorage.getItem("apc-rq")) localStorage.setItem("apc-edit", "1");
       msg.textContent = "확인됐어요. 최신 내용으로 다시 불러올게요.";
       setTimeout(() => location.reload(), 400);
     } catch (err) { msg.textContent = err.message; }
@@ -406,9 +408,8 @@
   function offerLogin() {
     const box = $("#editBox");
     if (!box) return;
-    box.hidden = false;
-    $("#editBtn").hidden = true;
-    $("#editNote").innerHTML = `<button class="link" data-login="open">✎ 편집하기</button>`;
+    // 토큰이 없으면 '문구 편집'(request.js)만 보인다. 토큰 연결은 그 패널에서 연다
+    box.hidden = true;
   }
   if (CFG.isLocalServer) {
     fetch("/api/ping", { cache: "no-store" }).then((r) => r.json()).then((j) => { if (j && j.editable) enable("local", "저장 위치: 내 맥 data/*.json"); }).catch(() => {});

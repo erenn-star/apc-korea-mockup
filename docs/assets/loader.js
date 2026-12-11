@@ -38,5 +38,9 @@
     if (!window.KR) await load("data/kr.js?t=" + Date.now());
     await load("assets/app.js?t=" + Date.now());
     await load("assets/edit.js?t=" + Date.now());
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "assets/request.css?t=" + Date.now();
+    document.head.appendChild(css);
+    await load("assets/request.js?t=" + Date.now());
   })();
 })();

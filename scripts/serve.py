@@ -49,6 +49,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/requests":
+            return self._save_requests()
         if self.path != "/api/save":
             return self._json(404, {"ok": False, "error": "not found"})
         try:
@@ -66,6 +68,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             stamp = time.strftime("%H:%M:%S")
             print(f"[{stamp}] 저장: data/{name}.json", flush=True)
             return self._json(200, {"ok": True, "file": f"data/{name}.json", "at": stamp})
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"ok": False, "error": str(e)})
+
+    def _save_requests(self):
+        """문구 편집에서 보낸 수정 요청을 docs/data/requests.json 에 합친다."""
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            new = json.loads(self.rfile.read(n).decode("utf-8")).get("requests")
+            if not isinstance(new, list):
+                return self._json(400, {"ok": False, "error": "요청 형식이 맞지 않음"})
+            path = SITE / "data" / "requests.json"
+            doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"requests": []}
+            by_id = {r["id"]: r for r in doc["requests"]}
+            by_id.update({r["id"]: r for r in new})
+            path.write_text(json.dumps({"requests": list(by_id.values())}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            return self._json(200, {"ok": True})
         except Exception as e:  # noqa: BLE001
             return self._json(500, {"ok": False, "error": str(e)})
 
