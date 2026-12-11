@@ -58,7 +58,7 @@ Claude가 반영할 때: `git fetch pages` 뒤 `python3 scripts/requests.py`(목
 - 규제 상태 `status`: `in_force` 시행 중 · `upcoming` 시행 예정 · `bill` 입법 중 · `guidance` 당국 지침 · `repealed` 폐기
 - 규제 주제 `topics`: `exchange_custody` · `stablecoin` · `sto_etf` · `tax` · `institutional`
 - 등급 `level`: `established` · `developing` · `limited` · `absent` · `prohibited`
-- Can I do 답: `가능` · `조건부` · `불가` · `시행 예정` · `입법 중`
+- 자주 묻는 질문 답: `가능`, `조건부`, `추진 중`, `불가`
 - 뉴스 `kind`: `regulation` 규제 · `company` 기업 / 주제: `exchange` · `stablecoin` · `sto` · `etf` · `tax`
 - 관계 `type`: `equity` 지분 · `required_contract` 인가에 필요한 계약 · `mou` MOU·실증 / 열 `to_col`: `exchange` · `custody` · `stablecoin_payment`
 - 날짜는 모두 `YYYY-MM-DD` 형식이에요.

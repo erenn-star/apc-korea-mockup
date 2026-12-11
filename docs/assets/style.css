@@ -1488,3 +1488,9 @@ body.rm-open{overflow:hidden}
   .rp-row>strong{padding:8px 0 0;font-size:15px}
   .rp-track{padding:3px 0 10px;background:none}.rp-t{padding-left:0}.rp-t>span{font-size:14px}.rp-t small{font-size:12.5px;text-align:right}.rp-bar{margin-top:6px}
 }
+
+/* 자주 묻는 질문: 답 네 가지 기준 */
+.cid-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap}
+.ans-lg{display:flex;flex-wrap:wrap;gap:6px 20px}
+.ans-lg .ans{font-size:14px;font-weight:400;color:var(--ink-2)}
+.cid th[colspan]{padding-right:0}

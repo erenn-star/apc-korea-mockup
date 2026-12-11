@@ -94,10 +94,10 @@
   // 출처 링크: 1차가 아니면 '보도' 표시를 붙임
   const srcLink = (src, label) => (src && src.url ? ext(src.url, label || src.title) + (src.kind === "secondary" ? ` <span class="sec-tag" title="1차 자료를 찾지 못해 언론 보도를 출처로 둔 항목">보도</span>` : "") : "");
   const stChip = (st) => `<span class="rg-status"><span class="dot" style="--c:var(--st-${esc(st)})"></span>${esc(STATUS[st] || st)}</span>`;
-  // 답 표시: 채운 점 가능, 반만 채운 점 조건부, 빈 점 불가, 규제 지도와 같은 색 점 아직(시행 예정, 입법 중)
-  const ANS_COLOR = { "시행 예정": "var(--st-upcoming)", "입법 중": "var(--st-bill)" };
-  const ansCls = (s) => ({ "가능": "", "조건부": "half", "불가": "hollow" }[s] == null ? (ANS_COLOR[s] ? "" : "dash") : { "가능": "", "조건부": "half", "불가": "hollow" }[s]);
-  const ans = (o) => (o ? `<span class="ans"><span class="dot ${ansCls(o.status)}" ${ANS_COLOR[o.status] ? `style="--c:${ANS_COLOR[o.status]}"` : ""}></span>${esc(o.status)}</span>` : "");
+  // 답 표시 네 가지. 추진 중은 개요의 규제 현황과 같은 뜻, 같은 모양(시행 예정과 입법 중을 합친 말)
+  const ANS = { "가능": ["", "--blue"], "조건부": ["half", "--blue"], "추진 중": ["hollow", "--lvl-developing"], "불가": ["", "--lvl-absent"] };
+  const ans = (o) => (o ? `<span class="ans"><span class="dot ${(ANS[o.status] || ["dash"])[0]}" style="--c:var(${(ANS[o.status] || ["", "--ink-3"])[1]})"></span>${esc(o.status)}</span>` : "");
+  const ansLegend = () => `<span class="ans-lg">${Object.keys(ANS).map((k) => ans({ status: k })).join("")}</span>`;
   const lvlTag = (lv) => {
     const c = `var(--lvl-${lv})`;
     const hollow = lv === "developing" || lv === "limited";
@@ -743,11 +743,11 @@
       <div id="docs"></div>`;
 
     // 답은 칸 이름을 붙여 적는다(개인 가능). 답이 없는 칸은 비워 둔다
-    const cid = (rows, cols, keys) => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><h3>${cols[0]}</h3></th></tr></thead><tbody>
+    const cid = (rows, cols, keys, lg = "") => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><div class="cid-h"><h3>${cols[0]}</h3>${lg}</div></th></tr></thead><tbody>
       ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? `<span class="cid-who">${cols[n + 1]}</span>${ans(r[k])}` : ""}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
       <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${ext(r.source.url, "출처")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
     const qa = `${REG.qa_legend ? `<p class="note" style="margin:16px 0 30px">${T(REG, "qa_legend")}</p>` : ""}
-      <div>${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"])}</div>
+      <div>${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;
 
     return `
@@ -1102,7 +1102,7 @@
           <li><b>인터랙션은 "관계와 시간"에만.</b> 규제 지도(주제×시간), 관계 그리드(뒷배×사업), 라이선스 탐색처럼 표로는 한눈에 안 읽히는 곳에만 썼다.</li>
           <li><b>표는 "찾아보는 정보"에만.</b> 라이선스 보유사, Can I do, 제도 문서(표 보기)처럼 줄을 따라 읽는 정보이다.</li>
           <li><b>글은 "판단"에.</b> 국가 요약, 등급 근거, 규제상 의미는 짧은 문장으로 쓴다.</li>
-          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 입법 중, 당국 지침, 가능, 조건부, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
+          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 입법 중, 당국 지침, 가능, 조건부, 추진 중, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
           <li><b>모든 숫자와 사실에 1차 출처.</b> 등급, 관계, 라이선스, 문서마다 출처 링크가 붙는다.</li>
         </ul>
       </section>

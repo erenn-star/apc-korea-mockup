@@ -59,7 +59,7 @@ for name, d in (("regulation", reg), ("companies", co), ("vasps", va), ("news", 
 ST = ["in_force", "upcoming", "guidance", "bill", "repealed"]
 TP = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"]
 LV = ["established", "developing", "limited", "absent", "prohibited"]
-ANS = ["가능", "조건부", "불가", "시행 예정", "입법 중"]
+ANS = ["가능", "조건부", "추진 중", "불가"]
 dup_ids("regulation", reg.get("items", []), "items")
 for i, it in enumerate(reg.get("items", [])):
     w = f"items[{i}] {it.get('title', '')[:30]}"
