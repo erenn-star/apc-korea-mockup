@@ -648,7 +648,7 @@
     const prevId = relmState.path[relmState.path.length - 2];
     const sub = c ? [op ? "운영사 " + op : "", c.category ? catName(c.category) : Object.fromEntries(REL_GROUPS)[c.group]].filter(Boolean).join(", ") : "";
     $("#rmOrb").innerHTML = `
-      <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p></div><p class="ro-sum"><b>${rels.length}</b>건의 관계, <b>${oids.length}</b>곳</p>
+      <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p></div>
       <div class="ro ${named ? "named" : ""}" style="--sz:${size.toFixed(2)}cqw">
         <svg viewBox="0 0 100 100" aria-hidden="true">${R.slice().reverse().map((x) => `<circle cx="50" cy="50" r="${x.toFixed(2)}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}"/>`).join("")}</svg>
         <div class="ro-c">${mono(name, "", c && c.website, (c && c.logo) || relLogo(id))}</div>
