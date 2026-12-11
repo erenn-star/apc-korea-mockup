@@ -5,7 +5,7 @@
     "② 거래소와 수탁, 지갑은 FIU가 신고를 수리한 사업자를 중심으로 넣고, 국내 거래소 지분을 가진 해외 거래소도 포함한다.",
     "③ 은행, 증권, 카드, 결제, 플랫폼은 스테이블코인, 토큰증권, 예금토큰 사업을 발표했거나 실증에 참여한 곳.",
     "④ 인프라, 보안, 게임, 투자, 미디어, 협회는 한국 가상자산 시장에서 활동하는 곳.",
-    "⑤ 같은 그룹의 은행은 금융그룹 하나로 묶고, 서비스를 끝낸 곳은 뺀다."
+    "⑤ 가상자산 사업을 직접 발표했거나 지분이나 계약의 당사자인 법인 단위로 싣는다. 은행은 지주 카드에 묶고 카드에 은행 이름을 적는다. 서비스를 끝낸 곳은 뺀다."
   ],
   "categories": [
     {
@@ -80,9 +80,9 @@
     }
   ],
   "licence_glossary": {
-    "vasp_exchange_krw": "가상자산사업자 신고(원화 거래소)",
-    "vasp_custody": "가상자산사업자 신고(보관, 관리업)",
-    "vasp_registered_type_unverified": "가상자산사업자 신고 수리(업무 유형 확인 중)",
+    "vasp_exchange_krw": "가상자산사업자 신고, 원화 거래소",
+    "vasp_custody": "가상자산사업자 신고, 수탁",
+    "vasp_registered_type_unverified": "가상자산사업자 신고, 기타",
     "bank": "은행업 인가",
     "securities": "투자매매업, 투자중개업 인가",
     "asset_management": "집합투자업(자산운용) 인가",
@@ -90,7 +90,7 @@
     "innovative_finance_sandbox": "혁신금융서비스 지정(조각투자 등)",
     "otc_brokerage_preliminary": "수익증권 장외거래중개업 예비인가(조각투자 장외거래소, 2026.02.13 금융위)",
     "electronic_registration_agency": "전자증권법상 전자등록기관",
-    "vasp_exchange_coin": "가상자산사업자 신고(코인마켓 거래소)"
+    "vasp_exchange_coin": "가상자산사업자 신고, 코인마켓 거래소"
   },
   "relationship_types": [
     {
@@ -116,7 +116,7 @@
       "name_en": "Upbit",
       "operator": "두나무",
       "category": "exchange",
-      "one_liner": "두나무가 운영하는 원화 거래소. 네이버파이낸셜과 두나무의 주식교환이 진행 중이다",
+      "one_liner": "두나무가 운영하는 원화 거래소. 두나무는 네이버파이낸셜과 포괄적 주식교환을 추진 중이다",
       "since": 2012,
       "website": "https://upbit.com",
       "licences": [
@@ -126,7 +126,7 @@
         "krw_bank": "케이뱅크",
         "vasp_registered": "2021-10-06",
         "vasp_renewed": "2025-12-23",
-        "vasp_status": "2021.10.06 신고가 수리됐고, 2025.12.23 갱신이 수리됐다. FIU는 2025.11.06 과태료 352억 원을 결정했다. 개정 특금법 부칙신고는 기한(2026.11.20) 안에 냈다."
+        "vasp_status": "2021년 10월 6일 신고가 수리됐고, 2025년 12월 23일 갱신이 수리됐다. FIU는 2025년 11월 6일 과태료 352억 원을 결정했다. 개정 특금법 부칙신고는 기한(2026.11.20) 안에 냈다."
       },
       "shareholders": "송치형 25.51%, 김형년 13.10%, 한화투자증권 9.84% 외 2곳",
       "group": "dunamu",
@@ -140,7 +140,7 @@
         },
         {
           "date": "2026-12-07",
-          "title": "아세안 10개국 금융 및 보안 당국, 업비트 방문해 자금세탁방지와 온체인 추적 기술 확인",
+          "title": "아세안 10개국 당국자 21명, 업비트 방문",
           "outlet": "두나무 보도자료",
           "url": "https://www.dunamu.com/news/2058",
           "kind": "primary"
@@ -212,7 +212,7 @@
         "krw_bank": "KB국민은행",
         "vasp_registered": "2021-12-02",
         "vasp_renewed": null,
-        "vasp_status": "2021.12.02 신고가 수리됐다. 갱신 신고는 2026.11.30 기준 수리되지 않았다. FIU는 2026.03.16 영업 일부정지 6개월을 결정하고, 과태료 368억 원을 사전통지했다. 정지 기간은 2026.03.27~2026.09.26이다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 12월 2일 신고가 수리됐다. 갱신 신고는 2026년 11월 30일 기준 수리되지 않았다. FIU는 2026년 3월 16일 영업 일부정지 6개월을 결정하고, 과태료 368억 원을 사전통지했다. 정지 기간은 2026.03.27~2026.09.26이다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "빗썸홀딩스 73.56%, 비덴트 10.22%, 티사이언티픽 7.17%",
       "group": null,
@@ -302,7 +302,7 @@
         "krw_bank": "카카오뱅크",
         "vasp_registered": "2021-11-25",
         "vasp_renewed": "2026-05-29",
-        "vasp_status": "2021.11.25 신고가 수리됐고, 2026.05.29 갱신이 수리됐다. FIU는 2026.04.13 영업 일부정지 3개월과 과태료 52억 원을 결정했다. 정지 기간은 2026.04.29~2026.07.28이다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 11월 25일 신고가 수리됐고, 2026년 5월 29일 갱신이 수리됐다. FIU는 2026년 4월 13일 영업 일부정지 3개월과 과태료 52억 원을 결정했다. 정지 기간은 2026.04.29~2026.07.28이다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "차명훈 측 30.36%(보도), 컴투스홀딩스 24.54%, 한국투자증권 20.00% 외 1곳",
       "group": null,
@@ -392,7 +392,7 @@
         "krw_bank": "신한은행",
         "vasp_registered": "2021-10-20",
         "vasp_renewed": "2026-02-06",
-        "vasp_status": "2021.10.20 신고가 수리됐고, 2026.02.06 갱신이 수리됐다. 2026.01.02 FIU로부터 기관경고와 과태료 27억 3,200만 원 처분을 받았다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 10월 20일 신고가 수리됐고, 2026년 2월 6일 갱신이 수리됐다. 2026년 1월 2일 FIU로부터 기관경고와 과태료 27억 3,200만 원 처분을 받았다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "미래에셋컨설팅 97.15%",
       "group": "mirae-asset",
@@ -488,7 +488,7 @@
         "krw_bank": "전북은행",
         "vasp_registered": "2021-12-09",
         "vasp_renewed": null,
-        "vasp_status": "2021.12.09 신고가 수리됐다. 갱신 신고는 2026.11.30 기준 수리되지 않았다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 12월 9일 신고가 수리됐다. 갱신 신고는 2026년 11월 30일 기준 수리되지 않았다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "바이낸스 67.45%, 비에프랩스 8.55%",
       "group": null,
@@ -564,7 +564,7 @@
       "name_en": "BitGo Korea",
       "operator": "비트고코리아",
       "category": "custody_wallet",
-      "one_liner": "미국 비트고의 한국 법인인 기관용 수탁사. 하나금융그룹과 SK텔레콤이 주주다",
+      "one_liner": "미국 비트고의 한국 법인인 기관용 수탁사. 하나금융그룹이 지분 24.7%, SK텔레콤이 10.0%를 가졌다",
       "since": null,
       "website": null,
       "licences": [
@@ -628,7 +628,7 @@
       "name_en": "Korea Digital Asset (KODA)",
       "operator": "한국디지털에셋",
       "category": "custody_wallet",
-      "one_liner": "법인 대상 가상자산 수탁사. 해시드가 지분 28.13%를 가졌다",
+      "one_liner": "법인용 가상자산 수탁사. 해시드가 지분 28.13%를 가진 최대주주다",
       "since": 2020,
       "website": "https://www.kodax.com",
       "licences": [
@@ -698,7 +698,7 @@
       "name_en": "Korea Digital Asset Custody (KDAC)",
       "operator": "한국디지털자산수탁",
       "category": "custody_wallet",
-      "one_liner": "기관용 가상자산 수탁사. NH농협금융그룹이 지분 5.4%를 가졌다",
+      "one_liner": "법인용 가상자산 수탁사. NH농협금융그룹이 지분 5.4%, 신한은행이 2.23%를 가졌다",
       "since": 2020,
       "website": "https://www.kdac.io",
       "licences": [
@@ -890,7 +890,7 @@
       "name_en": "Custella",
       "operator": "마인드시프트",
       "category": "custody_wallet",
-      "one_liner": "마인드시프트가 운영하는 개인과 법인용 가상자산 보관 서비스",
+      "one_liner": "마인드시프트가 운영하는 개인, 법인용 가상자산 수탁 서비스",
       "since": 2020,
       "website": "https://www.custellax.com",
       "licences": [
@@ -948,7 +948,7 @@
       "name_en": "Lambda256",
       "operator": "람다256",
       "category": "infra",
-      "one_liner": "두나무 자회사. 노드, 데이터 API 노딧과 AML 엔진 클레어를 운영한다",
+      "one_liner": "두나무 자회사. 노드와 데이터 API 서비스 노딧, 자금세탁방지 솔루션 클레어를 운영한다",
       "since": 2019,
       "website": "https://www.lambda256.io",
       "licences": [],
@@ -1013,7 +1013,7 @@
       "name_en": "DSRV",
       "operator": "디에스알브이랩스",
       "category": "infra",
-      "one_liner": "밸리데이터, 스테이킹, 기관용 지갑 인프라 기업. 가상자산사업자 신고가 수리됐다",
+      "one_liner": "밸리데이터, 스테이킹, 법인용 지갑 인프라 기업. 2024년 수탁, 지갑 사업자로 FIU 신고가 수리됐다",
       "since": 2019,
       "website": "https://www.dsrv.com",
       "licences": [
@@ -1219,7 +1219,7 @@
       "name_en": "Naver Financial",
       "operator": "네이버파이낸셜",
       "category": "stablecoin_payment",
-      "one_liner": "네이버페이 운영사. 두나무와 포괄적 주식교환을 추진한다",
+      "one_liner": "네이버페이 운영사. 두나무와 포괄적 주식교환을 추진 중이고 공정위가 기업결합을 심의하고 있다",
       "since": 2019,
       "website": "https://www.naverfincorp.com",
       "licences": [
@@ -1309,7 +1309,7 @@
       "name_en": "Danal",
       "operator": "다날",
       "category": "stablecoin_payment",
-      "one_liner": "휴대폰결제와 PG 사업자. 계열사 페이프로토콜이 페이코인을 운영한다",
+      "one_liner": "휴대폰 결제와 결제대행(PG) 사업자. 계열사 페이프로토콜이 페이코인을 운영한다. 페이코인의 사업자 신고는 2025년 4월 만료됐다",
       "since": 1997,
       "website": "https://www.danal.co.kr",
       "licences": [
@@ -1380,7 +1380,7 @@
       "name_en": "NAVER",
       "operator": "네이버",
       "category": "bigtech_platform",
-      "one_liner": "검색포털 네이버 운영사. 자회사 네이버파이낸셜이 두나무와 주식교환을 추진한다",
+      "one_liner": "검색 포털 운영사. 자회사 네이버파이낸셜이 두나무와 포괄적 주식교환을 추진 중이다",
       "since": 1999,
       "website": "https://www.navercorp.com",
       "licences": [],
@@ -1513,7 +1513,7 @@
       "news": [
         {
           "date": "2026-08-19",
-          "title": "SK텔레콤이 지분 10%를 가진 비트고코리아, 가상자산사업자 신고 수리",
+          "title": "비트고코리아, 가상자산사업자 신고 수리",
           "outlet": "BitGo 보도자료",
           "url": "https://www.bitgo.com/press/bitgo-korea-becomes-first-new-korean-entity-established-by-a-global-digital-asset-company-to-secure-vasp-registration-in-south-korea/",
           "kind": "primary"
@@ -1553,7 +1553,7 @@
       "name_en": "Mirae Asset Securities",
       "operator": "미래에셋증권",
       "category": "securities_am",
-      "one_liner": "미래에셋그룹 증권사. 계열사가 디지털엑스(옛 코빗)를 인수했다",
+      "one_liner": "미래에셋그룹 증권사. 계열사 미래에셋컨설팅이 디지털엑스(옛 코빗)의 최대주주다",
       "since": 1970,
       "website": "https://securities.miraeasset.com",
       "licences": [
@@ -1610,7 +1610,7 @@
       "name_en": "Korea Investment & Securities",
       "operator": "한국투자증권",
       "category": "securities_am",
-      "one_liner": "한국투자금융지주의 100% 자회사인 증권사. 코인원 지분 20.00%를 가졌다",
+      "one_liner": "한국투자금융지주 계열 증권사. 2026년 5월 코인원 지분 20.00%를 취득했다",
       "since": 1974,
       "website": "https://securities.koreainvestment.com",
       "licences": [
@@ -1672,14 +1672,14 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권, 코스콤과 정형증권 토큰화 MOU",
           "outlet": "NH투자증권",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
         },
         {
           "date": "2026-10-27",
-          "title": "풍문 또는 보도에 대한 해명(미확정) - 빗썸 지분 인수 추진 보도 재공시",
+          "title": "키움증권, 빗썸 지분 인수 추진 보도에 \"미확정\" 재공시",
           "outlet": "키움증권(KIND 공시)",
           "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261027000530",
           "kind": "primary"
@@ -1781,7 +1781,7 @@
       "name_en": "NH Investment & Securities",
       "operator": "NH투자증권",
       "category": "securities_am",
-      "one_liner": "농협금융 계열 증권사. 키움증권, 코스콤과 사모 MMF 토큰화를 추진한다",
+      "one_liner": "NH농협금융 계열 증권사. 2026년 12월 키움증권, 코스콤과 정형증권 토큰화 MOU를 맺었다",
       "since": 1969,
       "website": "https://www.nhsec.com",
       "licences": [
@@ -1793,7 +1793,7 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권, 코스콤과 정형증권 토큰화 MOU",
           "outlet": "NH투자증권",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
@@ -1936,7 +1936,7 @@
       "name_en": "Lucentblock (SOU)",
       "operator": "루센트블록",
       "category": "sto_rwa",
-      "one_liner": "부동산 조각투자 플랫폼 '소유' 운영사. 장외거래소 예비인가를 받지 못했다",
+      "one_liner": "부동산 조각투자 플랫폼. 2026년 2월 장외거래소 예비인가 심사에서 탈락했다",
       "since": null,
       "website": "https://sou.place",
       "licences": [
@@ -2030,7 +2030,7 @@
       "name_en": "Korea Securities Depository (KSD)",
       "operator": "한국예탁결제원",
       "category": "sto_rwa",
-      "one_liner": "토큰증권 전자등록과 발행 및 유통 총량관리를 맡는 전자등록기관",
+      "one_liner": "토큰증권의 전자등록과 발행, 유통 총량 관리를 맡는 전자등록기관",
       "since": null,
       "website": "https://www.ksd.or.kr",
       "licences": [
@@ -2355,7 +2355,7 @@
       "name_en": "NongHyup Financial Group",
       "operator": "농협금융지주",
       "category": "bank_group",
-      "one_liner": "NH농협은행과 NH투자증권을 둔 금융그룹. 수탁사 KDAC 지분 5.4%를 가졌다",
+      "one_liner": "NH농협은행과 NH투자증권을 둔 금융그룹. 수탁사 케이닥 지분 5.4%를 가졌다",
       "since": 2012,
       "website": "https://www.nhfngroup.com",
       "licences": [
@@ -2369,7 +2369,7 @@
       "news": [
         {
           "date": "2026-12-03",
-          "title": "NH투자증권, 키움증권과 코스콤과 '정형증권 토큰화' 공동 추진 MOU 체결",
+          "title": "NH투자증권, 키움증권, 코스콤과 정형증권 토큰화 MOU",
           "outlet": "NH농협금융지주",
           "url": "https://www.nhfngroup.com/user/indexSub.do?boardId=4998475&boardSeq=5906088&command=view&dum=dum&framePath=unknownboard&page=1&siteId=nhfngroup",
           "kind": "primary"
@@ -2472,7 +2472,7 @@
       "name_en": "K Bank",
       "operator": "케이뱅크",
       "category": "bank_group",
-      "one_liner": "업비트에 실명계좌를 제공하는 인터넷은행. 2026.03.05 코스피에 상장했다",
+      "one_liner": "KT 계열 인터넷은행. 업비트에 실명계좌를 제공하고, 계약은 2027년 10월까지다",
       "since": 2016,
       "website": "https://www.kbanknow.com",
       "licences": [
@@ -2523,7 +2523,7 @@
       "name_en": "JB Financial Group",
       "operator": "JB금융지주",
       "category": "bank_group",
-      "one_liner": "전북은행을 둔 금융그룹. 전북은행은 고팍스에 실명계좌를 제공한다",
+      "one_liner": "전북은행을 둔 금융그룹. 은행이 고팍스에 실명계좌를 제공한다",
       "since": 2013,
       "website": "https://www.jbfg.com",
       "licences": [
@@ -2536,7 +2536,7 @@
       "news": [
         {
           "date": "2026-10-29",
-          "title": "JB금융그룹, '2026 JB포럼' 성황리에 종료 - 스트리미(고팍스) 신규 파트너사 합류",
+          "title": "JB금융그룹 포럼에 고팍스 운영사 스트리미가 새 파트너사로 합류",
           "outlet": "JB금융그룹",
           "url": "https://www.jbfg.com/ko/prcenter/press/detail/52.do",
           "kind": "primary"
@@ -2580,7 +2580,7 @@
       "name_en": "Industrial Bank of Korea",
       "operator": "중소기업은행",
       "category": "bank_group",
-      "one_liner": "재정경제부가 최대주주인 국책은행. 한국은행 프로젝트 한강 예금토큰 테스트에 참여한다",
+      "one_liner": "재정경제부가 최대주주인 국책은행. 한국은행의 프로젝트 한강 2단계 예금토큰 실증에 참여한다",
       "since": 1961,
       "website": "https://www.ibk.co.kr",
       "licences": [
@@ -2627,7 +2627,7 @@
       "name_en": "ABC Cloud Wallet",
       "operator": "안랩블록체인컴퍼니",
       "category": "custody_wallet",
-      "one_liner": "안랩 자회사 안랩블록체인컴퍼니의 기업, 기관용 MPC 기반 가상자산 수탁 서비스",
+      "one_liner": "안랩블록체인컴퍼니의 법인용 가상자산 수탁 서비스. 2026년 4월 FIU 신고가 수리됐다",
       "since": null,
       "website": null,
       "licences": [
@@ -2677,7 +2677,7 @@
       "name_en": "Wavebridge Prime",
       "operator": "웨이브릿지",
       "category": "custody_wallet",
-      "one_liner": "기관과 법인을 상대로 대량 주문 집행, 수탁, 결제를 묶어 제공하는 프라임 브로커리지",
+      "one_liner": "법인의 대량 주문 집행, 수탁, 결제를 한곳에서 처리하는 프라임 브로커. 2024년 FIU 신고가 수리됐다",
       "since": null,
       "website": "https://www.wavebridge.com",
       "licences": [
@@ -2895,7 +2895,7 @@
       "name_en": "Binance",
       "operator": null,
       "category": "exchange",
-      "one_liner": "원화 거래소 고팍스의 최대주주인 해외 거래소. 한국 FIU에는 신고하지 않았다",
+      "one_liner": "해외 거래소. 고팍스 지분 67.45%를 가진 최대주주다. FIU에는 신고하지 않았다",
       "since": null,
       "website": "https://www.binance.com",
       "licences": [],
@@ -2931,7 +2931,7 @@
       "name_en": null,
       "operator": null,
       "category": "exchange",
-      "one_liner": "계열 투자사를 통해 코인원 주주가 된 해외 거래소. 한국 FIU에는 신고하지 않았다",
+      "one_liner": "해외 거래소. 계열 투자사 OKX벤처스가 2026년 5월 코인원 지분 20%를 취득했다. FIU에는 신고하지 않았다",
       "since": null,
       "website": "https://www.okx.com",
       "licences": [],
@@ -2968,7 +2968,7 @@
       "name_en": "Hecto Wallet One",
       "operator": "헥토월렛원",
       "category": "custody_wallet",
-      "one_liner": "개인용 오하이월렛과 기업용 지갑 옥텟을 운영하는 헥토그룹 계열 지갑 기업",
+      "one_liner": "헥토그룹 계열 지갑 기업. 개인용 오하이월렛과 법인용 옥텟을 운영한다",
       "since": null,
       "website": "https://hectowalletone.co.kr",
       "licences": [
@@ -3743,7 +3743,7 @@
       "name_en": "Samsung Securities",
       "operator": null,
       "category": "securities_am",
-      "one_liner": "삼성 계열 증권사. 업비트 운영사 두나무의 주주다",
+      "one_liner": "삼성 계열 증권사. 2026년 5월 두나무 지분 2.00% 취득을 결정했다",
       "since": null,
       "website": "https://www.samsungpop.com",
       "licences": [],
@@ -5234,7 +5234,7 @@
       "name_en": "Hashed",
       "operator": null,
       "category": "investor",
-      "one_liner": "서울에 있는 블록체인 투자사. 수탁사 KODA 지분 28.13%를 가졌다",
+      "one_liner": "블록체인 투자사. 코다 지분 28.13%를 가진 최대주주다",
       "since": null,
       "website": "https://www.hashed.com",
       "licences": [],
@@ -5344,7 +5344,7 @@
       "name_en": "Kakao Investment",
       "operator": "카카오",
       "category": "investor",
-      "one_liner": "카카오의 투자 자회사. 업비트 운영사 두나무의 초기 투자자다",
+      "one_liner": "카카오의 투자 자회사. 2026년 5월 두나무 지분을 하나은행, 한화투자증권, 삼성증권에 팔았다",
       "since": null,
       "website": "https://kakaoinvestment.com",
       "licences": [],
@@ -5417,7 +5417,7 @@
       "name_en": "Hyperithm",
       "operator": null,
       "category": "investor",
-      "one_liner": "기관 고객의 디지털자산을 운용하는 기업",
+      "one_liner": "법인 고객의 가상자산을 운용하는 기업. FIU 신고는 2026년 유효기간 만료 뒤 갱신하지 않았다",
       "since": null,
       "website": "https://www.hyperithm.com",
       "licences": [],
@@ -5598,7 +5598,7 @@
       "name_en": "CODE",
       "operator": null,
       "category": "security_data",
-      "one_liner": "빗썸, 코인원, 코빗이 함께 만든 트래블룰 정보 교환망",
+      "one_liner": "빗썸, 코인원, 코빗(지금의 디지털엑스)이 함께 만든 트래블룰 솔루션",
       "since": null,
       "website": "https://www.codevasp.com",
       "licences": [],
@@ -6606,6 +6606,312 @@
       "review": "pending",
       "logo": "assets/logos/co/asa.png",
       "logo_fit": "full"
+    },
+    {
+      "id": "btx",
+      "name": "BTX",
+      "name_en": null,
+      "operator": "차일들리",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-09",
+        "vasp_renewed": "2026-02-06"
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "btx",
+      "review": "pending"
+    },
+    {
+      "id": "biblock",
+      "name": "비블록",
+      "name_en": null,
+      "operator": "그레이브릿지",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-23",
+        "vasp_renewed": "2025-02-15"
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "biblock",
+      "review": "pending"
+    },
+    {
+      "id": "bitkmon",
+      "name": "빗크몬",
+      "name_en": null,
+      "operator": "골든퓨쳐스",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-30",
+        "vasp_renewed": "2025-04-25"
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "bitkmon",
+      "review": "pending"
+    },
+    {
+      "id": "prabang",
+      "name": "프라뱅",
+      "name_en": null,
+      "operator": "프라뱅",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-30",
+        "vasp_renewed": "2025-01-03"
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "prabang",
+      "review": "pending"
+    },
+    {
+      "id": "borabit",
+      "name": "보라비트",
+      "name_en": null,
+      "operator": "보라비트",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": "https://www.borabit.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-30",
+        "vasp_renewed": null
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "borabit",
+      "review": "pending"
+    },
+    {
+      "id": "oasis",
+      "name": "오아시스거래소",
+      "name_en": null,
+      "operator": "가디언홀딩스",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": "https://www.oasisexc.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2022-02-10",
+        "vasp_renewed": null
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "oasis",
+      "review": "pending"
+    },
+    {
+      "id": "inex",
+      "name": "INEX",
+      "name_en": null,
+      "operator": "인피니티익스체인지코리아",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2024-10-15",
+        "vasp_renewed": null
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "inex",
+      "review": "pending"
+    },
+    {
+      "id": "bauman",
+      "name": "바우맨",
+      "name_en": null,
+      "operator": "해피블록",
+      "category": "exchange",
+      "one_liner": "FIU에 신고한 가상자산사업자. 신고 업무는 교환, 이전, 보관관리, 중개이다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_registered_type_unverified"
+      ],
+      "licence_detail": {
+        "vasp_type": "교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2025-01-17",
+        "vasp_renewed": null
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "bauman",
+      "review": "pending"
+    },
+    {
+      "id": "robit",
+      "name": "로빗",
+      "name_en": null,
+      "operator": "블로세이프",
+      "category": "custody_wallet",
+      "one_liner": "법인용 수탁 지갑을 운영하는 FIU 신고 사업자다",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_custody"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리",
+        "vasp_registered": "2025-08-29",
+        "vasp_renewed": null
+      },
+      "shareholders": "공시 없음",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 전수조사 반영: 라이선스 탭의 신고 사업자와 마켓맵을 맞추려고 추가했다. 소개와 소식은 1차 출처로 확인하기 전이다.",
+      "vasp_id": "robit",
+      "review": "pending"
     }
   ],
   "relationships": [
@@ -6623,7 +6929,7 @@
       "pct": "24.7%",
       "pct_as_of": "2026-09-30",
       "date": null,
-      "reg_note": "제정안은 보관업을 인가제로 바꾼다. 2026.08.18 신고가 수리된 비트고코리아도 법 시행 뒤 금융위 인가를 받아야 한다.",
+      "reg_note": "제정안은 보관업을 인가제로 바꾼다. 2026년 8월 18일 신고가 수리된 비트고코리아도 법 시행 뒤 금융위 인가를 받아야 한다.",
       "reported_only": false,
       "notes": "지분율은 하나금융지주 분기보고서 연결 주석(2026-09-30) 기준이며 2025-12-31도 24.7%(사업보고서, 전기말 25.0%). 하나은행 14.99%·하나증권 5%·하나금융티아이 5.01%로 나눈 보도가 있다. 2024년 비트고와 공동 설립·지분 투자, 2026-08-18 VASP 신고 수리는 하나금융 발표(2026-08-20) 기준.",
       "source": {
@@ -6645,7 +6951,7 @@
       "to_col": "custody",
       "to_company": "bitgo-korea",
       "type": "equity",
-      "fact": "SK텔레콤은 2024.05.07 비트고코리아에 투자했고 지분율은 10.0%다.",
+      "fact": "SK텔레콤은 2024년 5월 7일 비트고코리아에 투자했고 지분율은 10.0%다.",
       "pct": "10.0%",
       "pct_as_of": "2025-12-31",
       "date": "2024-05-07",
@@ -6749,7 +7055,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "equity",
-      "fact": "네이버파이낸셜은 두나무 1주당 자사 주식 2.5422618주를 주는 포괄적 주식교환을 추진한다. 교환일은 2027.03.31이다.",
+      "fact": "네이버파이낸셜은 두나무 1주당 자사 주식 2.5422618주를 주는 포괄적 주식교환을 추진한다. 교환일은 2027년 3월 31일이다.",
       "pct": "100%(주식교환 완료 시)",
       "pct_as_of": "2026-10-07",
       "date": "2025-11-26",
@@ -6771,12 +7077,12 @@
       "from_type": "financial_group",
       "from_company": "mirae-asset",
       "to": "korbit",
-      "to_name": "코빗(디지털엑스)",
+      "to_name": "디지털엑스",
       "to_col": "exchange",
       "to_company": "korbit",
       "type": "equity",
-      "fact": "미래에셋컨설팅은 디지털엑스 최대주주다. 2026.07.24 공시 지분율은 97.15%이며, 이후 두 차례 증자 참여가 공시됐다.",
-      "pct": "97.15% 이상",
+      "fact": "미래에셋컨설팅은 디지털엑스 최대주주다. 2026년 7월 24일 공시 지분율은 97.15%이며, 이후 두 차례 증자 참여가 공시됐다.",
+      "pct": "97.15%",
       "pct_as_of": "2026-07-24",
       "date": "2026-07-24",
       "reg_note": "제정안의 거래소 대주주 한도 20%를 넘는다. 거래소 지정 당시 한도 초과 지분의 의결권은 3년 유예 뒤 제한된다.",
@@ -6823,11 +7129,11 @@
       "from_type": "bank",
       "from_company": "kb-financial",
       "to": "koda",
-      "to_name": "한국디지털에셋(KODA)",
+      "to_name": "코다",
       "to_col": "custody",
       "to_company": "koda",
       "type": "equity",
-      "fact": "KB국민은행은 한국디지털에셋(KODA) 보통주 4.75%를 가지고 있다.",
+      "fact": "KB국민은행은 코다 보통주 4.75%를 가지고 있다.",
       "pct": "4.75%",
       "pct_as_of": "2025-12-31",
       "date": "2020-11-11",
@@ -6849,7 +7155,7 @@
       "from_type": "securities",
       "from_company": "hanwha-investment",
       "to": "koda",
-      "to_name": "한국디지털에셋(KODA)",
+      "to_name": "코다",
       "to_col": "custody",
       "to_company": "koda",
       "type": "equity",
@@ -6859,9 +7165,9 @@
       "date": "2025-11-21",
       "reg_note": "KODA는 인가를 받아야 한다. 주주인 한화투자증권에는 별도 인가 의무가 없다.",
       "reported_only": false,
-      "notes": "한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세): 한국디지털에셋(KODA) RCPS 16,634주, 지분율 4.28%, 최초취득 2025-11-21, 취득금액 20억 원. 같은 날 KB국민은행도 제2종 상환전환우선주를 취득했다. IBK캐피탈·교보증권 동반 투자는 보도(타이거리서치) 기준.",
+      "notes": "한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세): 코다 RCPS 16,634주, 지분율 4.28%, 최초취득 2025-11-21, 취득금액 20억 원. 같은 날 KB국민은행도 제2종 상환전환우선주를 취득했다. IBK캐피탈·교보증권 동반 투자는 보도(타이거리서치) 기준.",
       "source": {
-        "title": "DART: 한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세), 한국디지털에셋(KODA) RCPS 4.28%",
+        "title": "DART: 한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세), 코다 RCPS 4.28%",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260310002967&dcmNo=11105268&eleId=160&offset=13128314&length=319037&dtd=dart4.xsd",
         "kind": "primary"
       },
@@ -6875,11 +7181,11 @@
       "from_type": "bank",
       "from_company": "shinhan-financial",
       "to": "kdac",
-      "to_name": "한국디지털자산수탁(KDAC)",
+      "to_name": "케이닥",
       "to_col": "custody",
       "to_company": "kdac",
       "type": "equity",
-      "fact": "신한은행은 한국디지털자산수탁(KDAC) 지분 2.23%를 가지고 있다.",
+      "fact": "신한은행은 케이닥 지분 2.23%를 가지고 있다.",
       "pct": "2.23%",
       "pct_as_of": "2025-12-31",
       "date": "2021-01-07",
@@ -6901,11 +7207,11 @@
       "from_type": "financial_group",
       "from_company": "nh-financial",
       "to": "kdac",
-      "to_name": "한국디지털자산수탁(KDAC)",
+      "to_name": "케이닥",
       "to_col": "custody",
       "to_company": "kdac",
       "type": "equity",
-      "fact": "NH농협금융그룹은 한국디지털자산수탁(KDAC) 지분 5.4%를 관계기업 투자로 가지고 있다.",
+      "fact": "NH농협금융그룹은 케이닥 지분 5.4%를 관계기업 투자로 가지고 있다.",
       "pct": "5.4%",
       "pct_as_of": "2026-09-30",
       "date": null,
@@ -6957,7 +7263,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "required_contract",
-      "fact": "케이뱅크는 업비트에 실명계좌를 제공한다. 계약은 2027.10.05까지 1년 연장됐다.",
+      "fact": "케이뱅크는 업비트에 실명계좌를 제공한다. 계약은 2027년 10월 5일까지 1년 연장됐다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-10-02",
@@ -7031,7 +7337,7 @@
       "from_type": "bank",
       "from_company": "shinhan-financial",
       "to": "korbit",
-      "to_name": "코빗(디지털엑스)",
+      "to_name": "디지털엑스",
       "to_col": "exchange",
       "to_company": "korbit",
       "type": "required_contract",
@@ -7113,7 +7419,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "mou",
-      "fact": "하나금융그룹과 두나무는 2025.12.03 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
+      "fact": "하나금융그룹과 두나무는 2025년 12월 3일 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-12-03",
@@ -7440,6 +7746,78 @@
         "kind": "secondary"
       },
       "short": "인프라"
+    },
+    {
+      "from": "binance",
+      "from_name": "바이낸스",
+      "from_type": "exchange",
+      "from_company": "binance",
+      "to": "gopax",
+      "to_name": "고팍스",
+      "to_col": "exchange",
+      "to_company": "gopax",
+      "type": "equity",
+      "fact": "바이낸스는 고팍스 운영사 스트리미 지분 67.45%를 가진 최대주주다. 보통주와 우선주를 합친 값이다.",
+      "pct": "67.45%",
+      "pct_as_of": "2025-12-31",
+      "date": null,
+      "reg_note": "제정안의 거래소 대주주 한도 20%를 넘는다. 거래소 지정 당시 한도 초과 지분의 의결권은 3년 유예 뒤 제한된다.",
+      "reported_only": false,
+      "notes": "2026-12-11 전수조사 반영: 라이선스 표의 주주와 관계도를 맞추려고 추가했다.",
+      "source": {
+        "title": "스트리미 감사보고서(2025.12) 주석 1. 회사의 개요(주요주주), 4. 고객예치금",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260414001751&dcmNo=11326013&eleId=8&offset=82039&length=146500&dtd=dart4.xsd",
+        "kind": "primary"
+      },
+      "short": "지분 67.45%"
+    },
+    {
+      "from": "hashed",
+      "from_name": "해시드",
+      "from_type": "investor",
+      "from_company": "hashed",
+      "to": "koda",
+      "to_name": "코다",
+      "to_col": "custody",
+      "to_company": "koda",
+      "type": "equity",
+      "fact": "해시드는 코다 운영사 한국디지털에셋 지분 28.13%를 가진 최대주주다.",
+      "pct": "28.13%",
+      "pct_as_of": "2025-12-31",
+      "date": null,
+      "reg_note": "수탁사 지분에는 제정안의 거래소 대주주 20% 한도가 적용되지 않는다.",
+      "reported_only": false,
+      "notes": "2026-12-11 전수조사 반영: 라이선스 표의 주주와 관계도를 맞추려고 추가했다.",
+      "source": {
+        "title": "해시드 감사보고서(2025.12) 주석 4. 지분법적용투자주식(한국디지털에셋 28.13%)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260407000841&dcmNo=11271307&eleId=8&offset=104664&length=199936&dtd=dart4.xsd",
+        "kind": "primary"
+      },
+      "short": "지분 28.13%"
+    },
+    {
+      "from": "com2us-holdings",
+      "from_name": "컴투스홀딩스",
+      "from_type": "platform",
+      "from_company": "com2us-holdings",
+      "to": "coinone",
+      "to_name": "코인원",
+      "to_col": "exchange",
+      "to_company": "coinone",
+      "type": "equity",
+      "fact": "컴투스홀딩스는 컴투스플러스를 포함해 코인원 지분 24.54%를 가지고 있다.",
+      "pct": "24.54%",
+      "pct_as_of": "2026-09-30",
+      "date": null,
+      "reg_note": "제정안의 거래소 대주주 한도는 특수관계인 합산 20%다. 24.54%는 이보다 높다.",
+      "reported_only": false,
+      "notes": "2026-12-11 전수조사 반영: 라이선스 표의 주주와 관계도를 맞추려고 추가했다.",
+      "source": {
+        "title": "컴투스홀딩스 분기보고서(2026.09) 연결재무제표 주석: 관계기업 코인원 지분율 24.54%",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002189&dcmNo=11662598&eleId=24&offset=308056&length=366556&dtd=dart4.xsd",
+        "kind": "primary"
+      },
+      "short": "지분 24.54%"
     }
   ],
   "notes": [

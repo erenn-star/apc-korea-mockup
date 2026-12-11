@@ -14,11 +14,11 @@
   /* ---------- 공통 사전 ---------- */
   // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 지침(법 아님). 폐기는 기록용
   const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 지침", repealed: "폐기" };
-  const TOPIC = { exchange_custody: "거래소, 수탁", stablecoin: "스테이블코인", sto_etf: "토큰증권, ETF", tax: "세금", institutional: "법인 참여" };
+  const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
     established: ["시행", "명시적인 제도가 마련되어 시행 중"],
-    developing: ["추진 중", "입법 또는 제도 정비가 공식적으로 진행 중"],
+    developing: ["추진 중", "입법 또는 제도 정비가 공식적으로 진행 중이거나, 법은 통과됐지만 시행 전"],
     limited: ["제한적", "일부 규정만 존재하거나 기존 법률에 의존"],
     absent: ["없음", "관련 제도 및 구체적인 제도화 움직임 없음"],
     prohibited: ["금지", "법이나 정부 방침으로 해당 활동이 명시적으로 금지됨"],
@@ -28,32 +28,32 @@
   // 보조 지표: 제도 등급(LVL)과 다른 잣대. 왼쪽이 느슨하고 오른쪽이 엄격하다. now는 지금, next는 확정된 법이 시행된 뒤
   const IND = {
     entry: {
-      open: ["Open", "낮음", "현지 법인이나 인허가 없이 영업할 수 있음"],
-      moderate: ["Moderate", "보통", "인허가를 받으면 해외 법인도 영업할 수 있음"],
-      demanding: ["Demanding", "높음", "인허가에 더해 현지 은행 제휴나 현지 법인 같은 조건이 붙음"],
-      closed: ["Closed", "진입 불가", "해외 법인의 영업을 금지하거나 허용한 사례가 없음"],
+      open: ["Open", "낮음", "등록만 하면 영업할 수 있음"],
+      moderate: ["Moderate", "보통", "인허가가 필요하지만 현지 법인이나 현지 제휴는 요구하지 않음"],
+      demanding: ["Demanding", "높음", "인허가 외에 현지 법인, 은행 제휴, 보안 인증 같은 요건이 있음"],
+      closed: ["Closed", "진입 불가", "해외 사업자의 영업을 금지"],
     },
     retail: {
-      friendly: ["Friendly", "넓음", "현물과 파생상품, 현물 ETF까지 폭넓게 허용"],
-      moderate: ["Moderate", "보통", "현물은 자유롭게 사고팔고 파생상품이나 ETF는 제한"],
-      restrictive: ["Restrictive", "제한적", "자격이나 한도를 갖춰야 현물을 살 수 있음"],
-      prohibited: ["Prohibited", "금지", "개인의 매매를 금지"],
+      friendly: ["Friendly", "넓음", "현물, 파생상품, ETF를 모두 이용할 수 있음"],
+      moderate: ["Moderate", "보통", "현물은 자유롭게 거래할 수 있고 파생상품이나 ETF는 이용할 수 없음"],
+      restrictive: ["Restrictive", "제한적", "현물 거래에도 자격이나 한도가 있음"],
+      prohibited: ["Prohibited", "금지", "개인 거래를 금지"],
     },
     tax: {
-      none: ["None", "없음", "개인의 가상자산 매매 차익에 소득세를 매기지 않음"],
-      reasonable: ["Reasonable", "보통", "다른 투자소득과 세율이 비슷하고 손실 공제를 인정"],
-      heavy: ["Heavy", "높음", "다른 투자소득보다 세율이 높거나 손실 공제를 더 제한"],
-      punitive: ["Punitive", "징벌적", "세율이 높고 손실 공제를 막으며 거래액에서도 세금을 뗌"],
+      none: ["None", "없음", "매매 차익에 과세하지 않음"],
+      reasonable: ["Reasonable", "보통", "주식 같은 다른 투자소득과 비슷한 세율과 공제"],
+      heavy: ["Heavy", "높음", "다른 투자소득보다 세율이 높거나 손실을 공제할 수 없음"],
+      punitive: ["Punitive", "징벌적", "30% 이상 단일세율에 손실 공제도 없음"],
     },
   };
   const IND_SCHEDULED = ["Scheduled", "시행 예정", "과세 규정은 법에 있지만 시행 전. 시행 후 강도를 함께 표시"];
   const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
-  const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰증권", etf: "ETF", tax: "세금" };
+  const NEWS_TOPIC = { exchange: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const KIND = { regulation: "규제", company: "기업" };
   const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "기타" };
   const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타" };
   const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "장외거래중개", fx_transfer: "가상자산이전업" };
-  const CO_LIC = { vasp_exchange_krw: "원화 거래소 신고", vasp_exchange_coin: "코인마켓 거래소 신고", vasp_custody: "수탁 신고", vasp_registered_type_unverified: "VASP 신고", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
+  const CO_LIC = { vasp_exchange_krw: "가상자산사업자 신고, 원화 거래소", vasp_exchange_coin: "가상자산사업자 신고, 코인마켓 거래소", vasp_custody: "가상자산사업자 신고, 수탁", vasp_registered_type_unverified: "가상자산사업자 신고, 기타", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU, 실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS_ALL = [["exchange", "거래소"], ["custody", "수탁"], ["stablecoin_payment", "스테이블코인, 결제"]];
@@ -111,7 +111,7 @@
   const indCriteria = (id) => {
     const [first, ...rest] = Object.entries(IND[id]);
     const row = ([k, v]) => `<tr><td>${indTag(id, k)}</td><td class="sub">${esc(v[1])}: ${esc(v[2])}${id === "tax" && k === "punitive" ? TAX_EX : ""}</td></tr>`;
-    return [first, ...(id === "tax" ? [["scheduled", IND_SCHEDULED]] : []), ...rest].map(row).join("");
+    return [first, ...rest].map(row).join("");
   };
   const indList = () => arr(REG.indicators).filter((t) => IND[t.id]);
   const indBlock = () => (!indList().length ? "" : `
@@ -119,7 +119,7 @@
         <h3 class="h-small">참고 지표</h3>
         <div class="ind-grid">${indList().map((t) => `
           <div class="rating ind panel">
-            <div class="ind-h"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${indTag(t.id, t.next ? "scheduled" : t.now)}</div>
+            <div class="ind-h"><span class="nm" title="${esc(t.target || "")}">${esc(t.name_ko || t.name)}</span>${indTag(t.id, t.now)}</div>
             ${indBar(t)}
             <dl class="ind-dl">${[[t.key_label, "key"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${esc(l)}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
           </div>`).join("")}
@@ -232,16 +232,19 @@
           </div>
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
             <table>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td class="sub">${esc(v[1])}</td></tr>`).join("")}</table>
+            ${arr(REG.rating_rules).length ? `<ul class="sub lvl-rules">${REG.rating_rules.map((x, k) => `<li>${T(REG.rating_rules, k)}</li>`).join("")}</ul>` : ""}
           </details>
         </div>
       </div>${indBlock()}`;
 
-    const pool = arr(REG.items).filter((i) => i.date && i.date <= TODAY && i.status !== "repealed").sort(byDateDesc);
+    const evRank = (i) => (i.status === "in_force" ? 0 : i.status === "upcoming" ? 1 : i.status === "bill" ? 2 - Math.min(2, (i.stage && i.stage.current) || 0) + 1 : 4);
+    const evName = (i) => (i.status === "in_force" && i.effective === i.date ? "시행" : i.status === "bill" ? ["발의", "심사", "본회의 통과", "공포", "시행"][(i.stage && i.stage.current) || 0] : i.status === "upcoming" ? "통과" : "발표");
+    const pool = arr(REG.items).filter((i) => i.date && i.date <= TODAY && i.date >= shiftDays(TODAY, -60) && i.status !== "repealed").sort((a, b) => byDateDesc(a, b) || evRank(a) - evRank(b));
     const recent = [], seen = new Set();
     pool.forEach((i) => { const t = arr(i.topics)[0]; if (recent.length < 4 && !seen.has(t)) { seen.add(t); recent.push(i); } });
     pool.forEach((i) => { if (recent.length < 4 && !recent.includes(i)) recent.push(i); });
     recent.sort(byDateDesc);
-    const progress = `<ul class="ov-cards">${recent.map((i) => `<li><a href="#regulation"><span class="ov-card-top"><time>${d(i.date)}</time>${stChip(i.status)}</span><strong>${T(i, "title")}</strong><span class="ov-card-by">${esc(i.issuer || "")} ${B(i)}</span></a>${stepsBar(i) || `<p class="ov-card-sum">${T(i, "summary")}</p>`}</li>`).join("")}</ul>`;
+    const progress = `<ul class="ov-cards">${recent.map((i) => `<li><a href="#regulation"><span class="ov-card-top"><time>${d(i.date)} ${evName(i)}</time>${stChip(i.status)}</span><strong>${T(i, "title")}</strong><span class="ov-card-by">${esc(i.issuer || "")} ${B(i)}</span></a>${stepsBar(i) || `<p class="ov-card-sum">${T(i, "summary")}</p>`}</li>`).join("")}</ul>`;
 
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
@@ -266,7 +269,7 @@
     return `
       ${sec("o-glance", "규제 현황", "", glance, "no-head")}
       ${sec("o-progress", "최근 규제 진전", moreLink("#regulation", "규제 바로 가기"), progress)}
-      ${sec("o-regulators", "규제기관", "", regs, 'data-band="1"')}
+      ${sec("o-regulators", "규제기관", "", regs + (REG.regulators_note ? `<p class="note">${T(REG, "regulators_note")}</p>` : ""), 'data-band="1"')}
       ${sec("o-licences", "라이선스", moreLink("#licences", "라이선스 바로 가기"), lics)}
       ${arr(REG.watch).length ? sec("o-watch", "다가오는 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", "뉴스 바로 가기"), news, 'data-band="1"')}
@@ -316,7 +319,7 @@
 
   function watchList() {
     const left = (x) => Math.round((Date.parse(x) - Date.parse(TODAY)) / 864e5);
-    return `<ol class="dday">${arr(REG.watch).map((w) => `<li><span class="dday-n">${left(w.date) > 0 ? `${left(w.date)}<small>일 남음</small>` : "진행"}</span><time>${d(w.date)}</time><strong>${T(w, "title")} ${B(w)}</strong><p>${T(w, "detail")}</p></li>`).join("")}</ol>`;
+    return `<ol class="dday">${arr(REG.watch).filter((w) => w.date > TODAY).map((w) => `<li><span class="dday-n">${left(w.date) > 0 ? `${left(w.date)}<small>일 남음</small>` : "진행"}</span><time>${d(w.date)}</time><strong>${T(w, "title")} ${B(w)}</strong><p>${T(w, "detail")}</p></li>`).join("")}</ol>`;
   }
   function timeline() {
     const tl = arr(REG.timeline).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
@@ -357,7 +360,7 @@
     else if (arg && arg !== "rel") { const c = companyById(arg); if (c) { coState.cat = c.category; coState.open = c.id; coState.q = ""; } }
     else if (!arg) coState.cat = "all";
     return `
-      <div class="page-h"><h2>마켓맵</h2><p>대한민국 가상자산 업계를 하는 일별로 정리했다. 카테고리를 고르면 그 회사들과 관련 소식이, 회사를 누르면 상세가 열린다.</p></div>
+      <div class="page-h"><h2>마켓맵</h2><p>한국 가상자산 업계의 회사를 하는 일별로 정리했다. 카테고리를 고르면 그 회사들과 관련 소식이 나오고, 회사를 누르면 상세가 열린다.</p></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
       ${sec("c-rel", "관계도", "", `<p class="sub rel-lead">회사를 고르면 그 회사를 가운데 두고 지분, 인수와 계열사, 사업 계약, 공동 실증, 업무협약으로 묶은 관계가 열린다.</p>${relPicker()}`, 'id="relSec"')}`;
   }
@@ -428,7 +431,7 @@
     const news = arr(c.news).slice().sort(byDateDesc).slice(0, 3);
     const facts = [
       arr(c.licences).length ? `라이선스: ${c.licences.map((l) => esc(gl[l] || CO_LIC[l] || l)).join(", ")}` : "",
-      vasp && vasp.bank ? `원화 거래 은행: ${esc(vasp.bank)}` : "",
+      vasp && vasp.bank ? `원화 실명계좌: ${esc(vasp.bank)}` : "",
       c.shareholders ? `주요 주주: ${T(c, "shareholders")}` : "",
     ].filter(Boolean);
     const card = document.createElement("div");
@@ -504,8 +507,8 @@
   const relState = { row: null, to: null };
   // 관계도에만 나오는 상대(체인, 글로벌 기업, 기관)는 partners 에 있다. 마켓맵의 기업 수에는 넣지 않는다
   const relEnt = (id) => { const c = companyById(id); if (c) return c; const p = arr(CO.partners).find((x) => x.id === id); return p || null; };
-  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "금융그룹, 은행"], ["sec", "증권, 토큰증권"], ["pay", "핀테크, 결제"], ["plat", "플랫폼, 통신"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "보안, 인프라"], ["etc", "기관, 그 외"]];
-  const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sec", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "infra" };
+  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰증권, RWA"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 플랫폼, 통신"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 규제 준수, 데이터"], ["etc", "기관, 그 외"]];
+  const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sto", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "secd" };
   const REL_FIX = { kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "etc", ksd: "etc", kftc: "etc" };
   const relGroup = (id) => { if (REL_FIX[id]) return REL_FIX[id]; const c = companyById(id); if (c) return REL_CAT[c.category] || "etc"; const p = relEnt(id); return p && REL_GROUPS.some(([g]) => g === p.group) ? p.group : "etc"; };
   const relLogo = (id) => { const e = relEnt(id); return (e && e.logo) || (CO.partner_logos || {})[id] || ""; };
@@ -715,12 +718,12 @@
     const cid = (rows, cols, keys) => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><h3>${cols[0]}</h3></th></tr></thead><tbody>
       ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? `<span class="cid-who">${cols[n + 1]}</span>${ans(r[k])}` : ""}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
       <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${ext(r.source.url, "출처")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
-    const qa = `
+    const qa = `${REG.qa_legend ? `<p class="note" style="margin:0 0 14px">${T(REG, "qa_legend")}</p>` : ""}
       <div class="cid-2"><div class="panel">${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"])}</div>
       <div class="panel">${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div></div>`;
 
     return `
-      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 관련 법, 규칙, 당국 지침을 모았다. 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지 쉬운 말로 풀고 원문을 연결했다.</p></div>
+      <div class="page-h"><h2>주요 규제 진척</h2><p>한국의 가상자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
@@ -805,7 +808,7 @@
   }
   function regMap() {
     if (!regState.mt && !regState.mg) { regState.mt = "exchange_custody"; regState.mg = "in_force"; }
-    return `<div class="cty-wrap"><div class="cty-stage"><p class="cty-hint">기둥은 주제와 단계가 만나는 칸이고, 한 층이 제도 하나이다. 높을수록 제도가 많다.</p>${cityMap()}<div class="cty-tip" hidden></div></div><div class="cty-side" id="mapSide">${mapList()}</div></div>`;
+    return `<div class="cty-wrap"><div class="cty-stage"><p class="cty-hint">${T(REG, "map_note", "칸마다 해당 주제와 단계에 속하는 제도를 한 층씩 쌓았다.")}</p>${cityMap()}<div class="cty-tip" hidden></div></div><div class="cty-side" id="mapSide">${mapList()}</div></div>`;
   }
   function renderMapCard() {
     const side = $("#mapSide"); if (side) side.innerHTML = mapList();
@@ -884,7 +887,7 @@
   function viewRegMaps() {
     const o = (n, t, p, body, on) => `<section class="sec mapopt"><div class="mapopt-h"><h3>${n}안 ${t}${on ? ` <em>지금 규제 탭에 쓰는 안</em>` : ""}</h3><p>${p}</p></div>${body}</section>`;
     return `<div class="page-h"><h2>규제 지도 세 가지 안</h2><p>같은 자료를 세 가지 방식으로 그렸다. 규제 탭에는 1안을 넣었다.</p></div>
-      ${o(1, "입체 지도", "주제와 단계가 만나는 칸마다 제도가 층층이 쌓인다. 어디에 규제가 몰려 있고 어디가 비었는지 한눈에 보인다.", regMap(), true)}
+      ${o(1, "입체 지도", "칸마다 해당 주제와 단계에 속하는 제도를 한 층씩 쌓았다. 두 주제에 걸친 제도는 양쪽에 모두 들어간다.", regMap(), true)}
       ${o(2, "레이더", "가운데일수록 지금 적용되는 제도이다. 바깥 고리로 갈수록 아직 확정되지 않았거나 법이 아닌 것이다.", radarMap())}
       ${o(3, "노선도", "주제마다 노선 하나, 단계마다 역 하나이다. 두 주제에 걸친 법안은 환승역으로 이어진다.", metroMap())}`;
   }
@@ -1144,12 +1147,12 @@
     const feed = `
       <div class="panel news-panel"><div class="news-filter" id="newsKind">
         ${nfRow("구분", [["all", "전체"], ["company", "기업"], ["regulation", "규제"]].map(([k, l]) => `<button data-kind="${k}" class="${newsState.kind === k ? "is-active" : ""}">${l}</button>`).join(""))}
-        ${nfRow("주제", `<button data-ntopic="" class="${!newsState.topic ? "is-active" : ""}">전체</button>${Object.entries(NEWS_TOPIC).map(([k, l]) => `<button data-ntopic="${k}" class="${newsState.topic === k ? "is-active" : ""}">${l}</button>`).join("")}`)}
+        ${nfRow("주제", `<button data-ntopic="" class="${!newsState.topic ? "is-active" : ""}">전체</button>${Object.entries(NEWS_TOPIC).filter(([k]) => arr(NW.news).some((n) => arr(n.topics).includes(k))).map(([k, l]) => `<button data-ntopic="${k}" class="${newsState.topic === k ? "is-active" : ""}">${l}</button>`).join("")}`)}
       </div>
       <div id="newsCo"></div>
       <div id="newsList" class="news-list"></div></div>`;
     return `
-      <div class="page-h"><h2>뉴스</h2><p>정부, 기업 발표와 공시를 중심으로 모은 대한민국 가상자산 소식. 1차 자료를 찾지 못한 기사에는 '보도'를 표시했다.</p></div>
+      <div class="page-h"><h2>뉴스</h2><p>${T(NW, "criteria", "정부와 기업의 발표, 공시를 중심으로 최근 3개월 소식을 모았다.")} 1차 자료를 찾지 못한 기사에는 '보도'를 표시했다.</p></div>
       ${sec("n-asa", "ASA 뉴스", "", asaBlock)}
       ${sec("n-feed", "최근 뉴스", `<span class="mut" style="font-size:13px">${d(NW.as_of)} 기준</span>`, feed)}
     `;

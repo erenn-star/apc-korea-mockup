@@ -189,7 +189,7 @@ for i, n in enumerate(nw.get("news", [])):
     w = f"news[{i}] {n.get('title', '')[:30]}"
     enum("news", w, n.get("kind"), ["regulation", "company"], "kind")
     for t in n.get("topics") or []:
-        enum("news", w, t, ["exchange", "stablecoin", "sto", "etf", "tax"], "topics")
+        enum("news", w, t, ["exchange", "stablecoin", "sto", "tax", "institutional"], "topics")
     if not n.get("url"):
         warn("news", w, "기사 링크가 없음")
 news_dates = [n.get("date") or "" for n in nw.get("news", [])]
