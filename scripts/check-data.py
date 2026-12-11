@@ -122,7 +122,7 @@ for i, c in enumerate(co.get("companies", [])):
 for i, r in enumerate(co.get("relationships", [])):
     w = f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}"
     enum("companies", w, r.get("type"), ["equity", "required_contract", "mou"], "type")
-    enum("companies", w, r.get("to_col"), ["exchange", "custody", "stablecoin_payment"], "to_col")
+    enum("companies", w, r.get("to_col"), ["exchange", "custody", "stablecoin_payment", "other"], "to_col")
     for k in ("from_company", "to_company"):
         if r.get(k) and r[k] not in cids:
             warn("companies", w, f"{k} {r[k]!r}에 해당하는 기업 카드가 없음")

@@ -2650,7 +2650,9 @@
         "title": "DART: 하나금융지주 분기보고서(2026.09) 연결재무제표 주석 16. 관계기업 투자",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001351&dcmNo=11660241&eleId=22&offset=1297784&length=9604152&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "비트고와 공동 설립, 지분 24.7%",
+      "kind": "equity"
     },
     {
       "from": "skt",
@@ -2673,7 +2675,9 @@
         "title": "DART: SK텔레콤 사업보고서(2025.12) XII-3. 타법인출자 현황(상세)",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000532&dcmNo=11136386&eleId=147&offset=8962090&length=114299&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 10.0% 투자",
+      "kind": "equity"
     },
     {
       "from": "hana-bank",
@@ -2696,7 +2700,9 @@
         "title": "타법인주식및출자증권취득결정(자회사 하나은행의 주요경영사항) - 두나무 (하나금융지주, 2026-05-15)",
         "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260515000029",
         "kind": "primary"
-      }
+      },
+      "label": "카카오인베스트먼트 보유 지분 6.55% 인수",
+      "kind": "equity"
     },
     {
       "from": "hanwha-investment",
@@ -2719,7 +2725,9 @@
         "title": "타법인주식및출자증권취득결정 - 두나무 (한화투자증권, 2026-05-20)",
         "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260520000685",
         "kind": "primary"
-      }
+      },
+      "label": "지분 9.84% 보유",
+      "kind": "equity"
     },
     {
       "from": "samsung-securities",
@@ -2742,7 +2750,9 @@
         "title": "타법인주식및출자증권취득결정 - 두나무 (삼성증권, 2026-05-28)",
         "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260528000002",
         "kind": "primary"
-      }
+      },
+      "label": "지분 2.00% 보유",
+      "kind": "equity"
     },
     {
       "from": "naver-financial",
@@ -2765,7 +2775,9 @@
         "title": "[정정]주식교환, 이전 결정(종속회사 네이버파이낸셜의 주요경영사항) (NAVER, 2026-10-07)",
         "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261007000306",
         "kind": "primary"
-      }
+      },
+      "label": "포괄적 주식교환 추진",
+      "kind": "equity"
     },
     {
       "from": "mirae-asset",
@@ -2788,7 +2800,9 @@
         "title": "DART: 디지털엑스 최대주주 등의 주식보유 변동 (2026-07-31)",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260731000124&dcmNo=11503561&eleId=1&offset=574&length=23848&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "최대주주, 지분 97.15% 이상",
+      "kind": "subsidiary"
     },
     {
       "from": "korea-investment",
@@ -2811,7 +2825,9 @@
         "title": "DART: 한국투자증권 분기보고서(2026.09) 재무제표 주석, 관계기업 투자",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001340&dcmNo=11655733&eleId=28&offset=2642659&length=1081410&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 20.00% 보유",
+      "kind": "equity"
     },
     {
       "from": "kb-bank",
@@ -2834,7 +2850,9 @@
         "title": "DART: 국민은행 사업보고서(2025.12, 2026-08-14 정정) XII-3. 타법인출자 현황(상세), 한국디지털에셋 보통주 4.75%",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814002787&dcmNo=11534628&eleId=64&offset=6091182&length=931763&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 4.75% 투자",
+      "kind": "equity"
     },
     {
       "from": "hanwha-investment",
@@ -2857,7 +2875,9 @@
         "title": "DART: 한화투자증권 사업보고서(2025.12) XII-3. 타법인출자 현황(상세), 한국디지털에셋(KODA) RCPS 4.28%",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260310002967&dcmNo=11105268&eleId=160&offset=13128314&length=319037&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 4.28% 투자",
+      "kind": "equity"
     },
     {
       "from": "shinhan-bank",
@@ -2880,7 +2900,9 @@
         "title": "DART: 신한은행 사업보고서(2025.12, 2026-10-07 정정) XII-3. 타법인출자 현황(상세), 한국디지털자산수탁 2.23%",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261007000168&dcmNo=11604926&eleId=64&offset=6652465&length=820393&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 2.23% 투자",
+      "kind": "equity"
     },
     {
       "from": "nh-financial",
@@ -2903,7 +2925,9 @@
         "title": "DART: 농협금융지주 분기보고서(2026.09) 연결재무제표 주석, 관계기업 투자",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001872&dcmNo=11661734&eleId=22&offset=958111&length=1932549&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "지분 5.4% 보유",
+      "kind": "equity"
     },
     {
       "from": "woori-bank",
@@ -2926,7 +2950,9 @@
         "title": "비댁스: 우리은행과 전략적 파트너십 및 공동 스폰서십(2025-06-18)",
         "url": "https://newsroom.bdacs.co.kr/presscenter/pr/bdacs-press-release-20250618/",
         "kind": "primary"
-      }
+      },
+      "label": "디지털자산 전략적 파트너십",
+      "kind": "mou"
     },
     {
       "from": "kbank",
@@ -2949,7 +2975,9 @@
         "title": "기타 경영사항(자율공시) - 두나무와 업비트 원화계좌 서비스 계약 연장 (케이뱅크, 2026-10-02)",
         "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261002001011",
         "kind": "primary"
-      }
+      },
+      "label": "원화 실명계좌 제공",
+      "kind": "contract"
     },
     {
       "from": "kb-bank",
@@ -2972,7 +3000,9 @@
         "title": "DART: 빗썸 분기보고서(2026.09) II-6. 주요계약",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001912&dcmNo=11661855&eleId=15&offset=50264&length=1844&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "원화 실명계좌 제공",
+      "kind": "contract"
     },
     {
       "from": "kakaobank",
@@ -2995,7 +3025,9 @@
         "title": "DART: 코인원 감사보고서(2025.12) 주석 3. 현금및현금성자산",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260429000738&dcmNo=11354161&eleId=9&offset=134890&length=152331&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "원화 실명계좌 제공",
+      "kind": "contract"
     },
     {
       "from": "shinhan-bank",
@@ -3018,7 +3050,9 @@
         "title": "DART: 디지털엑스(옛 코빗) 감사보고서(2025.12) 주석 4. 예치금",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260414001243&dcmNo=11324535&eleId=8&offset=141248&length=286518&dtd=dart4.xsd",
         "kind": "primary"
-      }
+      },
+      "label": "원화 실명계좌 제공",
+      "kind": "contract"
     },
     {
       "from": "jeonbuk-bank",
@@ -3041,7 +3075,9 @@
         "title": "고팍스 고객센터 FAQ: 전북은행 실명계좌 등록 (2026-11-02 수정)",
         "url": "https://streami.atlassian.net/wiki/spaces/GHC/pages/1059487788",
         "kind": "primary"
-      }
+      },
+      "label": "원화 실명계좌 제공",
+      "kind": "contract"
     },
     {
       "from": "hana-financial",
@@ -3064,7 +3100,9 @@
         "title": "하나금융그룹, 두나무에 1조원 규모 지분투자 (하나금융그룹, 2026-05-18)",
         "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10019987",
         "kind": "primary"
-      }
+      },
+      "label": "지분 투자와 함께 전략적 업무협약",
+      "kind": "mou"
     },
     {
       "from": "hana-bank",
@@ -3087,6 +3125,308 @@
         "title": "하나금융그룹, 두나무와 블록체인 기술 기반 글로벌 금융서비스로 새로운 가치 창출 나선다 (하나금융그룹, 2025-12-04)",
         "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10019752",
         "kind": "primary"
+      },
+      "label": "블록체인 해외송금 공동개발 협약",
+      "kind": "mou"
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "lambda256",
+      "to_name": "람다256",
+      "to_col": "other",
+      "to_company": "lambda256",
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "블록체인 기술 자회사, 지분 59.31%",
+      "fact": "금융회사가 디지털자산 사업을 올릴 수 있는 온체인 플랫폼을 만든다. 두나무가 지분 59.31%를 가지고 있다.",
+      "pct": "59.31%",
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "dunamu-partners",
+      "to_name": "두나무앤파트너스",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "벤처투자 자회사",
+      "fact": "스타트업에 투자하는 두나무의 벤처캐피털 자회사다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "dunamu-im",
+      "to_name": "두나무투자일임",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "금융투자 자회사",
+      "fact": "투자일임업을 하는 두나무 자회사다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "futurewiz",
+      "to_name": "퓨처위즈",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "핀테크 자회사",
+      "fact": "두나무의 핀테크 자회사다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "vivre",
+      "to_name": "바이버",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "명품 시계 거래 플랫폼 자회사",
+      "fact": "명품 시계 거래 플랫폼을 운영하는 두나무 자회사다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "levvels",
+      "to_name": "레벨스",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "하이브와 세운 미국 합작법인",
+      "fact": "두나무가 하이브와 함께 세운 미국 엔터테인먼트 합작법인이다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "dunamu-global",
+      "to_name": "두나무글로벌",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "해외 사업 법인",
+      "fact": "두나무의 해외 사업 법인이다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "dunamu-central",
+      "to_name": "두나무센트럴",
+      "to_col": "other",
+      "to_company": null,
+      "type": "equity",
+      "kind": "subsidiary",
+      "label": "투자, 경영 관리 법인",
+      "fact": "2025년 9월 설립된 투자, 경영 관리 법인으로, 아래에 미국 법인 DUNAMU USA를 뒀다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
+        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "shinhan-bank",
+      "from_name": "신한은행",
+      "from_type": "bank",
+      "from_company": "shinhan-financial",
+      "to": "upbit",
+      "to_name": "두나무(업비트)",
+      "to_col": "exchange",
+      "to_company": "upbit",
+      "type": "required_contract",
+      "kind": "contract",
+      "label": "대출 자격검증에 기와체인 도입",
+      "fact": "신한은행은 2026년 5월 의사 전용 신용대출의 자격검증을 두나무의 기와체인 기반으로 바꾼다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 기와체인 협력 (테크M, 2026-05)",
+        "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "hana-financial",
+      "from_name": "하나금융그룹",
+      "from_type": "financial_group",
+      "from_company": "hana-financial",
+      "to": "upbit",
+      "to_name": "두나무(업비트)",
+      "to_col": "exchange",
+      "to_company": "upbit",
+      "type": "mou",
+      "kind": "poc",
+      "label": "스테이블코인 결제 실증",
+      "fact": "업비트와 기와월렛을 연동해 스테이블코인으로 결제하고 가맹점에 실시간 정산하는 구조를 검증한다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "하나금융, 두나무 스테이블코인 결제 실증 (FETV)",
+        "url": "https://www.fetv.co.kr/news/articleView.html?idxno=312347",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "posco-international",
+      "to_name": "포스코인터내셔널",
+      "to_col": "other",
+      "to_company": null,
+      "type": "mou",
+      "kind": "poc",
+      "label": "기와체인 해외송금 기술검증",
+      "fact": "2026년 5월부터 하나금융의 외국환 네트워크와 포스코인터내셔널의 공급망을 기와체인에 연결하는 실시간 해외송금을 검증하고 있다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 기와체인 협력 (테크M, 2026-05)",
+        "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
+        "kind": "secondary"
+      }
+    },
+    {
+      "from": "upbit",
+      "from_name": "두나무(업비트)",
+      "from_type": "exchange",
+      "from_company": "upbit",
+      "to": "optimism",
+      "to_name": "옵티미즘",
+      "to_col": "other",
+      "to_company": null,
+      "type": "mou",
+      "kind": "mou",
+      "label": "기와체인 운영 협력 업무협약",
+      "fact": "2026년 5월 협약으로 기와체인 시퀀서 운영과 백업 인프라 구축에 협력한다.",
+      "pct": null,
+      "pct_as_of": null,
+      "date": null,
+      "reg_note": "",
+      "reported_only": true,
+      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "source": {
+        "title": "두나무 기와체인 협력 (테크M, 2026-05)",
+        "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
+        "kind": "secondary"
       }
     }
   ],
