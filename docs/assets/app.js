@@ -1098,7 +1098,8 @@
   setTheme(savedTheme);
   // 사이드바 로그인 버튼: 누르면 로그아웃 버튼으로만 바뀐다(실제 로그인 없음). 모든 탭은 로그인 없이 다 보인다
   const setMember = (on) => { document.documentElement.dataset.member = on ? "1" : "0"; try { localStorage.setItem("apc-member", on ? "1" : "0"); } catch (e) {} };
-  document.addEventListener("click", (e) => { const m = e.target.closest("[data-member]"); if (!m) return; e.preventDefault(); setMember(m.dataset.member === "login"); });
+  document.addEventListener("click", (e) => { const m = e.target.closest("button[data-member]"); // html에도 data-member가 있어 button으로 좁힘
+    if (!m) return; e.preventDefault(); setMember(m.dataset.member === "login"); });
   // 사이드바 지역 펼치기
   $$(".sb-region > .sb-region-btn").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("is-open")));
 
