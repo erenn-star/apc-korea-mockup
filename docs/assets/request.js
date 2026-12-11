@@ -474,20 +474,37 @@
         ? await fetch(`${ghUrl}?ref=${CFG.branch}&t=${Date.now()}`, { headers: { ...ghHead(), Accept: "application/vnd.github.raw+json" }, cache: "no-store" })
         : await fetch(how === "local" ? "/api/requests" : "data/requests.json?t=" + Date.now(), { cache: "no-store" });
       if (!r.ok) return;
-      const all = (await r.json()).requests || [], fin = new Map(all.filter((x) => x.status === "done").map((x) => [x.id, x]));
+      const doc = await r.json(), all = doc.requests || [], fin = new Map(all.filter((x) => x.status === "done").map((x) => [x.id, x]));
       const gone = reqs.filter((q) => fin.has(q.id) && (q.updatedAt || 0) <= (q.sentAt || Date.parse(fin.get(q.id).doneAt) || 0));
       let more = 0;
       if (how === "local") all.forEach((x) => { // 다른 창에서 남긴 메모
         if (x.status === "open" && x.key && !reqs.some((q) => q.id === x.id)) { reqs.push({ ...x, updatedAt: Date.parse(x.at) }); more++; }
       });
-      if (!gone.length && !more) return;
+      if (how === "local") { if (siteVer == null) siteVer = doc.version; else if (doc.version !== siteVer) stale = true; }
+      if (!gone.length && !more) { refresh(); return; }
       reqs = reqs.filter((q) => !gone.includes(q));
       persist();
       if (gone.length) { done.push(...gone.map((q) => ({ ...q, say: fin.get(q.id).say }))); say(`메모 ${done.length}건이 반영됐어요.`); }
       if (state.on) { gone.forEach(repaint); live().forEach(repaint); renderList(); renderBar(); }
+      refresh();
     } catch (e) {}
   }
   setInterval(() => { if (state.on && canSend() === "local" && !document.hidden) sync(); }, 4000);
+  // 고친 화면이 올라오면 보던 자리에서 새로 읽는다. 메모를 쓰는 중이면 다 쓸 때까지 기다린다
+  let siteVer = null, stale = false;
+  function refresh() {
+    const a = document.activeElement;
+    if (!stale || state.sel || sending || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (window.getSelection() && !window.getSelection().isCollapsed)) return;
+    try { sessionStorage.setItem("apc-back", JSON.stringify({ hash: location.hash, y: window.scrollY, n: done.length })); } catch (e) {}
+    location.reload();
+  }
+  function comeBack() {
+    let b = null;
+    try { b = JSON.parse(sessionStorage.getItem("apc-back")); sessionStorage.removeItem("apc-back"); } catch (e) {}
+    if (!b || b.hash !== location.hash) return;
+    setTimeout(() => window.scrollTo({ top: b.y, behavior: "instant" }), 300);
+    if (b.n) say(`메모 ${b.n}건이 반영된 최신 화면이에요.`);
+  }
 
   /* ---------- 요청 자리로 가기 ---------- */
   function reveal(el) {
@@ -565,4 +582,5 @@
   }
   window.APC_RQ = { toggle, scan, get reqs() { return reqs; }, asText };
   if (/[?&]edit\b/.test(location.search) || flag("apc-rq")) toggle(true);
+  comeBack();
 })();

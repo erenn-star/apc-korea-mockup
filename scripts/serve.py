@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "docs"
 DATA = ROOT / "data"
 MEMO = ROOT / ".context" / "requests.json"  # 저장소에 올라가지 않는다
+LIVE = ROOT / ".context" / "site-version"  # 고친 화면을 올리면 바뀐다. 열려 있는 편집 화면이 이걸 보고 새로 읽는다
 SIGNAL = ROOT / ".context" / "memo-signal"
 LOCK = threading.Lock()
 FILES = {"meta", "regulation", "companies", "vasps", "news", "decisions"}
@@ -61,6 +62,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not self._mine():
                 return self._json(403, {"ok": False})
             doc = json.loads(MEMO.read_text(encoding="utf-8")) if MEMO.exists() else {"requests": []}
+            doc["version"] = LIVE.stat().st_mtime_ns // 10**6 if LIVE.exists() else 0
             return self._json(200, doc)
         if self.path == "/api/ping":
             return self._json(200, {"ok": True, "editable": True})

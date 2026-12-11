@@ -54,7 +54,7 @@ Claude가 반영할 때: `python3 scripts/requests.py`(목록), `apply`(글 수�
 
 ✎ 폼에서는 아래 값을 고르기만 하면 돼요. JSON을 직접 고칠 때만 참고하세요.
 
-- 규제 상태 `status`: `in_force` 시행 중 · `upcoming` 시행 예정 · `bill` 입법 중 · `guidance` 당국 지침 · `repealed` 폐기
+- 규제 상태 `status`: `in_force` 시행 중 · `upcoming` 시행 예정 · `bill` 입법 중 · `guidance` 당국 가이드라인 · `repealed` 폐기
 - 규제 주제 `topics`: `exchange_custody` · `stablecoin` · `sto_etf` · `tax` · `institutional`
 - 등급 `level`: `established` · `developing` · `limited` · `absent` · `prohibited`
 - 자주 묻는 질문 답: `가능`, `조건부`, `추진 중`, `불가`

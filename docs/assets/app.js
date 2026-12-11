@@ -12,8 +12,8 @@
   const TODAY = (() => { const m = KR.meta && KR.meta.today ? KR.meta.today : "2026-12-08"; const n = new Date(); const t = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; return t > m ? t : m; })();
 
   /* ---------- 공통 사전 ---------- */
-  // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 지침(법 아님). 폐기는 기록용
-  const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 지침", repealed: "폐기" };
+  // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 가이드라인(법 아님). 폐기는 기록용
+  const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 가이드라인", repealed: "폐기" };
   const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
@@ -171,10 +171,10 @@
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 가장 최근 일을 강조해 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① 마켓맵", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "카테고리 글자 탭 + 회사 목록 + 눌러서 뜨는 상세. 포함 기준은 토글로 공개"],
     "c-rel": ["② 관계도", "누가 누구와 이어져 있나?", "국내 금융사, 거래소, 체인, 글로벌 기업의 지분, 인수, 계약, 실증, 협약과 출처", "묶음 탭 10개. 회사를 누르면 관계 종류별 또는 상대별 관계도가 열림"],
-    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "상태 이름과 개수. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
+    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 가이드라인", "상태 이름과 개수. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
     "r-map": ["② 규제 지도", "규제가 어디까지 왔고 무엇이 시행 중인가?", "핵심 제도 8가지의 진척: 당국 방침, 국회 심사, 법 통과, 시행", "제도마다 막대 한 줄. 막대가 길수록 시행에 가깝다"],
-    "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
-    "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "연도별(기본)과 주제별 전환. 묶음마다 5건을 먼저 보여 줌"],
+    "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
+    "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 가이드라인 전체와 1차 출처, 입법 단계", "연도별(기본)과 주제별 전환. 묶음마다 5건을 먼저 보여 줌"],
     "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "신고 사업자 전체 로고, 라이선스로 찾기(상태, 종류 필터 표), 기업으로 찾기", "표 + 검색"],
     "l-list": ["② 라이선스 목록", "각 라이선스는 무엇을 요구하나?", "보유사 수, 감독기관, 근거법, 다루는 업무, 요건, 공식 등록부", "줄 목록, 오른쪽에 보유사 수. 요건은 펼쳐서"],
     "l-trend": ["③ 라이선스 추이", "시장에 들어오고 나가는 속도는?", "연도별 신규, 만료, 남은 곳 수", "막대(신규/만료) + 선(남은 곳). 숫자 표 토글"],
@@ -737,10 +737,10 @@
      ========================================================= */
   const regState = { status: null, topic: null, view: "timeline" };
   const BOARD = [
-    { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 법과 규칙" },
-    { id: "upcoming", name: "시행 예정", of: ["upcoming"], hint: "확정돼 시행일을 기다리는 법과 규칙" },
+    { id: "in_force", name: "시행 중", of: ["in_force"], hint: "현재 적용되는 법과 규칙" },
+    { id: "upcoming", name: "시행 예정", of: ["upcoming"], hint: "확정되어 시행일을 기다리는 법과 규칙" },
     { id: "bill", name: "입법 중", of: ["bill"], hint: "국회 심사 중이거나 입법예고된 법안과 하위법규" },
-    { id: "guidance", name: "당국 지침", of: ["guidance"], hint: "법이 아닌 당국의 기준과 방침" },
+    { id: "guidance", name: "당국 가이드라인", of: ["guidance"], hint: "법이 아닌 당국의 기준과 방침" },
   ];
   const boardOf = (id) => (BOARD.find((g) => g.id === id) || { of: [id] }).of;
   function viewRegulation(arg) {
@@ -760,13 +760,11 @@
     const cid = (rows, cols, keys, lg = "") => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><div class="cid-h"><h3>${cols[0]}</h3>${lg}</div></th></tr></thead><tbody>
       ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? `<span class="cid-who">${cols[n + 1]}</span>${ans(r[k])}` : ""}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
       <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${ext(r.source.url, "출처")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
-    const qa = `${REG.qa_legend ? `<p class="note" style="margin:16px 0 30px">${T(REG, "qa_legend")}</p>` : ""}
-      <div>${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
+    const qa = `<div class="cid-top">${cid(arr(REG.qa_users), ["투자", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;
 
     return `
-      <div class="page-h"><h2>규제</h2><p>한국의 디지털자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
-      <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
+      <div class="page-h"><h2>규제</h2></div>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
       ${sec("r-qa", "자주 묻는 질문", `<button class="more" data-act="cidall">답 모두 펼치기</button>`, qa, 'id="qa"')}
@@ -785,7 +783,7 @@
   }
   function progWhen(i) {
     if (i.status === "bill") return stageLabel(i) === "통과" ? "본회의 통과" : stageLabel(i) ? `국회 ${stageLabel(i)}` : i.effective ? `${d(i.effective)} 시행 예정` : d(i.date);
-    if (i.status === "guidance") return `당국 지침, ${d(i.effective || i.date)}`;
+    if (i.status === "guidance") return `당국 가이드라인, ${d(i.effective || i.date)}`;
     return `${d(i.effective || i.date)} 시행${i.status === "upcoming" ? " 예정" : ""}`;
   }
   function progDoc(i) {
@@ -887,7 +885,7 @@
           ${listed ? `<button class="more" data-golic="${esc(l.id)}">${n}곳 바로 가기 →</button>` : ""}${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
       </div>`; }).join("")}</div>`;
     return `
-      <div class="page-h"><h2>라이선스</h2><p>한국에서 디지털자산 사업을 하는 데 필요한 신고, 등록, 인가 ${arr(VA.licences).length}종이다. 종류마다 담당 기관과 요건, 받은 회사를 정리했다.</p></div>
+      <div class="page-h"><h2>라이선스</h2></div>
       ${sec("l-find", "라이선스 탐색", `<span class="mut" style="font-size:13px">${d(VA.as_of)} 기준</span>`, finder)}
       ${sec("l-list", "라이선스 목록", "", list)}
       ${sec("l-trend", "라이선스 추이", "", trendBlock())}
@@ -1049,7 +1047,7 @@
       <div id="newsCo"></div>
       <div id="newsList" class="news-list"></div></div>`;
     return `
-      <div class="page-h"><h2>뉴스</h2><p>${T(NW, "criteria", "정부와 기업의 발표, 공시를 중심으로 최근 3개월 소식을 모았다.")} 1차 자료를 찾지 못한 기사에는 '보도'를 표시했다.</p></div>
+      <div class="page-h"><h2>뉴스</h2></div>
       ${sec("n-asa", "ASA 뉴스", "", asaBlock)}
       ${sec("n-feed", "최근 뉴스", `<span class="mut" style="font-size:13px">${d(NW.as_of)} 기준</span>`, feed)}
     `;
@@ -1116,7 +1114,7 @@
           <li><b>인터랙션은 "관계와 시간"에만.</b> 규제 지도(주제×시간), 관계 그리드(뒷배×사업), 라이선스 탐색처럼 표로는 한눈에 안 읽히는 곳에만 썼다.</li>
           <li><b>표는 "찾아보는 정보"에만.</b> 라이선스 보유사, Can I do, 제도 문서(표 보기)처럼 줄을 따라 읽는 정보이다.</li>
           <li><b>글은 "판단"에.</b> 국가 요약, 등급 근거, 규제상 의미는 짧은 문장으로 쓴다.</li>
-          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 입법 중, 당국 지침, 가능, 조건부, 추진 중, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
+          <li><b>상태 라벨이 먼저, 설명은 펼쳐서.</b> 시행 중, 시행 예정, 입법 중, 당국 가이드라인, 가능, 조건부, 추진 중, 불가를 먼저 보여 주고 근거는 한 번 더 눌러 본다.</li>
           <li><b>모든 숫자와 사실에 1차 출처.</b> 등급, 관계, 라이선스, 문서마다 출처 링크가 붙는다.</li>
         </ul>
       </section>

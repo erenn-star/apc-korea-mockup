@@ -926,8 +926,7 @@ html[data-member="1"] .sb-out{display:block!important}
   .lh-stats dd{font-size:24px}
 }
 .news-item .news-src{grid-area:auto}
-.rg-checked{margin-top:8px;font-size:14px;color:var(--ink-3)}
-.page-h+.rg-checked+.sec{margin-top:40px}
+.cid-top{margin-top:16px}
 
 /* =====================================================================
    원본 탭 구조 (ov-block, regs, qa-list, rg-*, licence holders, cm-*)
