@@ -213,7 +213,7 @@
           <p class="sl-lead">${T(s, "title", glanceTitle(s))} ${B(s)}</p>
           <ul class="sl-lines">${arr(s.bullets).map((b, k) => `<li class="sl-line">${T(s.bullets, k)}</li>`).join("")}</ul>
           <div class="story story-para" id="story">${arr(s.story).map((p, k) => `<p>${T(s.story, k)}</p>`).join("")}</div>
-          ${arr(s.story).length ? `<button class="more-btn" data-act="story">전체 이야기 읽기 <span>+</span></button>` : ""}
+          ${arr(s.story).length ? `<button class="more-btn" data-act="story">자세히 보기 <span>+</span></button>` : ""}
         </div>
         <div>
           <h3 class="h-small">At a glance</h3>
@@ -1020,7 +1020,7 @@
     const t = e.target.closest("button, [data-act], tr[data-act]");
     if (!t) return;
     const act = t.dataset.act;
-    if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = s.classList.contains("open") ? "접기 <span>−</span>" : "전체 이야기 읽기 <span>+</span>"; return; }
+    if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = s.classList.contains("open") ? "접기 <span>−</span>" : "자세히 보기 <span>+</span>"; return; }
     if (act === "rating") { t.parentElement.classList.toggle("open"); return; }
     if (act === "acc") { t.parentElement.classList.toggle("open"); return; }
     if (act === "qa") { t.parentElement.classList.toggle("open"); return; }
