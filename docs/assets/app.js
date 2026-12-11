@@ -96,7 +96,8 @@
             </div>
             ${taxBar(t)}
             <dl class="tax-ind">${[["세율", "rate"], ["비고", "note"]].filter(([, k]) => t[k]).map(([l, k]) => `<div><dt>${l}</dt><dd>${T(t, k)}</dd></div>`).join("")}</dl>
-          </div>`);
+          </div>
+          <details class="legend-lvl"><summary>강도 기준 보기</summary><table>${taxCriteria()}</table></details>`);
   const opName = (s) => String(s || "").replace(/주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
   const shortHolder = (s) => String(s || "").replace(/\s*\([^()]*(보도|미확인|공시|인용|미공개|기준)[^()]*\)/g, "").trim();
   const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
@@ -201,12 +202,11 @@
                 <div class="why">${T(r, "reason")} ${r.source ? `<br>${srcLink(r.source)}` : ""} ${B(r)}</div>
               </div>`).join("")}
           </div>
-          ${taxBlock(REG.tax)}
-          <a class="more glance-more" href="#">다른 마켓과 비교 <span aria-hidden="true">→</span></a>
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
             <table>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td class="sub">${esc(v[1])}</td></tr>`).join("")}</table>
-            ${REG.tax ? `<p class="legend-k">세금 강도 기준</p><table>${taxCriteria()}</table>` : ""}
           </details>
+          ${taxBlock(REG.tax)}
+          <a class="more glance-more" href="#">다른 마켓과 비교 <span aria-hidden="true">→</span></a>
         </div>
       </div>`;
 
