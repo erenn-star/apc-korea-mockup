@@ -1,16 +1,17 @@
 {
   "as_of": "2026-12-10",
   "inclusion_criteria": [
-    "① FIU가 가상자산사업자 신고를 수리한 원화 거래소와 주요 보관, 지갑 사업자.",
-    "② 수탁사 지분, 스테이블코인, 토큰증권 사업을 공식 발표한 금융그룹, 은행, 증권사. 원화 거래소에 실명계좌를 주는 은행도 포함한다.",
-    "③ 원화 스테이블코인, 토큰증권 컨소시엄, 실증, 장외거래소 인가 절차에 참여한 기업.",
-    "④ 위 기준 밖에서 2026-06~12 가상자산 규제와 정책 뉴스에 2회 이상 나온 빅테크, 플랫폼, 통신사."
+    "① 한국에서 가상자산 사업을 하거나 지분, 계약, 실증으로 참여하는 기업과 기관.",
+    "② 거래소와 수탁, 지갑은 FIU가 신고를 수리한 사업자를 중심으로 넣고, 국내 거래소 지분을 가진 해외 거래소도 포함한다.",
+    "③ 은행, 증권, 카드, 결제, 플랫폼은 스테이블코인, 토큰증권, 예금토큰 사업을 발표했거나 실증에 참여한 곳.",
+    "④ 인프라, 보안, 게임, 투자, 미디어, 협회는 한국 가상자산 시장에서 활동하는 곳.",
+    "⑤ 같은 그룹의 은행은 금융그룹 하나로 묶고, 서비스를 끝낸 곳은 뺀다."
   ],
   "categories": [
     {
       "id": "exchange",
       "name": "거래소",
-      "desc": "가상자산사업자 신고가 수리된 원화 거래소."
+      "desc": "한국에서 영업하는 가상자산 거래소와 국내 거래소 지분을 가진 해외 거래소."
     },
     {
       "id": "custody_wallet",
@@ -20,17 +21,12 @@
     {
       "id": "stablecoin_payment",
       "name": "스테이블코인, 결제",
-      "desc": "스테이블코인 발행과 유통을 준비하거나 가상자산을 결제와 송금에 쓰는 결제사와 핀테크."
-    },
-    {
-      "id": "sto_rwa",
-      "name": "토큰증권, RWA",
-      "desc": "토큰증권과 조각투자 발행, 유통, 전자등록 인프라를 맡는 기업."
+      "desc": "스테이블코인 발행과 유통을 준비하거나 가상자산을 결제와 송금에 쓰는 결제사, 카드사, 핀테크."
     },
     {
       "id": "bank_group",
-      "name": "은행, 금융그룹",
-      "desc": "실명계좌 제공, 수탁사 지분, 스테이블코인 컨소시엄으로 가상자산 시장에 참여하는 은행과 금융지주."
+      "name": "은행, 보험, 금융그룹",
+      "desc": "실명계좌 제공, 수탁사 지분, 스테이블코인 컨소시엄으로 가상자산 시장에 참여하는 은행, 보험사, 금융지주."
     },
     {
       "id": "securities_am",
@@ -38,14 +34,49 @@
       "desc": "거래소 지분, 토큰증권, 토큰화 펀드를 추진하는 증권사와 자산운용사."
     },
     {
-      "id": "bigtech_platform",
-      "name": "빅테크, 플랫폼, 통신",
-      "desc": "거래소나 수탁사 지분, 스테이블코인 사업으로 가상자산 시장에 진출한 대형 IT와 통신사."
+      "id": "sto_rwa",
+      "name": "토큰증권, RWA",
+      "desc": "토큰증권과 조각투자, 예금토큰의 발행, 유통, 결제 인프라를 맡는 기업과 기관."
     },
     {
-      "id": "infra_security",
-      "name": "인프라, 보안",
-      "desc": "블록체인 노드, 스테이킹, 데이터, AML, 보안 솔루션을 공급하는 기업."
+      "id": "infra",
+      "name": "블록체인, 인프라",
+      "desc": "블록체인 네트워크를 운영하거나 노드, 스테이킹, 개발 솔루션을 공급하는 기업."
+    },
+    {
+      "id": "bigtech_platform",
+      "name": "대기업, 플랫폼, 통신",
+      "desc": "거래소나 수탁사 지분, 스테이블코인 사업으로 가상자산 시장에 진출한 대기업, 플랫폼, 통신사."
+    },
+    {
+      "id": "web3_gaming",
+      "name": "웹3, 게임",
+      "desc": "블록체인 게임이나 토큰을 만든 게임사."
+    },
+    {
+      "id": "treasury",
+      "name": "비트코인 보유 상장사",
+      "desc": "비트코인 보유를 주요 사업으로 내세운 상장사."
+    },
+    {
+      "id": "investor",
+      "name": "투자사",
+      "desc": "블록체인 기업에 투자하거나 디지털자산을 운용하는 회사."
+    },
+    {
+      "id": "security_data",
+      "name": "보안, 규제 준수, 데이터",
+      "desc": "보안 감사, 자금세탁방지, 트래블룰, 시장 데이터를 공급하는 기업."
+    },
+    {
+      "id": "media_research",
+      "name": "미디어, 리서치",
+      "desc": "가상자산 시장을 다루는 매체, 리서치 기업, 행사 기획사."
+    },
+    {
+      "id": "association",
+      "name": "협회",
+      "desc": "업계 의견을 모으고 자율규제를 맡는 협회와 협의체."
     }
   ],
   "licence_glossary": {
@@ -58,7 +89,8 @@
     "e_money_payment": "전자금융업 등록",
     "innovative_finance_sandbox": "혁신금융서비스 지정(조각투자 등)",
     "otc_brokerage_preliminary": "수익증권 장외거래중개업 예비인가(조각투자 장외거래소, 2026-02-13 금융위)",
-    "electronic_registration_agency": "전자증권법상 전자등록기관"
+    "electronic_registration_agency": "전자증권법상 전자등록기관",
+    "vasp_exchange_coin": "가상자산사업자 신고(코인마켓 거래소)"
   },
   "relationship_types": [
     {
@@ -915,7 +947,7 @@
       "name": "람다256",
       "name_en": "Lambda256",
       "operator": "람다256",
-      "category": "infra_security",
+      "category": "infra",
       "one_liner": "두나무 자회사. 노드, 데이터 API 노딧과 AML 엔진 클레어를 운영한다",
       "since": 2019,
       "website": "https://www.lambda256.io",
@@ -980,7 +1012,7 @@
       "name": "디에스알브이",
       "name_en": "DSRV",
       "operator": "디에스알브이랩스",
-      "category": "infra_security",
+      "category": "infra",
       "one_liner": "밸리데이터, 스테이킹, 기관용 지갑 인프라 기업. 가상자산사업자 신고가 수리됐다",
       "since": 2019,
       "website": "https://www.dsrv.com",
@@ -1942,58 +1974,6 @@
       "logo": "assets/logos/co/lucentblock.com-f298c4.png"
     },
     {
-      "id": "kasa",
-      "name": "카사",
-      "name_en": "Kasa",
-      "operator": "카사코리아",
-      "category": "sto_rwa",
-      "one_liner": "부동산 조각투자 1호 사업자. KDX 컨소시엄에 지분으로 참여했다",
-      "since": 2018,
-      "website": null,
-      "licences": [
-        "innovative_finance_sandbox"
-      ],
-      "licence_detail": null,
-      "shareholders": "대신증권 96.38% (2026-09-30)",
-      "group": null,
-      "news": [
-        {
-          "date": "2026-02-13",
-          "outlet": "금융위원회 보도자료",
-          "url": "https://www.fsc.go.kr/no010101/86295",
-          "kind": "primary",
-          "title": "금융위, 카사가 지분 참여한 KDX에 조각투자 장외거래소 예비인가"
-        }
-      ],
-      "sources": [
-        {
-          "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026-02-13)",
-          "url": "https://www.fsc.go.kr/no010101/86295",
-          "kind": "primary"
-        },
-        {
-          "title": "대신금융이 품은 부동산 조각투자 1호 업체 '카사' 서비스 종료 (비즈한국, 2026-08-11)",
-          "url": "https://v.daum.net/v/20260811114137486",
-          "kind": "secondary"
-        },
-        {
-          "title": "DART: 대신증권 분기보고서(2026.09) 연결재무제표 주석, 종속기업 ㈜카사코리아 96.38%",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001261&dcmNo=11655511&eleId=22&offset=969685&length=5770484&dtd=dart4.xsd",
-          "kind": "primary"
-        },
-        {
-          "title": "DART 기업개황: 카사코리아 (설립일 2018-04-01)",
-          "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=01353945",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [
-        "news"
-      ],
-      "notes": "2019-12 첫 조각투자 혁신금융서비스 지정, 2020-09 서비스 개시(금융위 2026-02-13 보도자료). 카사코리아는 KDX에 지분을 출자해 장외거래소 인가에 간접 참여했다(금융위). 2026-07-10 공지 후 2026-08-10 서비스 종료, 대신금융그룹 2023-03 인수는 비즈한국 보도 기준. 대신증권 연결 기준 지분율 96.38%(2026-09-30, 종속기업 보유분 포함)는 대신증권 분기보고서로 확인. 혁신금융서비스 지정은 만료돼 유효 라이선스는 없다. kasa.co.kr은 접속되지 않는다. group은 회사 목록에 대신금융이 없어 null. since는 법인 설립일 기준이다(카사코리아 2018-04-01, DART 기업개황). kasa.co.kr은 2026-12-10 DNS 조회가 되지 않아 website를 비웠다. 2026-12-10 재조사: 2026-09-01 이후 회사 발표, 정부 보도자료, 공시에서 가상자산 관련 소식을 찾지 못했다.",
-      "logo": null
-    },
-    {
       "id": "musicow",
       "name": "뮤직카우",
       "name_en": "Musicow",
@@ -2729,6 +2709,3903 @@
       ],
       "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. 옛 서비스명 돌핀.",
       "vasp_id": "wavebridge-prime"
+    },
+    {
+      "id": "flybit",
+      "name": "플라이빗",
+      "name_en": "Flybit",
+      "operator": "한국디지털거래소",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 코인끼리 거래하는 거래소. FIU에 신고한 가상자산사업자다",
+      "since": null,
+      "website": "https://flybit.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-01",
+        "vasp_renewed": "2025-03-22"
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "플라이빗 공식 사이트",
+          "url": "https://flybit.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "vasp_id": "flybit",
+      "logo": "assets/logos/co/flybit.png"
+    },
+    {
+      "id": "coredax",
+      "name": "코어닥스",
+      "name_en": "Coredax",
+      "operator": "코어닥스",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 코인끼리 거래하는 거래소. FIU 신고 갱신 심사를 받고 있다",
+      "since": null,
+      "website": "https://www.coredax.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-17"
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "코어닥스 공식 사이트",
+          "url": "https://www.coredax.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "vasp_id": "coredax",
+      "logo": "assets/logos/co/coredax.png"
+    },
+    {
+      "id": "fobl",
+      "name": "포블",
+      "name_en": "FOBL",
+      "operator": "포블게이트",
+      "category": "exchange",
+      "one_liner": "원화 거래 없이 코인끼리 거래하는 거래소. 포블게이트가 운영한다",
+      "since": null,
+      "website": "https://www.foblgate.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-21",
+        "vasp_renewed": "2025-03-22"
+      },
+      "shareholders": "안현준 33.94%, 어국선 30.50%, 이철이 10.00% (2021-12-31)",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "포블 공식 사이트",
+          "url": "https://www.foblgate.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "vasp_id": "fobl",
+      "logo": "assets/logos/co/fobl.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "cryptocom-korea",
+      "name": "크립토닷컴",
+      "name_en": "Crypto.com",
+      "operator": "포리스닥스코리아리미티드",
+      "category": "exchange",
+      "one_liner": "해외 거래소 크립토닷컴의 한국 법인. FIU 신고 갱신 심사를 받고 있다",
+      "since": null,
+      "website": "https://crypto.com/kr",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-30"
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "크립토닷컴 공식 사이트",
+          "url": "https://crypto.com/kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "vasp_id": "cryptocom-korea",
+      "logo": "assets/logos/co/cryptocom-korea.png"
+    },
+    {
+      "id": "binance",
+      "name": "바이낸스",
+      "name_en": "Binance",
+      "operator": null,
+      "category": "exchange",
+      "one_liner": "원화 거래소 고팍스의 최대주주인 해외 거래소. 한국 FIU에는 신고하지 않았다",
+      "since": null,
+      "website": "https://www.binance.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "바이낸스 공식 사이트",
+          "url": "https://www.binance.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/binance.png"
+    },
+    {
+      "id": "okx",
+      "name": "OKX",
+      "name_en": null,
+      "operator": null,
+      "category": "exchange",
+      "one_liner": "계열 투자사를 통해 코인원 주주가 된 해외 거래소. 한국 FIU에는 신고하지 않았다",
+      "since": null,
+      "website": "https://www.okx.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "OKX 공식 사이트",
+          "url": "https://www.okx.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/okx.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "hecto-wallet-one",
+      "name": "헥토월렛원",
+      "name_en": "Hecto Wallet One",
+      "operator": "헥토월렛원",
+      "category": "custody_wallet",
+      "one_liner": "개인용 오하이월렛과 기업용 지갑 옥텟을 운영하는 헥토그룹 계열 지갑 기업",
+      "since": null,
+      "website": "https://hectowalletone.co.kr",
+      "licences": [
+        "vasp_custody"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리",
+        "vasp_registered": "2021-12-30",
+        "vasp_renewed": "2025-03-28"
+      },
+      "shareholders": "헥토이노베이션 32.24% (2026-09-30)",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "헥토월렛원 공식 사이트",
+          "url": "https://hectowalletone.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "vasp_id": "ohiwallet",
+      "logo": "assets/logos/co/hecto-wallet-one.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "hecto-financial",
+      "name": "헥토파이낸셜",
+      "name_en": "Hecto Financial",
+      "operator": "헥토그룹",
+      "category": "stablecoin_payment",
+      "one_liner": "계좌 기반 결제와 PG 사업자. 스테이블코인 결제 인프라를 준비한다",
+      "since": null,
+      "website": "https://hectofinancial.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "헥토파이낸셜 공식 사이트",
+          "url": "https://hectofinancial.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/hecto-financial.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "galaxia-moneytree",
+      "name": "갤럭시아머니트리",
+      "name_en": "Galaxia Moneytree",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "효성 계열 전자결제 기업. 스테이블코인 충전과 결제 서비스를 준비한다",
+      "since": null,
+      "website": "https://www.galaxiamoneytree.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "갤럭시아머니트리 공식 사이트",
+          "url": "https://www.galaxiamoneytree.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/galaxia-moneytree.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kg-inicis",
+      "name": "KG이니시스",
+      "name_en": "KG Inicis",
+      "operator": "KG그룹",
+      "category": "stablecoin_payment",
+      "one_liner": "온라인 결제대행(PG) 사업자. 크립토닷컴과 가상자산 결제에서 협력한다",
+      "since": null,
+      "website": "https://www.inicis.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "KG이니시스 공식 사이트",
+          "url": "https://www.inicis.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kg-inicis.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "nhn-kcp",
+      "name": "NHN KCP",
+      "name_en": null,
+      "operator": "NHN",
+      "category": "stablecoin_payment",
+      "one_liner": "NHN 계열 온라인 결제대행(PG) 사업자. 스테이블코인 결제망을 준비한다",
+      "since": null,
+      "website": "https://kcp.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "NHN KCP 공식 사이트",
+          "url": "https://kcp.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/nhn-kcp.png"
+    },
+    {
+      "id": "nice-ict",
+      "name": "NICE정보통신",
+      "name_en": "NICE Information & Telecommunication",
+      "operator": "NICE그룹",
+      "category": "stablecoin_payment",
+      "one_liner": "카드 결제망(VAN)과 PG 사업자. 가맹점 스테이블코인 결제를 시험한다",
+      "since": null,
+      "website": "https://www.nicevan.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "NICE정보통신 공식 사이트",
+          "url": "https://www.nicevan.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/nice-ict.png"
+    },
+    {
+      "id": "openasset",
+      "name": "오픈에셋",
+      "name_en": "OpenAsset",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "원화 스테이블코인과 토큰증권 발행 인프라 기업. iM뱅크와 스테이블코인을 시험했다",
+      "since": null,
+      "website": "https://openasset.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "오픈에셋 공식 사이트",
+          "url": "https://openasset.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/openasset.png"
+    },
+    {
+      "id": "komsco",
+      "name": "한국조폐공사",
+      "name_en": "KOMSCO",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "화폐를 만드는 공기업. 블록체인 기반 지역상품권 플랫폼 착을 운영한다",
+      "since": null,
+      "website": "https://www.komsco.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국조폐공사 공식 사이트",
+          "url": "https://www.komsco.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/komsco.png"
+    },
+    {
+      "id": "circle",
+      "name": "서클",
+      "name_en": "Circle",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "달러 스테이블코인 USDC를 발행하는 미국 기업. 한국 금융사, 거래소와 협력한다",
+      "since": null,
+      "website": "https://www.circle.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "서클 공식 사이트",
+          "url": "https://www.circle.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/circle.svg"
+    },
+    {
+      "id": "ripple",
+      "name": "리플",
+      "name_en": "Ripple",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "미국 결제, 수탁 기업. 스테이블코인 RLUSD를 발행하고 한국 금융사와 협력한다",
+      "since": null,
+      "website": "https://ripple.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "리플 공식 사이트",
+          "url": "https://ripple.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/ripple.png"
+    },
+    {
+      "id": "moonpay",
+      "name": "문페이",
+      "name_en": "MoonPay",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "가상자산 구매와 결제 인프라를 제공하는 미국 기업. 한국 사업을 넓히고 있다",
+      "since": null,
+      "website": "https://www.moonpay.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "문페이 공식 사이트",
+          "url": "https://www.moonpay.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/moonpay.svg"
+    },
+    {
+      "id": "shinhan-card",
+      "name": "신한카드",
+      "name_en": "Shinhan Card",
+      "operator": "신한금융그룹",
+      "category": "stablecoin_payment",
+      "one_liner": "신한금융 계열 카드사. 솔라나재단과 스테이블코인 카드 결제를 시험한다",
+      "since": null,
+      "website": "https://www.shinhancard.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "신한카드 공식 사이트",
+          "url": "https://www.shinhancard.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/shinhan-card.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kb-card",
+      "name": "KB국민카드",
+      "name_en": "KB Kookmin Card",
+      "operator": "KB금융그룹",
+      "category": "stablecoin_payment",
+      "one_liner": "KB금융 계열 카드사. 카드와 스테이블코인을 함께 쓰는 결제를 개발한다",
+      "since": null,
+      "website": "https://card.kbcard.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "KB국민카드 공식 사이트",
+          "url": "https://card.kbcard.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kb-card.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "samsung-card",
+      "name": "삼성카드",
+      "name_en": "Samsung Card",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "삼성 계열 카드사. 삼성증권, 삼성SDS와 함께 두나무에 투자했다",
+      "since": null,
+      "website": "https://www.samsungcard.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "삼성카드 공식 사이트",
+          "url": "https://www.samsungcard.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/samsung-card.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "hyundai-card",
+      "name": "현대카드",
+      "name_en": "Hyundai Card",
+      "operator": null,
+      "category": "stablecoin_payment",
+      "one_liner": "현대자동차그룹 계열 카드사. 스테이블코인 송금을 시험했다",
+      "since": null,
+      "website": "https://www.hyundaicard.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "현대카드 공식 사이트",
+          "url": "https://www.hyundaicard.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/hyundai-card.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "bc-card",
+      "name": "BC카드",
+      "name_en": "BC Card",
+      "operator": "KT",
+      "category": "stablecoin_payment",
+      "one_liner": "KT 계열 카드 결제망 기업. 스테이블코인 결제 플랫폼을 준비한다",
+      "since": null,
+      "website": "https://www.bccard.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "BC카드 공식 사이트",
+          "url": "https://www.bccard.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bc-card.png"
+    },
+    {
+      "id": "toss-bank",
+      "name": "토스뱅크",
+      "name_en": "Toss Bank",
+      "operator": "비바리퍼블리카",
+      "category": "bank_group",
+      "one_liner": "토스 계열 인터넷은행. 스테이블코인과 블록체인 해외송금을 검토한다",
+      "since": null,
+      "website": "https://www.tossbank.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "토스뱅크 공식 사이트",
+          "url": "https://www.tossbank.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/toss-bank.png"
+    },
+    {
+      "id": "bnk-financial",
+      "name": "BNK금융그룹",
+      "name_en": "BNK Financial Group",
+      "operator": null,
+      "category": "bank_group",
+      "one_liner": "부산은행과 경남은행을 둔 금융그룹. 스테이블코인과 예금토큰을 시험한다",
+      "since": null,
+      "website": "https://www.bnkfg.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "BNK금융그룹 공식 사이트",
+          "url": "https://www.bnkfg.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bnk-financial.png"
+    },
+    {
+      "id": "im-financial",
+      "name": "iM금융그룹",
+      "name_en": "iM Financial Group",
+      "operator": null,
+      "category": "bank_group",
+      "one_liner": "iM뱅크를 둔 금융그룹. 은행이 오픈에셋과 원화 스테이블코인을 시험했다",
+      "since": null,
+      "website": "https://www.imfngroup.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "iM금융그룹 공식 사이트",
+          "url": "https://www.imfngroup.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/im-financial.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kyobo-life",
+      "name": "교보생명",
+      "name_en": "Kyobo Life Insurance",
+      "operator": null,
+      "category": "bank_group",
+      "one_liner": "생명보험사. 조각투자 장외거래소 KDX의 공동 최대주주다",
+      "since": null,
+      "website": "https://www.kyobo.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "교보생명 공식 사이트",
+          "url": "https://www.kyobo.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kyobo-life.png"
+    },
+    {
+      "id": "sc-first-bank",
+      "name": "SC제일은행",
+      "name_en": "SC First Bank",
+      "operator": "스탠다드차타드",
+      "category": "bank_group",
+      "one_liner": "스탠다드차타드의 한국 은행. 은행권 원화 스테이블코인 논의에 참여한다",
+      "since": null,
+      "website": "https://www.standardchartered.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "SC제일은행 공식 사이트",
+          "url": "https://www.standardchartered.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/sc-first-bank.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "samsung-securities",
+      "name": "삼성증권",
+      "name_en": "Samsung Securities",
+      "operator": null,
+      "category": "securities_am",
+      "one_liner": "삼성 계열 증권사. 업비트 운영사 두나무의 주주다",
+      "since": null,
+      "website": "https://www.samsungpop.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "삼성증권 공식 사이트",
+          "url": "https://www.samsungpop.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/samsungpop.com-app.jpg",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kb-securities",
+      "name": "KB증권",
+      "name_en": "KB Securities",
+      "operator": "KB금융그룹",
+      "category": "securities_am",
+      "one_liner": "KB금융 계열 증권사. 기관용 토큰화 금융상품을 개발한다",
+      "since": null,
+      "website": "https://www.kbsec.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "KB증권 공식 사이트",
+          "url": "https://www.kbsec.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kb-securities.png"
+    },
+    {
+      "id": "shinhan-securities",
+      "name": "신한투자증권",
+      "name_en": "Shinhan Investment & Securities",
+      "operator": "신한금융그룹",
+      "category": "securities_am",
+      "one_liner": "신한금융 계열 증권사. 조각투자 장외거래소 넥스체인지의 5% 이상 주주다",
+      "since": null,
+      "website": "https://www.shinhansec.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "신한투자증권 공식 사이트",
+          "url": "https://www.shinhansec.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/shinhan-securities.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kakaopay-securities",
+      "name": "카카오페이증권",
+      "name_en": "Kakao Pay Securities",
+      "operator": "카카오페이",
+      "category": "securities_am",
+      "one_liner": "카카오페이 계열 증권사. 조각투자 장외거래소 KDX의 공동 최대주주다",
+      "since": null,
+      "website": "https://www.kakaopaysec.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "카카오페이증권 공식 사이트",
+          "url": "https://www.kakaopaysec.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kakaopay.com-app.jpg",
+      "logo_fit": "full"
+    },
+    {
+      "id": "daishin",
+      "name": "대신증권",
+      "name_en": "Daishin Securities",
+      "operator": null,
+      "category": "securities_am",
+      "one_liner": "부동산 조각투자 1호 카사를 인수했던 증권사. 카사는 2026-08 서비스를 끝냈다",
+      "since": null,
+      "website": "https://www.daishin.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "대신증권 공식 사이트",
+          "url": "https://www.daishin.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/daishin.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "daol",
+      "name": "다올투자증권",
+      "name_en": "Daol Investment & Securities",
+      "operator": null,
+      "category": "securities_am",
+      "one_liner": "코스콤과 토큰증권 플랫폼 사업을 함께하는 증권사",
+      "since": null,
+      "website": "https://www.daolsecurities.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "다올투자증권 공식 사이트",
+          "url": "https://www.daolsecurities.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/daol.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "ibk-securities",
+      "name": "IBK투자증권",
+      "name_en": "IBK Securities",
+      "operator": "IBK기업은행",
+      "category": "securities_am",
+      "one_liner": "IBK기업은행 계열 증권사. 블록체인 기반 금융 사업을 검토한다",
+      "since": null,
+      "website": "https://www.ibks.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "IBK투자증권 공식 사이트",
+          "url": "https://www.ibks.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/ibk-securities.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "db-securities",
+      "name": "DB증권",
+      "name_en": "DB Securities",
+      "operator": null,
+      "category": "securities_am",
+      "one_liner": "DB그룹 계열 증권사. 이더리움 기반 토큰증권 사업을 추진한다",
+      "since": null,
+      "website": "https://www.dbsec.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "DB증권 공식 사이트",
+          "url": "https://www.dbsec.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/db-securities.png"
+    },
+    {
+      "id": "yuanta",
+      "name": "유안타증권",
+      "name_en": "Yuanta Securities Korea",
+      "operator": null,
+      "category": "securities_am",
+      "one_liner": "대만 유안타그룹의 한국 증권사. 토큰증권 발행을 준비한다",
+      "since": null,
+      "website": "https://www.myasset.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "유안타증권 공식 사이트",
+          "url": "https://www.myasset.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/yuanta.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "woori-securities",
+      "name": "우리투자증권",
+      "name_en": "Woori Investment & Securities",
+      "operator": "우리금융그룹",
+      "category": "securities_am",
+      "one_liner": "우리금융 계열 증권사. 코스콤과 토큰증권 기반을 마련한다",
+      "since": null,
+      "website": "https://www.wooriib.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "우리투자증권 공식 사이트",
+          "url": "https://www.wooriib.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/woori-securities.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "bnk-securities",
+      "name": "BNK투자증권",
+      "name_en": "BNK Investment & Securities",
+      "operator": "BNK금융그룹",
+      "category": "securities_am",
+      "one_liner": "BNK금융 계열 증권사. 문화 콘텐츠 기반 토큰증권을 준비한다",
+      "since": null,
+      "website": "https://www.bnkfn.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "BNK투자증권 공식 사이트",
+          "url": "https://www.bnkfn.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bnk-securities.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "shinhan-am",
+      "name": "신한자산운용",
+      "name_en": "Shinhan Asset Management",
+      "operator": "신한금융그룹",
+      "category": "securities_am",
+      "one_liner": "신한금융 계열 자산운용사. 원화 토큰화 펀드를 시험한다",
+      "since": null,
+      "website": "https://www.shinhanfund.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "신한자산운용 공식 사이트",
+          "url": "https://www.shinhanfund.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/shinhangroup.com-a4d044.png"
+    },
+    {
+      "id": "krx",
+      "name": "한국거래소",
+      "name_en": "Korea Exchange (KRX)",
+      "operator": null,
+      "category": "sto_rwa",
+      "one_liner": "증권과 파생상품 시장을 운영하는 거래소. 가상자산 ETF와 토큰화 주식 논의에 참여한다",
+      "since": null,
+      "website": "https://www.krx.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국거래소 공식 사이트",
+          "url": "https://www.krx.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/krx.svg"
+    },
+    {
+      "id": "koscom",
+      "name": "코스콤",
+      "name_en": "Koscom",
+      "operator": "한국거래소",
+      "category": "sto_rwa",
+      "one_liner": "한국거래소 계열 금융 IT 기업. 증권사에 토큰증권 플랫폼을 공급한다",
+      "since": null,
+      "website": "https://www.koscom.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "코스콤 공식 사이트",
+          "url": "https://www.koscom.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/koscom.png"
+    },
+    {
+      "id": "kftc",
+      "name": "금융결제원",
+      "name_en": "KFTC",
+      "operator": null,
+      "category": "sto_rwa",
+      "one_liner": "은행 간 결제망을 운영하는 기관. 예금토큰 결제 기반을 준비한다",
+      "since": null,
+      "website": "https://www.kftc.or.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "금융결제원 공식 사이트",
+          "url": "https://www.kftc.or.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kftc.png"
+    },
+    {
+      "id": "tessa",
+      "name": "테사",
+      "name_en": "TESSA",
+      "operator": null,
+      "category": "sto_rwa",
+      "one_liner": "미술품 조각투자 플랫폼",
+      "since": null,
+      "website": "https://tessa.art",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "테사 공식 사이트",
+          "url": "https://tessa.art",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/tessa.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "sotwo",
+      "name": "소투",
+      "name_en": "SOTWO",
+      "operator": "서울옥션블루",
+      "category": "sto_rwa",
+      "one_liner": "서울옥션 계열 서울옥션블루가 운영하는 미술품 조각투자 플랫폼",
+      "since": null,
+      "website": "https://sotwo.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "소투 공식 사이트",
+          "url": "https://sotwo.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/sotwo.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "artnguide",
+      "name": "아트앤가이드",
+      "name_en": "Art n Guide",
+      "operator": "열매컴퍼니",
+      "category": "sto_rwa",
+      "one_liner": "열매컴퍼니가 운영하는 미술품 조각투자 플랫폼",
+      "since": null,
+      "website": "https://artnguide.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "아트앤가이드 공식 사이트",
+          "url": "https://artnguide.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/artnguide.png"
+    },
+    {
+      "id": "kaia",
+      "name": "카이아",
+      "name_en": "Kaia",
+      "operator": "카이아 DLT 재단",
+      "category": "infra",
+      "one_liner": "카카오의 클레이튼과 라인의 핀시아가 합쳐진 레이어1 블록체인",
+      "since": null,
+      "website": "https://www.kaia.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "카이아 공식 사이트",
+          "url": "https://www.kaia.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kaia.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "giwa",
+      "name": "기와",
+      "name_en": "GIWA",
+      "operator": "두나무",
+      "category": "infra",
+      "one_liner": "두나무가 OP 스택으로 만든 이더리움 레이어2 블록체인",
+      "since": null,
+      "website": "https://giwa.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "기와 공식 사이트",
+          "url": "https://giwa.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/giwa.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "blocko",
+      "name": "블로코",
+      "name_en": "Blocko",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "기업용 블록체인 개발사. 금융사의 원장과 토큰증권 시스템을 만든다",
+      "since": null,
+      "website": "https://blocko.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "블로코 공식 사이트",
+          "url": "https://blocko.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/blocko.png"
+    },
+    {
+      "id": "parameta",
+      "name": "파라메타",
+      "name_en": "Parameta",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "옛 아이콘루프. 공공과 금융권에 분산신원증명(DID)과 기업용 블록체인을 공급한다",
+      "since": null,
+      "website": "https://www.parametacorp.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "파라메타 공식 사이트",
+          "url": "https://www.parametacorp.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/parameta.png"
+    },
+    {
+      "id": "samsung-sds",
+      "name": "삼성SDS",
+      "name_en": "Samsung SDS",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "삼성 계열 IT 서비스 기업. 한국예탁결제원의 토큰증권 플랫폼 구축을 맡았다",
+      "since": null,
+      "website": "https://www.samsungsds.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "삼성SDS 공식 사이트",
+          "url": "https://www.samsungsds.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/samsung-sds.png"
+    },
+    {
+      "id": "lg-cns",
+      "name": "LG CNS",
+      "name_en": null,
+      "operator": null,
+      "category": "infra",
+      "one_liner": "LG 계열 IT 서비스 기업. 한국은행의 디지털화폐 실험 시스템을 구축했다",
+      "since": null,
+      "website": "https://www.lgcns.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "LG CNS 공식 사이트",
+          "url": "https://www.lgcns.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/lg-cns.png"
+    },
+    {
+      "id": "creatachain",
+      "name": "크레타체인",
+      "name_en": "Creatachain",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "블록체인 개발사. IBK투자증권과 디지털 금융에서 협력한다",
+      "since": null,
+      "website": "https://creatachain.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "크레타체인 공식 사이트",
+          "url": "https://creatachain.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/creatachain.png"
+    },
+    {
+      "id": "fairsquarelab",
+      "name": "페어스퀘어랩",
+      "name_en": "FairSquareLab",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "은행을 스테이블코인과 외환 결제망에 잇는 디지털자산 인프라 기업",
+      "since": null,
+      "website": "https://www.fairsquarelab.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "페어스퀘어랩 공식 사이트",
+          "url": "https://www.fairsquarelab.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/fairsquarelab.png"
+    },
+    {
+      "id": "bpmg",
+      "name": "비피엠지",
+      "name_en": "BPMG",
+      "operator": null,
+      "category": "infra",
+      "one_liner": "블록체인과 AI 기술 기업. 케이뱅크 등과 스테이블코인 결제를 검토한다",
+      "since": null,
+      "website": "https://bpmg.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "비피엠지 공식 사이트",
+          "url": "https://bpmg.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending"
+    },
+    {
+      "id": "samsung-electronics",
+      "name": "삼성전자",
+      "name_en": "Samsung Electronics",
+      "operator": null,
+      "category": "bigtech_platform",
+      "one_liner": "스마트폰 제조사. 삼성월렛으로 디지털자산과 스테이블코인 결제를 지원한다",
+      "since": null,
+      "website": "https://www.samsung.com/sec",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "삼성전자 공식 사이트",
+          "url": "https://www.samsung.com/sec",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/samsung-electronics.svg"
+    },
+    {
+      "id": "kt",
+      "name": "KT",
+      "name_en": null,
+      "operator": null,
+      "category": "bigtech_platform",
+      "one_liner": "통신사. 계열사 BC카드, 케이뱅크와 스테이블코인 사업을 준비한다",
+      "since": null,
+      "website": "https://www.kt.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "KT 공식 사이트",
+          "url": "https://www.kt.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kt.png"
+    },
+    {
+      "id": "coupang",
+      "name": "쿠팡",
+      "name_en": "Coupang",
+      "operator": null,
+      "category": "bigtech_platform",
+      "one_liner": "전자상거래 기업. 우리은행과 스테이블코인 결제, 정산 실증을 마쳤다",
+      "since": null,
+      "website": "https://www.coupang.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "쿠팡 공식 사이트",
+          "url": "https://www.coupang.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/coupang.png"
+    },
+    {
+      "id": "gs-retail",
+      "name": "GS리테일",
+      "name_en": "GS Retail",
+      "operator": null,
+      "category": "bigtech_platform",
+      "one_liner": "편의점 GS25 운영사. 은행과 예금토큰 결제를 시험한다",
+      "since": null,
+      "website": "https://www.gsretail.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "GS리테일 공식 사이트",
+          "url": "https://www.gsretail.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/gs-retail.png"
+    },
+    {
+      "id": "wemade",
+      "name": "위메이드",
+      "name_en": "Wemade",
+      "operator": null,
+      "category": "web3_gaming",
+      "one_liner": "위믹스 블록체인을 만든 게임사",
+      "since": null,
+      "website": "https://www.wemade.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "위메이드 공식 사이트",
+          "url": "https://www.wemade.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/wemade.svg"
+    },
+    {
+      "id": "nexon",
+      "name": "넥슨",
+      "name_en": "Nexon",
+      "operator": null,
+      "category": "web3_gaming",
+      "one_liner": "게임사. 계열사 넥스페이스가 블록체인 게임 메이플스토리 유니버스를 운영한다",
+      "since": null,
+      "website": "https://www.nexon.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "넥슨 공식 사이트",
+          "url": "https://www.nexon.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/nexon.png"
+    },
+    {
+      "id": "marblex",
+      "name": "마브렉스",
+      "name_en": "Marblex",
+      "operator": "넷마블",
+      "category": "web3_gaming",
+      "one_liner": "넷마블의 블록체인 게임 자회사. MBX 토큰을 운영한다",
+      "since": null,
+      "website": "https://www.marblex.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "마브렉스 공식 사이트",
+          "url": "https://www.marblex.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/marblex.png"
+    },
+    {
+      "id": "com2us-holdings",
+      "name": "컴투스홀딩스",
+      "name_en": "Com2uS Holdings",
+      "operator": null,
+      "category": "web3_gaming",
+      "one_liner": "게임 지주사. XPLA 블록체인을 만들었고 코인원 지분 24.54%를 가졌다",
+      "since": null,
+      "website": "https://holdings.com2us.com/ko",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "컴투스홀딩스 공식 사이트",
+          "url": "https://holdings.com2us.com/ko",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/com2us-holdings.png"
+    },
+    {
+      "id": "krafton",
+      "name": "크래프톤",
+      "name_en": "Krafton",
+      "operator": null,
+      "category": "web3_gaming",
+      "one_liner": "배틀그라운드를 만든 게임사. 블록체인 게임을 시도한 적이 있다",
+      "since": null,
+      "website": "https://www.krafton.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "크래프톤 공식 사이트",
+          "url": "https://www.krafton.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/krafton.png"
+    },
+    {
+      "id": "metabora",
+      "name": "메타보라",
+      "name_en": "Metabora",
+      "operator": "카카오게임즈",
+      "category": "web3_gaming",
+      "one_liner": "카카오게임즈의 블록체인 게임 자회사. 보라(BORA) 토큰을 운영한다",
+      "since": null,
+      "website": "https://www.metabora.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "메타보라 공식 사이트",
+          "url": "https://www.metabora.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/metabora.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "planetarium",
+      "name": "플라네타리움 랩스",
+      "name_en": "Planetarium Labs",
+      "operator": null,
+      "category": "web3_gaming",
+      "one_liner": "온체인 게임 나인 크로니클을 만든 개발사",
+      "since": null,
+      "website": "https://www.planetariumlabs.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "플라네타리움 랩스 공식 사이트",
+          "url": "https://www.planetariumlabs.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/planetarium.png"
+    },
+    {
+      "id": "bitmax",
+      "name": "비트맥스",
+      "name_en": "Bitmax",
+      "operator": null,
+      "category": "treasury",
+      "one_liner": "비트코인을 보유하는 코스닥 상장사. 옛 맥스트",
+      "since": null,
+      "website": "https://bitmax.im",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "비트맥스 공식 사이트",
+          "url": "https://bitmax.im",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bitmax.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "bitplanet",
+      "name": "비트플래닛",
+      "name_en": "Bitplanet",
+      "operator": null,
+      "category": "treasury",
+      "one_liner": "비트코인을 보유하는 코스닥 상장사. 옛 SGA",
+      "since": null,
+      "website": "https://bit-planet.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "비트플래닛 공식 사이트",
+          "url": "https://bit-planet.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bitplanet.png"
+    },
+    {
+      "id": "parataxis-korea",
+      "name": "파라택시스코리아",
+      "name_en": "Parataxis Korea",
+      "operator": null,
+      "category": "treasury",
+      "one_liner": "비트코인을 보유하는 코스닥 상장사. 옛 브릿지바이오테라퓨틱스",
+      "since": null,
+      "website": "https://parataxis.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "파라택시스코리아 공식 사이트",
+          "url": "https://parataxis.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/parataxis-korea.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "hashed",
+      "name": "해시드",
+      "name_en": "Hashed",
+      "operator": null,
+      "category": "investor",
+      "one_liner": "서울에 있는 블록체인 투자사. 수탁사 KODA 지분 28.13%를 가졌다",
+      "since": null,
+      "website": "https://www.hashed.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "해시드 공식 사이트",
+          "url": "https://www.hashed.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/hashed.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "dunamu-partners",
+      "name": "두나무앤파트너스",
+      "name_en": "Dunamu & Partners",
+      "operator": "두나무",
+      "category": "investor",
+      "one_liner": "업비트 운영사 두나무의 투자 자회사",
+      "since": null,
+      "website": "https://dunamupartners.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "두나무앤파트너스 공식 사이트",
+          "url": "https://dunamupartners.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/dunamupartners.com-icon.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "kakao-ventures",
+      "name": "카카오벤처스",
+      "name_en": "Kakao Ventures",
+      "operator": "카카오",
+      "category": "investor",
+      "one_liner": "카카오의 초기 투자 자회사. 블록체인 스타트업에도 투자한다",
+      "since": null,
+      "website": "https://www.kakao.vc",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "카카오벤처스 공식 사이트",
+          "url": "https://www.kakao.vc",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kakao-ventures.png"
+    },
+    {
+      "id": "kakao-investment",
+      "name": "카카오인베스트먼트",
+      "name_en": "Kakao Investment",
+      "operator": "카카오",
+      "category": "investor",
+      "one_liner": "카카오의 투자 자회사. 업비트 운영사 두나무의 초기 투자자다",
+      "since": null,
+      "website": "https://kakaoinvestment.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "카카오인베스트먼트 공식 사이트",
+          "url": "https://kakaoinvestment.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kakao-investment.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "samsung-next",
+      "name": "삼성넥스트",
+      "name_en": "Samsung Next",
+      "operator": "삼성전자",
+      "category": "investor",
+      "one_liner": "삼성전자의 투자 조직. 해외 블록체인 스타트업에 투자해 왔다",
+      "since": null,
+      "website": "https://www.samsungnext.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "삼성넥스트 공식 사이트",
+          "url": "https://www.samsungnext.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/samsung-next.png"
+    },
+    {
+      "id": "hyperithm",
+      "name": "하이퍼리즘",
+      "name_en": "Hyperithm",
+      "operator": null,
+      "category": "investor",
+      "one_liner": "기관 고객의 디지털자산을 운용하는 기업",
+      "since": null,
+      "website": "https://www.hyperithm.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "하이퍼리즘 공식 사이트",
+          "url": "https://www.hyperithm.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/hyperithm.png"
+    },
+    {
+      "id": "blocore",
+      "name": "블로코어",
+      "name_en": "Blocore",
+      "operator": null,
+      "category": "investor",
+      "one_liner": "초기 블록체인 프로젝트에 투자하는 서울의 벤처투자사",
+      "since": null,
+      "website": "https://blocore.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "블로코어 공식 사이트",
+          "url": "https://blocore.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/blocore.png"
+    },
+    {
+      "id": "xangle",
+      "name": "쟁글",
+      "name_en": "Xangle",
+      "operator": "크로스앵글",
+      "category": "security_data",
+      "one_liner": "크로스앵글이 운영하는 가상자산 정보와 데이터 플랫폼",
+      "since": null,
+      "website": "https://xangle.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "쟁글 공식 사이트",
+          "url": "https://xangle.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/xangle.png"
+    },
+    {
+      "id": "chainlight",
+      "name": "체인라이트",
+      "name_en": "ChainLight",
+      "operator": "티오리",
+      "category": "security_data",
+      "one_liner": "보안 기업 티오리의 블록체인 보안 조직. 스마트컨트랙트를 감사한다",
+      "since": null,
+      "website": "https://chainlight.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "체인라이트 공식 사이트",
+          "url": "https://chainlight.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/chainlight.png"
+    },
+    {
+      "id": "uppsala",
+      "name": "웁살라시큐리티",
+      "name_en": "Uppsala Security",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "가상자산 거래 추적과 자금세탁방지 솔루션 기업",
+      "since": null,
+      "website": "https://uppsalasecurity.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "웁살라시큐리티 공식 사이트",
+          "url": "https://uppsalasecurity.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/uppsala.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "code",
+      "name": "코드",
+      "name_en": "CODE",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "빗썸, 코인원, 코빗이 함께 만든 트래블룰 정보 교환망",
+      "since": null,
+      "website": "https://www.codevasp.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "코드 공식 사이트",
+          "url": "https://www.codevasp.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/code.png"
+    },
+    {
+      "id": "verifyvasp",
+      "name": "베리파이바스프",
+      "name_en": "VerifyVASP",
+      "operator": "람다256",
+      "category": "security_data",
+      "one_liner": "람다256에서 시작한 트래블룰 솔루션. 업비트 등이 쓴다",
+      "since": null,
+      "website": "https://www.verifyvasp.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "베리파이바스프 공식 사이트",
+          "url": "https://www.verifyvasp.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/verifyvasp.png"
+    },
+    {
+      "id": "chainalysis",
+      "name": "체이널리시스",
+      "name_en": "Chainalysis",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "미국 블록체인 분석 기업. 한국 거래소와 수사기관에 솔루션을 공급한다",
+      "since": null,
+      "website": "https://www.chainalysis.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "체이널리시스 공식 사이트",
+          "url": "https://www.chainalysis.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/chainalysis.png"
+    },
+    {
+      "id": "cryptoquant",
+      "name": "크립토퀀트",
+      "name_en": "CryptoQuant",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "온체인과 거래소 데이터 분석 플랫폼",
+      "since": null,
+      "website": "https://cryptoquant.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "크립토퀀트 공식 사이트",
+          "url": "https://cryptoquant.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/cryptoquant.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "raonsecure",
+      "name": "라온시큐어",
+      "name_en": "RaonSecure",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "보안 인증 기업. 블록체인 신원증명 플랫폼 옴니원을 운영한다",
+      "since": null,
+      "website": "https://www.raonsecure.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "라온시큐어 공식 사이트",
+          "url": "https://www.raonsecure.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/raonsecure.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "sooho",
+      "name": "수호",
+      "name_en": "SOOHO",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "블록체인 보안과 스마트컨트랙트 감사 기업",
+      "since": null,
+      "website": "https://www.sooho.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "수호 공식 사이트",
+          "url": "https://www.sooho.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/sooho.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "fnguide",
+      "name": "에프앤가이드",
+      "name_en": "FnGuide",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "금융 데이터 기업. 국내 가상자산 분류 체계 K-DACS를 만든다",
+      "since": null,
+      "website": "https://www.fnguide.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "에프앤가이드 공식 사이트",
+          "url": "https://www.fnguide.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/fnguide.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "datamaxi",
+      "name": "데이터맥시 플러스",
+      "name_en": "DataMaxi+",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "김치 프리미엄과 펀딩비 등 거래소 시세 데이터를 모아 보여주는 서비스",
+      "since": null,
+      "website": "https://datamaxiplus.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "데이터맥시 플러스 공식 사이트",
+          "url": "https://datamaxiplus.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/datamaxi.svg"
+    },
+    {
+      "id": "four-pillars",
+      "name": "포필러스",
+      "name_en": "Four Pillars",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "한국과 아시아 시장을 다루는 블록체인 리서치 기업",
+      "since": null,
+      "website": "https://research.4pillars.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "포필러스 공식 사이트",
+          "url": "https://research.4pillars.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/four-pillars.png"
+    },
+    {
+      "id": "tiger-research",
+      "name": "타이거리서치",
+      "name_en": "Tiger Research",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "아시아 가상자산 시장을 다루는 리서치 기업",
+      "since": null,
+      "website": "https://tiger-research.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "타이거리서치 공식 사이트",
+          "url": "https://tiger-research.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/tiger-research.png"
+    },
+    {
+      "id": "tokenpost",
+      "name": "토큰포스트",
+      "name_en": "TokenPost",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "블록체인 전문 매체",
+      "since": null,
+      "website": "https://www.tokenpost.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "토큰포스트 공식 사이트",
+          "url": "https://www.tokenpost.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/tokenpost.png"
+    },
+    {
+      "id": "blockmedia",
+      "name": "블록미디어",
+      "name_en": "Blockmedia",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "블록체인과 디지털 금융 전문 매체",
+      "since": null,
+      "website": "https://www.blockmedia.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "블록미디어 공식 사이트",
+          "url": "https://www.blockmedia.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/blockmedia.png"
+    },
+    {
+      "id": "digitalasset",
+      "name": "디지털애셋",
+      "name_en": "Digital Asset",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "디지털자산 정책과 산업을 다루는 전문 매체",
+      "since": null,
+      "website": "https://www.digitalasset.works",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "디지털애셋 공식 사이트",
+          "url": "https://www.digitalasset.works",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/digitalasset.png"
+    },
+    {
+      "id": "decenter",
+      "name": "디센터",
+      "name_en": "Decenter",
+      "operator": "서울경제신문",
+      "category": "media_research",
+      "one_liner": "서울경제신문의 블록체인 전문 매체",
+      "since": null,
+      "website": "https://www.decenter.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "디센터 공식 사이트",
+          "url": "https://www.decenter.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/decenter.png"
+    },
+    {
+      "id": "bloomingbit",
+      "name": "블루밍비트",
+      "name_en": "Bloomingbit",
+      "operator": "한경미디어그룹",
+      "category": "media_research",
+      "one_liner": "한경미디어그룹의 가상자산 뉴스와 시세 앱",
+      "since": null,
+      "website": "https://bloomingbit.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "블루밍비트 공식 사이트",
+          "url": "https://bloomingbit.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/bloomingbit.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "coinness",
+      "name": "코인니스",
+      "name_en": "Coinness",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "실시간 가상자산 속보 서비스",
+      "since": null,
+      "website": "https://coinness.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "코인니스 공식 사이트",
+          "url": "https://coinness.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/coinness.png"
+    },
+    {
+      "id": "coinreaders",
+      "name": "코인리더스",
+      "name_en": "Coinreaders",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "가상자산 전문 매체",
+      "since": null,
+      "website": "https://coinreaders.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "코인리더스 공식 사이트",
+          "url": "https://coinreaders.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/coinreaders.png"
+    },
+    {
+      "id": "despread",
+      "name": "디스프레드",
+      "name_en": "Despread",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "웹3 리서치와 한국 시장 진출 컨설팅 기업",
+      "since": null,
+      "website": "https://despread.io",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "디스프레드 공식 사이트",
+          "url": "https://despread.io",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/despread.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "factblock",
+      "name": "팩트블록",
+      "name_en": "Factblock",
+      "operator": null,
+      "category": "media_research",
+      "one_liner": "코리아 블록체인 위크(KBW)를 여는 행사 기획사",
+      "since": null,
+      "website": "https://factblock.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "팩트블록 공식 사이트",
+          "url": "https://factblock.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/factblock.png"
+    },
+    {
+      "id": "daxa",
+      "name": "닥사",
+      "name_en": "DAXA",
+      "operator": "디지털자산거래소 공동협의체",
+      "category": "association",
+      "one_liner": "원화 거래소 5곳의 자율규제 협의체",
+      "since": null,
+      "website": "https://kdaxa.org",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "닥사 공식 사이트",
+          "url": "https://kdaxa.org",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/daxa.png"
+    },
+    {
+      "id": "kba",
+      "name": "한국블록체인협회",
+      "name_en": "Korea Blockchain Association",
+      "operator": null,
+      "category": "association",
+      "one_liner": "블록체인과 가상자산 기업의 협회",
+      "since": null,
+      "website": "https://kblockchain.org",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국블록체인협회 공식 사이트",
+          "url": "https://kblockchain.org",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kba.png"
+    },
+    {
+      "id": "korfin",
+      "name": "한국핀테크산업협회",
+      "name_en": "KORFIN",
+      "operator": null,
+      "category": "association",
+      "one_liner": "핀테크 기업의 협회",
+      "since": null,
+      "website": "https://korfin.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국핀테크산업협회 공식 사이트",
+          "url": "https://korfin.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/korfin.png"
+    },
+    {
+      "id": "kbipa",
+      "name": "한국블록체인산업진흥협회",
+      "name_en": "KBIPA",
+      "operator": null,
+      "category": "association",
+      "one_liner": "블록체인 산업 진흥을 맡는 협회",
+      "since": null,
+      "website": "https://kbipa.org",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국블록체인산업진흥협회 공식 사이트",
+          "url": "https://kbipa.org",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kbipa.png"
+    },
+    {
+      "id": "kinternet",
+      "name": "한국인터넷기업협회",
+      "name_en": "Korea Internet Corporations Association",
+      "operator": null,
+      "category": "association",
+      "one_liner": "네이버, 카카오 등 인터넷 기업의 협회",
+      "since": null,
+      "website": "https://www.kinternet.org",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "한국인터넷기업협회 공식 사이트",
+          "url": "https://www.kinternet.org",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kinternet.png"
+    },
+    {
+      "id": "kofia",
+      "name": "금융투자협회",
+      "name_en": "KOFIA",
+      "operator": null,
+      "category": "association",
+      "one_liner": "증권사와 자산운용사의 자율규제 협회",
+      "since": null,
+      "website": "https://www.kofia.or.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "금융투자협회 공식 사이트",
+          "url": "https://www.kofia.or.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kofia.png"
+    },
+    {
+      "id": "kfb",
+      "name": "은행연합회",
+      "name_en": "Korea Federation of Banks",
+      "operator": null,
+      "category": "association",
+      "one_liner": "은행의 협회",
+      "since": null,
+      "website": "https://www.kfb.or.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "은행연합회 공식 사이트",
+          "url": "https://www.kfb.or.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/kfb.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "crefia",
+      "name": "여신금융협회",
+      "name_en": "CREFIA",
+      "operator": null,
+      "category": "association",
+      "one_liner": "카드사와 캐피탈사의 협회",
+      "since": null,
+      "website": "https://www.crefia.or.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "여신금융협회 공식 사이트",
+          "url": "https://www.crefia.or.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending"
+    },
+    {
+      "id": "asa",
+      "name": "아시아 스테이블코인 얼라이언스",
+      "name_en": "Asia Stablecoin Alliance",
+      "operator": null,
+      "category": "association",
+      "one_liner": "아시아의 스테이블코인 도입을 돕는 산업 네트워크",
+      "since": null,
+      "website": "https://asiastablecoin.vercel.app",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "Four Pillars 기업 목록(South Korea)",
+          "url": "https://policy.4pillars.io/south-korea/companies",
+          "kind": "internal"
+        },
+        {
+          "title": "아시아 스테이블코인 얼라이언스 공식 사이트",
+          "url": "https://asiastablecoin.vercel.app",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [
+        "one_liner"
+      ],
+      "notes": "2026-12-11 운영 사이트 기업 목록에서 옮겼다. 소개, 주주, 소식은 아직 1차 출처로 확인하지 않았다.",
+      "review": "pending",
+      "logo": "assets/logos/co/asa.png",
+      "logo_fit": "full"
     }
   ],
   "relationships": [
@@ -3566,7 +7443,7 @@
     }
   ],
   "notes": [
-    "범위: 원화 거래소 5곳, 주요 수탁·인프라 8곳, 결제·빅테크 7곳, 증권·토큰증권 11곳, 은행·금융그룹 9곳(총 42곳, 2026-12-11 ABC Cloud Wallet, 웨이브릿지 프라임 추가). KoFIU 신고 사업자 28곳 중 '그 외 신고 사업자'(코인마켓 거래소 등)는 VASP 등록부 데이터에서 다루므로 여기서는 뺐다.",
+    "범위: 총 147곳. 2026-12-11 사용자 요청으로 운영 사이트 기업 목록(151곳)에 맞춰 넓혔다. 운영 목록과 겹치는 곳은 기존 카드로 합쳤다(KB국민, 신한, 하나, 우리, NH농협은행은 금융그룹, 네이버페이, 미래에셋, 웨이브릿지, 안랩블록체인컴퍼니, 비트고, 루센트블록, 넥스트레이드). 서비스를 끝냈거나 가상자산과 관련이 없어진 카사, 펀블, 코인데스크 코리아, 스토리(데이터 재단으로 전환), 네오위즈(인텔라X 종료), 토스증권은 뺐다. review가 pending인 곳은 1차 출처로 확인하기 전이다.",
     "디지털자산법 제정안(2026-11-24 금융위 공개, 2026-11-26 유동수 의원 등 발의)은 디지털자산플랫폼운영자 주식 소유 한도를 특수관계인 합산 20%로 정한다. 금융위 승인을 받으면 시행령으로 최대 34%까지 허용할 예정이다. 지정 뒤 3년간 적용을 유예하며 중소형 거래소는 최대 3년을 추가로 연장할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "같은 제정안은 도입 초기 은행이 과반 지분을 보유한 컨소시엄부터 원화 스테이블코인 발행을 허용할 계획이다. 핀테크와 기술기업도 최대주주로 참여할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "네이버파이낸셜-두나무 주식교환(2026-12-08 기준): 공정위 전원회의가 2026-11-18·12-02 결론을 못 냈다. 교환일은 세 차례 연기돼 2027-03-31, 두나무 주총 2027-02-26. 2026-12-03 김형년 부회장 사임 보도, 양사는 딜을 예정대로 진행한다는 입장.",
@@ -3579,7 +7456,8 @@
     "2026-12-10 재조사 뒤 최근 소식 건수: 0건 비트고코리아, 커스텔라, 디에스알브이, SK텔레콤, 소유(루센트블록), 카사, 우리금융그룹, IBK기업은행. 1건 한국디지털자산수탁, 한국투자증권, NH투자증권, 뮤직카우, 신한금융그룹, 카카오뱅크, 케이뱅크, JB금융그룹. 2건 한국디지털에셋, 비댁스, 인피닛블록, 네이버, 미래에셋증권, 키움증권, KDX(가칭), 넥스체인지(NXT 컨소시엄), 한국예탁결제원, NH농협금융그룹. 회사 발표, 정부 보도자료, 공시만 넣었고 각 회사당 최근 3건까지 둔다. news 날짜는 본문의 발표일 기준이다.",
     "지분율은 DART·KIND 원문(정기보고서 주주 현황·재무제표 주석, 감사보고서 주석, 지분 변동 공시)으로 확인했다(2026-12-10). DART 공시 대상이 아닌 KODA·KDAC·비트고코리아는 주주 쪽 공시로 확인했다. 코인원의 차명훈 측 30.36%와 OKX벤처스 20%는 1차 원문을 찾지 못해 화면에서 뺐다. 인피닛블록의 수협은행 14.95%는 수협은행 공식 보도자료로 확인했다.",
     "전자금융업 등록은 카카오페이, 비바리퍼블리카, 네이버파이낸셜, 다날의 금융위원회 등록 공고 원문으로 확인했다. 금융지주 카드의 인가 칩은 지주회사 자체 인가가 아니라 계열사 보유 인가를 합쳐 표시한 값이어서 결정 메모에 분리 기준을 남겼다.",
-    "since(설립 연도)는 법인 설립일 기준으로 통일했다(DART 기업개황 설립일, 없으면 감사보고서 일반사항이나 회사 연혁). 서비스 출시 연도와 다른 경우(업비트 2017, 카카오뱅크와 케이뱅크 영업 개시 2017)는 각 회사 notes에 적었다. DART 공시가 없는 KODA, KDAC, 비댁스, 커스텔라, 넥스체인지는 보도 기준이라 unverified에 표시했다."
+    "since(설립 연도)는 법인 설립일 기준으로 통일했다(DART 기업개황 설립일, 없으면 감사보고서 일반사항이나 회사 연혁). 서비스 출시 연도와 다른 경우(업비트 2017, 카카오뱅크와 케이뱅크 영업 개시 2017)는 각 회사 notes에 적었다. DART 공시가 없는 KODA, KDAC, 비댁스, 커스텔라, 넥스체인지는 보도 기준이라 unverified에 표시했다.",
+    "새로 넣은 곳의 출처는 Four Pillars Asia Digital Asset Policy Center 기업 목록(https://policy.4pillars.io/developers#attribution, 출처 표시 조건)이다."
   ],
   "partner_logos": {
     "samsung-securities": "assets/logos/co/samsungpop.com-app.jpg",

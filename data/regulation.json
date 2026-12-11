@@ -257,7 +257,11 @@
       "id": "tax",
       "name": "세금",
       "status": "upcoming",
-      "one_line": "현행 소득세법상 과세 시행일은 2027-01-01이다. 2029년 유예안은 본회의를 통과했지만 공포 전이다."
+      "one_line": "현행 소득세법상 과세 시행일은 2027-01-01이다. 2029년 유예안은 본회의를 통과했지만 공포 전이다.",
+      "upcoming_note": {
+        "short": "가상자산 과세(현행법)",
+        "when": "2027.01.01 시행"
+      }
     },
     {
       "id": "institutional",
@@ -270,6 +274,7 @@
     {
       "id": "tax-2029-deferral",
       "title": "소득세법 개정안: 가상자산 과세 2029년 유예 본회의 통과",
+      "short": "과세 2029년 유예",
       "date": "2026-12-02",
       "status": "bill",
       "topics": [
@@ -362,6 +367,7 @@
     {
       "id": "dabl-gov-bill",
       "title": "디지털자산업의 혁신과 이용자 보호에 관한 법률안(유동수 정무위원장 대표발의)",
+      "short": "디지털자산법 정부 제정안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -389,6 +395,7 @@
     {
       "id": "dabl-fsc-announce",
       "title": "금융위, 디지털자산법 제정안 입법 추진 발표",
+      "short": "디지털자산법 제정 방향",
       "date": "2026-11-24",
       "status": "guidance",
       "topics": [
@@ -413,6 +420,7 @@
     {
       "id": "one-exchange-one-bank",
       "title": "1거래소 1은행 체계",
+      "short": "1거래소 1은행",
       "date": "2026-01-20",
       "status": "guidance",
       "topics": [
@@ -434,6 +442,7 @@
     {
       "id": "fx-act-transfer",
       "title": "외국환거래법 개정 시행: 가상자산이전업 등록제",
+      "short": "가상자산이전업 등록제",
       "date": "2026-12-03",
       "status": "in_force",
       "topics": [
@@ -458,6 +467,7 @@
     {
       "id": "sfi-refiling",
       "title": "개정 특금법 부칙신고 접수 결과와 심사 착수",
+      "short": "기존 사업자 재신고 심사",
       "date": "2026-11-24",
       "status": "guidance",
       "topics": [
@@ -478,6 +488,7 @@
     {
       "id": "security-measures",
       "title": "가상자산사업자 보안 강화 조치",
+      "short": "보안 강화 조치",
       "date": "2026-11-12",
       "status": "guidance",
       "topics": [
@@ -501,6 +512,7 @@
     {
       "id": "perp-warning",
       "title": "무기한 선물 이용자 유의사항",
+      "short": "무기한 선물 유의사항",
       "date": "2026-10-16",
       "status": "guidance",
       "topics": [
@@ -521,6 +533,7 @@
     {
       "id": "unregistered-block",
       "title": "미신고 가상자산사업자 웹사이트 국내 접속 차단",
+      "short": "미신고 사업자 접속 차단",
       "date": "2026-10-13",
       "status": "guidance",
       "topics": [
@@ -545,6 +558,7 @@
     {
       "id": "sfi-amend-2026",
       "title": "특금법 개정 시행: 대주주 심사 도입",
+      "short": "사업자 대주주 심사",
       "date": "2026-08-20",
       "status": "in_force",
       "topics": [
@@ -568,6 +582,7 @@
     {
       "id": "sfi-decree-2026",
       "title": "특금법 시행령 개정: 신고 요건 구체화",
+      "short": "신고 요건 강화",
       "date": "2026-08-11",
       "status": "in_force",
       "topics": [
@@ -589,6 +604,7 @@
     {
       "id": "travel-rule-wallets",
       "title": "트래블룰 전면 확대와 해외 및 개인지갑 이전 규율",
+      "short": "트래블룰 전면 확대",
       "date": "2026-08-11",
       "status": "upcoming",
       "topics": [
@@ -613,6 +629,7 @@
     {
       "id": "sfi-grace-end",
       "title": "기존 사업자 부채비율과 법령준수체계 요건 유예 종료",
+      "short": "기존 사업자 요건 유예 종료",
       "date": "2026-11-24",
       "status": "upcoming",
       "topics": [
@@ -633,6 +650,7 @@
     {
       "id": "sfi-base",
       "title": "특정금융정보법: 가상자산사업자 신고제",
+      "short": "가상자산사업자 신고제",
       "date": "2021-03-25",
       "status": "in_force",
       "topics": [
@@ -654,6 +672,7 @@
     {
       "id": "upa",
       "title": "가상자산 이용자 보호 등에 관한 법률",
+      "short": "가상자산이용자보호법",
       "date": "2024-07-19",
       "status": "in_force",
       "topics": [
@@ -675,6 +694,7 @@
     {
       "id": "nft-guideline",
       "title": "NFT의 가상자산 판단 가이드라인",
+      "short": "NFT 판단 기준",
       "date": "2024-06-10",
       "status": "guidance",
       "topics": [
@@ -695,6 +715,7 @@
     {
       "id": "realtime-recon",
       "title": "거래소 실시간 잔고대사와 내부통제 강화",
+      "short": "실시간 잔고대사",
       "date": "2026-04-06",
       "status": "guidance",
       "topics": [
@@ -715,6 +736,7 @@
     {
       "id": "withdrawal-delay",
       "title": "강화된 출금 지연 제도",
+      "short": "출금 지연 제도",
       "date": "2026-04-08",
       "status": "guidance",
       "topics": [
@@ -735,6 +757,7 @@
     {
       "id": "lending-guideline",
       "title": "가상자산 대여 서비스 가이드라인",
+      "short": "코인 대여 기준",
       "date": "2025-09-05",
       "status": "guidance",
       "topics": [
@@ -755,6 +778,7 @@
     {
       "id": "corp-roadmap",
       "title": "법인 가상자산 거래 단계적 허용 로드맵",
+      "short": "법인 거래 허용 로드맵",
       "date": "2025-02-13",
       "status": "guidance",
       "topics": [
@@ -779,6 +803,7 @@
     {
       "id": "corp-phase1",
       "title": "비영리법인과 거래소의 가상자산 매도 가이드라인(법인 1단계)",
+      "short": "비영리법인과 거래소 매도 허용",
       "date": "2025-05-02",
       "status": "guidance",
       "topics": [
@@ -799,6 +824,7 @@
     {
       "id": "sto-law",
       "title": "토큰증권 도입 전자증권법과 자본시장법 개정",
+      "short": "토큰증권 발행과 유통",
       "date": "2026-01-15",
       "status": "upcoming",
       "topics": [
@@ -824,6 +850,7 @@
     {
       "id": "sto-policy",
       "title": "토큰증권 정책방향",
+      "short": "토큰증권 정책방향",
       "date": "2026-09-04",
       "status": "guidance",
       "topics": [
@@ -847,6 +874,7 @@
     {
       "id": "sto-subrules",
       "title": "토큰증권 하위법규 개정안 입법예고",
+      "short": "토큰증권 하위법규",
       "date": "2026-10-01",
       "status": "bill",
       "topics": [
@@ -868,6 +896,7 @@
     {
       "id": "etf-bill-2211117",
       "title": "자본시장법 개정안: 가상자산 현물 ETF 허용",
+      "short": "가상자산 현물 ETF 허용",
       "date": "2025-08-26",
       "status": "bill",
       "topics": [
@@ -894,6 +923,7 @@
     {
       "id": "trust-beneficiary-bill-2221172",
       "title": "자본시장법 개정안: 비금전재산신탁 수익증권 허용",
+      "short": "비금전신탁 수익증권 허용",
       "date": "2026-12-08",
       "status": "bill",
       "topics": [
@@ -917,6 +947,7 @@
     {
       "id": "daba-2210736",
       "title": "디지털자산기본법안(민병덕 의원)",
+      "short": "민병덕 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -941,6 +972,7 @@
     {
       "id": "sc-2212298",
       "title": "가치안정형 디지털자산 발행업 등에 관한 법률안(김현정 의원)",
+      "short": "김현정 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -964,6 +996,7 @@
     {
       "id": "sc-2211777",
       "title": "가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안(김은혜 의원)",
+      "short": "김은혜 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -987,6 +1020,7 @@
     {
       "id": "sc-2211784",
       "title": "가치안정형 디지털자산의 발행 및 유통에 관한 법률안(안도걸 의원)",
+      "short": "안도걸 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1010,6 +1044,7 @@
     {
       "id": "bill-2218219",
       "title": "가상자산기본법안(김성원 의원)",
+      "short": "김성원 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1034,6 +1069,7 @@
     {
       "id": "bill-2215245",
       "title": "가상자산이용자보호법 전부개정법률안(이성권 의원)",
+      "short": "이성권 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1057,6 +1093,7 @@
     {
       "id": "bill-2214492",
       "title": "디지털자산의 시장 및 산업에 관한 법률안(박상혁 의원)",
+      "short": "박상혁 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1081,6 +1118,7 @@
     {
       "id": "bill-2213449",
       "title": "디지털자산 육성 기본법안(최보윤 의원)",
+      "short": "최보윤 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1104,6 +1142,7 @@
     {
       "id": "bill-2213266",
       "title": "디지털자산시장통합법안(김재섭 의원)",
+      "short": "김재섭 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1127,6 +1166,7 @@
     {
       "id": "bill-2213166",
       "title": "디지털자산시장의 혁신과 성장에 관한 법률안(이강일 의원)",
+      "short": "이강일 의원안",
       "date": "2026-12-03",
       "status": "bill",
       "topics": [
@@ -1151,6 +1191,7 @@
     {
       "id": "hangang-2",
       "title": "한국은행 프로젝트 한강 2단계 혁신금융서비스 지정",
+      "short": "한국은행 예금토큰 실험",
       "date": "2026-07-15",
       "status": "guidance",
       "topics": [
@@ -1174,6 +1215,7 @@
     {
       "id": "ico-ban",
       "title": "국내 ICO 금지 방침",
+      "short": "국내 ICO 금지",
       "date": "2017-09-29",
       "status": "guidance",
       "topics": [

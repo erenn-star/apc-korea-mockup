@@ -106,7 +106,7 @@ for i, c in enumerate(co.get("companies", [])):
     enum("companies", w, c.get("category"), cats, "category")
     if not c.get("one_liner"):
         warn("companies", w, "한 줄 소개가 비어 있음")
-    if not c.get("news"):
+    if not c.get("news") and c.get("review") != "pending":
         warn("companies", w, "1차 자료 최근 소식이 없음 (회사 발표·공시가 나오면 추가)")
     dates = [n.get("date") or "" for n in c.get("news", [])]
     if dates != sorted(dates, reverse=True):
@@ -119,6 +119,9 @@ for i, c in enumerate(co.get("companies", [])):
             warn("companies", w, "전자금융업 칩이 있지만 금융위원회 등록 공고 출처가 없음")
         if any("등록 원문" in str(x) for x in (c.get("unverified") or [])):
             warn("companies", w, "금융위원회 등록 공고가 있는데도 등록 원문 미확인으로 표시됨")
+pending = [c for c in co.get("companies", []) if c.get("review") == "pending"]
+if pending:
+    warn("companies", "review", f"1차 출처 확인 전인 기업 {len(pending)}곳 (확인하면 review 를 지움)")
 for i, r in enumerate(co.get("relationships", [])):
     w = f"relationships[{i}] {r.get('from_name')} → {r.get('to_name')}"
     enum("companies", w, r.get("type"), ["equity", "required_contract", "mou"], "type")
