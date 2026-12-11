@@ -256,7 +256,7 @@
       ${sec("o-glance", "규제 현황", "", glance, "no-head")}
       ${sec("o-progress", "최근 규제 진전", moreLink("#regulation", "규제 전체 보기"), progress)}
       ${sec("o-regulators", "규제기관", "", regs)}
-      ${sec("o-licences", "라이선스", moreLink("#licences", "요건과 보유사"), lics)}
+      ${sec("o-licences", "라이선스", moreLink("#licences", "라이선스 바로 가기"), lics)}
       ${arr(REG.watch).length ? sec("o-watch", "다가오는 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", "전체 뉴스"), news)}
       ${sec("o-companies", "마켓맵", moreLink("#companies", "마켓맵 바로 가기"), coMini)}
