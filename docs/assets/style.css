@@ -1491,10 +1491,10 @@ body.rm-open{overflow:hidden}
 .cm-cat-head h3{margin-top:4px;font-size:clamp(28px,2.8vw,36px);line-height:1.3}
 .cm-cat-stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin:28px 0 0}
 .cm-cat-stats dd{margin:0;font-size:28px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
-.cm-cat-stats dt{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--ink-3)}
+.cm-cat-stats dt{margin-top:6px;font-size:14px;color:var(--ink-3)}
 .cm-cat .cm-cards{margin-top:20px}
 .new-dot{display:inline-block;flex:none;width:8px;height:8px;margin:0 3px;border-radius:50%;background:var(--new-dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--new-dot) 20%,transparent)}
-.cm-stats .new-dot{margin-left:11px;vertical-align:1px}
+.cm-cat-stats .new-dot,.cm-stats .new-dot{width:7px;height:7px;margin:0 0 0 5px;vertical-align:8px}
 .cm-co>.new-dot{position:absolute;top:18px;right:15px}
 .cm-co-what{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cm-co-news{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule)}
