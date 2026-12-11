@@ -18,7 +18,7 @@
     established: ["Established", "명시적인 제도가 마련되어 시행 중"],
     developing: ["Developing", "입법 또는 제도 정비가 공식적으로 진행 중"],
     limited: ["Limited", "일부 규정만 존재하거나 기존 법률에 의존"],
-    absent: ["Absent", "관련 제도 및 구체적인 제도화 움직임 부재"],
+    absent: ["Absent", "관련 제도도, 구체적인 제도화 움직임도 없음"],
     prohibited: ["Prohibited", "해당 활동이 명시적으로 금지됨"],
   };
   // 세금 강도: 제도 등급(LVL)과 다른 잣대. now는 지금 강도, next는 시행 예정일 때 시행 후 강도
@@ -567,7 +567,7 @@
       ${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}`;
 
     return `
-      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 관련 법, 규칙, 당국 가이드 전부. 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지 쉬운 말로 풀고 원문을 연결했다.</p></div>
+      <div class="page-h"><h2>주요 규제 진척</h2><p>대한민국의 가상자산 관련 법, 규칙, 당국 가이드를 모았다. 지금 적용되는 것과 앞으로 바뀔 것, 당국이 규칙을 어떻게 읽는지 쉬운 말로 풀고 원문을 연결했다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
