@@ -1301,8 +1301,9 @@ body.rm-open{overflow:hidden}
 .rm-gh strong span{margin-left:2px;color:var(--ink-3);font-weight:400}
 .rm-gh small{display:block;color:var(--ink-3);font-size:14px;line-height:1.45;margin-top:3px;word-break:keep-all}
 .rm-chips{display:flex;flex-wrap:wrap;gap:9px}
-.rm-chip{display:inline-flex;align-items:baseline;gap:7px;padding:8px 17px;border-radius:999px;border:2px solid var(--kc,var(--blue));background:var(--paper);font-size:16.5px;line-height:1.35;color:var(--ink);transition:background .15s}
-.rm-chip small{font-size:14px;color:var(--ink-3)}
+.rm-chip{display:inline-flex;align-items:center;gap:9px;padding:6px 17px 6px 7px;border-radius:999px;border:2px solid var(--kc,var(--blue));background:var(--paper);font-size:16.5px;line-height:1.35;color:var(--ink);transition:background .15s}
+.rm-chip .mono-logo{width:28px;height:28px;border-radius:999px}
+.rm-chip small{margin-left:4px;font-size:14px;color:var(--ink-3)}
 .rm-chip:hover,.rm-chip:focus-visible{background:var(--blue-50)}
 .rm-chip:not([data-rmgo]){cursor:default}
 .k-fin{--kc:var(--blue)}.k-big{--kc:#d08a2e}.k-crypto{--kc:#5d79a8}.k-sub{--kc:#767d8c}

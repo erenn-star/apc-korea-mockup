@@ -80,7 +80,7 @@
   const favUrl = (h, sz) => FAV[h] || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   // 자체 배경이 있는 아이콘(logo_fit: "full")은 여백 없이 칸을 꽉 채운다
-  const LOGO_FULL = new Set(arr(CO.companies).filter((c) => c.logo_fit === "full").map((c) => c.logo));
+  const LOGO_FULL = new Set(arr(CO.companies).filter((c) => c.logo_fit === "full").map((c) => c.logo).concat(["samsung-securities", "dunamu-partners", "vivre", "levvels", "posco-international", "optimism"].map((k) => (CO.partner_logos || {})[k])));
   const mono = (name, cls = "", url = "", logo = "") => {
     const h = hostOf(url);
     const src = logo || (h ? favUrl(h, 64) : "");
@@ -568,10 +568,10 @@
     const name = c ? c.name : ((relKey(r0, "from") === id || r0.from === id ? r0.from_name : r0.to_name) || id);
     const isTo = (r) => relKey(r, "to") === id || r.to === id;
     const chip = (r, side, sub) => {
-      const oid = relKey(r, side), kind = sub ? "sub" : relKind(oid, r, side), k = arr(CO.relationships).indexOf(r);
+      const oid = relKey(r, side), kind = sub ? "sub" : relKind(oid, r, side), k = arr(CO.relationships).indexOf(r), oc = companyById(oid);
       const more = relsOf(oid).some((x) => x !== r);
       kinds.add(kind);
-      return `<button class="rm-chip k-${kind}" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${k}">${esc(relChipName(r, side))}${r.short ? ` <small>${esc(r.short)}</small>` : ""}</button>`;
+      return `<button class="rm-chip k-${kind}" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${k}">${mono(relChipName(r, side), "", oc && oc.website, (oc && oc.logo) || (CO.partner_logos || {})[oid] || "")}<span>${esc(relChipName(r, side))}${r.short ? ` <small>${esc(r.short)}</small>` : ""}</span></button>`;
     };
     const kinds = new Set();
     // 운영사가 따로 있는 회사(업비트와 두나무)는 주주와 계열사의 주체를 운영사로 적는다
