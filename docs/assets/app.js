@@ -88,8 +88,9 @@
   // 출처 링크: 1차가 아니면 '보도' 표시를 붙임
   const srcLink = (src, label) => (src && src.url ? ext(src.url, label || src.title) + (src.kind === "secondary" ? ` <span class="sec-tag" title="1차 자료를 찾지 못해 언론 보도를 출처로 둔 항목">보도</span>` : "") : "");
   const stChip = (st) => `<span class="rg-status rg-s-${esc(st)}">${esc(STATUS[st] || st)}</span>`;
-  const ansCls = (s) => ({ "가능": "ok", "조건부": "cond", "불가": "no", "예정": "cond", "시행 예정": "cond", "법안 계류": "bill", "계류": "bill" }[s] || "bill");
-  const ans = (o) => (o ? `<span class="ans ${ansCls(o.status)}">${esc(o.status)}</span>` : `<span class="mut">-</span>`);
+  // 답 표시: 채운 점 가능, 반만 채운 점 조건부, 빈 점 불가, 점선 아직(예정, 법안 계류)
+  const ansCls = (s) => ({ "가능": "", "조건부": "half", "불가": "hollow" }[s] == null ? "dash" : { "가능": "", "조건부": "half", "불가": "hollow" }[s]);
+  const ans = (o) => (o ? `<span class="ans"><span class="dot ${ansCls(o.status)}"></span>${esc(o.status)}</span>` : "");
   const lvlTag = (lv) => {
     const c = `var(--lvl-${lv})`;
     const hollow = lv === "developing" || lv === "limited";
@@ -574,7 +575,8 @@
       <div id="docs"></div>`;
 
     const cid = (rows, cols, keys) => `<table class="cid"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}<th class="pmc"></th></tr></thead><tbody>
-      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k) => r[k] ? `<td ${!r[keys[1]] && k === keys[0] ? 'colspan="2"' : ""}>${ans(r[k])}<div class="t">${T(r[k], "text")}${r.source && k === keys[0] ? ` ${ext(r.source.url, "출처")}` : ""}</div></td>` : "").join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>`).join("")}</tbody></table>`;
+      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k) => `<td class="st">${ans(r[k])}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
+      <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${ext(r.source.url, "출처")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
     const qa = `
       <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="link" data-act="cidall" style="font-size:14px">답 모두 펼치기</button></div>
       ${cid(arr(REG.qa_users), ["투자, 이용", "개인", "법인"], ["individual", "corporate"])}
