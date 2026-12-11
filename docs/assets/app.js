@@ -227,7 +227,6 @@
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
             <table>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td class="sub">${esc(v[1])}</td></tr>`).join("")}</table>
           </details>
-          <a class="more glance-more" href="#">다른 마켓과 비교 <span aria-hidden="true">→</span></a>
         </div>
       </div>${indBlock()}`;
 
