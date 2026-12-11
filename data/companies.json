@@ -541,7 +541,22 @@
       },
       "shareholders": "하나금융그룹 24.7% (2026-09-30), SK텔레콤 10.0% (2025-12-31)",
       "group": "hana-financial",
-      "news": [],
+      "news": [
+        {
+          "date": "2026-11-24",
+          "title": "FIU, 기존 가상자산사업자 28개사 부칙신고 접수 결과 발표",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/88195",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-08-19",
+          "title": "비트고코리아, 가상자산사업자 신고 수리",
+          "outlet": "BitGo 보도자료",
+          "url": "https://www.bitgo.com/press/bitgo-korea-becomes-first-new-korean-entity-established-by-a-global-digital-asset-company-to-secure-vasp-registration-in-south-korea/",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
@@ -851,7 +866,15 @@
       },
       "shareholders": null,
       "group": null,
-      "news": [],
+      "news": [
+        {
+          "date": "2026-11-24",
+          "title": "FIU, 기존 가상자산사업자 28개사 부칙신고 접수 결과 발표",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/88195",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
@@ -966,7 +989,15 @@
       },
       "shareholders": null,
       "group": null,
-      "news": [],
+      "news": [
+        {
+          "date": "2026-11-24",
+          "title": "FIU, 기존 가상자산사업자 28개사 부칙신고 접수 결과 발표",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/88195",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
@@ -1438,7 +1469,15 @@
       "licence_detail": null,
       "shareholders": "SK㈜ 30.57% (2026-09-30)",
       "group": "skt",
-      "news": [],
+      "news": [
+        {
+          "date": "2026-08-19",
+          "title": "SK텔레콤이 지분 10%를 가진 비트고코리아, 가상자산사업자 신고 수리",
+          "outlet": "BitGo 보도자료",
+          "url": "https://www.bitgo.com/press/bitgo-korea-becomes-first-new-korean-entity-established-by-a-global-digital-asset-company-to-secure-vasp-registration-in-south-korea/",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "SK텔레콤 분기보고서(2026.09) VII. 주주에 관한 사항",
@@ -1865,7 +1904,15 @@
       "licence_detail": null,
       "shareholders": "최대주주 허세영 대표, 5% 이상 한국사우스폴벤처투자펀드3호, 하나비욘드파이낸스 (2026-02-13)",
       "group": null,
-      "news": [],
+      "news": [
+        {
+          "date": "2026-02-13",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/86295",
+          "kind": "primary",
+          "title": "금융위, 조각투자 장외거래소 예비인가 2곳 선정, 루센트블록은 불승인"
+        }
+      ],
       "sources": [
         {
           "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026-02-13)",
@@ -1900,7 +1947,15 @@
       "licence_detail": null,
       "shareholders": "대신증권 96.38% (2026-09-30)",
       "group": null,
-      "news": [],
+      "news": [
+        {
+          "date": "2026-02-13",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/86295",
+          "kind": "primary",
+          "title": "금융위, 카사가 지분 참여한 KDX에 조각투자 장외거래소 예비인가"
+        }
+      ],
       "sources": [
         {
           "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026-02-13)",
@@ -2259,7 +2314,22 @@
       "licence_detail": null,
       "shareholders": "우리금융지주 우리사주조합 6.61%, 우리은행 우리사주조합 1.71% (2026-09-30)",
       "group": "woori-financial",
-      "news": [],
+      "news": [
+        {
+          "date": "2026-07-27",
+          "title": "쿠팡-우리은행, 스테이블코인 결제와 정산 기술검증 완료",
+          "outlet": "쿠팡 뉴스룸",
+          "url": "https://news.coupang.com/archives/64957/",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-07-15",
+          "title": "프로젝트 한강 2단계 예금토큰 테스트 혁신금융서비스 지정(7개 은행)",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/87338",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "쿠팡-우리은행, 상용 서비스 기반 스테이블 코인 결제-정산 기술 검증 완료 (쿠팡 뉴스룸, 2026-07-27)",
@@ -2516,7 +2586,7 @@
       "name_en": "Industrial Bank of Korea",
       "operator": "중소기업은행",
       "category": "bank_group",
-      "one_liner": "재정경제부가 최대주주인 국책은행",
+      "one_liner": "재정경제부가 최대주주인 국책은행. 한국은행 프로젝트 한강 예금토큰 테스트에 참여한다",
       "since": 1961,
       "website": "https://www.ibk.co.kr",
       "licences": [
@@ -2525,7 +2595,15 @@
       "licence_detail": null,
       "shareholders": "재정경제부 59.5%, 산업은행 7.2%, 수출입은행 1.8% (2026-06-30)",
       "group": null,
-      "news": [],
+      "news": [
+        {
+          "date": "2026-07-15",
+          "title": "프로젝트 한강 2단계 예금토큰 테스트 혁신금융서비스 지정(7개 은행)",
+          "outlet": "금융위원회 보도자료",
+          "url": "https://www.fsc.go.kr/no010101/87338",
+          "kind": "primary"
+        }
+      ],
       "sources": [
         {
           "title": "반기보고서 2026.06 (중소기업은행, 2026-08-14)",
