@@ -642,7 +642,7 @@
     $("#rmOrb").innerHTML = `
       <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p></div><p class="ro-sum"><b>${rels.length}</b>건의 관계, <b>${oids.length}</b>곳</p>
       <div class="ro ${named ? "named" : ""}" style="--sz:${size.toFixed(2)}cqw">
-        <svg viewBox="0 0 100 100" aria-hidden="true">${used.map((k, i) => `<circle cx="50" cy="50" r="${R[i]}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}"/>`).join("")}</svg>
+        <svg viewBox="0 0 100 100" aria-hidden="true">${R.slice().reverse().map((x) => `<circle cx="50" cy="50" r="${x.toFixed(2)}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}"/>`).join("")}</svg>
         <div class="ro-c">${mono(name, "", c && c.website, (c && c.logo) || relLogo(id))}</div>
         ${used.map((k, i) => `<span class="ro-l" style="top:${(50 - R[i]).toFixed(2)}%">${REL_RINGS[k]} ${rels.filter((r) => ring(r) === k).length}</span>`).join("")}
         ${inner.map((x) => `<button class="ro-n" data-rmgo="${esc(x.oid)}" data-o="${esc(x.oid)}" style="left:${pos[x.oid][0].toFixed(2)}%;top:${pos[x.oid][1].toFixed(2)}%" aria-label="${esc(nmOf(x.r))}">${logoOf(x.oid, nmOf(x.r))}<span><b>${esc(nmOf(x.r))}</b>${named ? "" : `<small>${esc(x.t)}</small>`}</span></button>`).join("")}
