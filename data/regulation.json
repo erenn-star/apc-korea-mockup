@@ -1511,7 +1511,7 @@
       "name": "재정경제부",
       "role": "경제정책과 세제, 외환제도를 맡는다.",
       "on_crypto": "2026년 12월 3일 시행된 개정 외국환거래법에 따라 국경 간 가상자산 이전 업무를 하는 사업자의 등록을 받는다. 가상자산 과세를 2029년으로 미루는 세법 개정을 추진했다.",
-      "url": "https://www.moef.go.kr"
+      "url": "https://www.mofe.go.kr"
     },
     {
       "abbr": "NTS",
@@ -1674,42 +1674,95 @@
     {
       "q": "거래소를 운영하려면 라이선스가 필요한가?",
       "a": "필요하다. 2021년부터 FIU에 신고해야 영업할 수 있고, 2026년 8월 20일부터는 대주주도 심사를 받는다. 신고한 사업자는 28곳이다. 디지털자산법 제정안이 통과되면 신고제는 인가제로 바뀐다.",
-      "sources_from": "rating:exchange"
+      "sources": [
+        {
+          "title": "금융위원회 보도자료: 기존 가상자산사업자 신고 결과",
+          "url": "https://www.fsc.go.kr/no010101/88195",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "스테이블코인을 발행할 수 있나?",
       "a": "아직 발행 근거가 되는 법은 없다. 2026년 11월 26일 발의된 디지털자산법 제정안은 국회에 계류 중이다. 제정안이 통과되면 원화 스테이블코인 발행에는 금융위 인가가 필요하다.",
-      "sources_from": "rating:stablecoin"
+      "sources": [
+        {
+          "title": "국회 의안정보: 디지털자산법 제정안",
+          "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "가상자산에 세금이 붙나?",
       "a": "아직 붙지 않는다. 과세가 시행되면 연 250만 원을 넘는 소득에 20%, 지방소득세를 포함해 22%를 매긴다. 현행 소득세법상 시행일은 2027년 1월 1일이지만, 2029년 1월 1일로 미루는 개정안이 본회의를 통과해 공포를 기다리고 있다.",
-      "sources_from": "indicator:tax"
+      "sources": [
+        {
+          "title": "국가법령정보센터: 소득세법 가상자산 과세 조항",
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280405&efYd=20270101",
+          "kind": "primary"
+        },
+        {
+          "title": "국회 의안정보: 소득세법 개정안(과세 유예)",
+          "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "실물자산을 토큰화할 수 있나?",
       "a": "2027년 2월 4일부터 토큰증권으로 발행하고 유통할 수 있다. 분산원장을 증권 계좌부로 인정하는 전자증권법과 자본시장법 개정안이 국회를 통과했다. 시행령과 감독규정 등 하위법규도 같은 날 시행될 예정이다.",
-      "sources_from": "rating:tokenisation"
+      "sources": [
+        {
+          "title": "금융위원회 보도자료: 토큰증권 하위법규 입법예고",
+          "url": "https://www.fsc.go.kr/no010101/87838",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "법인도 가상자산을 거래할 수 있나?",
       "a": "일부만 가능하다. 2025년 6월부터 비영리법인과 가상자산거래소가 보유한 가상자산을 팔 수 있게 됐다. 상장사와 전문투자자의 매매를 허용하는 2단계는 아직 시행되지 않았다.",
-      "sources_from": "rating:institutional"
+      "sources": [
+        {
+          "title": "금융위원회 보도자료: 비영리법인과 거래소의 가상자산 매도 허용",
+          "url": "https://www.fsc.go.kr/eng/pr010101/84489",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "가상자산 수탁은 어떻게 규제되나?",
       "a": "수탁업과 지갑업도 FIU에 신고해야 하며, 신고된 곳은 10곳이다. 이용자보호법에 따라 고객 자산을 분리해 보관하고, 고객 가상자산의 80% 이상을 콜드월렛에 두어야 한다. 디지털자산법 제정안이 통과되면 보관업도 인가제로 바뀐다.",
-      "sources_from": "rating:custody"
+      "sources": [
+        {
+          "title": "금융위원회 보도자료: 기존 가상자산사업자 신고 결과",
+          "url": "https://www.fsc.go.kr/no010101/88195",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "최근에 무엇이 바뀌었나?",
       "a": "2026년 12월 3일 개정 외국환거래법이 시행됐다. 국경 간 가상자산 이전 업무를 하는 사업자는 재정경제부에 등록해야 하며, 이전 내역은 한국은행에 보고된다.",
-      "sources_from": "item:2026-12-03:외국환"
+      "sources": [
+        {
+          "title": "재정경제부 보도자료: 외국환거래법 개정 시행",
+          "url": "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080120&menuNo=4010100",
+          "kind": "primary"
+        }
+      ]
     },
     {
       "q": "디지털자산법 제정안이 통과되면 무엇이 바뀌나?",
       "a": "특금법의 신고제와 가상자산이용자보호법이 하나의 법으로 합쳐진다. 매매, 중개, 보관 사업자는 신고 대신 금융위 인가를 받아야 하고, 원화 스테이블코인 발행에도 금융위 인가가 필요하다. 국내 ICO는 백서를 신고하면 할 수 있고, 거래소 대주주 지분은 20%로 제한된다. 제정안은 2026년 12월 14일 입법예고가 끝나면 정무위원회 심사를 거치며, 2027년 초 통과가 예상된다. 통과되면 공포 1년 뒤 시행된다.",
-      "sources_from": "rating:stablecoin"
+      "sources": [
+        {
+          "title": "국회 의안정보: 디지털자산법 제정안",
+          "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D5BD6C07B5484BB0989ED8EB04B59B",
+          "kind": "primary"
+        }
+      ]
     }
   ]
 }
