@@ -1485,3 +1485,8 @@ body.rm-open{overflow:hidden}
 
 /* 등급: 동그라미를 같은 세로줄에 맞춘다 */
 .rating .lvl{flex:none;min-width:62px;justify-content:flex-start}
+
+/* 타임라인: 오늘을 기준으로 지난 일과 예정 일정을 나눈다 */
+.tl li.is-now:before{background:var(--blue);box-shadow:0 0 0 5px var(--blue-50)}
+.tl li.is-now time,.tl li.is-now .tl-title{color:var(--blue)}
+.tl li.is-now .tl-title{font-size:16px;font-weight:500}

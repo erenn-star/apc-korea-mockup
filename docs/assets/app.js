@@ -319,14 +319,13 @@
   function watchList() {
     return `<ul class="ov-peek ov-watch">${arr(REG.watch).filter((w) => w.date > TODAY).map((w) => `<li><time>${d(w.date)}</time><div><strong>${T(w, "title")} ${B(w)}</strong><p>${T(w, "detail")}</p></div></li>`).join("")}</ul>`;
   }
+  // 지난 일은 timeline, 앞으로의 일은 watch(다가오는 일정)에서 가져온다. 같은 일정을 두 번 적지 않기 위해서다
   function timeline() {
-    const tl = arr(REG.timeline).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    const lastPast = tl.filter((t) => !(t.future || t.date > TODAY)).slice(-1)[0];
-    const items = tl.map((t) => {
-      const fut = t.future || t.date > TODAY;
-      return `<li class="${fut ? "fut" : ""} ${t === lastPast ? "is-latest" : ""}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
-    }).join("");
-    return `<ol class="tl">${items}</ol>`;
+    const asc = (a, b) => String(a.date).localeCompare(String(b.date));
+    const past = arr(REG.timeline).filter((t) => t.date <= TODAY).sort(asc);
+    const next = arr(REG.watch).filter((t) => t.date > TODAY).sort(asc);
+    const li = (t, cls) => `<li class="${cls}"><time>${d(t.date)}</time><div><div class="tl-title">${T(t, "title")} ${B(t)}</div><p class="tl-detail">${T(t, "detail")}</p></div></li>`;
+    return `<ol class="tl">${past.map((t) => li(t, "")).join("")}<li class="is-now"><time>${d(TODAY)}</time><div class="tl-title">오늘</div></li>${next.map((t) => li(t, "fut")).join("")}</ol>`;
   }
 
   /* =========================================================
