@@ -1165,7 +1165,6 @@ td .chip:not([style]){font-size:inherit}
 .search:focus,.cm-search:focus{border-color:var(--blue)}
 /* 거르는 줄: 왼쪽에 이름, 오른쪽에 글자 단추 (라이선스, 뉴스 같은 모양) */
 .news-filter{display:grid;margin:0 0 28px}
-.news-filter:has(+#licFinder){margin-bottom:0}
 .nf-links button[aria-pressed=true]{color:var(--blue);font-weight:600}
 .nf-links small{margin-left:5px;font-size:13px;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
 /* 글자 탭 */
@@ -1248,7 +1247,6 @@ td .chip:not([style]){font-size:inherit}
 .namechips button{font-size:15px;text-align:left;color:var(--ink-2)}
 .namechips button:hover,.namechips button[aria-pressed=true]{color:var(--blue)}
 .namechips button[aria-pressed=true]{font-weight:600}
-#licFinder>.search{margin-top:20px}
 .co-detail{margin-top:36px}
 .lh{--lh-new:var(--st-upcoming);--lh-gone:var(--lvl-absent);--lh-line:var(--blue);--lh-mono:var(--font);margin-top:20px;--surface:var(--paper)}
 
@@ -1267,7 +1265,6 @@ td .chip:not([style]){font-size:inherit}
 @media (max-width:640px){.cid td.st{width:auto}.cid-who{display:block;margin:0}}
 @media (max-width:720px){.fb-link strong{white-space:normal;font-size:13px}}
 #licFinder>.nw-count{margin:0 0 20px}
-#licFinder>.news-filter+.nw-count{margin-top:-8px}
 .cm-card-src summary{display:inline-flex;gap:8px;list-style:none}
 .cm-card-src summary::-webkit-details-marker{display:none}
 .cm-card-src summary:after{content:"+"}
@@ -1507,3 +1504,23 @@ body.rm-open{overflow:hidden}
 .cm-co .cm-name:not(:has(em)){justify-content:center;padding-top:0}
 .cm-co .cm-name{display:flex;flex-direction:column;min-height:48px;padding-top:4px;overflow-wrap:anywhere}
 .cm-co .cm-name em{line-height:1.35;text-wrap:balance}
+
+/* 라이선스 탐색: 찾는 방식 탭, 한 줄 거르기, 회사 찾기 */
+.lf-mode{display:flex;gap:32px;margin-top:26px}
+.lf-mode button{padding-bottom:8px;border-bottom:2px solid transparent;font-size:20px;color:var(--ink-3);transition:color .15s}
+.lf-mode button:hover{color:var(--ink)}
+.lf-mode button[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue);font-weight:500}
+.lf-cats{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:26px 0 22px}
+.lf-cats button{font-size:16px;color:var(--ink-2);white-space:nowrap}
+.lf-cats button:hover,.lf-cats button[aria-pressed=true]{color:var(--blue)}
+.lf-cats button[aria-pressed=true]{font-weight:600}
+.lf-cats small{margin-left:5px;font-size:14px;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lf-cats i{width:1px;height:16px;background:var(--rule-2)}
+.lf-search{position:relative;display:block;margin:26px 0 28px;color:var(--ink-3)}
+.lf-search svg{position:absolute;top:50%;left:20px;transform:translateY(-50%);pointer-events:none}
+.lf-search input{width:100%;height:56px;padding:0 20px 0 50px;border:1px solid var(--rule-2);border-radius:16px;background:var(--surface);font:inherit;font-size:18px;color:var(--ink);outline:none;transition:border-color .15s}
+.lf-search input:focus{border-color:var(--blue)}
+.lf-search input::placeholder{color:var(--ink-3);opacity:1}
+#licHits .namechips{margin-top:0}
+.namechips button{font-size:16px}.namechips small{font-size:13px}
+@media (max-width:720px){.lf-mode{gap:24px}.lf-mode button{font-size:18px}.lf-cats i{display:none}}

@@ -48,7 +48,7 @@
   };
   const IND_SCHEDULED = ["Scheduled", "시행 예정", "과세 규정은 법에 있지만 시행 전. 시행 후 강도를 함께 표시"];
   const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
-  const NEWS_TOPIC = { exchange: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
+  const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰 증권", tax: "세금", institutional: "법인 참여" };
   const KIND = { regulation: "규제", company: "기업" };
   const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "기타" };
   const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타" };
@@ -385,7 +385,7 @@
       ${n ? `<span class="cm-co-news"><span><time>${d(n.date)}</time>${esc(n.title)}</span></span>` : ""}
     </button></li>`;
   }
-  function renderCm() {
+  function renderCm(typing) {
     const el = $("#cm");
     if (!el) return;
     const cos = arr(CO.companies), cats = catStats(), q = coState.q.trim().toLowerCase();
@@ -416,11 +416,12 @@
         <div class="cm-cat-pager"><button data-cat="${esc(prev.id)}"><small>이전</small>← ${esc(prev.name)}</button><button class="is-next" data-cat="${esc(next.id)}"><small>다음</small>${esc(next.name)} →</button></div>
       </section>`;
     }
+    if (typing && $("#cmBody", el)) { $("#cmBody", el).innerHTML = body; $$("#coCats button", el).forEach((b) => b.classList.toggle("is-active", !q && b.dataset.cat === coState.cat)); return; }
     el.innerHTML = `
       <div class="cm-bar"><div class="cm-top"><div class="cm-stats"><span><strong>${cos.length}</strong>기업</span><span><strong>${cats.length}</strong>카테고리</span><span><strong>${inNews}</strong>이번 달 신규 소식${newDot}</span></div>
         <input class="cm-search" id="coSearch" placeholder="회사 찾기" value="${esc(coState.q)}" autocomplete="off"></div>
       <div class="cm-cats" id="coCats"><button data-cat="all" class="${coState.cat === "all" && !q ? "is-active" : ""}">전체 <span>${cos.length}</span></button>${cats.map((c) => `<button data-cat="${esc(c.id)}" class="${coState.cat === c.id && !q ? "is-active" : ""}">${esc(c.name)} <span>${c.n}</span></button>`).join("")}</div></div>
-      ${body}
+      <div id="cmBody">${body}</div>
       <details class="legend-lvl cm-criteria"><summary>기업 포함 기준</summary>
         <ul class="sub">${arr(CO.inclusion_criteria).map((x, i) => `<li>${T(CO.inclusion_criteria, i)}</li>`).join("")}</ul>
         <div class="ed-only">${arr(CO.categories).map((c) => `<div>${T(c, "name")}: <span class="sub">${T(c, "desc")}</span> ${B(c)}</div>`).join("")}</div></details>`;
@@ -867,7 +868,7 @@
     if (arg && arg.startsWith("lic:")) { licState.mode = "lic"; licState.lic = arg.slice(4); licState.cat = "all"; licState.status = "active"; licState.pend = false; if (!arr(VA.vasps).some((v) => v.licence === licState.lic)) { const lid = licState.lic; licState.lic = null; setTimeout(() => { const c = document.getElementById("lic-" + lid); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); } }
     if (arg && arg.startsWith("co:")) { licState.mode = "co"; licState.co = arg.slice(3); }
     const finder = `
-      <div class="news-filter">${nfRow("찾는 기준", `<button data-mode="lic" aria-pressed="${licState.mode === "lic"}">라이선스</button><button data-mode="co" aria-pressed="${licState.mode === "co"}">기업</button>`, 'id="licMode"')}</div>
+      <div class="lf-mode" id="licMode"><button data-mode="lic" aria-pressed="${licState.mode === "lic"}">라이선스로 찾기</button><button data-mode="co" aria-pressed="${licState.mode === "co"}">기업으로 찾기</button></div>
       <div id="licFinder"></div>`;
     const list = `<div class="licences">${arr(VA.licences).map((l) => {
       const n = l.holders_count || 0, future = l.effective && l.effective > TODAY;
@@ -913,20 +914,23 @@
     const active = arr(VA.vasps);
     const gone = arr(VA.pipeline);
     const st = licState.status === "gone" ? "gone" : "active";
-    const tabs = nfRow("상태", `<button data-st="active" aria-pressed="${st === "active"}">신고 수리<small>${active.length}</small></button><button data-st="gone" aria-pressed="${st === "gone"}">유효기간 만료<small>${gone.length}</small></button>`, 'id="licStatus"');
+    // 거르기는 한 줄에서 하나만 고른다: 유형 다음에 갱신 심사 중, 만료
+    const pending = active.filter((v) => v.renewal_status === "pending");
+    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["custody_wallet", "수탁, 지갑"], ["other", VCAT.other]]
+      .map(([id, name, list]) => [id, name, list || active.filter((v) => vaspCat(v) === id)]).filter((g) => g[0] === "all" || g[2].length);
+    const on = st === "gone" ? "gone" : licState.lic ? "" : licState.pend ? "pending" : licState.cat;
+    const fb = (id, name, n) => `<button data-cat="${id}" aria-pressed="${on === id}">${esc(name)}<small>${n}</small></button>`;
+    const tabs = `<div class="lf-cats" id="licCats">${groups.map(([id, name, list]) => fb(id, name, list.length)).join("")}<i aria-hidden="true"></i>${fb("pending", "갱신 심사 중", pending.length)}${fb("gone", "유효기간 만료", gone.length)}</div>`;
     if (st !== "active") {
-      el.innerHTML = `<div class="news-filter">${tabs}</div>` + (gone.length ? `<table class="lt"><thead><tr><th>회사</th><th>유형</th><th>최초 수리일</th><th>만료일</th></tr></thead><tbody>${gone.map((p) => `<tr><td>${esc(p.name)}${p.operator && opName(p.operator) !== p.name ? ` <span class="mut">(${esc(opName(p.operator))})</span>` : ""} ${B(p)}</td><td>${esc(LIC_SHORT[p.licence] || "")}</td><td class="mut">${d(p.first_registered)}</td><td class="mut">${p.date_note ? esc(p.date_note) : d(p.date)}</td></tr>`).join("")}</tbody></table><p class="note">${T(VA, "pipeline_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`);
+      el.innerHTML = tabs + (gone.length ? `<table class="lt"><thead><tr><th>회사</th><th>유형</th><th>최초 수리일</th><th>만료일</th></tr></thead><tbody>${gone.map((p) => `<tr><td>${esc(p.name)}${p.operator && opName(p.operator) !== p.name ? ` <span class="mut">(${esc(opName(p.operator))})</span>` : ""} ${B(p)}</td><td>${esc(LIC_SHORT[p.licence] || "")}</td><td class="mut">${d(p.first_registered)}</td><td class="mut">${p.date_note ? esc(p.date_note) : d(p.date)}</td></tr>`).join("")}</tbody></table><p class="note">${T(VA, "pipeline_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`);
       return;
     }
     // 신고 수리 목록
-    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["other", VCAT.other], ["custody_wallet", "수탁, 지갑"]]
-      .map(([id, name, list]) => [id, name, list || active.filter((v) => vaspCat(v) === id)]).filter((g) => g[0] === "all" || g[2].length);
     let rows = licState.cat === "all" ? active : active.filter((v) => vaspCat(v) === licState.cat);
     if (licState.lic) rows = rows.filter((v) => v.licence === licState.lic);
     if (licState.pend) rows = rows.filter((v) => v.renewal_status === "pending");
-    const nPend = active.filter((v) => v.renewal_status === "pending").length;
     const licFilter = licState.lic ? `<p class="nw-count">${esc((arr(VA.licences).find((l) => l.id === licState.lic) || {}).name || licState.lic)}만 보는 중, <button class="link" data-act="clearlic">전체 보기</button></p>` : "";
-    el.innerHTML = `<div class="news-filter">${tabs}${nfRow("유형", groups.map(([id, name, list]) => `<button data-cat="${id}" aria-pressed="${licState.cat === id}">${esc(name)}<small>${list.length}</small></button>`).join(""), 'id="licCats"')}${nfRow("유효기간", `<button data-pend="0" aria-pressed="${!licState.pend}">전체</button><button data-pend="1" aria-pressed="${!!licState.pend}">갱신 심사 중<small>${nPend}</small></button>`, 'id="licPend"')}</div>${licFilter}
+    el.innerHTML = `${tabs}${licFilter}
       <table class="lt"><thead><tr><th>회사</th><th>유형</th><th>주요 주주</th><th class="hide-sm">유효기간</th></tr></thead><tbody>
       ${rows.map((v, k) => `<tr ${k >= LT_MAX && !licState.more ? "hidden" : ""}><td>${B(v)} <a class="co" href="#licences/co:${esc(v.id)}">${vaspMono(v, "sm")}<span>${esc(v.name)}${vaspOp(v) ? ` <span class="mut">(${esc(vaspOp(v))})</span>` : ""}</span></a></td>
         <td class="ty">${vaspType(v)}</td>
@@ -941,6 +945,7 @@
     const q = licState.q.trim().toLowerCase();
     const shown = all.filter((v) => !q || [v.name, v.operator].join(" ").toLowerCase().includes(q));
     if (!licState.co && all[0]) licState.co = all[0].id;
+    if (q && shown.length && !shown.some((x) => x.id === licState.co)) licState.co = shown[0].id;
     const pick = all.find((x) => x.id === licState.co);
     const v = arr(VA.vasps).find((x) => x.id === licState.co);
     const lic = v && arr(VA.licences).find((l) => l.id === v.licence);
@@ -980,10 +985,10 @@
     } else if (pick && pick.pre) {
       detail = `<div class="co-detail"><div class="mut" style="font-size:14px">장외거래중개업, 예비인가</div><h3>${esc(pick.pre.name)}</h3><dl>${row("예비인가", d(pick.pre.date))}${row("상태", esc(pick.pre.detail))}</dl></div>`;
     }
-    el.innerHTML = `
-      <input class="search" id="licSearch" placeholder="회사 찾기" value="${esc(licState.q)}" autocomplete="off">
+    if (!$("#licHits", el)) el.innerHTML = `<label class="lf-search"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg><input id="licSearch" placeholder="회사 찾기" aria-label="회사 찾기" value="${esc(licState.q)}" autocomplete="off"></label><div id="licHits"></div>`;
+    $("#licHits", el).innerHTML = `
       <div class="namechips">${shown.map((x) => `<button data-coid="${esc(x.id)}" aria-pressed="${x.id === licState.co}">${esc(x.name)}${x.st !== "신고 수리" ? ` <small class="mut">${esc(x.st)}</small>` : ""}</button>`).join("") || `<span class="empty">검색 결과가 없다.</span>`}</div>
-      ${detail}`;
+      ${q && !shown.length ? "" : detail}`;
   }
 
   const trendState = { lic: "exchange", table: false };
@@ -1241,11 +1246,9 @@
     if (act === "rmxmore") { $$("li[hidden]", t.parentNode).forEach((li) => { li.hidden = false; }); t.remove(); return; }
     // 라이선스
     if (t.dataset.mode) { licState.mode = t.dataset.mode; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderFinder(); return; }
-    if (t.dataset.st) { licState.status = t.dataset.st; renderFinder(); return; }
-    if (t.dataset.cat && t.closest("#licCats")) { licState.cat = t.dataset.cat; renderFinder(); return; }
-    if (t.dataset.pend && t.closest("#licPend")) { licState.pend = t.dataset.pend === "1"; renderFinder(); return; }
+    if (t.dataset.cat && t.closest("#licCats")) { const c = t.dataset.cat; Object.assign(licState, { status: c === "gone" ? "gone" : "active", pend: c === "pending", cat: c === "gone" || c === "pending" ? "all" : c, lic: null, more: false }); renderFinder(); return; }
     if (t.dataset.coid) { licState.co = t.dataset.coid; renderFinder(); return; }
-    if (t.dataset.golic) { licState.mode = "lic"; licState.status = "active"; licState.cat = "all"; licState.lic = t.dataset.golic; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === "lic")); renderFinder(); $("#licFinder").scrollIntoView({ behavior: "smooth" }); return; }
+    if (t.dataset.golic) { licState.mode = "lic"; licState.status = "active"; licState.cat = "all"; licState.pend = false; licState.lic = t.dataset.golic; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === "lic")); renderFinder(); $("#licFinder").scrollIntoView({ behavior: "smooth" }); return; }
     if (t.dataset.tl) { trendState.lic = t.dataset.tl; trendState.table = !!($("#trend details") && $("#trend details").open); renderTrend(); return; }
     // 뉴스
     if (act === "newsmore") { newsState.limit += 20; renderNews(); return; }
@@ -1253,8 +1256,8 @@
     if (t.dataset.ntopic !== undefined && t.closest("#newsKind")) { newsState.limit = 20; newsState.topic = t.dataset.ntopic || null; $$("#newsKind [data-ntopic]").forEach((b) => b.classList.toggle("is-active", (b.dataset.ntopic || null) === newsState.topic)); renderNews(); return; }
   });
   document.addEventListener("input", (e) => {
-    if (e.target.id === "coSearch") { coState.q = e.target.value; coState.open = null; const pos = e.target.selectionStart; renderCm(); const s = $("#coSearch"); s.focus(); s.setSelectionRange(pos, pos); }
-    if (e.target.id === "licSearch") { licState.q = e.target.value; const pos = e.target.selectionStart; renderFinder(); const s = $("#licSearch"); s.focus(); s.setSelectionRange(pos, pos); }
+    if (e.target.id === "coSearch") { coState.q = e.target.value; coState.open = null; renderCm(true); }
+    if (e.target.id === "licSearch") { licState.q = e.target.value; renderFinder(); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeCompany(); closeRelMap(); } });
   document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest('[data-co], a[href^="#companies/"]')) closeCompany(); });
