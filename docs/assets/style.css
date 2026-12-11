@@ -729,15 +729,15 @@ body.sub-tab .subnav{margin-top:40px}
 .tl-title{font-size:19px;line-height:1.4;letter-spacing:-.01em}
 .tl-detail{margin-top:4px;max-width:760px;font-size:15px;line-height:1.55;color:var(--ink-3)}
 
-/* 규제 현황판: 원본 rg-tile */
-.rg-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
-.rg-tile{position:relative;display:flex;flex-direction:column;gap:2px;padding:18px 18px 16px 22px;text-align:left;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--rule-2);transition:box-shadow .15s var(--ease)}
-.rg-tile:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--rg-c)}
-.rg-tile:hover{box-shadow:0 0 0 1px var(--ink-3)}
-.rg-tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.rg-tile strong{font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.rg-tile-k{font-size:15px;font-weight:600}
-.rg-tile-hint{font-size:13px;line-height:1.45;color:var(--ink-3)}
+/* 규제 현황판: 상자 없이 이름과 개수만 한 줄로 */
+.rg-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:40px}
+.rg-tile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:start;gap:6px 12px;padding:22px 0;border-bottom:1px solid var(--rule);text-align:left;transition:border-color .15s,color .15s}
+.rg-tile-k{font-size:18px;color:var(--ink)}
+.rg-tile strong{font-size:18px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums}
+.rg-tile-hint{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.rg-tile:hover .rg-tile-k,.rg-tile[aria-pressed=true] .rg-tile-k{color:var(--blue)}
+.rg-tile:hover,.rg-tile[aria-pressed=true]{border-bottom-color:var(--blue)}
+.rg-tile[aria-pressed=true]{box-shadow:inset 0 -1px 0 var(--blue)}
 
 /* 규제 항목 행: 원본 rg-row */
 .prog.rg-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--rule)}

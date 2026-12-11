@@ -169,7 +169,7 @@
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① 마켓맵", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
     "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 수탁, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
-    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
+    "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "상태 이름과 개수. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
     "r-map": ["② 규제 지도", "주제별로 언제 무엇이 시행되나?", "5개 주제 × 시간축. 상태별 점, 오늘 선", "인터랙티브 타임라인. 점을 누르면 설명 카드"],
     "r-qa": ["③ 자주 묻는 질문", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
     "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "타임라인(기본)과 표 전환, 주제 필터"],
@@ -674,7 +674,7 @@
     const items = arr(REG.items);
     const cnt = (s) => items.filter((i) => i.status === s).length;
     const board = `<div class="rg-glance" id="board">${BOARD.map((g) =>
-      `<button class="rg-tile" style="--rg-c:var(--st-${g.id})" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><strong>${g.of.reduce((n, s) => n + cnt(s), 0)}</strong><span class="rg-tile-k">${g.name}</span><span class="rg-tile-hint">${g.hint}</span></button>`).join("")}</div>`;
+      `<button class="rg-tile" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><span class="rg-tile-k">${g.name}</span><strong>${g.of.reduce((n, s) => n + cnt(s), 0)}</strong><span class="rg-tile-hint">${g.hint}</span></button>`).join("")}</div>`;
 
     const rmap = regMap();
 
