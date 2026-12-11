@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-10",
   "inclusion_criteria": [
-    "① FIU가 가상자산사업자 신고를 수리한 원화 거래소와 보관, 지갑 사업자.",
+    "① FIU가 가상자산사업자 신고를 수리한 원화 거래소와 주요 보관, 지갑 사업자. 신고 대상이 아닌 지갑 제조사 중 사용자가 많은 곳도 넣는다.",
     "② 수탁사 지분, 스테이블코인, 토큰증권 사업을 공식 발표한 금융그룹, 은행, 증권사. 원화 거래소에 실명계좌를 주는 은행도 포함한다.",
     "③ 원화 스테이블코인, 토큰증권 컨소시엄, 실증, 장외거래소 인가 절차에 참여한 기업.",
     "④ 위 기준 밖에서 2026-06~12 가상자산 규제와 정책 뉴스에 2회 이상 나온 빅테크, 플랫폼, 통신사."
@@ -2640,6 +2640,134 @@
       ],
       "notes": "since는 은행 설립연도(1961). website를 글로벌 사이트에서 국문 대표 사이트로 바꿨다. 최대주주는 반기보고서(2026-06-30) 기준. 2026-11 블록체인 진흥주간에서 은행권 온체인 컴플라이언스 표준 협의체, 공통 SDK, KYC·AML·트래블룰 공동 연계를 제안했다(이데일리 보도). 신한·KB와 컨소시엄 논의 보도(헤럴드경제 2026-11-25)는 1차 출처가 없다. 2026-12-07 해명공시는 KDB생명 인수 검토 건으로 디지털자산과 무관. 2026-09-01 이후 1차 출처 뉴스는 찾지 못했다. since는 법인 설립일 기준이다(중소기업은행 1961-07-25, DART 기업개황). 2026-09-30 분기보고서는 주주에 관한 사항 기재를 생략해 2026-06-30 반기보고서 수치를 유지했다(DART https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814004009&dcmNo=11539383&eleId=146&offset=17316553&length=23548&dtd=dart4.xsd). 2026-12-10 재조사: 2026-09-01 이후 회사 발표, 정부 보도자료, 공시에서 가상자산 관련 소식을 찾지 못했다. IBK기업은행 보도자료(2026-09-01~12-09 전체)에 스테이블코인 공통 표준 제안 발표는 없다. one_liner의 해당 내용은 이데일리 보도(secondary) 기준이다.",
       "logo": "assets/logos/co/ibk.co.kr-ci.png"
+    },
+    {
+      "id": "abc-cloud-wallet",
+      "name": "ABC Cloud Wallet",
+      "name_en": "ABC Cloud Wallet",
+      "operator": "안랩블록체인컴퍼니",
+      "category": "custody_wallet",
+      "one_liner": "안랩 자회사 안랩블록체인컴퍼니의 기업, 기관용 MPC 기반 가상자산 수탁 서비스",
+      "since": null,
+      "website": null,
+      "licences": [
+        "vasp_custody"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리",
+        "vasp_registered": "2026-04-23"
+      },
+      "shareholders": "안랩 59.5% (2026-09-30)",
+      "group": null,
+      "news": [
+        {
+          "date": "2026-06-01",
+          "title": "안랩블록체인컴퍼니, 기업과 기관용 디지털 자산 수탁 서비스 ABC Cloud Wallet 출시",
+          "outlet": "바이라인네트워크",
+          "url": "https://byline.network/2026/06/1-1426/",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "안랩 분기보고서(2026.09) 연결재무제표 주석 1. 종속기업 현황(안랩블록체인컴퍼니 59.5%)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000391&dcmNo=11653379&eleId=17&offset=138576&length=837702&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "바이라인네트워크, 안랩블록체인컴퍼니 디지털 자산 수탁 서비스 출시(2026-06-01)",
+          "url": "https://byline.network/2026/06/1-1426/",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [
+        "website"
+      ],
+      "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. SK텔레콤 2대주주는 보도(헬로티 2026-05-02) 기준이라 주주 칸에 넣지 않았다.",
+      "vasp_id": "abc-cloud-wallet"
+    },
+    {
+      "id": "wavebridge-prime",
+      "name": "웨이브릿지 프라임",
+      "name_en": "Wavebridge Prime",
+      "operator": "웨이브릿지",
+      "category": "custody_wallet",
+      "one_liner": "기관과 법인을 상대로 대량 주문 집행, 수탁, 결제를 묶어 제공하는 프라임 브로커리지",
+      "since": null,
+      "website": "https://www.wavebridge.com",
+      "licences": [
+        "vasp_registered_type_unverified"
+      ],
+      "licence_detail": {
+        "vasp_type": "교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2024-12-18"
+      },
+      "shareholders": "오종욱 31.75%, 이지훈 13.15%, 조태흠 10.87% (2025-12-31)",
+      "group": null,
+      "news": [],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "웨이브릿지 감사보고서(2025.12) 주석 1. 일반사항(주주현황)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260410001287&dcmNo=11304342&eleId=3&offset=9461&length=284983&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "한국경제, 웨이브릿지 돌핀→웨이브릿지 프라임(2025-08-04)",
+          "url": "https://www.hankyung.com/article/202508040824g",
+          "kind": "secondary"
+        }
+      ],
+      "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. 옛 서비스명 돌핀.",
+      "vasp_id": "wavebridge-prime"
+    },
+    {
+      "id": "iotrust",
+      "name": "아이오트러스트",
+      "name_en": "IoTrust",
+      "operator": "아이오트러스트",
+      "category": "custody_wallet",
+      "one_liner": "하드웨어 지갑과 모바일 앱 지갑 디센트(D'CENT)를 만드는 지갑 기업. 기업용 보관 서비스도 준비 중이다",
+      "since": 2017,
+      "website": "https://www.dcentwallet.com",
+      "licences": [],
+      "licence_detail": null,
+      "shareholders": null,
+      "group": null,
+      "news": [
+        {
+          "date": "2026-09-18",
+          "title": "디센트 앱 월렛 이용자 자산 유출 신고 110건으로 늘어",
+          "outlet": "지디넷코리아",
+          "url": "https://zdnet.co.kr/view?no=20260918115412",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "벤처스퀘어, 아이오트러스트 디센트 소개(2026-03-09)",
+          "url": "https://www.venturesquare.net/1042772/",
+          "kind": "secondary"
+        },
+        {
+          "title": "지디넷코리아, 디센트 월렛 자산유출 110건(2026-09-18)",
+          "url": "https://zdnet.co.kr/view?no=20260918115412",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [
+        "shareholders"
+      ],
+      "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. 가상자산사업자 신고 대상이 아닌 지갑 제조사(KoFIU 명단에 없음). 설립 2017년, 사용자 약 91만 명(벤처스퀘어 2026-03-09)."
     }
   ],
   "relationships": [
@@ -3477,7 +3605,7 @@
     }
   ],
   "notes": [
-    "범위: 원화 거래소 5곳, 주요 수탁·인프라 8곳, 결제·빅테크 7곳, 증권·토큰증권 11곳, 은행·금융그룹 9곳(총 40곳). KoFIU 신고 사업자 28곳 중 '그 외 신고 사업자'(코인마켓 거래소 등)는 VASP 등록부 데이터에서 다루므로 여기서는 뺐다.",
+    "범위: 원화 거래소 5곳, 주요 수탁·인프라 8곳, 결제·빅테크 7곳, 증권·토큰증권 11곳, 은행·금융그룹 9곳(총 43곳, 2026-12-11 ABC Cloud Wallet, 웨이브릿지 프라임, 아이오트러스트 추가). KoFIU 신고 사업자 28곳 중 '그 외 신고 사업자'(코인마켓 거래소 등)는 VASP 등록부 데이터에서 다루므로 여기서는 뺐다.",
     "디지털자산법 제정안(2026-11-24 금융위 공개, 2026-11-26 유동수 의원 등 발의)은 디지털자산플랫폼운영자 주식 소유 한도를 특수관계인 합산 20%로 정한다. 금융위 승인을 받으면 시행령으로 최대 34%까지 허용할 예정이다. 지정 뒤 3년간 적용을 유예하며 중소형 거래소는 최대 3년을 추가로 연장할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "같은 제정안은 도입 초기 은행이 과반 지분을 보유한 컨소시엄부터 원화 스테이블코인 발행을 허용할 계획이다. 핀테크와 기술기업도 최대주주로 참여할 수 있다. 출처: https://www.fsc.go.kr/no010101/88199",
     "네이버파이낸셜-두나무 주식교환(2026-12-08 기준): 공정위 전원회의가 2026-11-18·12-02 결론을 못 냈다. 교환일은 세 차례 연기돼 2027-03-31, 두나무 주총 2027-02-26. 2026-12-03 김형년 부회장 사임 보도, 양사는 딜을 예정대로 진행한다는 입장.",
