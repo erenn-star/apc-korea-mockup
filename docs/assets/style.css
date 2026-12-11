@@ -8,7 +8,7 @@
   --lvl-established:#123886;--lvl-developing:#4f7fdc;--lvl-limited:#94a5c7;--lvl-absent:#c3c8d0;--lvl-prohibited:#c8423c;
   --st-in_force:#123886;--st-upcoming:#4f7fdc;--st-bill:#a3bbe8;--st-guidance:#b9bfc8;--st-repealed:#dcdfe3;
   --ok:#1f7a4d;--ok-bg:#e7f4ec;--cond:#9a5b0f;--cond-bg:#fbf0e0;--no:#b3362f;--no-bg:#fbe9e7;
-  --new:#2a5fd8;--cancel:#d24a43;
+  --new:#2a5fd8;--new-dot:#4a9a63;--cancel:#d24a43;
   --font:"42dot Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);--sb-w:272px;--col:1240px;
@@ -989,7 +989,6 @@ ul.regs{list-style:none;margin:0;padding:0}
 .cm-co-head{display:flex;align-items:center;gap:12px;padding-right:14px}
 .cm-name{min-width:0;font-size:16px;font-weight:500;line-height:1.3}
 .cm-name>span{display:block}
-.cm-back{font-size:14px;color:var(--blue)}
 .cm-back:hover{text-decoration:underline;text-underline-offset:3px}
 .cm-cat-blurb{max-width:620px;margin-top:8px;font-size:17px;line-height:1.5;color:var(--ink-2)}
 .cm-cat-news{margin-top:40px}
@@ -1209,11 +1208,7 @@ td .chip:not([style]){font-size:inherit}
 .cm-ocard-news{font-size:13px;color:var(--ink-3);white-space:nowrap}
 .cm-name em{display:block;margin-top:2px;font-size:13px;font-style:normal;font-weight:400;line-height:1.4;color:var(--ink-3)}
 .cm-co-what{font-size:15px;line-height:1.55;color:var(--ink-2)}
-.cm-co-news{font-size:13px;line-height:1.5;color:var(--ink-3)}
-.cm-co-news time{display:block;font-variant-numeric:tabular-nums}
-.cm-cat-head h3{margin-top:18px;font-size:clamp(26px,2.6vw,34px)}
 .cm-cat-pager small{font-size:13px;font-weight:400;color:var(--ink-3)}
-.cm-cat-stats{margin-top:10px;font-size:14px;color:var(--ink-3)}
 .cm-cat-pager{display:flex;justify-content:space-between;gap:24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
 .cm-cat-pager button{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;font-size:16px;font-weight:500;transition:color .2s}
 .cm-cat-pager button.is-next{margin-left:auto;text-align:right}
@@ -1490,3 +1485,24 @@ body.rm-open{overflow:hidden}
 .ans-lg{display:flex;flex-wrap:wrap;gap:6px 20px}
 .ans-lg .ans{font-size:14px;font-weight:400;color:var(--ink-2)}
 .cid th[colspan]{padding-right:0}
+
+/* 기업 카테고리 머리: 옅은 파란 판에 번호, 이름, 숫자 */
+.cm-cat-head{padding:32px 32px 28px;border-radius:20px;background:var(--blue-50)}
+.cm-back{font-size:15px;color:var(--blue)}
+.cm-cat-no{margin-top:20px;font:14px/1.4 var(--mono);color:var(--blue)}
+.cm-cat-head h3{margin-top:4px;font-size:clamp(28px,2.8vw,36px);line-height:1.3}
+.cm-cat-stats{display:flex;flex-wrap:wrap;gap:16px 44px;margin:28px 0 0}
+.cm-cat-stats dd{margin:0;font-size:28px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.cm-cat-stats dt{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;color:var(--ink-3)}
+.cm-cat .cm-cards{margin-top:20px}
+.new-dot{display:inline-block;flex:none;width:8px;height:8px;margin:0 3px;border-radius:50%;background:var(--new-dot);box-shadow:0 0 0 3px color-mix(in srgb,var(--new-dot) 20%,transparent)}
+.cm-stats .new-dot{margin-left:11px;vertical-align:1px}
+.cm-co>.new-dot{position:absolute;top:18px;right:15px}
+.cm-co-what{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cm-co-news{margin-top:auto;padding-top:12px;border-top:1px solid var(--rule)}
+.cm-co-news>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.cm-co-news time{margin-right:8px;color:var(--blue);font-variant-numeric:tabular-nums}
+@media (min-width:1360px){.cm-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cm-cards .cm-co{padding:20px 17px 20px 20px}}
+.cm-co .cm-co-head{padding-right:0}.cm-co .cm-name>span{overflow-wrap:anywhere;letter-spacing:-.01em}
+@media (max-width:720px){.cm-cat-head{padding:24px 22px 22px}.cm-cat-stats{gap:16px 28px}}
+.cm-co .cm-name em{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
