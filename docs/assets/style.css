@@ -1128,8 +1128,8 @@ ul.regs{list-style:none;margin:0;padding:0}
 .cm-ocard-n{font-size:26px;font-weight:500;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
 .cm-ocard-blurb{font-size:14px;line-height:1.5;color:var(--ink-3)}
 .cm-ocard-logos{display:flex;align-items:center;margin-top:auto;padding-top:6px}
-.cm-ocard-logos .mono-logo{width:28px;height:28px;margin-right:-6px;border-radius:8px;box-shadow:0 0 0 2px var(--surface)}
-.cm-ocard-more{margin-left:14px;font-size:13px;color:var(--ink-3)}
+.cm-ocard-logos .mono-logo{width:30px;height:30px;margin-right:7px;border-radius:8px}
+.cm-ocard-more{margin-left:2px;font-size:13px;color:var(--ink-3)}
 .cm-ocard-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink-3)}
 .cm-ocard-foot>span:last-child{color:var(--blue);transition:transform .25s var(--ease)}
 .cm-ocard:hover .cm-ocard-foot>span:last-child{transform:translateX(3px)}
@@ -1279,46 +1279,47 @@ ul.regs{list-style:none;margin:0;padding:0}
 
 /* 참고 지표 머리: 누를 수 없는 제목 줄 */
 .rating.ind .ind-h{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:15px 0 14px}
-/* 관계 지도 팝업 */
+/* 관계도 팝업: 왼쪽에 회사, 곡선으로 이어진 관계 묶음마다 상대 회사 알약 */
 body.rm-open{overflow:hidden}
-.rm-wrap{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px}
+.rm-wrap{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px}
 .rm-bg{position:absolute;inset:0;background:#0c1c4040}
-.rm{position:relative;width:min(1040px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--paper);border-radius:20px;box-shadow:0 30px 80px -30px #0c1c4080,0 0 0 1px #0c1c4014;padding:22px 30px 24px}
+.rm{position:relative;width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--paper);border-radius:22px;box-shadow:0 30px 80px -30px #0c1c4080,0 0 0 1px #0c1c4014;padding:22px 40px 26px}
 .rm-top{display:flex;justify-content:space-between;align-items:center;min-height:28px}
-.rm-kicker{font-size:13px;color:var(--ink-3)}
+.rm-kicker{font-size:14px;color:var(--ink-3)}
 .rm-x{font-size:26px;line-height:1;color:var(--ink-3)}
-.rm-map{position:relative;display:grid;grid-template-columns:220px 1fr;column-gap:110px;align-items:center;padding:20px 0 8px}
+.rm-x:hover{color:var(--ink)}
+.rm-map{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:110px;align-items:center;min-height:300px;padding:6px 0 14px}
 .rm-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.rm-lines path{fill:none;stroke:var(--ink-2);stroke-width:1.4}
-.rm-center .mono-logo{width:64px;height:64px;border-radius:16px;font-size:20px}
-.rm-center h3{font-size:30px;margin:14px 0 4px;letter-spacing:-.01em}
-.rm-center p{margin:0;color:var(--ink-3);font-size:14px}
-.rm-center .rm-count{margin-top:10px;color:var(--blue);font-weight:500}
+.rm-lines path{fill:none;stroke:var(--ink);stroke-width:1.6}
+.rm-center .mono-logo{width:72px;height:72px;border-radius:18px;font-size:22px}
+.rm-center h3{font-size:36px;font-weight:600;margin:18px 0 8px;letter-spacing:-.03em;line-height:1.15;word-break:keep-all}
+.rm-center p{margin:0;color:var(--ink-3);font-size:15.5px;line-height:1.45;word-break:keep-all}
 .rm-groups{display:flex;flex-direction:column}
-.rm-g{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--rule)}
+.rm-g{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
 .rm-g:first-child{border-top:0}
-.rm-gh strong{display:block;font-size:17px;font-weight:600}
-.rm-gh strong span{color:var(--ink-3);font-weight:400}
-.rm-gh small{display:block;color:var(--ink-3);font-size:13px;line-height:1.45;margin-top:2px}
-.rm-chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.rm-chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid var(--kc,var(--blue));background:var(--paper);font-size:15px;color:var(--ink);transition:background .15s}
-.rm-chip small{font-size:12.5px;color:var(--ink-3)}
+.rm-gh strong{display:block;font-size:18px;font-weight:600}
+.rm-gh strong span{margin-left:2px;color:var(--ink-3);font-weight:400}
+.rm-gh small{display:block;color:var(--ink-3);font-size:14px;line-height:1.45;margin-top:3px;word-break:keep-all}
+.rm-chips{display:flex;flex-wrap:wrap;gap:9px}
+.rm-chip{display:inline-flex;align-items:baseline;gap:7px;padding:8px 17px;border-radius:999px;border:2px solid var(--kc,var(--blue));background:var(--paper);font-size:16.5px;line-height:1.35;color:var(--ink);transition:background .15s}
+.rm-chip small{font-size:14px;color:var(--ink-3)}
 .rm-chip:hover,.rm-chip:focus-visible{background:var(--blue-50)}
-.k-fin{--kc:#1c2f7c}.k-big{--kc:#d08a2e}.k-crypto{--kc:#5d79a8}
-.rm-detail{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--paper-2);min-height:64px;font-size:14.5px;line-height:1.6}
+.rm-chip:not([data-rmgo]){cursor:default}
+.k-fin{--kc:var(--blue)}.k-big{--kc:#d08a2e}.k-crypto{--kc:#5d79a8}.k-sub{--kc:#767d8c}
+.rm-detail{padding-top:16px;border-top:1px solid var(--rule);min-height:128px;font-size:14.5px;line-height:1.6}
 .rm-detail p{margin:0 0 4px}
 .rm-d-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .rm-d-h time{color:var(--ink-3);font-size:13px}
 .rm-d-src{font-size:13px}
-.rm-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.rm-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
 .rm-legend i{display:inline-block;width:14px;height:14px;border-radius:999px;border:2px solid var(--kc);margin-right:6px;vertical-align:-2px}
-.rm-tip{color:var(--ink-3);font-size:13px;margin-top:4px}
+.rm-tip{color:var(--ink-3);font-size:13.5px}
+.rm-legend+.rm-tip{margin-top:6px}
 @media (max-width:820px){.rm{padding:18px}.rm-map{grid-template-columns:1fr;row-gap:18px}.rm-lines{display:none}.rm-g{grid-template-columns:1fr;gap:8px}}
 /* 참고 지표: 칩 점은 모두 같은 네이비. 시행 예정은 속이 빈 네이비, 막대의 시행 후 칸도 네이비 점선 */
 :root{--ind-sched:var(--blue);--ind-0:var(--blue);--ind-1:var(--blue);--ind-2:var(--blue);--ind-3:var(--blue)}
 .ind-bar li.sched i{background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 9px)}
 .ind-bar li.sched span{color:var(--blue)}
-.rm-wrap{z-index:1000}
 /* 관계도: 회사 고르기 */
 .rel-pick{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .rel-pick button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);text-align:left;transition:border-color .2s}
@@ -1328,11 +1329,6 @@ body.rm-open{overflow:hidden}
 .rel-pick b{display:block;font-weight:500;font-size:15px}
 .rel-pick small{color:var(--ink-3);font-size:12.5px}
 .rel-pick em{font-style:normal;color:var(--blue);font-size:18px}
-.rm-chip{align-items:center;gap:8px;padding:6px 14px 6px 6px;text-align:left}
-.rm-chip .mono-logo{width:28px;height:28px;border-radius:999px}
-.rm-chip-t b{display:block;font-weight:500;font-size:14.5px;line-height:1.3}
-.rm-chip-t small{display:block;font-size:12px;line-height:1.3;color:var(--ink-3)}
-.rm-chip:not([data-rmgo]){cursor:default}
 /* 개요 마켓맵: 카테고리 줄에 로고를 모두 보이고, 누르면 바로 밑으로 회사 상자가 열린다 */
 .mm,.mm-cos{list-style:none;margin:0;padding:0}
 .mm>li{border-bottom:1px solid var(--rule)}
@@ -1362,8 +1358,17 @@ body.rm-open{overflow:hidden}
   .mm-cos{grid-template-columns:1fr}
 }
 /* 간격 넓힘 (12-11 사용자): 최근 규제 진전의 제목, 상태 줄, 단계 막대 사이 / 참고 지표 막대와 아래 표 사이 */
-.ov-progress li{padding:22px 0}
-.ov-progress a{gap:10px}
-.ov-progress .stage-bar{margin-top:20px}
-.ind-bar{margin-bottom:40px}
-.ind-dl>div{padding:15px 0}
+.ov-progress>li{padding:30px 0}
+.ov-progress a{gap:14px}
+.ov-progress .stage-bar{margin-top:28px}
+.ov-progress .stage-bar li{gap:10px}
+.ind-bar{margin-top:4px;margin-bottom:44px}
+.ind-bar li{gap:10px}
+.ind-dl>div{padding:18px 0}
+.ind-dl dd{line-height:1.6}
+/* 참고 지표 세 칸의 막대와 표 줄 높이를 서로 맞춘다 */
+@media (min-width:1181px){
+  .ind-grid{row-gap:0}
+  .ind-grid>.ind{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start}
+  .ind-grid>.ind>.ind-dl{grid-row:span 2;display:grid;grid-template-rows:subgrid;align-items:stretch}
+}

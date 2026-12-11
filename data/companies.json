@@ -2666,7 +2666,8 @@
         "kind": "primary"
       },
       "label": "비트고와 공동 설립, 지분 24.7%",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "24.7%"
     },
     {
       "from": "skt",
@@ -2691,7 +2692,8 @@
         "kind": "primary"
       },
       "label": "지분 10.0% 투자",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "10.0%"
     },
     {
       "from": "hana-bank",
@@ -2716,7 +2718,8 @@
         "kind": "primary"
       },
       "label": "카카오인베스트먼트 보유 지분 6.55% 인수",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "6.55%"
     },
     {
       "from": "hanwha-investment",
@@ -2741,7 +2744,8 @@
         "kind": "primary"
       },
       "label": "지분 9.84% 보유",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "9.84%"
     },
     {
       "from": "samsung-securities",
@@ -2766,7 +2770,8 @@
         "kind": "primary"
       },
       "label": "지분 2.00% 보유",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "2.00%"
     },
     {
       "from": "naver-financial",
@@ -2791,7 +2796,8 @@
         "kind": "primary"
       },
       "label": "포괄적 주식교환 추진",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "주식교환"
     },
     {
       "from": "mirae-asset",
@@ -2816,7 +2822,8 @@
         "kind": "primary"
       },
       "label": "최대주주, 지분 97.15% 이상",
-      "kind": "subsidiary"
+      "kind": "subsidiary",
+      "short": "97.15%"
     },
     {
       "from": "korea-investment",
@@ -2841,7 +2848,8 @@
         "kind": "primary"
       },
       "label": "지분 20.00% 보유",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "20.00%"
     },
     {
       "from": "kb-bank",
@@ -2866,7 +2874,8 @@
         "kind": "primary"
       },
       "label": "지분 4.75% 투자",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "4.75%"
     },
     {
       "from": "hanwha-investment",
@@ -2891,7 +2900,8 @@
         "kind": "primary"
       },
       "label": "지분 4.28% 투자",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "4.28%"
     },
     {
       "from": "shinhan-bank",
@@ -2916,7 +2926,8 @@
         "kind": "primary"
       },
       "label": "지분 2.23% 투자",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "2.23%"
     },
     {
       "from": "nh-financial",
@@ -2941,7 +2952,8 @@
         "kind": "primary"
       },
       "label": "지분 5.4% 보유",
-      "kind": "equity"
+      "kind": "equity",
+      "short": "5.4%"
     },
     {
       "from": "woori-bank",
@@ -2966,7 +2978,8 @@
         "kind": "primary"
       },
       "label": "디지털자산 전략적 파트너십",
-      "kind": "mou"
+      "kind": "mou",
+      "short": "전략 제휴"
     },
     {
       "from": "kbank",
@@ -2991,7 +3004,8 @@
         "kind": "primary"
       },
       "label": "원화 실명계좌 제공",
-      "kind": "contract"
+      "kind": "contract",
+      "short": "원화 계좌"
     },
     {
       "from": "kb-bank",
@@ -3016,7 +3030,8 @@
         "kind": "primary"
       },
       "label": "원화 실명계좌 제공",
-      "kind": "contract"
+      "kind": "contract",
+      "short": "원화 계좌"
     },
     {
       "from": "kakaobank",
@@ -3041,7 +3056,8 @@
         "kind": "primary"
       },
       "label": "원화 실명계좌 제공",
-      "kind": "contract"
+      "kind": "contract",
+      "short": "원화 계좌"
     },
     {
       "from": "shinhan-bank",
@@ -3066,7 +3082,8 @@
         "kind": "primary"
       },
       "label": "원화 실명계좌 제공",
-      "kind": "contract"
+      "kind": "contract",
+      "short": "원화 계좌"
     },
     {
       "from": "jeonbuk-bank",
@@ -3091,7 +3108,8 @@
         "kind": "primary"
       },
       "label": "원화 실명계좌 제공",
-      "kind": "contract"
+      "kind": "contract",
+      "short": "원화 계좌"
     },
     {
       "from": "hana-financial",
@@ -3116,7 +3134,8 @@
         "kind": "primary"
       },
       "label": "지분 투자와 함께 전략적 업무협약",
-      "kind": "mou"
+      "kind": "mou",
+      "short": "전략 협약"
     },
     {
       "from": "hana-bank",
@@ -3141,7 +3160,8 @@
         "kind": "primary"
       },
       "label": "블록체인 해외송금 공동개발 협약",
-      "kind": "mou"
+      "kind": "mou",
+      "short": "해외송금"
     },
     {
       "from": "upbit",
@@ -3166,7 +3186,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": "59.31%"
     },
     {
       "from": "upbit",
@@ -3191,7 +3212,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "upbit",
@@ -3216,7 +3238,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "upbit",
@@ -3241,7 +3264,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "upbit",
@@ -3266,7 +3290,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "upbit",
@@ -3291,7 +3316,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": "합작"
     },
     {
       "from": "upbit",
@@ -3316,7 +3342,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "upbit",
@@ -3341,7 +3368,8 @@
         "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026-11-30)",
         "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
         "kind": "secondary"
-      }
+      },
+      "short": ""
     },
     {
       "from": "shinhan-bank",
@@ -3366,7 +3394,8 @@
         "title": "두나무 기와체인 협력 (테크M, 2026-05)",
         "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
         "kind": "secondary"
-      }
+      },
+      "short": "기와체인"
     },
     {
       "from": "hana-financial",
@@ -3391,7 +3420,8 @@
         "title": "하나금융, 두나무 스테이블코인 결제 실증 (FETV)",
         "url": "https://www.fetv.co.kr/news/articleView.html?idxno=312347",
         "kind": "secondary"
-      }
+      },
+      "short": "결제"
     },
     {
       "from": "upbit",
@@ -3416,7 +3446,8 @@
         "title": "두나무 기와체인 협력 (테크M, 2026-05)",
         "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
         "kind": "secondary"
-      }
+      },
+      "short": "해외송금"
     },
     {
       "from": "upbit",
@@ -3441,7 +3472,8 @@
         "title": "두나무 기와체인 협력 (테크M, 2026-05)",
         "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
         "kind": "secondary"
-      }
+      },
+      "short": "인프라"
     }
   ],
   "notes": [

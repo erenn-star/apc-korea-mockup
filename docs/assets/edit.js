@@ -148,7 +148,7 @@
     now: "지금 강도", next: "시행 후 강도(시행 중이면 비움)", key_label: "첫 행 이름", key: "첫 행 내용", note: "비고", level: "등급", reason: "근거", target: "평가 대상", q: "질문", individual: "개인", corporate: "법인", domestic: "국내 사업자", foreign: "해외 사업자",
     text: "설명", role: "맡은 일", on_crypto: "가상자산 관련 권한", abbr: "약칭", one_liner: "한 줄 소개", operator: "운영 법인", category: "카테고리",
     since: "설립 연도", website: "웹사이트", licences: "라이선스", shareholders: "주요 주주", news: "최근 뉴스", sources: "출처 목록", fact: "사실",
-    pct: "지분율", reg_note: "규제상 의미", reported_only: "언론 보도 기준", type: "관계 유형", from_name: "보낸 쪽(행)", to_name: "받는 쪽", to_col: "열(사업 영역)",
+    pct: "지분율", short: "관계도 알약의 짧은 표시(지분율, 원화 계좌 등)", logo_fit: "로고 채우기(full이면 여백 없음)", reg_note: "규제상 의미", reported_only: "언론 보도 기준", type: "관계 유형", from_name: "보낸 쪽(행)", to_name: "받는 쪽", to_col: "열(사업 영역)",
     from_type: "보낸 쪽 유형", covers: "다루는 업무", requirements: "요건(한 줄에 하나)", holders_count: "보유사 수", register_url: "공식 등록부",
     regulator: "감독기관", law: "근거법", law_short: "근거법(짧게)", bank: "실명계좌 은행", major_shareholder: "주요 주주", first_registered: "최초 수리일",
     renewed: "갱신일", expires: "만료일", renewal_status: "갱신 상태", fx_transfer_registered: "해외 이전 등록", notes: "메모", tags: "태그(한 줄에 하나)",

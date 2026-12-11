@@ -531,7 +531,11 @@
   /* 관계 지도 팝업: 회사를 가운데 두고 관계 유형별 줄기에 상대 회사를 단다. 상대를 누르면 그 회사가 가운데로 온다 */
   const relKey = (r, side) => (side === "from" ? (r.from_company || r.from) : (r.to_company || r.to));
   const relSideName = (r, side) => { const c = companyById(relKey(r, side)); return c ? c.name : (side === "from" ? r.from_name : r.to_name); };
+  const BIG_CO = ["naver-financial", "kakaopay", "posco-international"];
+  // 알약에 적는 이름: 주주와 계약 당사자는 실제 법인명(하나은행 등), 괄호 설명은 뺀다
+  const relChipName = (r, side) => (side === "from" && relKey(r, "from") !== "upbit" ? r.from_name.replace(/\s*\(.*\)$/, "") : relSideName(r, side).replace(/\s*\(가칭\)$/, ""));
   const relKind = (id, r, side) => {
+    if (BIG_CO.includes(id)) return "big";
     const c = companyById(id), cat = c ? c.category : "";
     if (cat === "bank_group" || cat === "securities_am") return "fin";
     if (cat === "bigtech_platform") return "big";
@@ -539,7 +543,7 @@
     const ft = side === "from" ? r.from_type : "";
     return ft === "platform" || ft === "telco" ? "big" : side === "from" ? "fin" : "crypto";
   };
-  const RM_KIND = { fin: "은행, 금융", big: "대기업, 빅테크, 통신", crypto: "크립토 기업" };
+  const RM_KIND = { fin: "은행, 금융", big: "대기업, 빅테크, 통신", crypto: "크립토 기업", sub: "계열사" };
   const relmState = { path: [] };
   function relsOf(id) { return arr(CO.relationships).filter((r) => relKey(r, "from") === id || r.from === id || relKey(r, "to") === id || r.to === id); }
   function openRelMap(id, push) {
@@ -549,7 +553,7 @@
     let m = $("#relm");
     if (!m) {
       m = document.createElement("div"); m.id = "relm"; m.className = "rm-wrap";
-      m.innerHTML = `<div class="rm-bg" data-act="rmclose"></div><div class="rm" role="dialog" aria-modal="true" aria-label="관계 지도"><div class="rm-top"><div class="rm-path" id="rmPath"></div><button class="rm-x" data-act="rmclose" aria-label="닫기">×</button></div><div class="rm-map" id="rmMap"></div><div class="rm-detail" id="rmDetail"></div></div>`;
+      m.innerHTML = `<div class="rm-bg" data-act="rmclose"></div><div class="rm" role="dialog" aria-modal="true" aria-label="관계도"><div class="rm-top"><div class="rm-path" id="rmPath"></div><button class="rm-x" data-act="rmclose" aria-label="닫기">×</button></div><div class="rm-map" id="rmMap"></div><div class="rm-detail" id="rmDetail"></div></div>`;
       document.body.appendChild(m);
     }
     document.body.classList.add("rm-open");
@@ -563,33 +567,39 @@
     const r0 = rels[0] || {};
     const name = c ? c.name : ((relKey(r0, "from") === id || r0.from === id ? r0.from_name : r0.to_name) || id);
     const isTo = (r) => relKey(r, "to") === id || r.to === id;
-    const chip = (r, side) => {
-      const oid = relKey(r, side), kind = relKind(oid, r, side), oc = companyById(oid), on = relSideName(r, side);
-      const k = arr(CO.relationships).indexOf(r);
+    const chip = (r, side, sub) => {
+      const oid = relKey(r, side), kind = sub ? "sub" : relKind(oid, r, side), k = arr(CO.relationships).indexOf(r);
       const more = relsOf(oid).some((x) => x !== r);
-      return `<button class="rm-chip k-${kind}" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${k}">${mono(on, "", oc && oc.website, oc && oc.logo)}<span class="rm-chip-t"><b>${esc(on)}</b>${r.label ? `<small>${esc(r.label)}</small>` : ""}</span></button>`;
+      kinds.add(kind);
+      return `<button class="rm-chip k-${kind}" ${more ? `data-rmgo="${esc(oid)}"` : ""} data-rmi="${k}">${esc(relChipName(r, side))}${r.short ? ` <small>${esc(r.short)}</small>` : ""}</button>`;
     };
+    const kinds = new Set();
+    // 운영사가 따로 있는 회사(업비트와 두나무)는 주주와 계열사의 주체를 운영사로 적는다
+    const op = c && c.category !== "bank_group" && c.operator && opName(c.operator) !== c.name.replace(/\(.*\)$/, "") ? opName(c.operator) : "";
+    const josa = (w) => { const x = w.charCodeAt(w.length - 1) - 0xac00; return x >= 0 && x < 11172 ? w + (x % 28 ? "이" : "가") : "이 회사가"; };
     const other = (r) => (isTo(r) ? "from" : "to");
     const kindOf = (r) => r.kind || (r.type === "required_contract" ? "contract" : r.type);
     const pctN = (r) => parseFloat(String(r.pct || "").replace(/[^\d.]/g, "")) || 0;
     const own = (r) => (kindOf(r) === "equity" || kindOf(r) === "subsidiary");
+    // 실제 보유자가 계열사이면(하나은행, 미래에셋컨설팅 등) 이 회사가 직접 가진 것처럼 적지 않는다
+    const viaAff = !op && rels.some((r) => own(r) && !isTo(r) && relChipName(r, "from") !== name);
+    const ownSub = viaAff ? "계열사가 가진 지분 포함" : `${op ? josa(op) : "이 회사가"} 지분을 가진 회사`;
     const groups = [
-      ["지분", "이 회사의 주주", rels.filter((r) => own(r) && isTo(r))],
-      ["인수, 계열사", "이 회사가 경영권을 가진 회사", rels.filter((r) => own(r) && !isTo(r) && (kindOf(r) === "subsidiary" || pctN(r) > 50))],
-      ["지분 투자", "이 회사가 지분을 가진 회사", rels.filter((r) => own(r) && !isTo(r) && !(kindOf(r) === "subsidiary" || pctN(r) > 50))],
+      ["지분", op ? `${name} 운영사 ${op}의 주주` : "이 회사의 주주", rels.filter((r) => own(r) && isTo(r))],
+      ["인수, 계열사", ownSub, rels.filter((r) => own(r) && !isTo(r) && (kindOf(r) === "subsidiary" || pctN(r) > 50))],
+      ["지분 투자", ownSub, rels.filter((r) => own(r) && !isTo(r) && !(kindOf(r) === "subsidiary" || pctN(r) > 50))],
       ["사업 계약", "계좌, 기술 도입처럼 대가가 오가는 계약", rels.filter((r) => kindOf(r) === "contract")],
       ["공동 실증", "PoC와 시범사업", rels.filter((r) => kindOf(r) === "poc")],
       ["업무협약", "구속력 없는 협약과 파트너십", rels.filter((r) => kindOf(r) === "mou")],
-    ].map(([t, sub, list]) => [t, sub, list.map((r) => chip(r, own(r) ? (isTo(r) ? "from" : "to") : other(r)))]).filter((g) => g[2].length);
-    const kinds = uniq(rels.map((r) => relKind(relKey(r, other(r)), r, other(r))));
+    ].map(([t, sub, list]) => [t, sub, list.map((r) => chip(r, other(r), t === "인수, 계열사"))]).filter((g) => g[2].length);
     const prevId = relmState.path[relmState.path.length - 2];
-    $("#rmPath").innerHTML = prevId ? `<button class="link" data-act="rmback">← ${esc((companyById(prevId) || { name: prevId }).name)}</button>` : `<span class="rm-kicker">관계 지도</span>`;
+    $("#rmPath").innerHTML = prevId ? `<button class="link" data-act="rmback">← ${esc((companyById(prevId) || { name: prevId }).name)}</button>` : `<span class="rm-kicker">관계도</span>`;
     $("#rmMap").innerHTML = `
-      <div class="rm-center">${mono(name, "lg", c && c.website, c && c.logo)}<h3>${esc(name)}</h3><p>${esc(c ? [catName(c.category), c.operator && c.operator !== c.name ? "운영사 " + c.operator : ""].filter(Boolean).join(", ") : "")}</p><p class="rm-count">관계 ${rels.length}건</p></div>
+      <div class="rm-center">${mono(name, "lg", c && c.website, c && c.logo)}<h3>${esc(name)}</h3><p>${esc(c ? [op ? "운영사 " + op : "", catName(c.category)].filter(Boolean).join(", ") : "")}</p></div>
       <svg class="rm-lines" aria-hidden="true"></svg>
       <div class="rm-groups">${groups.map(([t, sub, chips]) => `<div class="rm-g"><div class="rm-gh"><strong>${t} <span>${chips.length}</span></strong><small>${sub}</small></div><div class="rm-chips">${chips.join("")}</div></div>`).join("") || `<p class="sub">기록된 관계가 없다.</p>`}</div>`;
-    $("#rmDetail").innerHTML = `<div class="rm-legend">${kinds.map((k) => `<span><i class="k-${k}"></i>${RM_KIND[k]}</span>`).join("")}</div><p class="rm-tip">회사에 마우스를 올리면 관계 내용이, 누르면 그 회사의 관계 지도가 나온다.</p>`;
-    requestAnimationFrame(drawRelLines);
+    $("#rmDetail").innerHTML = `<div class="rm-legend">${Object.keys(RM_KIND).filter((k) => kinds.has(k)).map((k) => `<span><i class="k-${k}"></i>${RM_KIND[k]}</span>`).join("")}</div><p class="rm-tip">회사에 마우스를 올리면 관계 내용과 출처가 나오고, 누르면 그 회사의 관계도로 넘어간다.</p>`;
+    drawRelLines(); requestAnimationFrame(drawRelLines);
   }
   function drawRelLines() {
     const map = $("#rmMap"), svg = $("#rmMap .rm-lines"), ctr = $("#rmMap .rm-center");
@@ -598,7 +608,7 @@
     svg.setAttribute("width", mr.width); svg.setAttribute("height", mr.height);
     const x0 = cr.right - mr.left + 8, y0 = cr.top - mr.top + cr.height / 2;
     svg.innerHTML = $$("#rmMap .rm-gh").map((g) => {
-      const r = g.getBoundingClientRect(), x1 = r.left - mr.left - 10, y1 = r.top - mr.top + 12, mx = (x0 + x1) / 2;
+      const r = g.getBoundingClientRect(), x1 = r.left - mr.left - 10, y1 = r.top - mr.top + r.height / 2, mx = (x0 + x1) / 2;
       return `<path d="M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}" />`;
     }).join("");
   }
