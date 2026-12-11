@@ -85,7 +85,7 @@ p{margin:0}
 .legend-lvl[open] summary:after,.howto[open] summary:after{transform:rotate(45deg)}
 .legend-lvl summary::-webkit-details-marker{display:none}
 .legend-lvl table{margin-top:10px;width:100%;border-collapse:collapse;font-size:13.5px}
-.legend-lvl td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.legend-lvl td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
 .legend-lvl td:first-child{white-space:nowrap;padding-right:14px}
 
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}

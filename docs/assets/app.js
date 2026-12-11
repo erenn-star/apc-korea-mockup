@@ -17,8 +17,8 @@
   const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
-    established: ["시행", "제도가 마련돼 시행 중"],
-    developing: ["추진 중", "입법이나 제도 정비가 진행 중. 법이 통과됐지만 시행 전인 경우도 포함"],
+    established: ["시행", "제도가 마련되어 시행 중"],
+    developing: ["추진 중", "입법이나 제도 정비를 진행 중. 법이 통과되었지만 시행 전인 경우도 포함함"],
     limited: ["제한적", "일부 규정만 있거나 기존 법률을 적용함"],
     absent: ["없음", "관련 제도가 없고 제도화 움직임도 없음"],
     prohibited: ["금지", "법이나 정부 방침으로 금지"],
@@ -232,7 +232,6 @@
           </div>
           <details class="legend-lvl"><summary>등급 기준 보기</summary>
             <table>${Object.entries(LVL).map(([k, v]) => `<tr><td>${lvlTag(k)}</td><td class="sub">${esc(v[1])}</td></tr>`).join("")}</table>
-            ${arr(REG.rating_rules).length ? `<ul class="sub lvl-rules">${REG.rating_rules.map((x, k) => `<li>${T(REG.rating_rules, k)}</li>`).join("")}</ul>` : ""}
           </details>
         </div>
       </div>${indBlock()}`;
