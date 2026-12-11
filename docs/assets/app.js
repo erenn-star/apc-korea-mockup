@@ -13,7 +13,7 @@
   /* ---------- 공통 사전 ---------- */
   // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 지침(법 아님). 폐기는 기록용
   const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 지침", repealed: "폐기" };
-  const TOPIC = { exchange_custody: "거래소, 커스터디", stablecoin: "스테이블코인", sto_etf: "토큰증권, ETF", tax: "세금", institutional: "법인 참여" };
+  const TOPIC = { exchange_custody: "거래소, 수탁", stablecoin: "스테이블코인", sto_etf: "토큰증권, ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
     established: ["Established", "명시적인 제도가 마련되어 시행 중"],
@@ -49,8 +49,8 @@
   const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
   const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰증권", etf: "ETF", tax: "세금" };
   const KIND = { regulation: "규제", company: "기업" };
-  const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "커스터디", wallet: "지갑", other: "그 외 신고 사업자" };
-  const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁(커스터디)", wallet: "지갑 서비스", other: "기타 가상자산업" };
+  const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "그 외 신고 사업자" };
+  const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타 가상자산업" };
   const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "토큰증권 장외중개" };
   const CO_LIC = { vasp_exchange_krw: "원화 거래소 신고", vasp_custody: "수탁 신고", vasp_registered_type_unverified: "VASP 신고", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU, 실증" };
@@ -165,7 +165,7 @@
     "o-fp": ["⑦ 포필러스 리서치", "포필러스는 이 시장을 어떻게 보나?", "나라 태그가 붙은 research.4pillars.io 글을 자동으로 연결", "카드 3개"],
     "o-timeline": ["⑩ 타임라인", "어떻게 여기까지 왔나?", "주요 사건과 예정 일정. 오늘 표시로 과거와 미래를 나눔", "날짜 칸 + 세로선 타임라인"],
     "c-map": ["① Company map", "이 나라 업계에는 누가 있나?", "카테고리별 기업 카드: 한 줄 소개, 라이선스, 최근 뉴스. 상세: 주주, 관계, 뉴스 3개, 웹사이트", "필터 칩 + 카드 그리드 + 옆 패널. 포함 기준은 토글로 공개"],
-    "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 커스터디, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
+    "c-rel": ["② Relationship map", "누가 누구 편인가?", "금융그룹, 은행, 플랫폼 ↔ 거래소, 수탁, 스테이블코인. 관계 강도 3단계, 규제상 의미, 출처", "선 없는 관계 그리드(행=뒷배, 열=사업). 누르면 강조 + 옆 패널"],
     "r-board": ["① 제도 현황판", "제도가 얼마나 갖춰졌나?", "단계별 개수: 시행 중, 시행 예정, 입법 중, 당국 지침", "숫자 타일. 누르면 아래 제도 문서가 그 상태로 걸러짐"],
     "r-map": ["② 규제 지도", "주제별로 언제 무엇이 시행되나?", "5개 주제 × 시간축. 상태별 점, 오늘 선", "인터랙티브 타임라인. 점을 누르면 설명 카드"],
     "r-qa": ["③ Quick answers (Can I do?)", "나는, 우리 회사는 이걸 할 수 있나?", "투자, 이용(개인/법인), 사업(국내/해외 사업자)별 가능 여부", "표. 상태 라벨만 보이고 설명은 눌러서 펼침"],
@@ -759,7 +759,7 @@
       return;
     }
     // 신고 수리 목록
-    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["custody_wallet", "커스터디/지갑"], ["other", VCAT.other]]
+    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["custody_wallet", "수탁/지갑"], ["other", VCAT.other]]
       .map(([id, name, list]) => [id, name, list || active.filter((v) => vaspCat(v) === id)]).filter((g) => g[0] === "all" || g[2].length);
     if (licState.lic === "exchange") licState.cat = licState.cat === "all" ? "all" : licState.cat;
     let rows = licState.cat === "all" ? active : active.filter((v) => vaspCat(v) === licState.cat);
