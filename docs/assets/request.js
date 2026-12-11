@@ -14,7 +14,7 @@
   const norm = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
   const hasWord = (s) => /[\p{L}\p{N}]/u.test(s || "");
   const FILES = ["meta", "regulation", "companies", "vasps", "news", "decisions"];
-  const TAB = { overview: "개요", companies: "기업", regulation: "규제", licences: "라이선스", news: "뉴스", plan: "템플릿 구성안" };
+  const TAB = { overview: "개요", companies: "기업", regulation: "규제", licences: "라이선스", news: "뉴스", plan: "템플릿 구성안", regmap: "규제 지도 안" };
   const REQ_FILE = "docs/data/requests.json";
 
   /* ---------- 저장소(브라우저) ---------- */
