@@ -123,19 +123,6 @@
       }
     },
     {
-      "id": "tax",
-      "name": "Crypto Taxation",
-      "name_ko": "가상자산 과세",
-      "target": "과세 체계",
-      "level": "developing",
-      "reason": "과세 규정은 법에 있지만 아직 시행 전이다. 시행일을 2029-01-01로 미루는 개정안은 본회의를 통과했지만 2026-12-10 기준 공포되지 않았다.",
-      "source": {
-        "title": "소득세법 일부개정법률안(대안)(재정경제기획위원장), 의안 2223414",
-        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD",
-        "kind": "primary"
-      }
-    },
-    {
       "id": "custody",
       "name": "Digital Asset Custody",
       "name_ko": "수탁과 보관",
@@ -149,6 +136,45 @@
       }
     }
   ],
+  "tax": {
+    "id": "tax",
+    "name": "Crypto Taxation",
+    "name_ko": "가상자산 과세",
+    "target": "개인의 가상자산 소득에 매기는 세금의 강도",
+    "now": "none",
+    "next": "reasonable",
+    "reason": "지금은 개인의 가상자산 소득에 세금을 매기지 않는다. 시행되면 연 250만 원을 넘는 소득에 20%를 매긴다. 해외 주식 양도세와 세율, 공제액이 같아 합리적인 수준이다. 현행 시행일은 2027-01-01이다. 2029-01-01로 미루는 개정안은 본회의를 통과했지만 2026-12-10 기준 공포되지 않았다.",
+    "indicators": [
+      {
+        "name": "세율",
+        "value": "20% (지방소득세 별도)"
+      },
+      {
+        "name": "기본공제",
+        "value": "연 250만 원"
+      },
+      {
+        "name": "손실 공제",
+        "value": "같은 해 손익만 합산"
+      },
+      {
+        "name": "시행일",
+        "value": "2027-01-01 (2029년 유예안 공포 전)"
+      }
+    ],
+    "sources": [
+      {
+        "title": "소득세법 제64조의3, 제37조, 제103조, 제104조 (2027-01-01 시행본)",
+        "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280405&efYd=20270101",
+        "kind": "primary"
+      },
+      {
+        "title": "소득세법 일부개정법률안(대안)(재정경제기획위원장), 의안 2223414",
+        "url": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_947B313C51A749D7A6E736ABB483DD",
+        "kind": "primary"
+      }
+    ]
+  },
   "topics": [
     {
       "id": "exchange_custody",

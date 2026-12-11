@@ -22,7 +22,7 @@ Conductor에서는 **preview** 버튼을 누르면 돼요. 고치는 방법은 [
 
 | 파일 | 내용 |
 |---|---|
-| `data/regulation.json` | 국가 요약, 7항목 등급, 제도 문서, 규제 지도 주제, Can I do, 규제기관, 타임라인 |
+| `data/regulation.json` | 국가 요약, 6항목 등급, 세금 강도, 제도 문서, 규제 지도 주제, Can I do, 규제기관, 타임라인 |
 | `data/vasps.json` | 라이선스 4종, 신고 사업자 명단, 심사·말소, 연도별 추이 |
 | `data/companies.json` | 기업 포함 기준, 카테고리, 기업 프로필, 관계 |
 | `data/news.json` | 뉴스, ASA 뉴스, 포필러스 리서치 |

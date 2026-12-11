@@ -75,6 +75,14 @@ for i, it in enumerate(reg.get("items", [])):
         warn("regulation", w, "시행 예정인데 시행일(effective)이 없음")
 for i, r in enumerate(reg.get("ratings", [])):
     enum("regulation", f"ratings[{i}] {r.get('name')}", r.get("level"), LV, "level")
+tax = reg.get("tax") or {}
+if tax:
+    TX = ["none", "reasonable", "heavy", "punitive"]
+    enum("regulation", "tax", tax.get("now"), TX, "now")
+    if tax.get("next"):
+        enum("regulation", "tax", tax.get("next"), TX, "next")
+    if not tax.get("sources"):
+        warn("regulation", "tax", "세금 강도에 1차 출처(sources)가 없음")
 for grp, keys in (("qa_users", ("individual", "corporate")), ("qa_business", ("domestic", "foreign"))):
     for i, q in enumerate(reg.get(grp, [])):
         for k in keys:
