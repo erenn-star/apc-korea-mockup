@@ -147,7 +147,7 @@
     summary: "요약", detail: "상세 메모", effective: "시행일", issuer: "발행 기관", bill_no: "의안번호", stage: "입법 단계", steps: "단계(한 줄에 하나)",
     current: "현재 단계 번호(0 발의, 1 심사, 2 통과, 3 공포, 4 시행)", source: "출처", fp: "포필러스 해설", url: "링크", outlet: "매체", kind: "종류", companies: "언급 기업(한 줄에 하나)",
     now: "지금 강도", next: "시행 후 강도(시행 중이면 비움)", key_label: "첫 행 이름", key: "첫 행 내용", note: "비고", level: "등급", reason: "근거", target: "평가 대상", q: "질문", individual: "개인", corporate: "법인", domestic: "국내 사업자", foreign: "해외 사업자",
-    text: "설명", role: "맡은 일", on_crypto: "가상자산 관련 권한", abbr: "약칭", one_liner: "한 줄 소개", operator: "운영 법인", category: "카테고리",
+    text: "설명", role: "맡은 일", on_crypto: "디지털자산 관련 권한", abbr: "약칭", one_liner: "한 줄 소개", operator: "운영 법인", category: "카테고리",
     since: "설립 연도", website: "웹사이트", licences: "라이선스", shareholders: "주요 주주", news: "최근 뉴스", sources: "출처 목록", fact: "사실",
     pct: "지분율", short: "관계도 알약의 짧은 표시(지분율, 원화 계좌 등)", logo_fit: "로고 채우기(full이면 여백 없음)", reg_note: "규제상 의미", reported_only: "언론 보도 기준", type: "관계 유형", from_name: "보낸 쪽(행)", to_name: "받는 쪽", to_col: "열(사업 영역)",
     from_type: "보낸 쪽 유형", covers: "다루는 업무", requirements: "요건(한 줄에 하나)", holders_count: "보유사 수", register_url: "공식 등록부",

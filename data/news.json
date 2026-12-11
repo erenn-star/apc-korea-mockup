@@ -33,7 +33,7 @@
     },
     {
       "date": "2026-12-07",
-      "title": "금융위 \"예보의 가상자산 거래정보 요구에는 신용정보법이 적용되지 않는다\"",
+      "title": "금융위, 예보의 디지털자산 거래정보 요구에는 신용정보법이 적용되지 않는다고 회신",
       "outlet": "금융위",
       "url": "https://better.fsc.go.kr/fsc_new/replyCase/LawreqDetail.do?stNo=11&muNo=117&lawreqIdx=5496&actCd=R",
       "kind": "regulation",
@@ -103,7 +103,7 @@
         "exchange"
       ],
       "companies": [],
-      "summary": "2026년 12월 3일부터 국경 간 가상자산 이전 사업자는 재정경제부에 등록하고 이전 내역을 한국은행에 보고해야 한다. 26개 사업자가 등록을 마쳤다.",
+      "summary": "2026년 12월 3일부터 국경 간 디지털자산 이전 사업자는 재정경제부에 등록하고 이전 내역을 한국은행에 보고해야 한다. 26개 사업자가 등록을 마쳤다.",
       "source_kind": "primary",
       "press_url": "https://www.digitalasset.works/news/articleView.html?idxno=44753"
     },
@@ -524,9 +524,9 @@
   "asa": [
     {
       "date": "2026-12-07",
-      "title": "한국, 가상자산 국경 간 이전에 외국환거래법 적용 (ASA 뉴스 #38)",
+      "title": "한국, 디지털자산 국경 간 이전에 외국환거래법 적용 (ASA 뉴스 #38)",
       "url": "https://research.4pillars.io/ko/research/korea-brings-cross-border-crypto-transfers-under-foreign-exchange-law-asa-news-38",
-      "summary": "2026년 12월 3일부터 국경 간 가상자산 이전 사업자에 등록과 보고 의무가 생겼다. 과세를 2029년 1월 1일로 미루는 개정안은 본회의를 통과했지만 공포 전이다."
+      "summary": "2026년 12월 3일부터 국경 간 디지털자산 이전 사업자에 등록과 보고 의무가 생겼다. 과세를 2029년 1월 1일로 미루는 개정안은 본회의를 통과했지만 공포 전이다."
     },
     {
       "date": "2026-12-01",
@@ -536,7 +536,7 @@
     },
     {
       "date": "2026-10-27",
-      "title": "한국 가상자산 과세의 네 번째 유예 (ASA 뉴스 #32)",
+      "title": "한국 디지털자산 과세의 네 번째 유예 (ASA 뉴스 #32)",
       "url": "https://research.4pillars.io/ko/research/the-fourth-delay-of-koreas-crypto-tax-asa-news-32",
       "summary": "손익 산정 기준, 기본법, 해외 거래 자료가 갖춰지지 않아 과세가 네 번째로 유예될 것으로 봤다."
     },
