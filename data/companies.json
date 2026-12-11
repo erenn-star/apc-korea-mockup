@@ -202,7 +202,7 @@
       "name_en": "Bithumb",
       "operator": "빗썸",
       "category": "exchange",
-      "one_liner": "빗썸홀딩스가 최대주주인 원화 거래소. 2026년 3월 영업 일부정지 6개월 처분을 받았다",
+      "one_liner": "빗썸홀딩스가 최대주주인 원화 거래소. 2026년 3월 FIU에서 영업 일부정지 6개월 처분을 받았다",
       "since": 2014,
       "website": "https://www.bithumb.com",
       "licences": [
@@ -292,7 +292,7 @@
       "name_en": "Coinone",
       "operator": "코인원",
       "category": "exchange",
-      "one_liner": "카카오뱅크 실명계좌로 원화 거래를 지원하는 거래소. 2026년 5월 사업자 신고 갱신이 수리됐다",
+      "one_liner": "차명훈 대표가 최대주주인 원화 거래소. 2026년 5월 한국투자증권과 OKX벤처스가 지분 20%씩을 취득했다",
       "since": 2014,
       "website": "https://coinone.co.kr",
       "licences": [
@@ -762,7 +762,7 @@
       "name_en": "BDACS",
       "operator": "비댁스",
       "category": "custody_wallet",
-      "one_liner": "가상자산 수탁사. 2025년 9월 원화 스테이블코인 KRW1을 발행해 기술 검증을 마쳤다",
+      "one_liner": "법인용 가상자산 수탁사. 2025년 9월 원화 스테이블코인 KRW1을 발행해 실증을 마쳤다",
       "since": 2022,
       "website": "https://www.bdacs.co.kr",
       "licences": [
@@ -1135,7 +1135,7 @@
       "name_en": "Toss",
       "operator": "비바리퍼블리카",
       "category": "stablecoin_payment",
-      "one_liner": "금융 앱 토스 운영사. 2026년 10월 광주은행과 스테이블코인 매장 결제 기술검증을 마쳤다",
+      "one_liner": "금융 앱 토스 운영사. 2026년 10월 광주은행과 스테이블코인 매장 결제 실증을 마쳤다",
       "since": 2013,
       "website": "https://toss.im",
       "licences": [
@@ -2294,7 +2294,7 @@
       "name_en": "Woori Financial Group",
       "operator": "우리금융지주",
       "category": "bank_group",
-      "one_liner": "우리은행을 둔 금융그룹. 은행이 2026년 7월 쿠팡과 스테이블코인 결제와 정산 실증을 마쳤다",
+      "one_liner": "우리은행을 둔 금융그룹. 은행이 2026년 7월 쿠팡과 스테이블코인 결제, 정산 실증을 마쳤다",
       "since": 2019,
       "website": "https://www.woorifg.com",
       "licences": [
@@ -7043,7 +7043,7 @@
       },
       "label": "지분 2.00% 보유",
       "kind": "equity",
-      "short": "지분 2.00%"
+      "short": "지분 2.00% 취득 결정"
     },
     {
       "from": "naver-financial",
@@ -7419,7 +7419,7 @@
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "mou",
-      "fact": "하나금융그룹과 두나무는 2025년 12월 3일 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
+      "fact": "하나은행과 두나무는 2025년 12월 3일 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-12-03",

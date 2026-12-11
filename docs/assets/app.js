@@ -17,11 +17,11 @@
   const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
-    established: ["시행", "명시적인 제도가 마련되어 시행 중"],
-    developing: ["추진 중", "입법 또는 제도 정비가 공식적으로 진행 중이거나, 법은 통과됐지만 시행 전"],
-    limited: ["제한적", "일부 규정만 존재하거나 기존 법률에 의존"],
-    absent: ["없음", "관련 제도 및 구체적인 제도화 움직임 없음"],
-    prohibited: ["금지", "법이나 정부 방침으로 해당 활동이 명시적으로 금지됨"],
+    established: ["시행", "제도가 마련돼 시행 중이다"],
+    developing: ["추진 중", "입법이나 제도 정비가 진행 중이다. 법이 통과됐지만 시행 전인 경우도 포함한다"],
+    limited: ["제한적", "일부 규정만 있거나 기존 법률에 기댄다"],
+    absent: ["없음", "관련 제도가 없고 제도화 움직임도 없다"],
+    prohibited: ["금지", "법이나 정부 방침으로 금지돼 있다"],
   };
   // 법안 막대: 모든 나라에 같은 다섯 단계를 쓴다. 데이터의 stage.current는 이 목록의 순번(0부터)
   const STAGES = ["발의", "심사", "통과", "공포", "시행"];
@@ -730,8 +730,8 @@
   const BOARD = [
     { id: "in_force", name: "시행 중", of: ["in_force"], hint: "지금 적용되는 법과 규칙" },
     { id: "upcoming", name: "시행 예정", of: ["upcoming"], hint: "확정돼 시행일을 기다리는 법과 규칙" },
-    { id: "bill", name: "입법 중", of: ["bill"], hint: "발의됐거나 입법예고된 법과 규칙" },
-    { id: "guidance", name: "당국 지침", of: ["guidance"], hint: "법은 아닌 당국의 기준과 방침" },
+    { id: "bill", name: "입법 중", of: ["bill"], hint: "국회 심사 중이거나 입법예고된 법안과 하위법규" },
+    { id: "guidance", name: "당국 지침", of: ["guidance"], hint: "법이 아닌 당국의 기준과 방침" },
   ];
   const boardOf = (id) => (BOARD.find((g) => g.id === id) || { of: [id] }).of;
   function viewRegulation(arg) {
@@ -756,7 +756,7 @@
       <div class="panel">${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div></div>`;
 
     return `
-      <div class="page-h"><h2>주요 규제 진척</h2><p>한국의 가상자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
+      <div class="page-h"><h2>규제</h2><p>한국의 가상자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", moreLink("#regmap", "다른 두 가지 안 보기"), rmap)}
@@ -977,8 +977,8 @@
   }
   function bundleItem(g, hide) {
     return `<li class="rg-row" ${hide ? "hidden" : ""}><div class="rg-when"><time>${d(g.date)}</time>${stChip("bill")}</div><div class="rg-what">
-      <h4>같은 날 함께 심사된 의원 법안 ${g.items.length}건</h4>
-      <p class="rg-sum">정부 제정안과 함께 병합 심사되는 의원 법안이다. 단계가 같아 한 묶음으로 보여 준다.</p>
+      <h4>함께 심사되는 의원 법안 ${g.items.length}건</h4>
+      <p class="rg-sum">디지털자산법 제정안과 병합 심사되는 법안이다.</p>
       <details class="rg-bundle"><summary>법안 ${g.items.length}건 보기</summary>${billList(g.items)}</details>
     </div></li>`;
   }
@@ -1430,7 +1430,7 @@
   // 헤더, 인용
   $("#lede").innerHTML = KR.meta ? T(KR.meta, "headline") : "";
   const nSrc = arr(REG.items).filter((i) => i.source && i.source.url).length;
-  $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong>: Four Pillars Asia Digital Asset Policy Center, "대한민국 디지털자산 규제", 검토 ${d(KR.meta && KR.meta.reviewed || TODAY)} (1차 출처 ${nSrc}건), https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 인용할 수 있다. 이 화면은 내부 공유용 시안이다.`;
+  $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong>: 포필러스 Asia Digital Asset Policy Center, "대한민국 디지털 자산 규제", 원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}, https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 인용할 수 있다. 이 화면은 내부 공유용 시안이다.`;
 
   { const n = arr(DEC.items).filter((x) => x.status !== "decided").length; const l = $("#decLink"); if (l && n) { l.hidden = false; $("#decN").textContent = n; } }
   window.APC = {
