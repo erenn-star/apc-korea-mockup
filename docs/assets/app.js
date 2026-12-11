@@ -161,7 +161,7 @@
   const TPL = {
     "o-glance": ["① 규제 현황", "이 나라 규제는 한마디로 어떤가?", "한 줄 요약, 불릿 2개, 전체 이야기(접힘) / 핵심 제도 7항목 등급과 근거, 보조 지표 3개(해외 법인 시장 진입 난이도, 개인 투자 친화도, 세금 강도)", "글 + 등급 리스트(누르면 근거와 출처) + 보조 지표 막대 3칸. 기준은 부록 토글"],
     "o-progress": ["② 최근 규제 진전", "최근 무엇이 바뀌었고, 어디까지 왔나?", "최신 4건: 날짜, 상태, 제목, 발의 기관", "2×2 판 + 진척 막대(발의 → 시행)"],
-    "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 가상자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
+    "o-regulators": ["③ 규제기관", "누가 감독하나?", "기관별 역할, 디지털자산 관련 권한, 웹사이트", "접히는 행. 기본은 이름만"],
     "o-licences": ["④ 라이선스", "사업하려면 어떤 라이선스가 있고, 몇 곳이 갖고 있나?", "라이선스명, 감독기관, 근거법, 보유사 수", "행 + 큰 숫자. 누르면 라이선스 탭의 보유사 목록으로"],
     "o-qa": ["⑨ 자주 묻는 질문", "가장 많이 묻는 질문의 답은?", "대표 질문 5개. 상태 라벨 먼저, 설명은 펼쳐서", "접히는 Q&A. 전체는 규제 탭"],
     "o-companies": ["⑧ 마켓맵", "누가 이 시장을 움직이나?", "카테고리별 기업 수와 로고. 펼치면 회사마다 한 줄 소개", "접히는 줄. 회사 상자를 누르면 기업 탭의 상세로"],
@@ -248,7 +248,7 @@
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
         <button data-act="acc"><span class="reg-id">${REG_LOGO[r.abbr] ? `<span class="logo"><img src="assets/logos/${REG_LOGO[r.abbr]}" alt="" loading="lazy"></span>` : `<span class="logo logo-ini">${esc(r.abbr)}</span>`}<strong>${esc(r.abbr)}</strong></span><span class="fn">${esc(r.name)}</span><span class="pm">+</span></button>
-        <div class="body reg-body"><div><p class="reg-k">역할</p><p>${T(r, "role")}</p></div><div><p class="reg-k">디지털 자산 관련</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
+        <div class="body reg-body"><div><p class="reg-k">역할</p><p>${T(r, "role")}</p></div><div><p class="reg-k">디지털자산 관련</p><p>${T(r, "on_crypto")}</p></div>${r.url ? `<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.abbr)} 웹사이트 <span aria-hidden="true">↗</span></a>` : ""} ${B(r)}</div>
       </li>`).join("")}</ul>`;
 
     const lics = arr(VA.licences).map((l) => {
@@ -763,7 +763,7 @@
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;
 
     return `
-      <div class="page-h"><h2>규제</h2><p>한국의 가상자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
+      <div class="page-h"><h2>규제</h2><p>한국의 디지털자산 관련 법과 법안, 당국 지침을 모았다. 사업자나 이용자가 따라야 하는 규칙이 담긴 문서만 싣고, 한 번의 조치나 발표는 뉴스 탭에 둔다.</p></div>
       <p class="rg-checked">원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}</p>
       ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
       ${sec("r-map", "규제 지도", "", rmap)}
@@ -885,7 +885,7 @@
           ${listed ? `<button class="more" data-golic="${esc(l.id)}">${n}곳 바로 가기 →</button>` : ""}${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
       </div>`; }).join("")}</div>`;
     return `
-      <div class="page-h"><h2>라이선스</h2><p>한국에서 가상자산 사업을 하는 데 필요한 신고, 등록, 인가 ${arr(VA.licences).length}종이다. 종류마다 담당 기관과 요건, 받은 회사를 정리했다.</p></div>
+      <div class="page-h"><h2>라이선스</h2><p>한국에서 디지털자산 사업을 하는 데 필요한 신고, 등록, 인가 ${arr(VA.licences).length}종이다. 종류마다 담당 기관과 요건, 받은 회사를 정리했다.</p></div>
       ${sec("l-find", "라이선스 탐색", `<span class="mut" style="font-size:13px">${d(VA.as_of)} 기준</span>`, finder)}
       ${sec("l-list", "라이선스 목록", "", list)}
       ${sec("l-trend", "라이선스 추이", "", trendBlock())}
@@ -1290,7 +1290,7 @@
   // 헤더, 인용
   $("#lede").innerHTML = KR.meta ? T(KR.meta, "headline") : "";
   const nSrc = arr(REG.items).filter((i) => i.source && i.source.url).length;
-  $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong>: 포필러스 Asia Digital Asset Policy Center, "대한민국 디지털 자산 규제", 원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}, https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 인용할 수 있다. 이 화면은 내부 공유용 시안이다.`;
+  $("#cite").innerHTML = `<strong>이 페이지 인용하기</strong>: 포필러스 Asia Digital Asset Policy Center, "대한민국 디지털자산 규제", 원문 대조 ${d(KR.meta && KR.meta.reviewed || TODAY)}, https://policy.4pillars.io/south-korea. 출처를 밝히면 자유롭게 인용할 수 있다. 이 화면은 내부 공유용 시안이다.`;
 
   { const n = arr(DEC.items).filter((x) => x.status !== "decided").length; const l = $("#decLink"); if (l && n) { l.hidden = false; $("#decN").textContent = n; } }
   window.APC = {

@@ -1,32 +1,32 @@
 {
   "as_of": "2026-12-10",
   "inclusion_criteria": [
-    "① 한국에서 가상자산 사업을 하거나 지분, 계약, 실증으로 참여하는 기업과 기관.",
+    "① 한국에서 디지털자산 사업을 하거나 지분, 계약, 실증으로 참여하는 기업과 기관.",
     "② 거래소와 수탁, 지갑은 FIU가 신고를 수리한 사업자를 중심으로 넣고, 국내 거래소 지분을 가진 해외 거래소도 포함한다.",
     "③ 은행, 증권, 카드, 결제, 플랫폼은 스테이블코인, 토큰증권, 예금토큰 사업을 발표했거나 실증에 참여한 곳.",
-    "④ 인프라, 보안, 게임, 투자, 미디어는 한국 가상자산 시장에서 활동하는 곳.",
-    "⑤ 가상자산 사업을 직접 발표했거나 지분이나 계약의 당사자인 법인 단위로 싣는다. 은행은 지주 카드에 묶고 카드에 은행 이름을 적는다. 서비스를 끝낸 곳은 뺀다."
+    "④ 인프라, 보안, 게임, 투자, 미디어는 한국 디지털자산 시장에서 활동하는 곳.",
+    "⑤ 디지털자산 사업을 직접 발표했거나 지분이나 계약의 당사자인 법인 단위로 싣는다. 은행은 지주 카드에 묶고 카드에 은행 이름을 적는다. 서비스를 끝낸 곳은 뺀다."
   ],
   "categories": [
     {
       "id": "exchange",
       "name": "거래소",
-      "desc": "한국에서 영업하는 디지털 자산 거래소와 국내 거래소 지분을 가진 해외 거래소"
+      "desc": "한국에서 영업하는 디지털자산 거래소와 국내 거래소 지분을 가진 해외 거래소"
     },
     {
       "id": "custody_wallet",
       "name": "수탁, 지갑",
-      "desc": "고객 가상자산을 대신 보관하거나 지갑 인프라를 제공하는 사업자"
+      "desc": "고객 디지털자산을 대신 보관하거나 지갑 인프라를 제공하는 사업자"
     },
     {
       "id": "stablecoin_payment",
       "name": "스테이블코인, 결제",
-      "desc": "스테이블코인 발행과 유통을 준비하거나 가상자산을 결제와 송금에 쓰는 결제사, 카드사, 핀테크"
+      "desc": "스테이블코인 발행과 유통을 준비하거나 디지털자산을 결제와 송금에 쓰는 결제사, 카드사, 핀테크"
     },
     {
       "id": "bank_group",
       "name": "은행, 보험, 금융그룹",
-      "desc": "실명계좌 제공, 수탁사 지분, 스테이블코인 컨소시엄으로 가상자산 시장에 참여하는 은행, 보험사, 금융지주"
+      "desc": "실명계좌 제공, 수탁사 지분, 스테이블코인 컨소시엄으로 디지털자산 시장에 참여하는 은행, 보험사, 금융지주"
     },
     {
       "id": "securities_am",
@@ -46,7 +46,7 @@
     {
       "id": "bigtech_platform",
       "name": "대기업, 빅테크",
-      "desc": "거래소나 수탁사 지분, 스테이블코인 사업으로 가상자산 시장에 진출한 대기업, 플랫폼, 통신사"
+      "desc": "거래소나 수탁사 지분, 스테이블코인 사업으로 디지털자산 시장에 진출한 대기업, 플랫폼, 통신사"
     },
     {
       "id": "web3_gaming",
@@ -71,7 +71,7 @@
     {
       "id": "media_research",
       "name": "미디어, 리서치",
-      "desc": "가상자산 시장을 다루는 매체, 리서치 기업, 행사 기획사"
+      "desc": "디지털자산 시장을 다루는 매체, 리서치 기업, 행사 기획사"
     }
   ],
   "licence_glossary": {
@@ -623,7 +623,7 @@
       "name_en": "Korea Digital Asset (KODA)",
       "operator": "한국디지털에셋",
       "category": "custody_wallet",
-      "one_liner": "법인용 가상자산 수탁사. 해시드가 지분 28.13%를 가진 최대주주",
+      "one_liner": "법인용 디지털자산 수탁사. 해시드가 지분 28.13%를 가진 최대주주",
       "since": 2020,
       "website": "https://www.kodax.com",
       "licences": [
@@ -693,7 +693,7 @@
       "name_en": "Korea Digital Asset Custody (KDAC)",
       "operator": "한국디지털자산수탁",
       "category": "custody_wallet",
-      "one_liner": "법인용 가상자산 수탁사. NH농협금융그룹이 지분 5.4%, 신한은행이 2.23% 보유",
+      "one_liner": "법인용 디지털자산 수탁사. NH농협금융그룹이 지분 5.4%, 신한은행이 2.23% 보유",
       "since": 2020,
       "website": "https://www.kdac.io",
       "licences": [
@@ -757,7 +757,7 @@
       "name_en": "BDACS",
       "operator": "비댁스",
       "category": "custody_wallet",
-      "one_liner": "법인용 가상자산 수탁사. 2025년 9월 원화 스테이블코인 KRW1 발행 실증 완료",
+      "one_liner": "법인용 디지털자산 수탁사. 2025년 9월 원화 스테이블코인 KRW1 발행 실증 완료",
       "since": 2022,
       "website": "https://www.bdacs.co.kr",
       "licences": [
@@ -826,7 +826,7 @@
       "name_en": "Infinite Block",
       "operator": "인피닛블록",
       "category": "custody_wallet",
-      "one_liner": "법인용 가상자산 수탁과 지갑 기업. Sh수협은행이 지분 14.95% 보유",
+      "one_liner": "법인용 디지털자산 수탁과 지갑 기업. Sh수협은행이 지분 14.95% 보유",
       "since": null,
       "website": "https://inbl.io",
       "licences": [
@@ -885,7 +885,7 @@
       "name_en": "Custella",
       "operator": "마인드시프트",
       "category": "custody_wallet",
-      "one_liner": "마인드시프트가 운영하는 개인, 법인용 가상자산 수탁 서비스",
+      "one_liner": "마인드시프트가 운영하는 개인, 법인용 디지털자산 수탁 서비스",
       "since": 2020,
       "website": "https://www.custellax.com",
       "licences": [
@@ -2622,7 +2622,7 @@
       "name_en": "ABC Cloud Wallet",
       "operator": "안랩블록체인컴퍼니",
       "category": "custody_wallet",
-      "one_liner": "안랩블록체인컴퍼니의 법인용 가상자산 수탁 서비스. 2026년 4월 FIU 신고 수리",
+      "one_liner": "안랩블록체인컴퍼니의 법인용 디지털자산 수탁 서비스. 2026년 4월 FIU 신고 수리",
       "since": null,
       "website": null,
       "licences": [
@@ -3083,7 +3083,7 @@
       "name_en": "KG Inicis",
       "operator": "KG그룹",
       "category": "stablecoin_payment",
-      "one_liner": "온라인 결제대행(PG) 사업자. 크립토닷컴과 가상자산 결제 협력",
+      "one_liner": "온라인 결제대행(PG) 사업자. 크립토닷컴과 디지털자산 결제 협력",
       "since": null,
       "website": "https://www.inicis.com",
       "licences": [],
@@ -3336,7 +3336,7 @@
       "name_en": "MoonPay",
       "operator": null,
       "category": "stablecoin_payment",
-      "one_liner": "가상자산 구매와 결제 인프라를 제공하는 미국 기업. 한국 사업 확대 중",
+      "one_liner": "디지털자산 구매와 결제 인프라를 제공하는 미국 기업. 한국 사업 확대 중",
       "since": null,
       "website": "https://www.moonpay.com",
       "licences": [],
@@ -4179,7 +4179,7 @@
       "name_en": "Korea Exchange (KRX)",
       "operator": null,
       "category": "sto_rwa",
-      "one_liner": "증권과 파생상품 시장을 운영하는 거래소. 가상자산 ETF와 토큰화 주식 논의 참여",
+      "one_liner": "증권과 파생상품 시장을 운영하는 거래소. 디지털자산 ETF와 토큰화 주식 논의 참여",
       "since": null,
       "website": "https://www.krx.co.kr",
       "licences": [],
@@ -5412,7 +5412,7 @@
       "name_en": "Hyperithm",
       "operator": null,
       "category": "investor",
-      "one_liner": "법인 고객의 가상자산을 운용하는 기업. FIU 신고는 2026년 유효기간 만료 뒤 미갱신",
+      "one_liner": "법인 고객의 디지털자산을 운용하는 기업. FIU 신고는 2026년 유효기간 만료 뒤 미갱신",
       "since": null,
       "website": "https://www.hyperithm.com",
       "licences": [],
@@ -5484,7 +5484,7 @@
       "name_en": "Xangle",
       "operator": "크로스앵글",
       "category": "security_data",
-      "one_liner": "크로스앵글이 운영하는 가상자산 정보와 데이터 플랫폼",
+      "one_liner": "크로스앵글이 운영하는 디지털자산 정보와 데이터 플랫폼",
       "since": null,
       "website": "https://xangle.io",
       "licences": [],
@@ -5556,7 +5556,7 @@
       "name_en": "Uppsala Security",
       "operator": null,
       "category": "security_data",
-      "one_liner": "가상자산 거래 추적과 자금세탁방지 솔루션 기업",
+      "one_liner": "디지털자산 거래 추적과 자금세탁방지 솔루션 기업",
       "since": null,
       "website": "https://uppsalasecurity.com",
       "licences": [],
@@ -5812,7 +5812,7 @@
       "name_en": "FnGuide",
       "operator": null,
       "category": "security_data",
-      "one_liner": "국내 가상자산 분류 체계 K-DACS를 만드는 금융 데이터 기업",
+      "one_liner": "국내 디지털자산 분류 체계 K-DACS를 만드는 금융 데이터 기업",
       "since": null,
       "website": "https://www.fnguide.com",
       "licences": [],
@@ -6210,7 +6210,7 @@
       "name_en": null,
       "operator": "차일들리",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": null,
       "licences": [
@@ -6244,7 +6244,7 @@
       "name_en": null,
       "operator": "그레이브릿지",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": null,
       "licences": [
@@ -6278,7 +6278,7 @@
       "name_en": null,
       "operator": "골든퓨쳐스",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": null,
       "licences": [
@@ -6312,7 +6312,7 @@
       "name_en": null,
       "operator": "프라뱅",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": null,
       "licences": [
@@ -6346,7 +6346,7 @@
       "name_en": null,
       "operator": "보라비트",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": "https://www.borabit.com",
       "licences": [
@@ -6380,7 +6380,7 @@
       "name_en": null,
       "operator": "가디언홀딩스",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": "https://www.oasisexc.com",
       "licences": [
@@ -6414,7 +6414,7 @@
       "name_en": null,
       "operator": "인피니티익스체인지코리아",
       "category": "exchange",
-      "one_liner": "원화 거래 없이 가상자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
+      "one_liner": "원화 거래 없이 디지털자산끼리 거래하는 거래소로, FIU에 신고한 가상자산사업자",
       "since": null,
       "website": null,
       "licences": [
@@ -7719,9 +7719,9 @@
       "to_company": "upbit",
       "type": "required_contract",
       "kind": "contract",
-      "label": "가상자산 시세 제공",
-      "short": "가상자산 시세 제공",
-      "fact": "하나은행은 2025년 9월 하나원큐 앱에 가상자산 시세 조회 서비스를 열었다. 업비트가 시가총액 상위 5개 종목의 시세를 제공한다.",
+      "label": "디지털자산 시세 제공",
+      "short": "디지털자산 시세 제공",
+      "fact": "하나은행은 2025년 9월 하나원큐 앱에 디지털자산 시세 조회 서비스를 열었다. 업비트가 시가총액 상위 5개 종목의 시세를 제공한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-09",
@@ -12921,7 +12921,7 @@
       "kind": "mou",
       "label": "서비스 공동개발",
       "short": "서비스 공동개발",
-      "fact": "카카오는 카카오뱅크, 카카오페이와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 가상자산 관련 서비스를 함께 개발한다.",
+      "fact": "카카오는 카카오뱅크, 카카오페이와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 디지털자산 관련 서비스를 함께 개발한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-04",
@@ -13103,7 +13103,7 @@
       "kind": "mou",
       "label": "서비스 공동개발",
       "short": "서비스 공동개발",
-      "fact": "카카오뱅크는 카카오, 카카오페이와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 가상자산 관련 서비스를 함께 개발한다.",
+      "fact": "카카오뱅크는 카카오, 카카오페이와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 디지털자산 관련 서비스를 함께 개발한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-04",
@@ -13285,7 +13285,7 @@
       "kind": "mou",
       "label": "서비스 공동개발",
       "short": "서비스 공동개발",
-      "fact": "카카오페이는 카카오, 카카오뱅크와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 가상자산 관련 서비스를 함께 개발한다.",
+      "fact": "카카오페이는 카카오, 카카오뱅크와 함께 2025년 4월 디지털자산 전문기업 보난자팩토리와 업무협약을 맺었다. 디지털자산 관련 서비스를 함께 개발한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-04",
@@ -14481,7 +14481,7 @@
       "kind": "equity",
       "label": "지분 3.07%",
       "short": "지분 3.07%",
-      "fact": "다날핀테크는 미국 가상자산 운용사 베가엑스 홀딩스 지분 3.07%를 가지고 있다.",
+      "fact": "다날핀테크는 미국 디지털자산 운용사 베가엑스 홀딩스 지분 3.07%를 가지고 있다.",
       "pct": "3.07%",
       "pct_as_of": "2025-12-31",
       "date": null,
@@ -15313,7 +15313,7 @@
       "kind": "poc",
       "label": "앱 결제 실증",
       "short": "앱 결제 실증",
-      "fact": "헥토이노베이션은 2026년 12월 2일 원스토어와 외국인의 앱 결제와 개발사 정산에 스테이블코인을 쓰는 실증을 한다고 밝혔다. 가상자산 보관과 이전은 헥토월렛원이 맡는다.",
+      "fact": "헥토이노베이션은 2026년 12월 2일 원스토어와 외국인의 앱 결제와 개발사 정산에 스테이블코인을 쓰는 실증을 한다고 밝혔다. 디지털자산 보관과 이전은 헥토월렛원이 맡는다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-12-02",
@@ -15339,7 +15339,7 @@
       "kind": "subsidiary",
       "label": "지분 100%",
       "short": "지분 100%",
-      "fact": "갤럭시아머니트리는 NFT 장터와 갤럭시아월렛을 운영하는 갤럭시아메타버스 지분 100%를 가지고 있다. 이 회사는 가상자산 갤럭시아(GXA) 운영을 대행한다.",
+      "fact": "갤럭시아머니트리는 NFT 장터와 갤럭시아월렛을 운영하는 갤럭시아메타버스 지분 100%를 가지고 있다. 이 회사는 디지털자산 갤럭시아(GXA) 운영을 대행한다.",
       "pct": "100%",
       "pct_as_of": "2026-09-30",
       "date": null,
@@ -15443,7 +15443,7 @@
       "kind": "mou",
       "label": "코인 결제 협약",
       "short": "코인 결제 협약",
-      "fact": "갤럭시아머니트리는 2026년 4월 9일 코빗과 협약을 맺었다. 코빗에 있는 가상자산으로 머니트리 앱을 충전해 결제하게 한다.",
+      "fact": "갤럭시아머니트리는 2026년 4월 9일 코빗과 협약을 맺었다. 코빗에 있는 디지털자산으로 머니트리 앱을 충전해 결제하게 한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-04-09",
@@ -15677,7 +15677,7 @@
       "kind": "mou",
       "label": "코인 결제 협약",
       "short": "코인 결제 협약",
-      "fact": "KG파이낸셜은 2026년 3월 30일 코빗과 협약을 맺었다. 코빗이 이용자의 가상자산을 팔아 주면 그 돈을 모빌카드에 충전해 쓰게 한다.",
+      "fact": "KG파이낸셜은 2026년 3월 30일 코빗과 협약을 맺었다. 코빗이 이용자의 디지털자산을 팔아 주면 그 돈을 모빌카드에 충전해 쓰게 한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-03-30",
@@ -16665,7 +16665,7 @@
       "kind": "contract",
       "label": "토큰화 ETF 판매",
       "short": "토큰화 ETF 판매",
-      "fact": "미래에셋자산운용 홍콩법인은 2026년 8월 27일 커버드콜 ETF에 토큰화 클래스를 더했다. 투자자는 홍콩 가상자산 플랫폼 OSL에서 가입하고 환매하며, 토큰은 OSL 자회사가 발행한다.",
+      "fact": "미래에셋자산운용 홍콩법인은 2026년 8월 27일 커버드콜 ETF에 토큰화 클래스를 더했다. 투자자는 홍콩 디지털자산 플랫폼 OSL에서 가입하고 환매하며, 토큰은 OSL 자회사가 발행한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-27",
@@ -18329,7 +18329,7 @@
       "kind": "mou",
       "label": "거래 감시 협약",
       "short": "거래 감시 협약",
-      "fact": "LG CNS는 2026년 10월 6일 체이널리시스와 업무협약을 맺었다고 밝혔다. 가상자산 거래를 감시하는 체계를 국내 규제에 맞춰 만든다.",
+      "fact": "LG CNS는 2026년 10월 6일 체이널리시스와 업무협약을 맺었다고 밝혔다. 디지털자산 거래를 감시하는 체계를 국내 규제에 맞춰 만든다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-10-06",
@@ -19655,7 +19655,7 @@
       "kind": "contract",
       "label": "압류 코인 보관",
       "short": "압류 코인 보관",
-      "fact": "케이닥은 국세청이 압류한 가상자산을 맡아 보관하는 계약을 맺었다고 2026년 5월 29일 밝혔다. 사업은 2026년 6월부터 시작한다.",
+      "fact": "케이닥은 국세청이 압류한 디지털자산을 맡아 보관하는 계약을 맺었다고 2026년 5월 29일 밝혔다. 사업은 2026년 6월부터 시작한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-05-29",
@@ -20097,7 +20097,7 @@
       "kind": "mou",
       "label": "홍콩 상품 협약",
       "short": "홍콩 상품 협약",
-      "fact": "웨이브릿지는 2025년 4월 4일 홍콩 빅토리증권과 업무협약을 맺었다. 가상자산 상품을 함께 개발한다.",
+      "fact": "웨이브릿지는 2025년 4월 4일 홍콩 빅토리증권과 업무협약을 맺었다. 디지털자산 상품을 함께 개발한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-04-04",
@@ -20225,9 +20225,9 @@
       "to_company": null,
       "type": "required_contract",
       "kind": "contract",
-      "label": "가상자산 보험",
-      "short": "가상자산 보험",
-      "fact": "코다는 삼성화재와 가상자산 보험 계약을 맺었다.",
+      "label": "디지털자산 보험",
+      "short": "디지털자산 보험",
+      "fact": "코다는 삼성화재와 디지털자산 보험 계약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
       "date": null,
@@ -21917,7 +21917,7 @@
       "kind": "mou",
       "label": "범죄 추적 협력",
       "short": "범죄 추적 협력",
-      "fact": "경찰청은 2026년 6월 체이널리시스와 가상자산 범죄 대응을 위한 업무협약을 맺었다.",
+      "fact": "경찰청은 2026년 6월 체이널리시스와 디지털자산 범죄 대응을 위한 업무협약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-06",
