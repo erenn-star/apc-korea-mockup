@@ -258,7 +258,7 @@
 
     return `
       ${sec("o-glance", "At a glance", "", glance, "no-head")}
-      ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", `법, 법안, 규칙 ${arr(REG.items).length}건 전체 보기`), progress)}
+      ${sec("o-progress", "최근 규제 진척", moreLink("#regulation", "규제 전체 보기"), progress)}
       ${sec("o-regulators", "규제기관", "", regs)}
       ${sec("o-licences", "라이선스", moreLink("#licences", "요건과 보유사"), lics)}
       ${arr(REG.watch).length ? sec("o-watch", "주목할 일정", "", watchList()) : ""}
