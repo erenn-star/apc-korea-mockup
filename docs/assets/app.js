@@ -8,7 +8,8 @@
   const VA = KR.vasps || {};
   const NW = KR.news || {};
   const DEC = KR.decisions || {};
-  const TODAY = KR.meta && KR.meta.today ? KR.meta.today : "2026-12-08";
+  /* 오늘: 데이터에 적힌 날짜와 보는 날 중 늦은 쪽. 남은 날짜와 지난 일정은 보는 날 기준으로 계산한다 */
+  const TODAY = (() => { const m = KR.meta && KR.meta.today ? KR.meta.today : "2026-12-08"; const n = new Date(); const t = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; return t > m ? t : m; })();
 
   /* ---------- 공통 사전 ---------- */
   // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 지침(법 아님). 폐기는 기록용
@@ -49,9 +50,9 @@
   const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
   const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰증권", etf: "ETF", tax: "세금" };
   const KIND = { regulation: "규제", company: "기업" };
-  const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "그 외 신고 사업자" };
-  const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타 가상자산업" };
-  const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "토큰증권 장외중개" };
+  const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "기타" };
+  const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타" };
+  const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "장외거래중개", fx_transfer: "가상자산이전업" };
   const CO_LIC = { vasp_exchange_krw: "원화 거래소 신고", vasp_exchange_coin: "코인마켓 거래소 신고", vasp_custody: "수탁 신고", vasp_registered_type_unverified: "VASP 신고", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU, 실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
@@ -124,7 +125,7 @@
           </div>`).join("")}
         </div>
       </div>`);
-  const opName = (s) => String(s || "").replace(/주식회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
+  const opName = (s) => String(s || "").replace(/주식회사|유한책임회사|\(주\)|㈜/g, "").replace(/\s+/g, " ").trim();
   const shortHolder = (s) => String(s || "").replace(/\s*\([^()]*(보도|미확인|공시|인용|미공개|기준)[^()]*\)/g, "").trim();
   const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
   const uniq = (xs) => Array.from(new Set(xs));
@@ -176,7 +177,7 @@
     "r-docs": ["④ 제도 문서", "근거가 되는 문서는 무엇인가?", "법, 시행령, 법안, 당국 지침 전체와 1차 출처, 입법 단계", "연도별(기본)과 주제별 전환. 묶음마다 5건을 먼저 보여 줌"],
     "l-find": ["① 라이선스 탐색", "누가 어떤 라이선스를 갖고 있나?", "라이선스로 찾기(상태, 종류 필터 표) / 기업으로 찾기(검색, 기업별 라이선스 카드)", "표 + 검색. 기업 칸은 나라를 넘어 같은 회사의 라이선스를 모으는 자리"],
     "l-list": ["② 라이선스 목록", "각 라이선스는 무엇을 요구하나?", "감독기관, 근거법, 다루는 업무, 요건, 보유사 수, 공식 등록부", "줄 목록(기존 유지)"],
-    "l-trend": ["③ 라이선스 추이", "시장에 들어오고 나가는 속도는?", "연도별 신규, 말소, 보유 수", "막대(신규/말소) + 선(보유). 숫자 표 토글"],
+    "l-trend": ["③ 라이선스 추이", "시장에 들어오고 나가는 속도는?", "연도별 신규, 만료, 남은 곳 수", "막대(신규/만료) + 선(남은 곳). 숫자 표 토글"],
     "n-asa": ["① ASA 뉴스", "파트너(Asia Stablecoin Alliance) 소식은?", "한국 관련 ASA 공지, 행사", "로고 + 최신 3건"],
     "n-feed": ["② 최근 뉴스", "무슨 일이 있었나?", "날짜, 제목, 매체, 한 줄 요약, 기업 태그", "월별 목록 + 필터(전체/기업/규제, 주제 5개). 기업 이름은 필터가 아닌 기사 태그"],
   };
@@ -250,7 +251,7 @@
 
     const lics = `<div class="licband">${arr(VA.licences).map((l) => {
       const n = l.holders_count, logos = licLogos(l.id);
-      return `<a class="licrow" href="#licences/lic:${esc(l.id)}"><b class="${n ? "" : "zero"}">${n || 0}</b><h4>${esc(l.name)}</h4><p>${esc(l.regulator)}, ${esc(l.law_short || l.law)}${l.effective && l.effective > TODAY ? `, ${d(l.effective)} 시행` : ""}</p>${logos ? `<span class="licrow-logos">${logos}</span>` : `<span class="licrow-none">보유사 없음</span>`}</a>`;
+      return `<a class="licrow" href="#licences/lic:${esc(l.id)}"><b class="${n ? "" : "zero"}">${n || 0}</b><h4>${esc(l.name)}</h4><p>${esc(l.regulator)}, ${esc(l.law_short || l.law)}${l.effective && l.effective > TODAY ? `, ${d(l.effective)} 시행` : ""}</p>${logos ? `<span class="licrow-logos">${logos}</span>` : `<span class="licrow-none">${esc(l.effective && l.effective > TODAY ? "시행 전" : [`${l.count_label || "보유"} ${n || 0}곳`, l.count_note].filter(Boolean).join(", "))}</span>`}</a>`;
     }).join("")}</div>`;
 
     const nl = arr(NW.news).slice().sort(byDateDesc), lead = nl.slice(0, 6).find((n) => n.summary) || nl[0];
@@ -951,24 +952,28 @@
      ========================================================= */
   const licState = { mode: "lic", status: "active", cat: "all", lic: null, co: null, q: "" };
   function viewLicences(arg) {
-    if (arg && arg.startsWith("lic:")) { licState.mode = "lic"; licState.lic = arg.slice(4); licState.cat = "all"; licState.status = "active"; }
+    if (arg && arg.startsWith("lic:")) { licState.mode = "lic"; licState.lic = arg.slice(4); licState.cat = "all"; licState.status = "active"; licState.pend = false; if (!arr(VA.vasps).some((v) => v.licence === licState.lic)) { const lid = licState.lic; licState.lic = null; setTimeout(() => { const c = document.getElementById("lic-" + lid); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); } }
     if (arg && arg.startsWith("co:")) { licState.mode = "co"; licState.co = arg.slice(3); }
     const finder = `${licWall()}<div class="panel lic-panel">
       <div class="news-filter">${nfRow("찾는 기준", `<button data-mode="lic" aria-pressed="${licState.mode === "lic"}">라이선스</button><button data-mode="co" aria-pressed="${licState.mode === "co"}">기업</button>`, 'id="licMode"')}</div>
       <div id="licFinder"></div></div>`;
     const list = `<div class="licences">${arr(VA.licences).map((l) => {
-      const holders = arr(VA.vasps).filter((v) => v.licence === l.id);
+      const n = l.holders_count || 0, future = l.effective && l.effective > TODAY;
+      const listed = arr(VA.vasps).some((v) => v.licence === l.id);
+      const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "", items: arr(l.requirements) }];
+      const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
       return `
       <div class="licence panel" id="lic-${esc(l.id)}">
-        <div class="licence-top"><strong class="${l.holders_count ? "" : "zero"}">${l.holders_count || 0}</strong><span>${l.holders_count ? `곳 보유<br>${d(VA.as_of)} 기준` : l.effective && l.effective > TODAY ? `${d(l.effective)}<br>시행 전` : "보유사 없음"}</span></div>
+        <div class="licence-top"><strong class="${n ? "" : "zero"}">${n}</strong><span>${future ? `${d(l.effective)}<br>시행 전` : `곳 ${esc(l.count_label || "보유")}<br>${d(l.holders_as_of || VA.as_of)} 기준${l.count_note ? `<br>${T(l, "count_note")}` : ""}`}</span></div>
         <h3>${T(l, "name")} ${B(l)}</h3><p class="licence-by">${esc(l.regulator)}, ${T(l, "law")}</p>
         <p class="licence-covers">${T(l, "covers")}</p>
-        ${holders.length ? `<div class="licence-logos">${licLogos(l.id, 8)}</div>` : ""}
-        <div class="licence-go">${l.holders_count ? `<button class="more" data-golic="${esc(l.id)}">보유사 보기 →</button>` : ""}${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">공식 등록부 ↗</a>` : ""}</div>
-        ${arr(l.requirements).length ? `<details><summary>요건 ${l.requirements.length}가지</summary><ul>${l.requirements.map((r, k2) => `<li>${T(l.requirements, k2)}</li>`).join("")}</ul></details>` : ""}
+        ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
+        <div class="licence-go">${listed ? `<button class="more" data-golic="${esc(l.id)}">${n}곳 바로 가기 →</button>` : ""}${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
+        ${arr(l.prelim).length ? `<details><summary>예비인가 ${l.prelim.length}곳</summary><ul>${l.prelim.map((x) => `<li><b style="font-weight:600">${T(x, "name")}</b>: ${T(x, "detail")}</li>`).join("")}</ul></details>` : ""}
+        ${nReq ? `<details><summary>요건 ${nReq}가지</summary>${groups.map((g) => `${g.name ? `<h5 class="req-h">${esc(g.name)}</h5>` : ""}<ul>${arr(g.items).map((r, k2) => `<li>${T(g.items, k2)}</li>`).join("")}</ul>`).join("")}</details>` : ""}
       </div>`; }).join("")}</div>`;
     return `
-      <div class="page-h"><h2>라이선스</h2><p>대한민국에서 가상자산 사업을 하는 데 필요한 라이선스 ${arr(VA.licences).length}종. 누가 내주고, 무엇을 요구하고, 누가 갖고 있는지.</p></div>
+      <div class="page-h"><h2>라이선스</h2><p>한국에서 가상자산 사업을 하는 데 필요한 신고, 등록, 인가 ${arr(VA.licences).length}종이다. 종류마다 담당 기관과 요건, 받은 회사를 정리했다.</p></div>
       ${sec("l-find", "라이선스 탐색", `<span class="mut" style="font-size:13px">${d(VA.as_of)} 기준</span>`, finder)}
       ${sec("l-list", "라이선스 목록", "", list)}
       ${sec("l-trend", "라이선스 추이", "", trendBlock())}
@@ -983,19 +988,22 @@
   }
   /* 신고 사업자 한눈에 보기: 하는 일별로 회사를 모두 세운다. 누르면 아래에 그 회사의 라이선스가 열린다 */
   function licWall() {
-    const all = arr(VA.vasps);
-    const g = [["krw_exchange", "원화 거래소"], ["coin_exchange", "코인마켓 거래소"], ["custody_wallet", "수탁, 지갑"], ["other", "그 외 사업자"]].map(([id, nm]) => [nm, all.filter((v) => vaspCat(v) === id)]).filter((x) => x[1].length);
-    return `<div class="licwall"><div class="licwall-n"><b>${all.length}</b><span>FIU가 신고를 수리한 사업자</span></div>${g.map(([nm, l]) => `<div class="licwall-g" style="--n:${l.length}"><h3>${nm}<b>${l.length}</b></h3><ul>${l.map((v) => `<li><a href="#licences/co:${esc(v.id)}">${vaspMono(v)}<span>${esc(v.name.replace(/\(.*\)$/, ""))}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`;
+    const all = arr(VA.vasps), pend = all.filter((v) => v.renewal_status === "pending").length;
+    const g = [["krw_exchange", "원화 거래소"], ["coin_exchange", "코인마켓 거래소"], ["other", "기타"], ["custody_wallet", "수탁, 지갑"]].map(([id, nm]) => [nm, all.filter((v) => vaspCat(v) === id)]).filter((x) => x[1].length);
+    return `<div class="licwall"><div class="licwall-n"><b>${all.length}</b><span>${d(VA.as_of)} 기준 FIU가 신고를 수리한 사업자.${pend ? ` ${pend}곳은 갱신 심사 중(점선 표시)` : ""}</span></div>${g.map(([nm, l]) => `<div class="licwall-g" style="--n:${l.length}"><h3>${nm}<b>${l.length}</b></h3><ul>${l.map((v) => `<li class="${v.renewal_status === "pending" ? "pend" : ""}"><a href="#licences/co:${esc(v.id)}">${vaspMono(v)}<span>${esc(v.name)}</span></a></li>`).join("")}</ul></div>`).join("")}</div>`;
   }
-  /* 지분 막대: '이름 12.3%' 를 읽어 비율대로 그린다 */
-  function ownBar(txt) {
-    const xs = Array.from(String(txt || "").matchAll(/([\d.]+)%/g)).map((m) => +m[1]).filter((n) => n > 0);
-    if (!xs.length || xs.reduce((a, b) => a + b, 0) > 101) return "";
-    return `<span class="ownbar" aria-hidden="true">${xs.map((n, k) => `<i style="width:${n}%;opacity:${Math.max(0.25, 1 - k * 0.2)}"></i>`).join("")}</span>`;
+  /* 지분 막대: 회사 상세의 주주 전체를 비율대로 그린다. 보도 값은 옅게, 확인하지 못한 몫은 비워 둔다 */
+  function ownBar(v) {
+    const hs = arr(v.holders).filter((h) => h.pct > 0);
+    if (!hs.length || hs.reduce((a, h) => a + h.pct, 0) > 101) return "";
+    return `<span class="ownbar" aria-hidden="true">${hs.map((h) => `<i class="${h.kind === "보도" ? "rep" : ""}" style="width:${h.pct}%" title="${esc(h.name)} ${h.pct}%"></i>`).join("")}</span>`;
   }
+  const holderLine = (h) => `${esc(h.name)}${h.pct != null ? ` ${esc(h.pct_text || h.pct)}%` : ""}`;
+  const vaspType = (v) => (v.category === "krw_exchange" ? `원화 거래소${v.bank ? `, ${v.bank} 실명계좌` : ""}` : VCAT[v.category] || "");
+  const vaspOp = (v) => { const o = opName(v.operator); return o && o !== v.name ? o : ""; };
   /* 유효기간: 3년 가운데 남은 만큼 막대로 */
   function expBar(v) {
-    if (!v.expires) return v.renewal_status === "pending" ? `<span class="exp-wait">갱신 심사 중</span>` : "";
+    if (!v.expires) return v.renewal_status === "pending" ? `<span class="exp-wait">갱신 심사 중</span>${v.original_term_end ? `<small>${d(v.original_term_end)} 만료분</small>` : ""}` : "";
     const m = Math.max(0, (Date.parse(v.expires) - Date.parse(TODAY)) / 864e5 / 30.44), y = Math.floor(m / 12), mo = Math.floor(m % 12);
     return `<span class="expbar"><i style="width:${Math.min(100, (m / 36) * 100)}%"></i></span><span class="exp-d">${d(v.expires)}까지</span><small>${[y ? `${y}년` : "", mo ? `${mo}개월` : ""].filter(Boolean).join(" ") || "한 달 안"} 남음</small>`;
   }
@@ -1005,55 +1013,79 @@
     if (!el) return;
     if (licState.mode === "co") return renderCoFinder(el);
     const active = arr(VA.vasps);
-    const pipe = arr(VA.pipeline);
-    const review = pipe.filter((p) => p.status === "under_review" || p.status === "preparing");
-    const gone = pipe.filter((p) => p.status === "cancelled" || p.status === "closed");
-    const st = licState.status;
-    const tabs = nfRow("상태", `<button data-st="active" aria-pressed="${st === "active"}">신고 수리<small>${active.length}</small></button><button data-st="review" aria-pressed="${st === "review"}">심사, 준비 중<small>${review.length}</small></button><button data-st="gone" aria-pressed="${st === "gone"}">말소, 종료<small>${gone.length}</small></button>`, 'id="licStatus"');
+    const gone = arr(VA.pipeline);
+    const st = licState.status === "gone" ? "gone" : "active";
+    const tabs = nfRow("상태", `<button data-st="active" aria-pressed="${st === "active"}">신고 수리<small>${active.length}</small></button><button data-st="gone" aria-pressed="${st === "gone"}">유효기간 만료<small>${gone.length}</small></button>`, 'id="licStatus"');
     if (st !== "active") {
-      const rows = st === "review" ? review : gone;
-      el.innerHTML = `<div class="news-filter">${tabs}</div>` + (rows.length ? `<table class="lt"><thead><tr><th>회사</th><th>상태</th><th>날짜</th><th>내용</th></tr></thead><tbody>${rows.map((p) => `<tr><td>${esc(p.name)}</td><td><span class="chip">${esc({ under_review: "심사 중", preparing: "준비 중", cancelled: "말소", closed: "영업 종료" }[p.status] || p.status)}</span></td><td class="mut">${d(p.date)}</td><td class="sub">${T(p, "detail")} ${B(p)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">해당 사업자가 없다.</div>`);
+      el.innerHTML = `<div class="news-filter">${tabs}</div>` + (gone.length ? `<table class="lt"><thead><tr><th>회사</th><th>유형</th><th>최초 수리일</th><th>만료일</th></tr></thead><tbody>${gone.map((p) => `<tr><td>${esc(p.name)}${p.operator && opName(p.operator) !== p.name ? ` <span class="mut">(${esc(opName(p.operator))})</span>` : ""} ${B(p)}</td><td>${esc(LIC_SHORT[p.licence] || "")}</td><td class="mut">${d(p.first_registered)}</td><td class="mut">${p.date_note ? esc(p.date_note) : d(p.date)}</td></tr>`).join("")}</tbody></table><p class="note">${T(VA, "pipeline_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`);
       return;
     }
     // 신고 수리 목록
-    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["custody_wallet", "수탁, 지갑"], ["other", VCAT.other]]
+    const groups = [["all", "전체", active], ["krw_exchange", VCAT.krw_exchange], ["coin_exchange", VCAT.coin_exchange], ["other", VCAT.other], ["custody_wallet", "수탁, 지갑"]]
       .map(([id, name, list]) => [id, name, list || active.filter((v) => vaspCat(v) === id)]).filter((g) => g[0] === "all" || g[2].length);
-    if (licState.lic === "exchange") licState.cat = licState.cat === "all" ? "all" : licState.cat;
     let rows = licState.cat === "all" ? active : active.filter((v) => vaspCat(v) === licState.cat);
     if (licState.lic) rows = rows.filter((v) => v.licence === licState.lic);
-    const licFilter = licState.lic ? `<p class="nw-count">${esc((arr(VA.licences).find((l) => l.id === licState.lic) || {}).name || licState.lic)} 보유사만 보는 중, <button class="link" data-act="clearlic">전체 보기</button></p>` : "";
-    el.innerHTML = `<div class="news-filter">${tabs}${nfRow("종류", groups.map(([id, name, list]) => `<button data-cat="${id}" aria-pressed="${licState.cat === id}">${esc(name)}<small>${list.length}</small></button>`).join(""), 'id="licCats"')}</div>${licFilter}
-      <table class="lt"><thead><tr><th>회사</th><th>라이선스</th><th class="hide-sm">하는 일</th><th>주요 주주, 제휴</th><th class="hide-sm">유효기간</th></tr></thead><tbody>
-      ${rows.map((v) => `<tr><td>${B(v)} <a class="co" href="#licences/co:${esc(v.id)}">${vaspMono(v, "sm")}<span>${esc(v.name)}${v.category === "krw_exchange" && v.operator && !v.name.includes(opName(v.operator)) ? ` <span class="mut">(${esc(opName(v.operator))})</span>` : ""}</span></a></td>
-        <td><span class="chip">${esc(LIC_SHORT[v.licence] || v.licence)}</span></td>
-        <td class="hide-sm" style="white-space:nowrap">${esc(VCAT_DO[v.category] || "")}</td>
-        <td class="sub">${ownBar(v.major_shareholder)}${esc([shortHolder(v.major_shareholder), v.bank ? `실명계좌 ${v.bank}` : ""].filter(Boolean).join(", "))}</td>
+    if (licState.pend) rows = rows.filter((v) => v.renewal_status === "pending");
+    const nPend = active.filter((v) => v.renewal_status === "pending").length;
+    const licFilter = licState.lic ? `<p class="nw-count">${esc((arr(VA.licences).find((l) => l.id === licState.lic) || {}).name || licState.lic)}만 보는 중, <button class="link" data-act="clearlic">전체 보기</button></p>` : "";
+    el.innerHTML = `<div class="news-filter">${tabs}${nfRow("유형", groups.map(([id, name, list]) => `<button data-cat="${id}" aria-pressed="${licState.cat === id}">${esc(name)}<small>${list.length}</small></button>`).join(""), 'id="licCats"')}${nfRow("유효기간", `<button data-pend="0" aria-pressed="${!licState.pend}">전체</button><button data-pend="1" aria-pressed="${!!licState.pend}">갱신 심사 중<small>${nPend}</small></button>`, 'id="licPend"')}</div>${licFilter}
+      <table class="lt"><thead><tr><th>회사</th><th>유형</th><th>주요 주주</th><th class="hide-sm">유효기간</th></tr></thead><tbody>
+      ${rows.map((v) => `<tr><td>${B(v)} <a class="co" href="#licences/co:${esc(v.id)}">${vaspMono(v, "sm")}<span>${esc(v.name)}${vaspOp(v) ? ` <span class="mut">(${esc(vaspOp(v))})</span>` : ""}</span></a></td>
+        <td>${esc(vaspType(v))}</td>
+        <td class="sub">${ownBar(v)}${v.holders_state ? `<span class="mut">${esc(v.holders_state)}</span>` : esc(v.major_shareholder || "")}</td>
         <td class="hide-sm mut exp">${expBar(v)}</td></tr>`).join("")}</tbody></table>
-      ${rows.length ? `<p class="note">지분율은 DART, KIND 공시 기준이며, 공시가 없는 값은 회사 상세에 '보도'로 표시했다. 유효기간은 최근 수리일부터 3년(시행령 제10조의15)으로 계산했다. 갱신 심사 중인 사업자는 결정 전까지 기존 신고가 유효하고, 새 만료일은 공개되지 않았다.</p>` : `<div class="empty">해당 사업자가 없다.</div>`}`;
+      ${rows.length ? `<p class="note">${T(VA, "table_note")}</p><p class="note">${T(VA, "type_note")}</p>` : `<div class="empty">해당 사업자가 없다.</div>`}`;
   }
   function renderCoFinder(el) {
-    const all = arr(VA.vasps);
+    const all = arr(VA.vasps).map((v) => ({ id: v.id, name: v.name, operator: v.operator, st: v.renewal_status === "pending" ? "갱신 심사 중" : "신고 수리" }))
+      .concat(arr((arr(VA.licences).find((l) => l.id === "sto_otc") || {}).prelim).map((x, k) => ({ id: "pre:" + k, name: x.name, st: "예비인가", pre: x })))
+      .concat(arr(VA.pipeline).map((x, k) => ({ id: "exp:" + k, name: x.name, operator: x.operator, st: "만료", exp: x })));
     const q = licState.q.trim().toLowerCase();
     const shown = all.filter((v) => !q || [v.name, v.operator].join(" ").toLowerCase().includes(q));
     if (!licState.co && all[0]) licState.co = all[0].id;
-    const v = all.find((x) => x.id === licState.co);
+    const pick = all.find((x) => x.id === licState.co);
+    const v = arr(VA.vasps).find((x) => x.id === licState.co);
     const lic = v && arr(VA.licences).find((l) => l.id === v.licence);
     const co = v && arr(CO.companies).find((c) => (c.vasp_id || c.id) === v.id);
-    const fx = VA.fx_transfer;
+    const row = (k, val) => (val ? `<dt>${k}</dt><dd>${val}</dd>` : "");
+    const src = v ? arr(v.sources) : [];
+    const fiu = src.find((x) => /kofiu/.test(x.url || "")), dart = src.find((x) => /dart\.fss|kind\.krx/.test(x.url || ""));
+    let detail = "";
+    if (v) {
+      const hs = arr(v.holders);
+      const holders = hs.length ? `${ownBar(v)}<ul class="holders">${hs.map((h) => `<li><span>${holderLine(h)}</span><small>${[h.as_of ? d(h.as_of) : "", h.kind === "미확인" ? "지분율 미확인" : h.kind, h.note].filter(Boolean).map(esc).join(", ")}</small></li>`).join("")}</ul>${v.holders_unknown_top ? `<p class="mut" style="font-size:13.5px;margin-top:6px">최대주주는 확인되지 않았다. 막대의 빈 부분은 확인하지 못한 몫이다.</p>` : ""}`
+        : `<span class="mut">${v.holders_state === "확인 전" ? "확인 전" : "공시 없음(DART에 등록되지 않은 회사)"}</span>`;
+      detail = `<div class="co-detail">
+        <div class="mut" style="font-size:14px">${esc(VCAT[v.category] || "")}${v.formerly ? `, ${esc(v.formerly)}` : ""}</div>
+        <h3>${T(v, "name")} ${B(v)}</h3>${vaspOp(v) ? `<div class="mut" style="font-size:14px;margin-bottom:4px">${esc(vaspOp(v))}</div>` : ""}
+        <dl>
+          ${row("라이선스", `<b style="font-weight:500">${esc(lic ? lic.name : "가상자산사업자 신고")}</b>`)}
+          ${row("신고 업무", esc(arr(v.activities).join(", ")))}
+          ${row("최초 수리", d(v.first_registered))}
+          ${row("최근 갱신", d(v.renewed))}
+          ${row("유효기간", v.expires ? `${d(v.expires)}까지` : v.renewal_status === "pending" ? `최초 유효기간은 ${d(v.original_term_end)}에 끝났다. 갱신 심사 중이고, 결과가 나올 때까지 신고는 유효하다.` : "")}
+          ${row("운영 상태", v.ops_status ? T(v, "ops_status") : "")}
+          ${row("감독 조치", v.actions ? T(v, "actions") : "")}
+          ${row("원화 실명계좌", v.bank ? `${esc(v.bank)}${v.bank_contract ? `, ${T(v, "bank_contract")}` : ""}` : "")}
+          <dt>주요 주주</dt><dd>${holders}${v.holders_note ? `<p class="mut" style="font-size:13.5px;margin-top:6px">${T(v, "holders_note")}</p>` : ""}</dd>
+          ${row("투자자(지분율 미공개)", v.investors ? T(v, "investors") : "")}
+          ${row("제휴 금융사", v.partners ? T(v, "partners") : "")}
+          ${row("예정된 변화", v.upcoming ? T(v, "upcoming") : "")}
+          ${row("그 밖", v.memo ? T(v, "memo") : "")}
+          ${co ? `<dt>기업 프로필</dt><dd><a class="link" href="#companies/${esc(co.id)}">기업 프로필 바로 가기 →</a></dd>` : ""}
+          ${fiu || dart ? `<dt>출처</dt><dd>${[fiu ? `<a class="link" href="${esc(fiu.url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : "", dart ? `<a class="link" href="${esc(dart.url)}" target="_blank" rel="noopener">주주 공시 ↗</a>` : ""].filter(Boolean).join(" ")}</dd>` : ""}
+        </dl></div>`;
+    } else if (pick && pick.exp) {
+      const x = pick.exp;
+      detail = `<div class="co-detail"><div class="mut" style="font-size:14px">${esc(LIC_SHORT[x.licence] || "")}, 유효기간 만료</div><h3>${esc(x.name)}</h3>${x.operator && opName(x.operator) !== x.name ? `<div class="mut" style="font-size:14px;margin-bottom:4px">${esc(opName(x.operator))}</div>` : ""}
+        <dl>${row("최초 수리", d(x.first_registered))}${row("만료일", x.date_note ? esc(x.date_note) : d(x.date))}${row("상태", "3년 유효기간이 끝난 뒤 갱신하지 않았다. 이용자 자산을 모두 돌려줄 때까지는 가상자산이용자보호법상 사업자로 남는다.")}</dl></div>`;
+    } else if (pick && pick.pre) {
+      detail = `<div class="co-detail"><div class="mut" style="font-size:14px">장외거래중개업, 예비인가</div><h3>${esc(pick.pre.name)}</h3><dl>${row("예비인가", d(pick.pre.date))}${row("상태", esc(pick.pre.detail))}</dl></div>`;
+    }
     el.innerHTML = `
       <input class="search" id="licSearch" placeholder="회사 찾기" value="${esc(licState.q)}" autocomplete="off">
-      <div class="namechips">${shown.map((x) => `<button data-coid="${esc(x.id)}" aria-pressed="${x.id === licState.co}">${esc(x.name)}</button>`).join("") || `<span class="empty">검색 결과가 없다.</span>`}</div>
-      ${v ? `<div class="co-detail">
-        <div class="mut" style="font-size:14px">대한민국, ${esc(VCAT[v.category] || "")}</div>
-        <h3>${T(v, "name")} ${B(v)}</h3><div class="mut" style="font-size:14px;margin-bottom:4px">${esc(opName(v.operator))}</div>
-        <dl>
-          <dt>한국 라이선스</dt><dd><b style="font-weight:500">${esc(lic ? lic.name : "가상자산사업자 신고")}</b>
-            <div class="mut" style="font-size:13.5px;margin-top:6px">${esc(lic ? lic.regulator : "FIU")}${v.first_registered ? `, 최초 수리 ${d(v.first_registered)}` : ""}${v.renewed ? `, 갱신 ${d(v.renewed)}` : ""}${v.expires ? `, 만료 ${d(v.expires)}` : v.renewal_status === "pending" ? ", 갱신 심사 중(결정 전까지 유효, 새 만료일 미공개)" : ""}</div></dd>
-          ${v.category === "krw_exchange" || v.bank ? `<dt>원화 거래 은행</dt><dd>${esc(v.bank || "없음")} ${v.bank ? `<a class="link" href="#regulation">(1거래소 1은행)</a>` : ""}</dd>` : ""}
-          <dt>해외 이전 등록</dt><dd>${v.fx_transfer_registered === true ? "외국환거래법상 가상자산이전업 등록" : v.fx_transfer_registered === false ? "미등록" : "확인 중"}${fx && fx.registered ? ` <span class="mut">(신고 ${fx.of}곳 중 ${fx.registered}곳 등록, ${d(fx.as_of)})</span>` : ""}</dd>
-          <dt>주요 주주, 제휴</dt><dd>${T(v, "major_shareholder", "확인 중")}</dd>
-          ${co ? `<dt>기업 프로필</dt><dd><a class="link" href="#companies/${esc(co.id)}">${esc(co.name)} 관계, 뉴스 보기 →</a></dd>` : ""}
-        </dl></div>` : ""}`;
+      <div class="namechips">${shown.map((x) => `<button data-coid="${esc(x.id)}" aria-pressed="${x.id === licState.co}">${esc(x.name)}${x.st !== "신고 수리" ? ` <small class="mut">${esc(x.st)}</small>` : ""}</button>`).join("") || `<span class="empty">검색 결과가 없다.</span>`}</div>
+      ${detail}`;
   }
 
   const trendState = { lic: "exchange", table: false };
@@ -1079,24 +1111,24 @@
     for (let v = bot; v <= top; v += 10) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" /><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
     const bars = rows.map((r, k) => `
       ${r.new ? `<rect x="${x(k) - bw / 2}" y="${y(r.new)}" width="${bw}" height="${y(0) - y(r.new)}" rx="3" fill="var(--new)"><title>${r.year} 신규 ${r.new}</title></rect>` : ""}
-      ${r.cancelled ? `<rect x="${x(k) - bw / 2}" y="${y(0)}" width="${bw}" height="${y(-r.cancelled) - y(0)}" rx="3" fill="var(--cancel)"><title>${r.year} 말소 ${r.cancelled}</title></rect>` : ""}
+      ${r.cancelled ? `<rect x="${x(k) - bw / 2}" y="${y(0)}" width="${bw}" height="${y(-r.cancelled) - y(0)}" rx="3" fill="var(--cancel)"><title>${r.year} 만료 ${r.cancelled}</title></rect>` : ""}
       <text x="${x(k)}" y="${H - 12}" text-anchor="middle">${r.year}${r.partial ? "*" : ""}</text>`).join("");
     const line = rows.map((r, k) => `${k ? "L" : "M"}${x(k)},${y(r.holders)}`).join(" ");
     const lastK = rows.length - 1;
     const names = { exchange: "거래소 신고", custody_wallet: "수탁, 지갑 신고" };
     el.innerHTML = `
-      <div class="lh-head"><p>해마다 새로 받은 곳, 말소, 반납된 곳, 그리고 지금 보유한 곳.</p></div>
+      <div class="lh-head"><p>해마다 신고가 새로 수리된 곳과 유효기간이 끝난 곳, 연말에 남은 곳을 셌다.</p></div>
       <div class="lh-pick" id="trendTabs">${["exchange", "custody_wallet"].filter((k) => arr((VA.trend || {})[k]).length).map((k) => `<button data-tl="${k}" class="${trendState.lic === k ? "is-active" : ""}">${names[k] || k}</button>`).join("")}</div>
       <dl class="lh-stats">
-        <div><dt><i class="lh-key lh-key-line"></i>지금 보유</dt><dd>${last.holders}</dd></div>
+        <div><dt><i class="lh-key lh-key-line"></i>지금 남은 곳</dt><dd>${last.holders}</dd></div>
         <div><dt><i class="lh-key lh-key-new"></i>${last.year}년 신규</dt><dd>+${last.new || 0}</dd></div>
-        <div><dt><i class="lh-key lh-key-gone"></i>${last.year}년 말소</dt><dd>−${last.cancelled || 0}</dd></div>
+        <div><dt><i class="lh-key lh-key-gone"></i>${last.year}년 만료</dt><dd>−${last.cancelled || 0}</dd></div>
       </dl>
-      <div class="lh-plot"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="연도별 신규, 말소, 보유 추이">${grid.replace(/stroke="var\(--rule\)"/g, 'class="lh-grid"').replace(/<text /g, '<text class="lh-tick" ')}<path class="lh-area" d="${line} L${x(rows.length - 1)},${y(0)} L${x(0)},${y(0)} Z"/><line class="lh-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>${bars.replace(/fill="var\(--new\)"/g, 'class="lh-new"').replace(/fill="var\(--cancel\)"/g, 'class="lh-gone"').replace(/<text /g, '<text class="lh-tick" ')}
+      <div class="lh-plot"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="연도별 신규, 만료, 남은 곳 추이">${grid.replace(/stroke="var\(--rule\)"/g, 'class="lh-grid"').replace(/<text /g, '<text class="lh-tick" ')}<path class="lh-area" d="${line} L${x(rows.length - 1)},${y(0)} L${x(0)},${y(0)} Z"/><line class="lh-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>${bars.replace(/fill="var\(--new\)"/g, 'class="lh-new"').replace(/fill="var\(--cancel\)"/g, 'class="lh-gone"').replace(/<text /g, '<text class="lh-tick" ')}
         ${rows.map((r, k) => `${r.new ? `<text class="lh-v${r.new >= 5 ? " in" : ""}" x="${x(k)}" y="${r.new >= 5 ? y(r.new) + 24 : y(r.new) - 7}">+${r.new}</text>` : ""}${r.cancelled ? `<text class="lh-v g" x="${x(k)}" y="${y(-r.cancelled) + 17}">−${r.cancelled}</text>` : ""}`).join("")}<path class="lh-halo" d="${line}"/><path class="lh-line" d="${line}"/>
-        ${rows.map((r, k) => `<circle class="lh-dot" cx="${x(k)}" cy="${y(r.holders)}" r="${k === lastK ? 5 : 3.5}"><title>${r.year} 보유 ${r.holders}</title></circle>`).join("")}
+        ${rows.map((r, k) => `<circle class="lh-dot" cx="${x(k)}" cy="${y(r.holders)}" r="${k === lastK ? 5 : 3.5}"><title>${r.year} 남은 곳 ${r.holders}</title></circle>`).join("")}
         <text class="lh-end" x="${x(lastK)}" y="${y(last.holders) - 14}" text-anchor="middle">${last.holders}</text></svg></div>
-      <details class="lh-table" ${trendState.table ? "open" : ""}><summary>숫자 보기</summary><table><thead><tr><th>연도</th><th>신규</th><th>말소</th><th>보유</th></tr></thead><tbody>${rows.slice().reverse().map((r) => `<tr><th>${r.year}${r.partial ? " (진행 중)" : ""} ${B(r)}</th><td>+${r.new || 0}</td><td>${r.cancelled ? "−" + r.cancelled : "0"}</td><td>${r.holders}</td></tr>`).join("")}</tbody></table></details>
+      <details class="lh-table" ${trendState.table ? "open" : ""}><summary>숫자 보기</summary><table><thead><tr><th>연도</th><th>신규</th><th>만료</th><th>남은 곳</th></tr></thead><tbody>${rows.slice().reverse().map((r) => `<tr><th>${r.year}${r.partial ? " (진행 중)" : ""} ${B(r)}</th><td>+${r.new || 0}</td><td>${r.cancelled ? "−" + r.cancelled : "0"}</td><td>${r.holders}</td></tr>`).join("")}</tbody></table></details>
       ${VA.trend && VA.trend.method ? `<p class="lh-note"><strong>집계 방법</strong>: ${esc(VA.trend.method)}</p>` : ""}`;
   }
 
@@ -1315,6 +1347,7 @@
     if (t.dataset.mode) { licState.mode = t.dataset.mode; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderFinder(); return; }
     if (t.dataset.st) { licState.status = t.dataset.st; renderFinder(); return; }
     if (t.dataset.cat && t.closest("#licCats")) { licState.cat = t.dataset.cat; renderFinder(); return; }
+    if (t.dataset.pend && t.closest("#licPend")) { licState.pend = t.dataset.pend === "1"; renderFinder(); return; }
     if (t.dataset.coid) { licState.co = t.dataset.coid; renderFinder(); return; }
     if (t.dataset.golic) { licState.mode = "lic"; licState.status = "active"; licState.cat = "all"; licState.lic = t.dataset.golic; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === "lic")); renderFinder(); $("#licFinder").scrollIntoView({ behavior: "smooth" }); return; }
     if (t.dataset.tl) { trendState.lic = t.dataset.tl; trendState.table = !!($("#trend details") && $("#trend details").open); renderTrend(); return; }

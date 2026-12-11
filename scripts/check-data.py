@@ -152,7 +152,7 @@ for i, v in enumerate(va.get("vasps", [])):
         warn("vasps", w, "갱신 전인데 최초 만료일(expires)이 없음")
 cnt = Counter(v.get("licence") for v in va.get("vasps", []))
 for l in va.get("licences", []):
-    if l.get("holders_count") and cnt.get(l["id"], 0) != l["holders_count"]:
+    if l.get("holders_count") and not l.get("holders_unlisted") and cnt.get(l["id"], 0) != l["holders_count"]:
         warn("vasps", f"licences {l['id']}", f"보유사 수 {l['holders_count']}와 명단 수 {cnt.get(l['id'], 0)}가 다름")
 
 # 기업 카드와 VASP 등록부의 중복 사실

@@ -128,7 +128,7 @@
         "vasp_renewed": "2025-12-23",
         "vasp_status": "2021.10.06 신고가 수리됐고, 2025.12.23 갱신이 수리됐다. FIU는 2025.11.06 과태료 352억 원을 결정했다. 개정 특금법 부칙신고는 기한(2026.11.20) 안에 냈다."
       },
-      "shareholders": "송치형 25.51%, 김형년 13.10%, 한화투자증권 9.84%, 우리기술투자 7.20%, 하나은행 6.55% (2026.09.30)",
+      "shareholders": "송치형 25.51%, 김형년 13.10%, 한화투자증권 9.84% 외 2곳",
       "group": "dunamu",
       "news": [
         {
@@ -214,7 +214,7 @@
         "vasp_renewed": null,
         "vasp_status": "2021.12.02 신고가 수리됐다. 갱신 신고는 2026.11.30 기준 수리되지 않았다. FIU는 2026.03.16 영업 일부정지 6개월을 결정하고, 과태료 368억 원을 사전통지했다. 정지 기간은 2026.03.27~2026.09.26이다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
-      "shareholders": "빗썸홀딩스 73.56%, 비덴트 10.22%, 티사이언티픽 7.17% (2026.09.30)",
+      "shareholders": "빗썸홀딩스 73.56%, 비덴트 10.22%, 티사이언티픽 7.17%",
       "group": null,
       "news": [
         {
@@ -304,7 +304,7 @@
         "vasp_renewed": "2026-05-29",
         "vasp_status": "2021.11.25 신고가 수리됐고, 2026.05.29 갱신이 수리됐다. FIU는 2026.04.13 영업 일부정지 3개월과 과태료 52억 원을 결정했다. 정지 기간은 2026.04.29~2026.07.28이다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
-      "shareholders": "컴투스홀딩스 24.54%, 한국투자증권 20.00% (2026.09.30)",
+      "shareholders": "차명훈 측 30.36%(보도), 컴투스홀딩스 24.54%, 한국투자증권 20.00% 외 1곳",
       "group": null,
       "news": [
         {
@@ -378,7 +378,7 @@
     },
     {
       "id": "korbit",
-      "name": "디지털엑스(옛 코빗)",
+      "name": "디지털엑스",
       "name_en": "Digital X (formerly Korbit)",
       "operator": "디지털엑스",
       "category": "exchange",
@@ -394,7 +394,7 @@
         "vasp_renewed": "2026-02-06",
         "vasp_status": "2021.10.20 신고가 수리됐고, 2026.02.06 갱신이 수리됐다. 2026.01.02 FIU로부터 기관경고와 과태료 27억 3,200만 원 처분을 받았다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
-      "shareholders": "미래에셋컨설팅 97.15% 이상 (2026.07.24 공시 기준)",
+      "shareholders": "미래에셋컨설팅 97.15%",
       "group": "mirae-asset",
       "news": [
         {
@@ -490,7 +490,7 @@
         "vasp_renewed": null,
         "vasp_status": "2021.12.09 신고가 수리됐다. 갱신 신고는 2026.11.30 기준 수리되지 않았다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
-      "shareholders": "바이낸스 67.45%, 비에프랩스 8.55% (2025.12.31)",
+      "shareholders": "바이낸스 67.45%, 비에프랩스 8.55%",
       "group": null,
       "news": [
         {
@@ -574,7 +574,7 @@
         "vasp_type": "이전, 보관관리, 매매 중개",
         "vasp_registered": "2026-08-18"
       },
-      "shareholders": "하나금융그룹 24.7% (2026.09.30), SK텔레콤 10.0% (2025.12.31)",
+      "shareholders": "비트고(지분율 미확인), 하나금융그룹 24.7%, SK텔레콤 10.0%",
       "group": "hana-financial",
       "news": [
         {
@@ -624,7 +624,7 @@
     },
     {
       "id": "koda",
-      "name": "한국디지털에셋",
+      "name": "코다",
       "name_en": "Korea Digital Asset (KODA)",
       "operator": "한국디지털에셋",
       "category": "custody_wallet",
@@ -639,7 +639,7 @@
         "vasp_registered": "2021-12-17",
         "vasp_renewed": "2025-02-28"
       },
-      "shareholders": "해시드 28.13%, KB국민은행 4.75%, 한화투자증권 4.28% (2025.12.31)",
+      "shareholders": "해시드 28.13%, KB국민은행 4.75%, 한화투자증권 4.28%",
       "group": null,
       "news": [
         {
@@ -694,7 +694,7 @@
     },
     {
       "id": "kdac",
-      "name": "한국디지털자산수탁",
+      "name": "케이닥",
       "name_en": "Korea Digital Asset Custody (KDAC)",
       "operator": "한국디지털자산수탁",
       "category": "custody_wallet",
@@ -709,7 +709,7 @@
         "vasp_registered": "2021-12-17",
         "vasp_renewed": "2025-03-22"
       },
-      "shareholders": "NH농협금융그룹 5.4% (2026.09.30), 신한은행 2.23% (2025.12.31)",
+      "shareholders": "최대주주 미확인. NH농협금융그룹 5.4%, 신한은행 2.23%",
       "group": null,
       "news": [
         {
@@ -772,7 +772,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2024-09-25"
       },
-      "shareholders": null,
+      "shareholders": "공시 없음",
       "group": null,
       "news": [
         {
@@ -841,7 +841,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2023-08-07"
       },
-      "shareholders": "Sh수협은행 14.95% (2026.08.20)",
+      "shareholders": "최대주주 미확인. Sh수협은행 14.95%",
       "group": null,
       "news": [
         {
@@ -900,7 +900,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2022-06-27"
       },
-      "shareholders": null,
+      "shareholders": "확인 전",
       "group": null,
       "news": [
         {
@@ -1009,7 +1009,7 @@
     },
     {
       "id": "dsrv",
-      "name": "디에스알브이",
+      "name": "DSRV",
       "name_en": "DSRV",
       "operator": "디에스알브이랩스",
       "category": "infra",
@@ -1023,7 +1023,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2024-09-25"
       },
-      "shareholders": null,
+      "shareholders": "확인 전",
       "group": null,
       "news": [
         {
@@ -2637,7 +2637,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2026-04-23"
       },
-      "shareholders": "안랩 59.5% (2026.09.30)",
+      "shareholders": "안랩 59.5%",
       "group": null,
       "news": [
         {
@@ -2687,7 +2687,7 @@
         "vasp_type": "교환, 이전, 보관관리, 중개",
         "vasp_registered": "2024-12-18"
       },
-      "shareholders": "오종욱 31.75%, 이지훈 13.15%, 조태흠 10.87% (2025.12.31)",
+      "shareholders": "오종욱 31.75%, 이지훈 13.15%, 조태흠 10.87%",
       "group": null,
       "news": [],
       "sources": [
@@ -2727,7 +2727,7 @@
         "vasp_registered": "2021-12-01",
         "vasp_renewed": "2025-03-22"
       },
-      "shareholders": null,
+      "shareholders": "공시 없음",
       "group": null,
       "news": [],
       "sources": [
@@ -2771,7 +2771,7 @@
         "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
         "vasp_registered": "2021-12-17"
       },
-      "shareholders": null,
+      "shareholders": "공시 없음",
       "group": null,
       "news": [],
       "sources": [
@@ -2816,7 +2816,7 @@
         "vasp_registered": "2021-12-21",
         "vasp_renewed": "2025-03-22"
       },
-      "shareholders": "안현준 33.94%, 어국선 30.50%, 이철이 10.00% (2021.12.31)",
+      "shareholders": "안현준 33.94%, 어국선 30.50%, 이철이 10.00% (2021년 말 기준)",
       "group": null,
       "news": [],
       "sources": [
@@ -2861,7 +2861,7 @@
         "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
         "vasp_registered": "2021-12-30"
       },
-      "shareholders": null,
+      "shareholders": "공시 없음",
       "group": null,
       "news": [],
       "sources": [
@@ -2964,7 +2964,7 @@
     },
     {
       "id": "hecto-wallet-one",
-      "name": "헥토월렛원",
+      "name": "오하이월렛",
       "name_en": "Hecto Wallet One",
       "operator": "헥토월렛원",
       "category": "custody_wallet",
@@ -2979,7 +2979,7 @@
         "vasp_registered": "2021-12-30",
         "vasp_renewed": "2025-03-28"
       },
-      "shareholders": "헥토이노베이션 32.24% (2026.09.30)",
+      "shareholders": "헥토이노베이션 32.24%",
       "group": null,
       "news": [],
       "sources": [
