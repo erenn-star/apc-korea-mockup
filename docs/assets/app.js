@@ -53,7 +53,7 @@
   const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "기타" };
   const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타" };
   const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "장외거래중개", fx_transfer: "가상자산이전업" };
-  const CO_LIC = { vasp_exchange_krw: "가상자산사업자 신고, 원화 거래소", vasp_exchange_coin: "가상자산사업자 신고, 코인마켓 거래소", vasp_custody: "가상자산사업자 신고, 수탁", vasp_registered_type_unverified: "가상자산사업자 신고, 기타", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
+  const CO_LIC = { vasp_exchange_krw: "가상자산사업자 신고(거래소)", vasp_exchange_coin: "가상자산사업자 신고(거래소)", vasp_custody: "가상자산사업자 신고(수탁, 지갑)", vasp_registered_type_unverified: "가상자산사업자 신고", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
   const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU, 실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS_ALL = [["exchange", "거래소"], ["custody", "수탁"], ["stablecoin_payment", "스테이블코인, 결제"]];
@@ -443,7 +443,7 @@
     const news = coNews(c).slice(0, 3);
     const facts = [
       arr(c.licences).length ? `라이선스: ${c.licences.map((l) => esc(gl[l] || CO_LIC[l] || l)).join(", ")}` : "",
-      vasp && vasp.bank ? `원화 실명계좌: ${esc(vasp.bank)}` : "",
+      vasp && vasp.bank ? `원화 실명계좌: ${esc(vasp.bank)}` : arr(c.licences).includes("vasp_exchange_coin") ? "원화 실명계좌: 없음(코인마켓)" : "",
       c.shareholders ? `주요 주주: ${T(c, "shareholders")}` : "",
     ].filter(Boolean);
     const card = document.createElement("div");

@@ -75,9 +75,9 @@
     }
   ],
   "licence_glossary": {
-    "vasp_exchange_krw": "가상자산사업자 신고, 원화 거래소",
-    "vasp_custody": "가상자산사업자 신고, 수탁",
-    "vasp_registered_type_unverified": "가상자산사업자 신고, 기타",
+    "vasp_exchange_krw": "가상자산사업자 신고(거래소)",
+    "vasp_custody": "가상자산사업자 신고(수탁, 지갑)",
+    "vasp_registered_type_unverified": "가상자산사업자 신고",
     "bank": "은행업 인가",
     "securities": "투자매매업, 투자중개업 인가",
     "asset_management": "집합투자업(자산운용) 인가",
@@ -85,7 +85,7 @@
     "innovative_finance_sandbox": "혁신금융서비스 지정(조각투자 등)",
     "otc_brokerage_preliminary": "수익증권 장외거래중개업 예비인가(조각투자 장외거래소, 2026.02.13 금융위)",
     "electronic_registration_agency": "전자증권법상 전자등록기관",
-    "vasp_exchange_coin": "가상자산사업자 신고, 코인마켓 거래소"
+    "vasp_exchange_coin": "가상자산사업자 신고(거래소)"
   },
   "relationship_types": [
     {
