@@ -1968,7 +1968,7 @@
       "name_en": "Lucentblock (SOU)",
       "operator": "루센트블록",
       "category": "sto_rwa",
-      "one_liner": "부동산 조각투자 플랫폼. 2026년 2월 장외거래소 예비인가 심사 탈락",
+      "one_liner": "부동산 신탁 수익증권을 발행하는 조각투자 플랫폼",
       "since": null,
       "website": "https://sou.place",
       "licences": [
@@ -6859,6 +6859,72 @@
       "logo": "assets/logos/co/hyperithm.png"
     },
     {
+      "id": "fnguide",
+      "name": "에프앤가이드",
+      "name_en": "FnGuide",
+      "operator": null,
+      "category": "security_data",
+      "one_liner": "코스닥 상장 금융정보 기업. 디지털자산 분류 체계 K-DACS와 정보 플랫폼 크립토가이드 운영",
+      "since": 2000,
+      "website": "https://www.fnguide.com",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": "화천기공 12.16%, 화천기계 9.88%, 김군호 8.61% 외 4곳",
+      "group": null,
+      "news": [
+        {
+          "date": "2026-11-04",
+          "title": "에프앤가이드, 디지털자산 분류 체계 논문 학술지 게재",
+          "outlet": "뉴스토마토",
+          "url": "https://newstomato.com/ReadNews.aspx?no=1319192",
+          "kind": "secondary"
+        },
+        {
+          "date": "2026-09-17",
+          "title": "에프앤가이드, 포필러스와 디지털자산 보고서 공동 발간 추진",
+          "outlet": "머니투데이",
+          "url": "https://www.mt.co.kr/stock/2026/09/17/2026091710010352106",
+          "kind": "secondary"
+        },
+        {
+          "date": "2026-08-04",
+          "title": "에프앤가이드, 디지털자산 평가 방법론 공개",
+          "outlet": "MTN 머니투데이방송",
+          "url": "https://news.mtn.co.kr/news-detail/2026080416331396319",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "DART: 에프앤가이드 분기보고서(2026.09) 주주에 관한 사항",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261110000116&dcmNo=11647450&eleId=50&offset=1136144&length=42042&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "DART 기업개황: 에프앤가이드 (설립일 2000.07.05)",
+          "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=00331016",
+          "kind": "primary"
+        },
+        {
+          "title": "MTN: 에프앤가이드, 디지털자산 평가 방법론 공개 (2026.08.04)",
+          "url": "https://news.mtn.co.kr/news-detail/2026080416331396319",
+          "kind": "secondary"
+        },
+        {
+          "title": "아시아경제: 에프앤가이드, 보난자랩과 디지털자산 분류 체계 ‘K-DACS’ 공개 (2026.03.23)",
+          "url": "https://core.asiae.co.kr/article/2026032309553178063",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [],
+      "notes": "주주는 2026.09.30 기준 5% 이상 주주 7명. 2026.11.09 자기주식 249,255주 소각 전 주식 수(11,410,332주)로 계산한 비율. 화천기공과 특수관계인 합계는 47.85%. K-DACS는 보난자랩과 공동 개발. 9월 17일 소식은 상대가 포필러스(자사)라 실을지 판단 필요. 세 소식 모두 회사 원문을 찾지 못해 언론 보도로 확인.",
+      "logo": "assets/logos/co/fnguide.png",
+      "logo_fit": "full"
+    },
+    {
       "id": "xangle",
       "name": "쟁글",
       "name_en": "Xangle",
@@ -7258,72 +7324,6 @@
       "unverified": [],
       "notes": "회사 이름은 수호아이오(SOOHO.IO)로 쓰인다. 카드 이름을 '수호'에서 '수호아이오'로 바꿀지 판단 필요. 머니박스 협약은 10월 체결, 12월 4일 기념행사, 12월 7일 보도. 설립 연도와 주주는 DART에 없어 비움.",
       "logo": "assets/logos/co/sooho.png",
-      "logo_fit": "full"
-    },
-    {
-      "id": "fnguide",
-      "name": "에프앤가이드",
-      "name_en": "FnGuide",
-      "operator": null,
-      "category": "security_data",
-      "one_liner": "코스닥 상장 금융정보 기업. 디지털자산 분류 체계 K-DACS와 정보 플랫폼 크립토가이드 운영",
-      "since": 2000,
-      "website": "https://www.fnguide.com",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": "화천기공 12.16%, 화천기계 9.88%, 김군호 8.61% 외 4곳",
-      "group": null,
-      "news": [
-        {
-          "date": "2026-11-04",
-          "title": "에프앤가이드, 디지털자산 분류 체계 논문 학술지 게재",
-          "outlet": "뉴스토마토",
-          "url": "https://newstomato.com/ReadNews.aspx?no=1319192",
-          "kind": "secondary"
-        },
-        {
-          "date": "2026-09-17",
-          "title": "에프앤가이드, 포필러스와 디지털자산 보고서 공동 발간 추진",
-          "outlet": "머니투데이",
-          "url": "https://www.mt.co.kr/stock/2026/09/17/2026091710010352106",
-          "kind": "secondary"
-        },
-        {
-          "date": "2026-08-04",
-          "title": "에프앤가이드, 디지털자산 평가 방법론 공개",
-          "outlet": "MTN 머니투데이방송",
-          "url": "https://news.mtn.co.kr/news-detail/2026080416331396319",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "DART: 에프앤가이드 분기보고서(2026.09) 주주에 관한 사항",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261110000116&dcmNo=11647450&eleId=50&offset=1136144&length=42042&dtd=dart4.xsd",
-          "kind": "primary"
-        },
-        {
-          "title": "DART 기업개황: 에프앤가이드 (설립일 2000.07.05)",
-          "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=00331016",
-          "kind": "primary"
-        },
-        {
-          "title": "MTN: 에프앤가이드, 디지털자산 평가 방법론 공개 (2026.08.04)",
-          "url": "https://news.mtn.co.kr/news-detail/2026080416331396319",
-          "kind": "secondary"
-        },
-        {
-          "title": "아시아경제: 에프앤가이드, 보난자랩과 디지털자산 분류 체계 ‘K-DACS’ 공개 (2026.03.23)",
-          "url": "https://core.asiae.co.kr/article/2026032309553178063",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "주주는 2026.09.30 기준 5% 이상 주주 7명. 2026.11.09 자기주식 249,255주 소각 전 주식 수(11,410,332주)로 계산한 비율. 화천기공과 특수관계인 합계는 47.85%. K-DACS는 보난자랩과 공동 개발. 9월 17일 소식은 상대가 포필러스(자사)라 실을지 판단 필요. 세 소식 모두 회사 원문을 찾지 못해 언론 보도로 확인.",
-      "logo": "assets/logos/co/fnguide.png",
       "logo_fit": "full"
     },
     {
