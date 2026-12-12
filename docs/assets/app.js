@@ -49,7 +49,7 @@
   const IND_SCHEDULED = ["Scheduled", "시행 예정", "과세 규정은 법에 있지만 시행 전. 시행 후 강도를 함께 표시"];
   const TAX_EX = `. 예: <a class="link ext" href="https://static.pib.gov.in/WriteReadData/userfiles/highlight2022.pdf" target="_blank" rel="noopener">인도</a> (세율 30%, 다른 소득과 손실 상계 불가, 거래액 1% 원천징수)`;
   const NEWS_TOPIC = { exchange: "거래소", stablecoin: "스테이블코인", sto: "토큰 증권", tax: "세금", institutional: "법인 참여" };
-  const KIND = { regulation: "규제", company: "기업" };
+  const KIND = { regulation: "규제", company: "산업" };
   const VCAT = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑", other: "기타" };
   const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기타" };
   const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "장외거래중개", fx_transfer: "가상자산이전업" };
@@ -1046,7 +1046,7 @@
       <div class="items">${asa.slice(0, 3).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener"><time>${d(a.date)}</time> ${B(a)}<b>${T(a, "title")}</b><p>${T(a, "summary")}</p></a>`).join("")}</div></div>` : `<div class="asa"><h3>ASIA STABLECOIN ALLIANCE</h3><p class="sub" style="margin-top:8px;font-size:14.5px">한국 관련 ASA 소식이 여기에 표시된다.</p></div>`;
     const feed = `
       <div class="news-panel"><div class="nb" id="newsKind"><div class="nb-tabs" id="newsTopics"></div>
-        <div class="nb-seg">${[["all", "전체"], ["regulation", "규제"], ["company", "기업"]].map(([k, l]) => `<button data-kind="${k}" class="${newsState.kind === k ? "is-active" : ""}">${l}</button>`).join("")}<i aria-hidden="true"></i><button data-nprim aria-pressed="${newsState.prim}">원문만</button></div>
+        <div class="nb-seg">${[["all", "전체"], ["regulation", "규제"], ["company", "산업"]].map(([k, l]) => `<button data-kind="${k}" class="${newsState.kind === k ? "is-active" : ""}">${l}</button>`).join("")}<i aria-hidden="true"></i><button data-nprim aria-pressed="${newsState.prim}">원문만</button></div>
       </div>
       <div id="newsCo"></div>
       <div id="newsList" class="news-list"></div></div>`;
