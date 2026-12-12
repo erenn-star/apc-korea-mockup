@@ -1543,3 +1543,22 @@ body.rm-open{overflow:hidden}
 #licHits .namechips{margin-top:0}
 .namechips button{font-size:16px}.namechips small{font-size:13px}
 @media (max-width:720px){.lf-mode{gap:24px}.lf-mode button{font-size:18px}.lf-cats i{display:none}}
+
+/* 라이선스로 찾기: 라이선스 카드 다섯 장 */
+.lf-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:26px 0 4px}
+.lf-card{display:flex;flex-direction:column;align-items:flex-start;min-height:156px;padding:16px 16px 14px;border:1px solid var(--rule-2);border-radius:14px;background:var(--surface);text-align:left;transition:border-color .15s}
+.lf-card:hover{border-color:var(--ink-3)}
+.lf-card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lf-card .k{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.lf-card b{margin-top:4px;font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.015em;word-break:keep-all;color:var(--ink)}
+.lf-card .n{margin-top:auto;padding-top:14px;font-size:28px;font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lf-card[aria-pressed=true] .n{color:var(--blue)}
+.lf-card .n.zero{color:var(--ink-3)}
+.lf-card .n small{margin-left:3px;font-size:14px;font-weight:400;color:var(--ink-3)}
+.lf-card .n+.k{margin-top:6px}
+#licFinder .licence{padding-top:30px}
+.lf-none{padding:24px 0;border-bottom:1px solid var(--rule)}
+.lf-none p{margin:0;font-size:16px;color:var(--ink-2)}
+.lf-none small{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lf-bar{max-width:420px;height:8px;margin:14px 0 6px;border-radius:4px;overflow:hidden;background:var(--rule)}
+.lf-bar span{display:block;height:100%;background:var(--blue)}
