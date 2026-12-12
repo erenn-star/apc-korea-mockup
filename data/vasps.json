@@ -329,7 +329,8 @@
         {
           "name": "넥스체인지(NXT컨소시엄)",
           "date": "2026-02-13",
-          "detail": "2026년 2월 13일 예비인가, 본인가 심사 중(보도)"
+          "detail": "2026년 2월 13일 예비인가, 본인가 심사 중(보도)",
+          "logo": "assets/logos/co/nextrade.co.kr-6b8d6c.png"
         },
         {
           "name": "KDX",
@@ -932,7 +933,8 @@
       ],
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-btx.svg"
     },
     {
       "id": "coredax",
@@ -1067,7 +1069,9 @@
       ],
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-biblock.jpg",
+      "logo_fit": "full"
     },
     {
       "id": "cryptocom-korea",
@@ -1149,7 +1153,9 @@
       ],
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-bitkmon.jpg",
+      "logo_fit": "full"
     },
     {
       "id": "prabang",
@@ -1183,7 +1189,9 @@
       "holders": [],
       "holders_state": "공시 없음",
       "holders_unknown_top": false,
-      "ops_status": "2026년 10월 해킹으로 약 1억 원 피해, 서비스 잠정 중단(보도)"
+      "ops_status": "2026년 10월 해킹으로 약 1억 원 피해, 서비스 잠정 중단(보도)",
+      "logo": "assets/logos/co/vasp-prabang.jpg",
+      "logo_fit": "full"
     },
     {
       "id": "borabit",
@@ -1224,7 +1232,8 @@
       ],
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-borabit.png"
     },
     {
       "id": "oasis",
@@ -1265,7 +1274,9 @@
       ],
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-oasis.jpg",
+      "logo_fit": "full"
     },
     {
       "id": "inex",
@@ -1299,7 +1310,9 @@
       "holders": [],
       "holders_state": "공시 없음",
       "holders_unknown_top": false,
-      "formerly": "옛 인피니티익스체인지코리아"
+      "formerly": "옛 인피니티익스체인지코리아",
+      "logo": "assets/logos/co/vasp-inex.jpg",
+      "logo_fit": "full"
     },
     {
       "id": "wavebridge-prime",
@@ -1366,7 +1379,8 @@
         }
       ],
       "holders_state": null,
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-wavebridge-prime.png"
     },
     {
       "id": "bauman",
@@ -1401,7 +1415,8 @@
       "memo": "법인용 디지털자산 중개 플랫폼",
       "holders": [],
       "holders_state": "공시 없음",
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/vasp-bauman.png"
     },
     {
       "id": "koda",
@@ -1991,7 +2006,8 @@
       "date_precision": "year",
       "notes": "최초 수리일 2022-01-07은 FIU 공지 첨부 명단(2023.3.29. 기준, 인터넷 아카이브 사본) 기준이다. 최초 유효기간은 2025-01-06에 끝났지만, 수리일로 재구성하면 FIU 실태조사의 2025-06-30(27), 2025-12-31(27), 2026-06-30(28) 신고 사업자 수에 하이퍼리즘이 들어가야 숫자가 맞는다. 2026-11-30 명단에서 빠졌으므로 종료는 2026-07~11월이다. 정확한 종료일과 사유는 FIU 공개 자료에 없다. 2023-03 명단의 법인명은 주식회사 하이퍼리즘, 2026-11 명단은 하이퍼리즘 유한책임회사다.",
       "first_registered": "2022-01-07",
-      "date_note": "2026년(날짜 미확인)"
+      "date_note": "2026년(날짜 미확인)",
+      "logo": "assets/logos/co/vasp-hyperithm.png"
     },
     {
       "name": "코인빗",
@@ -2007,7 +2023,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2022-09-01은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2025-08-31는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2022-09-01"
+      "first_registered": "2022-09-01",
+      "logo": "assets/logos/co/vasp-coinbit.png"
     },
     {
       "name": "페이코인",
@@ -2023,7 +2040,9 @@
       "licence": "custody_wallet",
       "date_precision": "day",
       "notes": "신고 수리는 2022-04 고팍스 변경신고와 함께 결정됐다(금융위 보도참고, https://www.fsc.go.kr/no010101/77703). 최초 수리일 2022-04-22은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2025-04-21는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2022-04-22"
+      "first_registered": "2022-04-22",
+      "logo": "assets/logos/co/vasp-paycoin.jpg",
+      "logo_fit": "full"
     },
     {
       "name": "델리오",
@@ -2039,7 +2058,8 @@
       "licence": "custody_wallet",
       "date_precision": "day",
       "notes": "최초 수리일 2022-02-12은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2025-02-11는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2022-02-12"
+      "first_registered": "2022-02-12",
+      "logo": "assets/logos/co/vasp-delio.png"
     },
     {
       "name": "큐비트",
@@ -2103,7 +2123,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2022-01-04은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2025-01-03는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2022-01-04"
+      "first_registered": "2022-01-04",
+      "logo": "assets/logos/co/vasp-cashierest.svg"
     },
     {
       "name": "텐앤텐",
@@ -2135,7 +2156,9 @@
       "licence": "custody_wallet",
       "date_precision": "day",
       "notes": "최초 수리일 2022-01-04은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2025-01-03는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2022-01-04"
+      "first_registered": "2022-01-04",
+      "logo": "assets/logos/co/vasp-mykeepin.jpg",
+      "logo_fit": "full"
     },
     {
       "name": "코인엔코인",
@@ -2167,7 +2190,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-23은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-22는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-12-23"
+      "first_registered": "2021-12-23",
+      "logo": "assets/logos/co/vasp-flata.png"
     },
     {
       "name": "한빗코",
@@ -2199,7 +2223,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-23은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-22는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-12-23"
+      "first_registered": "2021-12-23",
+      "logo": "assets/logos/co/vasp-bitrade.png"
     },
     {
       "name": "후오비코리아",
@@ -2215,7 +2240,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-21은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-20는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-12-21"
+      "first_registered": "2021-12-21",
+      "logo": "assets/logos/co/vasp-huobi-korea.png"
     },
     {
       "name": "프로비트",
@@ -2231,7 +2257,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-09은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-08는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-12-09"
+      "first_registered": "2021-12-09",
+      "logo": "assets/logos/co/vasp-probit.png"
     },
     {
       "name": "지닥",
@@ -2247,7 +2274,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-11-29은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-11-28는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-11-29"
+      "first_registered": "2021-11-29",
+      "logo": "assets/logos/co/vasp-gdac.png"
     }
   ],
   "trend": {
