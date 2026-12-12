@@ -55,7 +55,7 @@
     },
     {
       "id": "treasury",
-      "name": "비트코인 보유 상장사",
+      "name": "비트코인 트레저리",
       "desc": "비트코인 보유를 주요 사업으로 내세운 상장사"
     },
     {
@@ -202,7 +202,7 @@
       "name_en": "Bithumb",
       "operator": "빗썸",
       "category": "exchange",
-      "one_liner": "빗썸홀딩스가 최대주주인 원화 거래소. 2026년 3월 영업 일부정지 6개월 처분, 4월 법원이 효력 정지",
+      "one_liner": "빗썸홀딩스 계열 원화 거래소. KB국민은행과 실명계좌 제휴",
       "since": 2014,
       "website": "https://www.bithumb.com",
       "licences": [
@@ -297,7 +297,7 @@
       "name_en": "Coinone",
       "operator": "코인원",
       "category": "exchange",
-      "one_liner": "차명훈 대표가 최대주주인 원화 거래소. 2026년 5월 한국투자증권과 OKX벤처스가 지분 약 20%씩 취득",
+      "one_liner": "카카오뱅크와 실명계좌를 제휴한 원화 거래소. 2026년 5월 한국투자증권과 OKX벤처스가 지분 약 20%씩 취득",
       "since": 2014,
       "website": "https://coinone.co.kr",
       "licences": [
@@ -488,7 +488,7 @@
       "name_en": "GOPAX",
       "operator": "스트리미",
       "category": "exchange",
-      "one_liner": "스트리미가 운영하고 바이낸스가 최대주주인 원화 거래소. 2026년 11월부터 디지털자산 입출금과 매매 중단",
+      "one_liner": "스트리미가 운영하는 원화 거래소. 바이낸스가 최대주주",
       "since": 2015,
       "website": "https://www.gopax.co.kr",
       "licences": [
@@ -1520,7 +1520,7 @@
       "name_en": "SK Telecom",
       "operator": "SK텔레콤",
       "category": "bigtech_platform",
-      "one_liner": "이동통신사. 수탁사 비트고코리아 지분 10.0% 보유",
+      "one_liner": "SK그룹의 이동통신사. 수탁사 비트고코리아 지분 10.0% 보유",
       "since": 1984,
       "website": "https://www.sktelecom.com",
       "licences": [],
@@ -2625,7 +2625,7 @@
       "name_en": "Industrial Bank of Korea",
       "operator": "중소기업은행",
       "category": "bank_group",
-      "one_liner": "재정경제부가 최대주주인 국책은행. 한국은행의 프로젝트 한강 2단계 예금토큰 실증 참여",
+      "one_liner": "중소기업 금융을 맡는 국책은행. 한국은행의 프로젝트 한강 2단계 예금토큰 실증 참여",
       "since": 1961,
       "website": "https://www.ibk.co.kr",
       "licences": [
@@ -2714,7 +2714,8 @@
         "website"
       ],
       "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. SK텔레콤 2대주주는 보도(헬로티 2026-05-02) 기준이라 주주 칸에 넣지 않았다.",
-      "vasp_id": "abc-cloud-wallet"
+      "vasp_id": "abc-cloud-wallet",
+      "logo": "assets/logos/co/abc-cloud-wallet.png"
     },
     {
       "id": "wavebridge-prime",
@@ -3231,7 +3232,7 @@
       "name_en": "Galaxia Moneytree",
       "operator": null,
       "category": "stablecoin_payment",
-      "one_liner": "조현준 효성 회장이 최대주주인 전자결제 기업. 편의점 CU 스테이블코인 결제와 한일 무역송금 실증 완료",
+      "one_liner": "효성 계열 전자결제 기업. 편의점 CU 스테이블코인 결제와 한일 무역송금 실증 완료",
       "since": 1994,
       "website": "https://www.galaxiamoneytree.co.kr",
       "licences": [],
@@ -3363,7 +3364,7 @@
       "name_en": "NHN KCP",
       "operator": null,
       "category": "stablecoin_payment",
-      "one_liner": "NHN페이코가 최대주주인 종합결제 기업. 결제 전용 블록체인을 구축해 스테이블코인 결제와 정산 시연",
+      "one_liner": "NHN 계열 종합결제 기업. 결제 전용 블록체인을 구축해 스테이블코인 결제와 정산 시연",
       "since": 1994,
       "website": "https://kcp.co.kr",
       "licences": [],
@@ -5143,7 +5144,7 @@
       "name_en": "Koscom",
       "operator": null,
       "category": "sto_rwa",
-      "one_liner": "한국거래소가 최대주주인 자본시장 IT 기업. 증권사 13곳과 토큰증권 공동 플랫폼 KoSTO 사업 추진",
+      "one_liner": "한국거래소 계열 자본시장 IT 기업. 증권사 13곳과 토큰증권 공동 플랫폼 KoSTO 사업 추진",
       "since": 1977,
       "website": "https://www.koscom.co.kr",
       "licences": [],
@@ -5350,7 +5351,7 @@
       "name_en": "Art n Guide",
       "operator": "열매컴퍼니",
       "category": "sto_rwa",
-      "one_liner": "열매컴퍼니가 운영하는 미술품 투자계약증권 플랫폼. 2026년 2월 6호 발행",
+      "one_liner": "열매컴퍼니가 운영하는 미술품 조각투자 플랫폼. 미술품 공동 소유권을 투자계약증권으로 발행",
       "since": 2016,
       "website": "https://artnguide.co.kr",
       "licences": [],
@@ -5727,7 +5728,7 @@
       "name_en": "CreataChain",
       "operator": null,
       "category": "infra",
-      "one_liner": "여러 블록체인을 잇는 인프라 개발사. IBK투자증권과 자산 토큰화 기술 검증 협약 체결",
+      "one_liner": "멀티체인 블록체인 플랫폼을 만드는 인프라 개발사. IBK투자증권과 자산 토큰화 기술 검증 협약 체결",
       "since": null,
       "website": "https://creatachain.com",
       "licences": [],
@@ -5828,7 +5829,7 @@
       "name_en": "BPMG",
       "operator": null,
       "category": "infra",
-      "one_liner": "블록체인과 게임 기업. 케이뱅크와 스테이블코인 해외송금 협력, 미국 자회사 아라코어로 정산망 사업 추진",
+      "one_liner": "게임과 블록체인 서비스를 만드는 기업. 케이뱅크와 스테이블코인 해외송금 협력, 미국 자회사 아라코어로 정산망 사업 추진",
       "since": 2021,
       "website": "https://bpmg.biz",
       "licences": [],
@@ -5880,6 +5881,61 @@
       ],
       "unverified": [],
       "notes": "회사 대표 사이트는 bpmg.biz다(bpmg.io는 게임과 서비스 모음 페이지). website를 바꾸는 것이 좋다. DART에 없어 주주는 확인하지 못했다."
+    },
+    {
+      "id": "maroo",
+      "name": "마루",
+      "name_en": "Maroo",
+      "operator": "해시드오픈파이낸스",
+      "category": "infra",
+      "one_liner": "해시드 산하 해시드오픈파이낸스가 만드는 원화 스테이블코인 특화 레이어1 블록체인. 2026년 5월 첫 테스트넷 공개",
+      "since": null,
+      "website": "https://maroo.io",
+      "licences": [],
+      "licence_detail": null,
+      "shareholders": null,
+      "group": null,
+      "news": [
+        {
+          "date": "2026-05-07",
+          "title": "해시드, 원화 스테이블코인 블록체인 '마루' 테스트넷 공개",
+          "outlet": "블록미디어",
+          "url": "https://www.blockmedia.co.kr/archives/1088604",
+          "kind": "secondary"
+        },
+        {
+          "date": "2026-01-22",
+          "title": "해시드오픈파이낸스, 원화 스테이블코인 블록체인 '마루' 라이트페이퍼 공개",
+          "outlet": "바이라인네트워크",
+          "url": "https://byline.network/2026/01/0122-2/",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "마루 공식 사이트",
+          "url": "https://maroo.io",
+          "kind": "primary"
+        },
+        {
+          "title": "바이라인네트워크: 해시드오픈파이낸스, 마루 백서 축약본 공개 (2026.01.22)",
+          "url": "https://byline.network/2026/01/0122-2/",
+          "kind": "secondary"
+        },
+        {
+          "title": "블록미디어: 해시드, 마루 테스트넷 공개 (2026.05.07)",
+          "url": "https://www.blockmedia.co.kr/archives/1088604",
+          "kind": "secondary"
+        },
+        {
+          "title": "토큰포스트: 김호진 해시드오픈파이낸스 대표 인터뷰(샤드랩과 역할 구분)",
+          "url": "https://www.tokenpost.kr/news/insights/350268",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [],
+      "notes": "2026-12-12 사용자 메모로 추가. 개발 주체는 해시드오픈파이낸스이고, 같은 대표가 겸직하는 R&D 법인 샤드랩이 원천기술 연구를 맡는다(토큰포스트 인터뷰). 메인넷은 아직 없다. 블록체인이라 since는 비웠다.",
+      "logo": "assets/logos/co/maroo.png"
     },
     {
       "id": "samsung-electronics",
@@ -5945,7 +6001,7 @@
       "name_en": "KT Corporation",
       "operator": null,
       "category": "bigtech_platform",
-      "one_liner": "통신사. 계열사 케이뱅크, BC카드와 스테이블코인 기술검증 진행",
+      "one_liner": "케이뱅크와 BC카드를 계열사로 둔 통신사. 스테이블코인 기술검증 진행",
       "since": 1981,
       "website": "https://www.kt.com",
       "licences": [],
@@ -6956,7 +7012,7 @@
       "news": [
         {
           "date": "2026-12-07",
-          "title": "코드, 법무법인 동인을 파트너사로 맞음",
+          "title": "법무법인 동인, 코드의 파트너사로 합류",
           "outlet": "코드 홈페이지",
           "url": "https://www.codevasp.com",
           "kind": "primary"
@@ -7324,7 +7380,7 @@
       "name_en": "Four Pillars",
       "operator": null,
       "category": "media_research",
-      "one_liner": "블록체인 리서치 기업",
+      "one_liner": "블록체인 리서치 및 솔루션 기업",
       "since": null,
       "website": "https://research.4pillars.io",
       "licences": [],
@@ -7379,7 +7435,7 @@
       "name_en": "Tiger Research",
       "operator": null,
       "category": "media_research",
-      "one_liner": "블록체인 리서치 기업",
+      "one_liner": "블록체인 리서치 및 비즈니스 자문 기업",
       "since": null,
       "website": "https://tiger-research.com",
       "licences": [],
@@ -7470,7 +7526,7 @@
       "name_en": "Blockmedia",
       "operator": null,
       "category": "media_research",
-      "one_liner": "블록체인과 디지털자산 전문 매체",
+      "one_liner": "블록체인 및 디지털자산 전문 매체",
       "since": 2017,
       "website": "https://www.blockmedia.co.kr",
       "licences": [],
@@ -7498,7 +7554,7 @@
       "name_en": "Digital Asset",
       "operator": "디애셋",
       "category": "media_research",
-      "one_liner": "디지털자산과 웹3 전문 매체",
+      "one_liner": "디지털자산 및 웹3 전문 매체",
       "since": null,
       "website": "https://www.digitalasset.works",
       "licences": [],
@@ -7657,7 +7713,7 @@
       "name_en": "Factblock",
       "operator": null,
       "category": "media_research",
-      "one_liner": "코리아 블록체인 위크(KBW)를 여는 행사 기획사",
+      "one_liner": "코리아 블록체인 위크(KBW)를 운영하는 행사 기획사",
       "since": 2018,
       "website": "https://factblock.com",
       "licences": [],
@@ -7696,276 +7752,6 @@
       "unverified": [],
       "notes": "주주는 2025년 12월 31일 기준이고 나머지 32.77%는 감사보고서에 기타주주로 묶여 있어 몇 곳인지 알 수 없다. 2025년 12월 회사를 매물로 내놨다는 보도(뉴스톱코리아)가 있었으나 회사 발표가 아니라 뺐다. 현재 대표는 박위익(KBW 사이트)이고 DART 기업개황에는 아직 전선익으로 나온다.",
       "logo": "assets/logos/co/factblock.png"
-    },
-    {
-      "id": "btx",
-      "name": "BTX",
-      "name_en": "BTX",
-      "operator": "차일들리",
-      "category": "exchange",
-      "one_liner": "차일들리가 운영하는 코인마켓 거래소. 2026년 2월 FIU 갱신 신고 수리",
-      "since": null,
-      "website": "https://btxpro.co.kr/",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-09",
-        "vasp_renewed": "2026-02-06"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "BTX 공식 사이트",
-          "url": "https://btxpro.co.kr/",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "공식 사이트는 btxpro.co.kr이다. 화면에 법인명이 글자로 나오지 않지만 하단 회사 소개가 차일들리(childly.com)로 이어지고 공식 블로그와 SNS(btxexchangekr)가 같다. 2026-10-23까지 글이 올라와 영업 중으로 보인다. 회사 소식은 찾지 못했다. 쓰던 BTX(btx.com 등)는 다른 회사다.",
-      "vasp_id": "btx"
-    },
-    {
-      "id": "biblock",
-      "name": "비블록",
-      "name_en": "Beeblock",
-      "operator": "그레이브릿지",
-      "category": "exchange",
-      "one_liner": "그레이브릿지가 운영하는 코인마켓 거래소. 2025년 2월 FIU 갱신 신고 수리",
-      "since": null,
-      "website": "https://beeblock.co.kr",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-23",
-        "vasp_renewed": "2025-02-15"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "비블록 공식 사이트",
-          "url": "https://beeblock.co.kr",
-          "kind": "primary"
-        },
-        {
-          "title": "비즈워치: 비블록, 가상자산사업자 갱신 신고 완료 (2025.02.14)",
-          "url": "https://news.bizwatch.co.kr/article/mobile/2025/02/14/0042",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "사이트는 열리지만 첫 화면이 자바스크립트라 거래가 되는지는 확인하지 못했다. 2026년 소식은 없다. 원화 거래소 전환 준비는 2025-02 발언이라 뺐다. 갱신 수리증 교부일은 FIU 명단 2025-02-15.",
-      "vasp_id": "biblock"
-    },
-    {
-      "id": "bitkmon",
-      "name": "빗크몬",
-      "name_en": null,
-      "operator": "골든퓨쳐스",
-      "category": "exchange",
-      "one_liner": "골든퓨쳐스가 운영하는 코인마켓 거래소",
-      "since": null,
-      "website": null,
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-30",
-        "vasp_renewed": "2025-04-25"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2025-10-29",
-          "title": "앱튼, 빗크몬 인수 계약 해제 통보",
-          "outlet": "DART",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251029900677&dcmNo=10857647&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "DART: 앱튼 타법인주식및출자증권취득결정 정정 (2025.10.29)",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251029900677&dcmNo=10857647&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "앱튼이 2025-09-04 지분 69.1%를 사기로 했다가 2025-10-29 계약 해제를 통보했다. 앱튼 2026년 3분기 보고서에 골든퓨쳐스와 빗크몬은 나오지 않는다. 거래소 사이트를 찾지 못해(bitkmon.com 등 도메인이 응답하지 않음) 실제 영업 여부는 확인하지 못했다. goldenfutures.co.kr은 같은 이름의 빈 쇼핑몰 화면이라 주소로 넣지 않았다. 앱튼 공시상 골든퓨쳐스 2024년 매출은 0원이다.",
-      "vasp_id": "bitkmon"
-    },
-    {
-      "id": "prabang",
-      "name": "프라뱅",
-      "name_en": "Prabang",
-      "operator": "프라뱅",
-      "category": "exchange",
-      "one_liner": "코인마켓 거래소. 2026년 10월 해킹으로 약 1억 원 피해를 입고 서비스 잠정 중단",
-      "since": null,
-      "website": null,
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-30",
-        "vasp_renewed": "2025-01-03"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2026-11-05",
-          "title": "프라뱅, 회원 7명 개인정보 유출 공지",
-          "outlet": "SBS Biz",
-          "url": "https://biz.sbs.co.kr/amp/article/20000344588",
-          "kind": "secondary"
-        },
-        {
-          "date": "2026-10-29",
-          "title": "프라뱅, 해킹으로 1억 원 피해와 서비스 중단",
-          "outlet": "블록미디어",
-          "url": "https://www.blockmedia.co.kr/archives/1157966",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "SBS Biz: 프라뱅, 1억원 자산 탈취 이어 개인정보도 유출 (2026.11.05)",
-          "url": "https://biz.sbs.co.kr/amp/article/20000344588",
-          "kind": "secondary"
-        },
-        {
-          "title": "블록미디어: 프라뱅, 해킹으로 1억원 피해 (2026.10.29)",
-          "url": "https://www.blockmedia.co.kr/archives/1157966",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "서비스 중단은 2026-11-05 보도까지 확인. 재개 여부는 확인하지 못했다. 공식 사이트 주소를 찾지 못했다(prabang.com은 주차 도메인). 10월 2일(개인정보)과 10월 24일(핫월렛) 사고는 별개다.",
-      "vasp_id": "prabang"
-    },
-    {
-      "id": "borabit",
-      "name": "보라비트",
-      "name_en": "Borabit",
-      "operator": "보라비트",
-      "category": "exchange",
-      "one_liner": "비트코인과 이더리움 등을 거래하는 코인마켓 거래소",
-      "since": null,
-      "website": "https://www.borabit.com",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-30",
-        "vasp_renewed": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2026-12-09",
-          "title": "보라비트, 테더 트론 네트워크 지원 공지",
-          "outlet": "보라비트 공지사항",
-          "url": "https://www.borabit.com/support/notice/918387730925989753",
-          "kind": "primary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "보라비트 공식 사이트",
-          "url": "https://www.borabit.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "영업 중. 공지가 2026-12-09까지 올라온다. 공지 원문은 자바스크립트 페이지라 사이트의 공지 API 주소를 근거로 썼다(화면용 주소는 https://www.borabit.com/support/notice/918387730925989753). 10-26 공고는 상환전환우선주 381,898주, 1,999,999,826원, 납입기일 2026-11-10이고 납입 완료는 확인하지 못했다. 같은 조건의 5월 증자는 실행되지 않았다. FIU 갱신 심사 중(최초 유효기간 만료 2024-12-29).",
-      "vasp_id": "borabit"
-    },
-    {
-      "id": "oasis",
-      "name": "오아시스거래소",
-      "name_en": "OASIS",
-      "operator": "가디언홀딩스",
-      "category": "exchange",
-      "one_liner": "가디언홀딩스가 운영하는 코인마켓 거래소. 기관용 디지털자산 정산 서비스도 제공",
-      "since": null,
-      "website": "https://www.oasisexc.com",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
-        "vasp_registered": "2022-02-10",
-        "vasp_renewed": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2026-09-02",
-          "title": "금감원 자료, 오아시스 운영사 이용자 보호 보험 미가입",
-          "outlet": "토큰포스트",
-          "url": "https://www.tokenpost.kr/news/policy/401716",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "오아시스 공식 사이트",
-          "url": "https://www.oasisexc.com",
-          "kind": "primary"
-        },
-        {
-          "title": "토큰포스트: 보험 미가입 거래소 2곳 (2026.09.02)",
-          "url": "https://www.tokenpost.kr/news/policy/401716",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "공식 사이트는 \"리테일 거래 유도형 서비스가 아니라\" B2B 인프라라고 소개하면서 거래소 앱 설치 안내도 남겨 뒀다. 거래소 공지 게시판은 비어 있다. 보험 미가입은 2026-08-14 기준.",
-      "vasp_id": "oasis"
     },
     {
       "id": "inex",
@@ -8034,55 +7820,6 @@
       "unverified": [],
       "notes": "FIU 2026-11-30 명단의 법인명은 아직 인피니티익스체인지코리아다. 사업자등록번호(783-81-02738)와 대표가 같아 같은 회사다. 등기는 2026-11-05. data/vasps.json의 operator도 새 이름으로 바꿀 만하다. 다날 협약일은 회사 글에 9월 1일로도 나온다.",
       "vasp_id": "inex"
-    },
-    {
-      "id": "bauman",
-      "name": "바우맨",
-      "name_en": "Bowman",
-      "operator": "해피블록",
-      "category": "exchange",
-      "one_liner": "해피블록이 운영하는 법인용 디지털자산 중개 플랫폼. 장외거래 중개와 수탁 제공",
-      "since": 2022,
-      "website": "https://www.happyblock.io",
-      "licences": [
-        "vasp_registered_type_unverified"
-      ],
-      "licence_detail": {
-        "vasp_type": "교환, 이전, 보관관리, 중개",
-        "vasp_registered": "2025-01-17",
-        "vasp_renewed": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2025-11-12",
-          "title": "해피블록, 온클레브와 자금세탁방지 협약",
-          "outlet": "디지털투데이",
-          "url": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=604142",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "해피블록 공식 사이트",
-          "url": "https://www.happyblock.io",
-          "kind": "primary"
-        },
-        {
-          "title": "한국경제: 해피블록 김규윤 대표 인터뷰 (2025.03.04)",
-          "url": "https://www.hankyung.com/article/2025030412786",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "공식 사이트는 자바스크립트로 그려져 화면 문구를 번들 파일에서 읽었다. 공지가 2026-11-02까지 올라온다. 2026년 회사 소식은 비트코인 행사 후원(9월)과 행사 참여(10월)뿐이라 뺐다. 영문 이름은 Bauman이 아니라 Bowman이다.",
-      "vasp_id": "bauman"
     },
     {
       "id": "robit",
@@ -23530,6 +23267,29 @@
       },
       "short": "지분 24.54%",
       "kind": "equity"
+    },
+    {
+      "from": "hashed",
+      "from_name": "해시드",
+      "from_type": "investor",
+      "from_company": "hashed",
+      "to": "maroo",
+      "to_name": "마루",
+      "to_col": "other",
+      "to_company": "maroo",
+      "type": "equity",
+      "fact": "해시드 산하 해시드오픈파이낸스는 원화 스테이블코인 특화 블록체인 마루를 만든다. 2026년 5월 7일 첫 테스트넷을 공개했다.",
+      "date": "2026-05-07",
+      "reported_only": true,
+      "notes": "원문: 글로벌 웹3 벤처캐피털 해시드 산하 해시드오픈파이낸스가 원화(KRW) 기반 스테이블코인 경제를 위한 레이어1 블록체인 ‘마루(Maroo)’의 첫 테스트넷 을 공개했다고 7일 밝혔다.",
+      "source": {
+        "title": "블록미디어: 해시드, 마루 테스트넷 공개 (2026.05.07)",
+        "url": "https://www.blockmedia.co.kr/archives/1088604",
+        "kind": "secondary"
+      },
+      "short": "계열사가 개발",
+      "label": "계열사가 개발",
+      "kind": "subsidiary"
     }
   ],
   "notes": [

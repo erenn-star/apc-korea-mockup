@@ -370,7 +370,7 @@
     return `
       <div class="page-h"><h2>디지털자산 생태계</h2></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 체인, 글로벌 기업이 서로 맺은 관계 ${arr(CO.relationships).length}건. 지분과 인수, 사업 계약, 공동 실증, 업무협약을 원문과 대조했다.</p>${relPicker()}`, 'id="relSec"')}`;
+      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 체인, 글로벌 기업이 맺은 지분, 인수, 사업 계약, 공동 실증, 업무협약 관계 ${arr(CO.relationships).length}건을 원문과 대조해 정리한 관계도</p>${relPicker()}`, 'id="relSec"')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
