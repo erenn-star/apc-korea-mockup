@@ -1038,16 +1038,15 @@
   /* =========================================================
      (5) 뉴스
      ========================================================= */
-  const newsState = { kind: "all", topic: null, co: null, limit: 20 };
+  const newsState = { kind: "all", topic: null, co: null, prim: false, limit: 20 };
   function viewNews(arg) {
     if (arg && arg.startsWith("co:")) newsState.co = decodeURIComponent(arg.slice(3));
     const asa = arr(NW.asa);
     const asaBlock = asa.length ? `<div class="asa"><h3><img class="on-light" src="assets/brand/logo-wordmark-color.svg" alt="Asia Stablecoin Alliance" height="28"><img class="on-dark" src="assets/brand/asa-wordmark-white.svg" alt="Asia Stablecoin Alliance" height="28"><span class="asa-tag">파트너</span></h3>
       <div class="items">${asa.slice(0, 3).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener"><time>${d(a.date)}</time> ${B(a)}<b>${T(a, "title")}</b><p>${T(a, "summary")}</p></a>`).join("")}</div></div>` : `<div class="asa"><h3>ASIA STABLECOIN ALLIANCE</h3><p class="sub" style="margin-top:8px;font-size:14.5px">한국 관련 ASA 소식이 여기에 표시된다.</p></div>`;
     const feed = `
-      <div class="news-panel"><div class="news-filter" id="newsKind">
-        ${nfRow("구분", [["all", "전체"], ["company", "기업"], ["regulation", "규제"]].map(([k, l]) => `<button data-kind="${k}" class="${newsState.kind === k ? "is-active" : ""}">${l}</button>`).join(""))}
-        ${nfRow("주제", `<button data-ntopic="" class="${!newsState.topic ? "is-active" : ""}">전체</button>${Object.entries(NEWS_TOPIC).filter(([k]) => arr(NW.news).some((n) => arr(n.topics).includes(k))).map(([k, l]) => `<button data-ntopic="${k}" class="${newsState.topic === k ? "is-active" : ""}">${l}</button>`).join("")}`)}
+      <div class="news-panel"><div class="nb" id="newsKind"><div class="nb-tabs" id="newsTopics"></div>
+        <div class="nb-seg">${[["all", "전체"], ["regulation", "규제"], ["company", "기업"]].map(([k, l]) => `<button data-kind="${k}" class="${newsState.kind === k ? "is-active" : ""}">${l}</button>`).join("")}<i aria-hidden="true"></i><button data-nprim aria-pressed="${newsState.prim}">원문만</button></div>
       </div>
       <div id="newsCo"></div>
       <div id="newsList" class="news-list"></div></div>`;
@@ -1062,7 +1061,7 @@
   function newsItem(n) {
     const h = hostOf(n.url);
     const tags = [KIND[n.kind]].concat(arr(n.topics).map((t) => NEWS_TOPIC[t] || t)).filter(Boolean);
-    return `<details class="news-item"><summary><time>${d(n.date)}</time><span class="news-title">${T(n, "title")}</span><span class="news-src">${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${newsFav(h) ? `<img class="fav-s" src="${esc(newsFav(h))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</span></summary>
+    return `<details class="news-item"><summary><time>${d(n.date)}</time><span class="news-k">${KIND[n.kind] || ""}</span><span class="news-title">${T(n, "title")}</span><span class="news-src">${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${newsFav(h) ? `<img class="fav-s" src="${esc(newsFav(h))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</span></summary>
       <div class="news-body">${n.summary != null ? `<p>${T(n, "summary")}</p>` : ""}
         <div class="news-tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}${arr(n.companies).map((c) => `<a href="#news/co:${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}${B(n)}</div>
         <a class="more" href="${esc(n.url || "")}" target="_blank" rel="noopener">${n.source_kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a></div></details>`;
@@ -1070,13 +1069,18 @@
   function renderNews() {
     const el = $("#newsList");
     if (!el) return;
-    let list = arr(NW.news).slice().sort(byDateDesc);
-    if (newsState.kind !== "all") list = list.filter((n) => n.kind === newsState.kind);
-    if (newsState.topic) list = list.filter((n) => arr(n.topics).includes(newsState.topic));
-    if (newsState.co) list = list.filter((n) => arr(n.companies).includes(newsState.co));
+    // 구분, 원문, 기업 조건을 먼저 걸고, 주제 탭의 건수는 그 결과로 센다
+    let base = arr(NW.news).slice().sort(byDateDesc);
+    if (newsState.kind !== "all") base = base.filter((n) => n.kind === newsState.kind);
+    if (newsState.prim) base = base.filter((n) => n.source_kind !== "secondary");
+    if (newsState.co) base = base.filter((n) => arr(n.companies).includes(newsState.co));
+    const tps = Object.entries(NEWS_TOPIC).filter(([k]) => arr(NW.news).some((n) => arr(n.topics).includes(k)));
+    $("#newsTopics").innerHTML = [["", "전체"]].concat(tps).map(([k, l]) => { const c = base.filter((n) => !k || arr(n.topics).includes(k)).length; return `<button data-ntopic="${k}" class="${(newsState.topic || "") === k ? "is-active" : c ? "" : "is-empty"}">${l}<small>${c}</small></button>`; }).join("");
+    const list = newsState.topic ? base.filter((n) => arr(n.topics).includes(newsState.topic)) : base;
     $("#newsCo").innerHTML = newsState.co ? `<p class="nw-count">${esc(newsState.co)} 관련 소식만 보는 중, <button class="link" data-act="clearnco">전체 보기</button></p>` : "";
     let m = "";
-    el.innerHTML = list.length ? `<p class="nw-count">${list.length}건</p>` + list.slice(0, newsState.limit).map(newsItem).join("") + (list.length > newsState.limit ? `<div class="news-more"><button class="rmx-more" data-act="newsmore">${list.length - newsState.limit}건 더 보기</button></div>` : "") : `<div class="empty">조건에 맞는 소식이 없다.</div>`;
+    const shown = list.slice(0, newsState.limit);
+    el.innerHTML = list.length ? uniq(shown.map((n) => ym(n.date))).map((m) => `<h4 class="nw-month">${m.slice(0, 4)}년 ${+m.slice(5, 7)}월<span>${list.filter((n) => ym(n.date) === m).length}건</span></h4>` + shown.filter((n) => ym(n.date) === m).map(newsItem).join("")).join("") + (list.length > newsState.limit ? `<div class="news-more"><button class="rmx-more" data-act="newsmore">${list.length - newsState.limit}건 더 보기</button></div>` : "") : `<div class="empty">조건에 맞는 소식이 없다.</div>`;
   }
   function fpCard(f) {
     return `<a class="fp-card" href="${esc(f.url)}" target="_blank" rel="noopener"><span class="k">${esc(arr(f.tags)[0] || "Research")} ${B(f)}</span><b>${T(f, "title")}</b><p>${T(f, "summary")}</p><time>${d(f.date)}</time></a>`;
@@ -1253,7 +1257,8 @@
     // 뉴스
     if (act === "newsmore") { newsState.limit += 20; renderNews(); return; }
     if (t.dataset.kind) { newsState.limit = 20; newsState.kind = t.dataset.kind; $$("#newsKind [data-kind]").forEach((b) => b.classList.toggle("is-active", b === t)); renderNews(); return; }
-    if (t.dataset.ntopic !== undefined && t.closest("#newsKind")) { newsState.limit = 20; newsState.topic = t.dataset.ntopic || null; $$("#newsKind [data-ntopic]").forEach((b) => b.classList.toggle("is-active", (b.dataset.ntopic || null) === newsState.topic)); renderNews(); return; }
+    if (t.dataset.ntopic !== undefined && t.closest("#newsKind")) { newsState.limit = 20; newsState.topic = t.dataset.ntopic || null; renderNews(); return; }
+    if (t.dataset.nprim !== undefined) { newsState.limit = 20; newsState.prim = !newsState.prim; t.setAttribute("aria-pressed", newsState.prim); renderNews(); return; }
   });
   document.addEventListener("input", (e) => {
     if (e.target.id === "coSearch") { coState.q = e.target.value; coState.open = null; renderCm(true); }

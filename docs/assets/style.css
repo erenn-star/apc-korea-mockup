@@ -864,7 +864,7 @@ html[data-member="1"] .sb-out{display:block!important}
 .nf-links button.is-active{color:var(--blue);font-weight:600}
 .nw-count{margin:0 0 8px;font-size:14px;color:var(--ink-3)}
 .news-item{border-bottom:1px solid var(--rule)}
-.news-item summary{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:baseline;gap:24px;padding:22px 0;cursor:pointer;list-style:none}
+.news-item summary{display:grid;grid-template-columns:110px 40px minmax(0,1fr) auto;align-items:baseline;gap:24px;padding:22px 0;cursor:pointer;list-style:none}
 .news-item summary::-webkit-details-marker{display:none}
 .news-item time{font-size:14px;color:var(--ink-3)}
 .news-title{font-size:19px;line-height:1.35;letter-spacing:-.015em}
@@ -1255,6 +1255,23 @@ td .chip:not([style]){font-size:inherit}
 .asa h3{font-weight:500}
 .asa-tag{font-size:14px;color:var(--ink-3)}
 .nw-count{margin-top:4px}
+/* 뉴스: 주제 탭 한 줄, 오른쪽에 구분과 원문만 전환. 목록은 월별로 묶는다 */
+.nb{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:22px 0 4px;border-bottom:1px solid var(--rule-2)}
+.nb-tabs{display:flex;flex-wrap:wrap;gap:0 30px}
+.nb-tabs button{margin-bottom:-1px;padding:0 0 13px;border-bottom:2px solid transparent;font-size:16px;color:var(--ink-2)}
+.nb-tabs button:hover{color:var(--ink)}
+.nb-tabs button.is-active{color:var(--blue);font-weight:600;border-color:var(--blue)}
+.nb-tabs button.is-empty{color:var(--ink-3);opacity:.55}
+.nb-tabs small{margin-left:6px;font-size:13px;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.nb-seg{display:flex;align-items:center;gap:18px;padding-bottom:14px;font-size:14px;white-space:nowrap}
+.nb-seg button{color:var(--ink-3)}
+.nb-seg button:hover{color:var(--ink)}
+.nb-seg button.is-active,.nb-seg button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.nb-seg i{width:1px;height:14px;background:var(--rule-2)}
+.nw-month{display:flex;align-items:baseline;gap:8px;margin:40px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink);font-size:16px;font-weight:600}
+.nw-month:first-child{margin-top:28px}
+.nw-month span{font-size:13px;font-weight:400;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.news-k{font-size:13.5px;color:var(--ink-3)}
 
 /* 구성안 */
 .dec-pri{color:var(--ink-3)}
