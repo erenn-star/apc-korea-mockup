@@ -956,7 +956,7 @@
     let detail = "";
     if (v) {
       const hs = arr(v.holders);
-      const holders = hs.length ? `<ul class="holders">${hs.map((h) => `<li><span>${holderLine(h)}</span><small>${[h.as_of ? d(h.as_of) : "", h.kind === "미확인" ? "지분율 미확인" : h.kind, h.note].filter(Boolean).map(esc).join(", ")}</small></li>`).join("")}</ul>${v.holders_unknown_top ? `<p class="mut" style="font-size:13.5px;margin-top:6px">최대주주는 확인되지 않았다. 막대의 빈 부분은 확인하지 못한 몫이다.</p>` : ""}`
+      const holders = hs.length ? `<ul class="holders">${hs.map((h) => `<li><span>${holderLine(h)}</span><small>${[h.as_of ? d(h.as_of) : "", h.kind === "미확인" ? "지분율 미확인" : h.kind, h.note].filter(Boolean).map(esc).join(", ")}</small></li>`).join("")}</ul>${v.holders_unknown_top ? `<p class="mut" style="font-size:13.5px;margin-top:6px">최대주주 미확인. 막대의 빈 부분은 미확인 지분</p>` : ""}`
         : `<span class="mut">공시 없음</span>`;
       detail = `<div class="co-detail">
         <div class="mut" style="font-size:14px">${esc(VCAT[v.category] || "")}${v.formerly ? `, ${esc(v.formerly)}` : ""}</div>
@@ -966,7 +966,7 @@
           ${row("신고 업무", esc(arr(v.activities).join(", ")))}
           ${row("최초 수리", d(v.first_registered))}
           ${row("최근 갱신", d(v.renewed))}
-          ${row("유효기간", v.expires ? `${d(v.expires)}까지` : v.renewal_status === "pending" ? `최초 유효기간은 ${d(v.original_term_end)}에 끝났다. 갱신 심사 중이고, 결과가 나올 때까지 신고는 유효하다.` : "")}
+          ${row("유효기간", v.expires ? `${d(v.expires)}까지` : v.renewal_status === "pending" ? `최초 유효기간 ${d(v.original_term_end)} 만료. 갱신 심사 중(결과 통보 전까지 신고 유효)` : "")}
           ${row("운영 상태", v.ops_status ? T(v, "ops_status") : "")}
           ${row("감독 조치", v.actions ? T(v, "actions") : "")}
           ${row("원화 실명계좌", v.bank ? `${esc(v.bank)}${v.bank_contract ? `, ${T(v, "bank_contract")}` : ""}` : "")}
@@ -981,7 +981,7 @@
     } else if (pick && pick.exp) {
       const x = pick.exp;
       detail = `<div class="co-detail"><div class="mut" style="font-size:14px">${esc(LIC_SHORT[x.licence] || "")}, 유효기간 만료</div><h3>${esc(x.name)}</h3>${x.operator && opName(x.operator) !== x.name ? `<div class="mut" style="font-size:14px;margin-bottom:4px">${esc(opName(x.operator))}</div>` : ""}
-        <dl>${row("최초 수리", d(x.first_registered))}${row("만료일", x.date_note ? esc(x.date_note) : d(x.date))}${row("상태", "3년 유효기간이 끝난 뒤 갱신하지 않았다.")}</dl></div>`;
+        <dl>${row("최초 수리", d(x.first_registered))}${row("만료일", x.date_note ? esc(x.date_note) : d(x.date))}${row("상태", "3년 유효기간 만료 뒤 갱신하지 않음")}</dl></div>`;
     } else if (pick && pick.pre) {
       detail = `<div class="co-detail"><div class="mut" style="font-size:14px">장외거래중개업, 예비인가</div><h3>${esc(pick.pre.name)}</h3><dl>${row("예비인가", d(pick.pre.date))}${row("상태", esc(pick.pre.detail))}</dl></div>`;
     }
