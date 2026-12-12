@@ -32,6 +32,20 @@
       "press_url": "https://www.digitalasset.works/news/articleView.html?idxno=44899"
     },
     {
+      "date": "2026-12-09",
+      "title": "디지털자산법 제정안, 정무위 법안소위에 상정되지 않아",
+      "outlet": "블록미디어",
+      "url": "https://blockmedia.co.kr/archives/1176812",
+      "kind": "regulation",
+      "topics": [
+        "exchange",
+        "stablecoin"
+      ],
+      "companies": [],
+      "summary": "국회 정무위가 2026년 12월 8일 연 법안심사제1소위에서 디지털자산법 제정안을 다루지 않았다. 심사는 임시국회로 넘어갔고, 다음 소위 일정은 정해지지 않았다.",
+      "source_kind": "secondary"
+    },
+    {
       "date": "2026-12-07",
       "title": "금융위, 예보의 디지털자산 거래정보 요구에는 신용정보법이 적용되지 않는다고 회신",
       "outlet": "금융위",
@@ -429,7 +443,7 @@
         "tax"
       ],
       "companies": [],
-      "summary": "박민규 의원 등 14인이 디지털자산 과세 시행일을 CARF에 따른 암호화자산 거래정보 첫 교환 연도의 다음다음 해 첫날로 바꾸는 소득세법 개정안을 발의했다. 미국이 2029년 CARF에 참여한다는 점을 제안이유로 들었다. 이 안은 2026년 11월 30일 위원회 대안에 반영돼 폐기됐다.",
+      "summary": "박민규 의원 등 14인이 디지털자산 과세 시행일을 CARF에 따른 암호화자산 거래정보 첫 교환 연도의 다음다음 해 첫날로 바꾸는 소득세법 개정안을 발의했다. 미국이 2029년 CARF에 참여한다는 점을 제안이유로 들었다. 이 안은 2026년 12월 2일 위원회 대안에 반영돼 폐기됐다.",
       "source_kind": "primary",
       "press_url": "https://www.tokenpost.kr/news/blockchain/422661"
     },

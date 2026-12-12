@@ -121,7 +121,7 @@
         "krw_bank": "케이뱅크",
         "vasp_registered": "2021-10-06",
         "vasp_renewed": "2025-12-23",
-        "vasp_status": "2021년 10월 6일 신고가 수리됐고, 2025년 12월 23일 갱신이 수리됐다. FIU는 2025년 11월 6일 과태료 352억 원을 결정했다. 개정 특금법 부칙신고는 기한(2026.11.20) 안에 냈다."
+        "vasp_status": "2021년 10월 6일 신고가 수리됐고, 2025년 12월 23일 갱신이 수리됐다. FIU의 2025년 2월 영업 일부정지 3개월 처분은 2026년 4월 9일 1심에서 취소됐고, 2심이 진행 중이다. FIU는 2025년 11월 6일 과태료 352억 원도 결정했다. 개정 특금법 부칙신고는 기한(2026.11.20) 안에 냈다."
       },
       "shareholders": "송치형 25.51%, 김형년 13.10%, 한화투자증권 9.84% 외 2곳",
       "group": "dunamu",
@@ -183,6 +183,11 @@
           "title": "DART 기업개황: 두나무 (설립일 2012.04.03)",
           "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=01310241",
           "kind": "primary"
+        },
+        {
+          "title": "비즈워치: FIU와 두나무, 영업정지 처분 항소심 (2026.10.29)",
+          "url": "https://news.bizwatch.co.kr/article/mobile/2026/10/29/0052",
+          "kind": "secondary"
         }
       ],
       "unverified": [],
@@ -197,7 +202,7 @@
       "name_en": "Bithumb",
       "operator": "빗썸",
       "category": "exchange",
-      "one_liner": "빗썸홀딩스가 최대주주인 원화 거래소. 2026년 3월 FIU에서 영업 일부정지 6개월 처분",
+      "one_liner": "빗썸홀딩스가 최대주주인 원화 거래소. 2026년 3월 영업 일부정지 6개월 처분, 4월 법원이 효력 정지",
       "since": 2014,
       "website": "https://www.bithumb.com",
       "licences": [
@@ -207,7 +212,7 @@
         "krw_bank": "KB국민은행",
         "vasp_registered": "2021-12-02",
         "vasp_renewed": null,
-        "vasp_status": "2021년 12월 2일 신고가 수리됐다. 갱신 신고는 2026년 11월 30일 기준 수리되지 않았다. FIU는 2026년 3월 16일 영업 일부정지 6개월을 결정하고, 과태료 368억 원을 사전통지했다. 정지 기간은 2026.03.27~2026.09.26이다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 12월 2일 신고가 수리됐다. 갱신 신고는 2026년 11월 30일 기준 수리되지 않았다. FIU는 2026년 3월 16일 영업 일부정지 6개월을 결정하고, 과태료 368억 원을 사전통지했다. 법원은 2026년 4월 30일 영업 일부정지의 효력을 본안 판결 전까지 멈췄다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "빗썸홀딩스 73.56%, 비덴트 10.22%, 티사이언티픽 7.17%",
       "group": null,
@@ -274,6 +279,11 @@
           "title": "DART 기업개황: 빗썸 (설립일 2014.01.05)",
           "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=01214044",
           "kind": "primary"
+        },
+        {
+          "title": "SBS Biz: 법원, 빗썸 영업 일부정지 6개월 처분 효력 정지 (2026.04.30)",
+          "url": "https://biz.sbs.co.kr/amp/article/20000307807",
+          "kind": "secondary"
         }
       ],
       "unverified": [],
@@ -287,7 +297,7 @@
       "name_en": "Coinone",
       "operator": "코인원",
       "category": "exchange",
-      "one_liner": "차명훈 대표가 최대주주인 원화 거래소. 2026년 5월 한국투자증권과 OKX벤처스가 지분 20%씩 취득",
+      "one_liner": "차명훈 대표가 최대주주인 원화 거래소. 2026년 5월 한국투자증권과 OKX벤처스가 지분 약 20%씩 취득",
       "since": 2014,
       "website": "https://coinone.co.kr",
       "licences": [
@@ -297,7 +307,7 @@
         "krw_bank": "카카오뱅크",
         "vasp_registered": "2021-11-25",
         "vasp_renewed": "2026-05-29",
-        "vasp_status": "2021년 11월 25일 신고가 수리됐고, 2026년 5월 29일 갱신이 수리됐다. FIU는 2026년 4월 13일 영업 일부정지 3개월과 과태료 52억 원을 결정했다. 정지 기간은 2026.04.29~2026.07.28이다. 개정 특금법 부칙신고는 기한 안에 냈다."
+        "vasp_status": "2021년 11월 25일 신고가 수리됐고, 2026년 5월 29일 갱신이 수리됐다. FIU는 2026년 4월 13일 영업 일부정지 3개월을 결정하고, 과태료 52억 원을 사전통지했다. 법원은 2026년 5월 29일 영업 일부정지의 효력을 본안 판결 전까지 멈췄다. 개정 특금법 부칙신고는 기한 안에 냈다."
       },
       "shareholders": "차명훈 측 30.36%(보도), 컴투스홀딩스 24.54%, 한국투자증권 20.00% 외 1곳",
       "group": null,
@@ -364,6 +374,11 @@
           "title": "DART 기업개황: 코인원 (설립일 2014.02.18)",
           "url": "https://dart.fss.or.kr/dsae001/selectPopup.ax?selectKey=01263378",
           "kind": "primary"
+        },
+        {
+          "title": "한국경제: 법원, 코인원 영업 일부정지 집행정지 인용 (2026.05.29)",
+          "url": "https://www.hankyung.com/article/202605297178i",
+          "kind": "secondary"
         }
       ],
       "unverified": [],
@@ -473,7 +488,7 @@
       "name_en": "GOPAX",
       "operator": "스트리미",
       "category": "exchange",
-      "one_liner": "스트리미가 운영하고 바이낸스가 최대주주인 원화 거래소",
+      "one_liner": "스트리미가 운영하고 바이낸스가 최대주주인 원화 거래소. 2026년 11월부터 디지털자산 입출금과 매매 중단",
       "since": 2015,
       "website": "https://www.gopax.co.kr",
       "licences": [
@@ -503,10 +518,10 @@
           "kind": "primary"
         },
         {
-          "date": "2026-11-12",
-          "title": "금융위, 원화마켓 5개사 등과 디지털자산업권 보안 대책회의",
-          "outlet": "금융위원회 보도자료",
-          "url": "https://www.fsc.go.kr/no010101/88133",
+          "date": "2026-11-06",
+          "title": "고팍스, 디지털자산 입출금과 매매 일시 중단",
+          "outlet": "고팍스 공지사항",
+          "url": "https://www.gopax.co.kr/notice/detail?id=2608",
           "kind": "primary"
         }
       ],
@@ -569,7 +584,7 @@
         "vasp_type": "이전, 보관관리, 매매 중개",
         "vasp_registered": "2026-08-18"
       },
-      "shareholders": "비트고(지분율 미확인), 하나금융그룹 24.7%, SK텔레콤 10.0%",
+      "shareholders": "비트고, 하나금융그룹 24.7%, SK텔레콤 10.0%",
       "group": "hana-financial",
       "news": [
         {
@@ -623,7 +638,7 @@
       "name_en": "Korea Digital Asset (KODA)",
       "operator": "한국디지털에셋",
       "category": "custody_wallet",
-      "one_liner": "법인용 디지털자산 수탁사. 해시드가 지분 28.13%를 가진 최대주주",
+      "one_liner": "법인용 디지털자산 수탁사. 해시드가 지분 28.13% 보유",
       "since": 2020,
       "website": "https://www.kodax.com",
       "licences": [
@@ -634,7 +649,7 @@
         "vasp_registered": "2021-12-17",
         "vasp_renewed": "2025-02-28"
       },
-      "shareholders": "해시드 28.13%, KB국민은행 4.75%, 한화투자증권 4.28%",
+      "shareholders": "해시드 28.13%, KB국민은행 4.75%(보통주), 한화투자증권 4.28%",
       "group": null,
       "news": [
         {
@@ -704,7 +719,7 @@
         "vasp_registered": "2021-12-17",
         "vasp_renewed": "2025-03-22"
       },
-      "shareholders": "최대주주 미확인. NH농협금융그룹 5.4%, 신한은행 2.23%",
+      "shareholders": "NH농협금융그룹 5.4%, 신한은행 2.23%",
       "group": null,
       "news": [
         {
@@ -757,7 +772,7 @@
       "name_en": "BDACS",
       "operator": "비댁스",
       "category": "custody_wallet",
-      "one_liner": "법인용 디지털자산 수탁사. 2025년 9월 원화 스테이블코인 KRW1 발행 실증 완료",
+      "one_liner": "법인용 디지털자산 수탁사. 2026년 9월 원화 스테이블코인 KRW1이 서클 아크 메인넷에 합류",
       "since": 2022,
       "website": "https://www.bdacs.co.kr",
       "licences": [
@@ -767,7 +782,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2024-09-25"
       },
-      "shareholders": "공시 없음",
+      "shareholders": null,
       "group": null,
       "news": [
         {
@@ -826,7 +841,7 @@
       "name_en": "Infinite Block",
       "operator": "인피닛블록",
       "category": "custody_wallet",
-      "one_liner": "법인용 디지털자산 수탁과 지갑 기업. Sh수협은행이 지분 14.95% 보유",
+      "one_liner": "법인용 디지털자산 수탁과 지갑 기업. iM뱅크와 Sh수협은행이 공동 2대 주주",
       "since": null,
       "website": "https://inbl.io",
       "licences": [
@@ -834,9 +849,10 @@
       ],
       "licence_detail": {
         "vasp_type": "이전, 보관관리",
-        "vasp_registered": "2023-08-07"
+        "vasp_registered": "2023-08-07",
+        "vasp_status": "갱신 신고는 2026년 11월 30일 기준 수리되지 않았다."
       },
-      "shareholders": "최대주주 미확인. Sh수협은행 14.95%",
+      "shareholders": "iM뱅크 15%(보도), Sh수협은행 14.95%",
       "group": null,
       "news": [
         {
@@ -869,6 +885,11 @@
           "title": "Sh수협은행 보도자료: \"새로운 물결, 경계를 넓히다\" Sh수협은행, 인피닛블록과 전략적 동행 (2026.08.20, 게시판에서 '인피닛' 검색)",
           "url": "https://www.suhyup-bank.com/ib20/mnu/PBM00553",
           "kind": "primary"
+        },
+        {
+          "title": "이데일리: 수협은행과 iM뱅크, 인피닛블록 공동 2대 주주 (2026.09.07)",
+          "url": "https://www.edaily.co.kr/News/Read?newsId=03985206645577824",
+          "kind": "secondary"
         }
       ],
       "unverified": [
@@ -893,9 +914,10 @@
       ],
       "licence_detail": {
         "vasp_type": "이전, 보관관리",
-        "vasp_registered": "2022-06-27"
+        "vasp_registered": "2022-06-27",
+        "vasp_status": "갱신 신고는 2026년 11월 30일 기준 수리되지 않았다."
       },
-      "shareholders": "확인 전",
+      "shareholders": null,
       "group": null,
       "news": [
         {
@@ -951,7 +973,7 @@
         "vasp_type": null,
         "vasp_registered": null
       },
-      "shareholders": "두나무 59.31%, 한화시스템 10.35% (2025.12.31)",
+      "shareholders": "두나무 59.31%, 한화시스템 10.35%",
       "group": "dunamu",
       "news": [
         {
@@ -1018,7 +1040,7 @@
         "vasp_type": "이전, 보관관리",
         "vasp_registered": "2024-09-25"
       },
-      "shareholders": "확인 전",
+      "shareholders": null,
       "group": null,
       "news": [
         {
@@ -1067,7 +1089,7 @@
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "카카오 46.08%, 알리페이싱가포르홀딩 27.03%, 국민연금 6.55% (2026.09.30)",
+      "shareholders": "카카오 46.08%, 알리페이싱가포르홀딩 27.03%, 국민연금 6.55%",
       "group": "kakao",
       "news": [
         {
@@ -1137,9 +1159,16 @@
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "이승건 15.29% (2026.09.30)",
+      "shareholders": "이승건 15.29%",
       "group": "toss",
       "news": [
+        {
+          "date": "2026-11-16",
+          "title": "토스, 비수탁형 '토스 코인지갑' 출시",
+          "outlet": "이데일리",
+          "url": "https://marketin.edaily.co.kr/News/ReadE?newsId=02027046645646376",
+          "kind": "secondary"
+        },
         {
           "date": "2026-10-16",
           "title": "토스인사이트, 'DeFi, 토큰화 자산' 보고서 발간",
@@ -1152,13 +1181,6 @@
           "title": "토스, 광주은행과 스테이블코인 매장 결제 기술검증 완료",
           "outlet": "토스 보도자료",
           "url": "https://toss.im/newsroom/54861",
-          "kind": "primary"
-        },
-        {
-          "date": "2026-09-18",
-          "title": "토스, 조폐공사와 블록체인 기반 공공 결제 인프라 기술검증 완료",
-          "outlet": "토스 보도자료",
-          "url": "https://toss.im/newsroom/toss-komsco-poc",
           "kind": "primary"
         }
       ],
@@ -1214,14 +1236,14 @@
       "name_en": "Naver Financial",
       "operator": "네이버파이낸셜",
       "category": "stablecoin_payment",
-      "one_liner": "네이버페이 운영사. 두나무와 포괄적 주식교환 추진 중, 공정위가 기업결합 심의 중",
+      "one_liner": "네이버페이 운영사. 두나무와 2027년 3월 31일 포괄적 주식교환 추진 중, 공정위가 기업결합 심의 중",
       "since": 2019,
       "website": "https://www.naverfincorp.com",
       "licences": [
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "네이버 89.21%, 미래에셋증권 7.35% (2026.09.30)",
+      "shareholders": "네이버 89.21%, 미래에셋증권 7.35%",
       "group": "naver",
       "news": [
         {
@@ -1311,7 +1333,7 @@
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "박성찬 11.64% (2026.09.30)",
+      "shareholders": "박성찬 11.64%",
       "group": null,
       "news": [
         {
@@ -1380,7 +1402,7 @@
       "website": "https://www.navercorp.com",
       "licences": [],
       "licence_detail": null,
-      "shareholders": "국민연금 9.60% (2026.09.30)",
+      "shareholders": "국민연금 9.60%",
       "group": "naver",
       "news": [
         {
@@ -1438,7 +1460,7 @@
       "website": "https://www.kakaocorp.com",
       "licences": [],
       "licence_detail": null,
-      "shareholders": "김범수 13.27%, 케이큐브홀딩스 10.44% (2026.09.30)",
+      "shareholders": "김범수 13.27%, 케이큐브홀딩스 10.44%",
       "group": "kakao",
       "news": [
         {
@@ -1503,7 +1525,7 @@
       "website": "https://www.sktelecom.com",
       "licences": [],
       "licence_detail": null,
-      "shareholders": "SK㈜ 30.57% (2026.09.30)",
+      "shareholders": "SK㈜ 30.57%",
       "group": "skt",
       "news": [
         {
@@ -1555,12 +1577,12 @@
         "securities"
       ],
       "licence_detail": null,
-      "shareholders": "미래에셋캐피탈 35.04% (2026.10.28)",
+      "shareholders": "미래에셋캐피탈 35.09%",
       "group": "mirae-asset",
       "news": [
         {
           "date": "2026-10-30",
-          "title": "미래에셋증권 뉴욕법인, 美 DTCC 토큰화 서비스 이용 계약 체결",
+          "title": "미래에셋증권 뉴욕법인, 미국 DTCC 토큰화 서비스 이용 계약 체결",
           "outlet": "미래에셋증권",
           "url": "https://webzine.securities.miraeasset.com/webzine2612/vol2612_page31.php",
           "kind": "primary"
@@ -1575,8 +1597,8 @@
       ],
       "sources": [
         {
-          "title": "최대주주등소유주식변동신고서 (미래에셋증권, 2026.11.03)",
-          "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261103000447",
+          "title": "최대주주등소유주식변동신고서 (미래에셋증권, 2026.12.11)",
+          "url": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261211000764",
           "kind": "primary"
         },
         {
@@ -1612,7 +1634,7 @@
         "securities"
       ],
       "licence_detail": null,
-      "shareholders": "한국투자금융지주 100.0% (2026.09.30)",
+      "shareholders": "한국투자금융지주 100.0%",
       "group": "korea-investment",
       "news": [
         {
@@ -1662,7 +1684,7 @@
         "securities"
       ],
       "licence_detail": null,
-      "shareholders": "다우기술 42.48% (2026.03.30)",
+      "shareholders": "다우기술 42.45%",
       "group": "kiwoom",
       "news": [
         {
@@ -1681,6 +1703,11 @@
         }
       ],
       "sources": [
+        {
+          "title": "DART: 키움증권 분기보고서(2026.09) 최대주주 현황",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001559&dcmNo=11656399&eleId=134&offset=9370191&length=41961&dtd=dart4.xsd",
+          "kind": "primary"
+        },
         {
           "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026.02.13)",
           "url": "https://www.fsc.go.kr/no010101/86295",
@@ -1719,7 +1746,7 @@
         "securities"
       ],
       "licence_detail": null,
-      "shareholders": "한화자산운용 56.27% (2026.10.12)",
+      "shareholders": "한화자산운용 56.27%",
       "group": "hanwha",
       "news": [
         {
@@ -1783,7 +1810,7 @@
         "securities"
       ],
       "licence_detail": null,
-      "shareholders": "농협금융지주 63.98% (2026.12.07)",
+      "shareholders": "농협금융지주 63.98%",
       "group": "nh-financial",
       "news": [
         {
@@ -1817,36 +1844,41 @@
     },
     {
       "id": "kdx",
-      "name": "KDX(가칭)",
-      "name_en": "KDX (provisional)",
-      "operator": "KDX 컨소시엄",
+      "name": "KDX",
+      "name_en": "KDX",
+      "operator": null,
       "category": "sto_rwa",
-      "one_liner": "조각투자 장외거래소 예비인가 사업자. 키움증권, 교보생명, 카카오페이증권이 공동 최대주주",
-      "since": null,
+      "one_liner": "조각투자 장외거래소 본인가를 심사받는 회사. 키움증권과 교보생명이 공동 최대주주",
+      "since": 2026,
       "website": null,
       "licences": [
         "otc_brokerage_preliminary"
       ],
       "licence_detail": null,
-      "shareholders": "공동 최대주주 키움증권, 교보생명, 카카오페이증권, 5% 이상 흥국증권, 한국거래소 (2026.02.13)",
+      "shareholders": "키움증권, 교보생명(공동 최대주주), 한국거래소, 카카오페이증권, 흥국증권 등 43곳",
       "group": null,
       "news": [
+        {
+          "date": "2026-11-27",
+          "title": "KDX, 초대 대표에 정중락 선임",
+          "outlet": "한국금융신문",
+          "url": "https://www.fntimes.com/html/view.php?ud=202611271455541810f4390e77d_18",
+          "kind": "secondary"
+        },
         {
           "date": "2026-10-01",
           "title": "토큰증권 관련 전자증권법과 자본시장법 하위법규 개정안 입법예고",
           "outlet": "금융위원회",
           "url": "https://www.fsc.go.kr/no010101/87838",
           "kind": "primary"
-        },
-        {
-          "date": "2026-09-04",
-          "title": "민관 합동 토큰증권 협의체 3차회의 개최, 토큰증권 정책방향 발표",
-          "outlet": "금융위원회",
-          "url": "https://www.fsc.go.kr/no010101/87650",
-          "kind": "primary"
         }
       ],
       "sources": [
+        {
+          "title": "한국금융신문: '증권맨' 정중락 KDX 대표, 이사회에 키움, 교보, KRX (2026.12.07)",
+          "url": "https://www.fntimes.com/html/view.php?ud=202612042327554773dd55077bc2_18",
+          "kind": "secondary"
+        },
         {
           "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026.02.13)",
           "url": "https://www.fsc.go.kr/no010101/86295",
@@ -1872,18 +1904,18 @@
     },
     {
       "id": "nexchange",
-      "name": "넥스체인지(NXT 컨소시엄)",
+      "name": "넥스체인지",
       "name_en": "NexChange",
-      "operator": "넥스트레이드 컨소시엄",
+      "operator": null,
       "category": "sto_rwa",
-      "one_liner": "조각투자 장외거래소 예비인가 사업자. 대체거래소 넥스트레이드가 최대주주",
+      "one_liner": "조각투자 장외거래소 본인가를 심사받는 회사. 대체거래소 넥스트레이드가 최대주주",
       "since": 2026,
       "website": null,
       "licences": [
         "otc_brokerage_preliminary"
       ],
       "licence_detail": null,
-      "shareholders": "최대주주 넥스트레이드, 5% 이상 뮤직카우, 신한투자증권, 아이앤에프컨설팅, 하나증권, 한양증권, 유진투자증권 (2026.02.13)",
+      "shareholders": "넥스트레이드(최대주주), 뮤직카우인베스트, 신한투자증권, 블루어드, 삼성증권 등 21곳",
       "group": null,
       "news": [
         {
@@ -1894,11 +1926,11 @@
           "kind": "primary"
         },
         {
-          "date": "2026-09-04",
-          "title": "민관 합동 토큰증권 협의체 3차회의 개최, 토큰증권 정책방향 발표",
-          "outlet": "금융위원회",
-          "url": "https://www.fsc.go.kr/no010101/87650",
-          "kind": "primary"
+          "date": "2026-09-29",
+          "title": "넥스체인지 출범, 발기인 21곳 참여",
+          "outlet": "스마트투데이",
+          "url": "https://www.smarttoday.co.kr/ko-kr/articles/112087",
+          "kind": "secondary"
         }
       ],
       "sources": [
@@ -1915,6 +1947,11 @@
         {
           "title": "정유신 대표 \"조각투자 유통 인프라 구축…토큰증권 기반 마련\" (딜사이트경제TV, 2026.10.29)",
           "url": "https://news.dealsitetv.com/articles/177695",
+          "kind": "secondary"
+        },
+        {
+          "title": "스마트투데이: 넥스체인지 출범 (2026.09.29)",
+          "url": "https://www.smarttoday.co.kr/ko-kr/articles/112087",
           "kind": "secondary"
         }
       ],
@@ -1938,9 +1975,16 @@
         "innovative_finance_sandbox"
       ],
       "licence_detail": null,
-      "shareholders": "최대주주 허세영 대표, 5% 이상 한국사우스폴벤처투자펀드3호, 하나비욘드파이낸스 (2026.02.13)",
+      "shareholders": "최대주주 허세영 대표, 5% 이상 한국사우스폴벤처투자펀드3호, 하나비욘드파이낸스",
       "group": null,
       "news": [
+        {
+          "date": "2026-10-27",
+          "title": "루센트블록, 조각투자 장외거래소 추가 인가 요구",
+          "outlet": "경향신문",
+          "url": "https://khan.co.kr/article/202610271533011",
+          "kind": "secondary"
+        },
         {
           "date": "2026-02-13",
           "outlet": "금융위원회 보도자료",
@@ -1972,16 +2016,16 @@
       "id": "musicow",
       "name": "뮤직카우",
       "name_en": "Musicow",
-      "operator": "㈜뮤직카우인베스트",
+      "operator": "뮤직카우",
       "category": "sto_rwa",
-      "one_liner": "음악 저작권료 참여청구권 조각투자 플랫폼. 넥스체인지의 5% 이상 주주",
+      "one_liner": "음악 저작권료 수익증권 조각투자 플랫폼. 뮤직카우인베스트가 넥스체인지 주주",
       "since": 2016,
       "website": "https://www.musicow.com",
       "licences": [
         "innovative_finance_sandbox"
       ],
       "licence_detail": null,
-      "shareholders": "스틱뮤즈 28.82%, 김지수 10.06%, 정현경 외 1인 10.06%, 한화 라이프스타일 전문투자형 사모증권투자신탁 1호 5.98%, LB유망벤처산업펀드 5.68% (2025.12.31)",
+      "shareholders": "스틱뮤즈 28.82%, 김지수 10.06%, 정현경 외 1인 10.06%, 한화 라이프스타일 전문투자형 사모증권투자신탁 1호 5.98%, LB유망벤처산업펀드 5.68%",
       "group": null,
       "news": [
         {
@@ -2086,10 +2130,11 @@
       "licences": [
         "bank",
         "securities",
+        "asset_management",
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "국민연금 8.94% (2026.09.30)",
+      "shareholders": "국민연금 8.94%",
       "group": "hana-financial",
       "news": [
         {
@@ -2166,7 +2211,7 @@
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "국민연금 9.18% (2026.09.30)",
+      "shareholders": "국민연금 9.18%",
       "group": "kb-financial",
       "news": [
         {
@@ -2241,7 +2286,7 @@
         "e_money_payment"
       ],
       "licence_detail": null,
-      "shareholders": "국민연금 9.26% (2026.09.30)",
+      "shareholders": "국민연금 9.26%",
       "group": "shinhan-financial",
       "news": [
         {
@@ -2298,7 +2343,7 @@
         "asset_management"
       ],
       "licence_detail": null,
-      "shareholders": "우리금융지주 우리사주조합 6.61%, 우리은행 우리사주조합 1.71% (2026.09.30)",
+      "shareholders": "우리금융지주 우리사주조합 6.61%, 우리은행 우리사주조합 1.71%",
       "group": "woori-financial",
       "news": [
         {
@@ -2359,7 +2404,7 @@
         "asset_management"
       ],
       "licence_detail": null,
-      "shareholders": "농협중앙회 100.00% (2026.09.30)",
+      "shareholders": "농협중앙회 100.00%",
       "group": "nh-financial",
       "news": [
         {
@@ -2421,7 +2466,7 @@
         "bank"
       ],
       "licence_detail": null,
-      "shareholders": "카카오 27.15%, 한국투자증권 27.15% (2026.09.30)",
+      "shareholders": "카카오 27.15%, 한국투자증권 27.15%",
       "group": "kakao",
       "news": [
         {
@@ -2474,7 +2519,7 @@
         "bank"
       ],
       "licence_detail": null,
-      "shareholders": "비씨카드 31.23% (2026.09.30)",
+      "shareholders": "비씨카드 31.23%",
       "group": "kt",
       "news": [
         {
@@ -2526,7 +2571,7 @@
         "asset_management"
       ],
       "licence_detail": null,
-      "shareholders": "삼양사 14.37% (2026.06.19)",
+      "shareholders": "삼양사 14.49%",
       "group": "jb-financial",
       "news": [
         {
@@ -2538,6 +2583,11 @@
         }
       ],
       "sources": [
+        {
+          "title": "DART: JB금융지주 분기보고서(2026.09) 최대주주 현황",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001635&dcmNo=11661070&eleId=119&offset=6415708&length=118025&dtd=dart4.xsd",
+          "kind": "primary"
+        },
         {
           "title": "JB금융그룹, '2026 JB포럼' 개최 (JB금융그룹, 2026.10.29)",
           "url": "https://www.jbfg.com/ko/prcenter/press/detail/52.do",
@@ -2582,7 +2632,7 @@
         "bank"
       ],
       "licence_detail": null,
-      "shareholders": "재정경제부 59.5%, 산업은행 7.2%, 수출입은행 1.8% (2026.06.30)",
+      "shareholders": "재정경제부 59.5%, 산업은행 7.2%, 수출입은행 1.8%",
       "group": null,
       "news": [
         {
@@ -4505,7 +4555,7 @@
       "name_en": "Kakao Pay Securities",
       "operator": null,
       "category": "securities_am",
-      "one_liner": "카카오페이 계열 증권사. 조각투자 장외거래소 KDX의 공동 최대주주",
+      "one_liner": "카카오페이 계열 증권사. 조각투자 장외거래소 KDX의 주요 주주",
       "since": 2008,
       "website": "https://www.kakaopaysec.com",
       "licences": [],
@@ -4532,6 +4582,11 @@
         }
       ],
       "sources": [
+        {
+          "title": "한국금융신문: '증권맨' 정중락 KDX 대표, 이사회에 키움, 교보, KRX (2026.12.07)",
+          "url": "https://www.fntimes.com/html/view.php?ud=202612042327554773dd55077bc2_18",
+          "kind": "secondary"
+        },
         {
           "title": "수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (금융위, 2026.02.13)",
           "url": "https://www.fsc.go.kr/no010101/86295",
@@ -6465,60 +6520,6 @@
       "logo": "assets/logos/co/bitplanet.png"
     },
     {
-      "id": "parataxis-korea",
-      "name": "파라택시스코리아",
-      "name_en": "Parataxis Korea",
-      "operator": null,
-      "category": "treasury",
-      "one_liner": "비트코인 256개를 보유한 코스닥 상장사(옛 브릿지바이오테라퓨틱스). 2026년 8월 상장폐지 의결 뒤 효력정지 가처분 진행 중",
-      "since": 2015,
-      "website": "https://parataxis.co.kr",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": "Parataxis Holdings 22.98%, Parataxis Korea Fund I 21.96%",
-      "group": null,
-      "news": [
-        {
-          "date": "2026-10-06",
-          "title": "파라택시스코리아, 파라택시스이더리움과 합병 철회",
-          "outlet": "DART 공시",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261006900379&dcmNo=11603843&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        },
-        {
-          "date": "2026-08-19",
-          "title": "한국거래소, 파라택시스코리아 상장폐지 의결",
-          "outlet": "한국거래소 공시",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260819900647&dcmNo=11543049&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "DART: 파라택시스코리아 분기보고서(2026.09)",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000433&dcmNo=11651377&eleId=24&offset=240007&length=311551&dtd=dart4.xsd",
-          "kind": "primary"
-        },
-        {
-          "title": "한국거래소: 상장폐지 결정 안내(2026.08.19)",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260819900647&dcmNo=11543049&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        },
-        {
-          "title": "한국거래소: 정리매매 보류 안내(2026.08.20)",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260820900452&dcmNo=11544274&eleId=0&offset=0&length=0&dtd=HTML",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "2026년 4월 7일부터 거래정지. 법원이 가처분을 어떻게 결정했는지는 12월 11일까지 공시에 없다(마지막 확인은 11월 12일 분기보고서). 기각되면 바로 상장폐지되므로 자주 다시 볼 것. 비트코인 229.56개는 USDT 차입 담보. 2025년 11월부터 채굴도 한다. 수량과 주주는 2026년 9월 30일 기준.",
-      "logo": "assets/logos/co/parataxis-korea.png",
-      "logo_fit": "full"
-    },
-    {
       "id": "hashed",
       "name": "해시드",
       "name_en": "Hashed",
@@ -6800,34 +6801,6 @@
       "unverified": [],
       "notes": "FIU 2026년 11월 30일 기준 첨부 엑셀에 하이퍼리즘 유한책임회사가 '신고 유효기간 만료된 미갱신 사업자'로 올라 있음을 직접 확인했다. 만료일은 적혀 있지 않다. 갱신신고 취하는 10월 14일 보도로, 회사 대표가 확인한 말이다. 신고가 끝났어도 회사는 해외를 포함해 영업 중이라 closed로 보지 않았다. 2018년은 회사 사이트 기준이고 서울과 도쿄에 법인이 있다.",
       "logo": "assets/logos/co/hyperithm.png"
-    },
-    {
-      "id": "blocore",
-      "name": "블로코어",
-      "name_en": "Blocore",
-      "operator": null,
-      "category": "investor",
-      "one_liner": "웹3 게임과 블록체인에 투자한 벤처투자사. 2025년 12월 해산 뒤 청산 절차 진행",
-      "since": null,
-      "website": "https://blocore.com",
-      "licences": [],
-      "licence_detail": {
-        "vasp_type": null,
-        "vasp_registered": null
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [],
-      "sources": [
-        {
-          "title": "블로코어: 해산 및 채권신고 공고 (2025.12.18)",
-          "url": "https://blocore.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "공고 주체는 주식회사 블로코어(청산인 임형철). 홈페이지 하단에는 싱가포르 주소도 있어 해외 법인이 남았는지는 확인하지 못했다. 청산이 끝났는지도 확인하지 못했다.",
-      "logo": "assets/logos/co/blocore.png"
     },
     {
       "id": "xangle",
@@ -8701,17 +8674,17 @@
       "type": "equity",
       "kind": "subsidiary",
       "label": "블록체인 기술 자회사, 지분 59.31%",
-      "fact": "금융회사가 디지털자산 사업을 올릴 수 있는 온체인 플랫폼을 만든다. 두나무가 지분 59.31%를 가지고 있다.",
+      "fact": "람다256은 금융회사가 디지털자산 사업을 올릴 수 있는 온체인 플랫폼을 만든다. 두나무가 지분 59.31%를 가지고 있다.",
       "pct": "59.31%",
-      "pct_as_of": null,
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
       "short": "지분 59.31%"
     },
@@ -8727,17 +8700,17 @@
       "type": "equity",
       "kind": "subsidiary",
       "label": "벤처투자 자회사",
-      "fact": "스타트업에 투자하는 두나무의 벤처캐피털 자회사다.",
-      "pct": null,
-      "pct_as_of": null,
+      "fact": "두나무앤파트너스는 스타트업에 투자하는 두나무의 100% 자회사다.",
+      "pct": "100%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
       "short": "벤처투자"
     },
@@ -8753,17 +8726,17 @@
       "type": "equity",
       "kind": "subsidiary",
       "label": "금융투자 자회사",
-      "fact": "투자일임업을 하는 두나무 자회사다.",
-      "pct": null,
-      "pct_as_of": null,
+      "fact": "두나무투자일임은 두나무가 지분 97.60%를 가진 투자일임 자회사다.",
+      "pct": "97.60%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
       "short": "투자일임"
     },
@@ -8773,25 +8746,25 @@
       "from_type": "exchange",
       "from_company": "upbit",
       "to": "futurewiz",
-      "to_name": "퓨처위즈",
+      "to_name": "퓨쳐위즈",
       "to_col": "other",
       "to_company": null,
       "type": "equity",
       "kind": "subsidiary",
-      "label": "핀테크 자회사",
-      "fact": "두나무의 핀테크 자회사다.",
-      "pct": null,
-      "pct_as_of": null,
+      "label": "소프트웨어 자회사",
+      "fact": "퓨쳐위즈는 소프트웨어를 만드는 두나무의 100% 자회사다.",
+      "pct": "100%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
-      "short": "핀테크"
+      "short": "소프트웨어"
     },
     {
       "from": "upbit",
@@ -8804,20 +8777,20 @@
       "to_company": null,
       "type": "equity",
       "kind": "subsidiary",
-      "label": "명품 시계 거래 플랫폼 자회사",
-      "fact": "명품 시계 거래 플랫폼을 운영하는 두나무 자회사다.",
-      "pct": null,
-      "pct_as_of": null,
+      "label": "중고 명품 시계 거래 플랫폼 자회사",
+      "fact": "바이버는 중고 명품 시계 거래 플랫폼이다. 두나무가 지분 88.20%를 가지고 있다.",
+      "pct": "88.20%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
-      "short": "명품 시계 거래"
+      "short": "중고 명품 시계 거래"
     },
     {
       "from": "upbit",
@@ -8831,17 +8804,17 @@
       "type": "equity",
       "kind": "subsidiary",
       "label": "하이브와 세운 미국 합작법인",
-      "fact": "두나무가 하이브와 함께 세운 미국 엔터테인먼트 합작법인이다.",
-      "pct": null,
-      "pct_as_of": null,
+      "fact": "레벨스는 두나무가 하이브와 함께 세운 미국 합작법인이다. 두나무 쪽 지분은 74.99%다.",
+      "pct": "74.99%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
       "short": "하이브 합작법인"
     },
@@ -8856,20 +8829,20 @@
       "to_company": null,
       "type": "equity",
       "kind": "subsidiary",
-      "label": "해외 사업 법인",
-      "fact": "두나무의 해외 사업 법인이다.",
-      "pct": null,
-      "pct_as_of": null,
+      "label": "국내외 투자, 관리 법인",
+      "fact": "두나무글로벌은 국내외 투자와 관리를 맡는 두나무의 100% 자회사다.",
+      "pct": "100%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
-      "short": "해외 사업"
+      "short": "국내외 투자"
     },
     {
       "from": "upbit",
@@ -8882,20 +8855,20 @@
       "to_company": null,
       "type": "equity",
       "kind": "subsidiary",
-      "label": "투자, 경영 관리 법인",
-      "fact": "2025년 9월 설립된 투자, 경영 관리 법인으로, 아래에 미국 법인 DUNAMU USA를 뒀다.",
-      "pct": null,
-      "pct_as_of": null,
+      "label": "국내외 투자, 관리 법인",
+      "fact": "두나무센트럴은 2026년 9월 16일 설립된 국내외 투자, 관리 법인으로 두나무의 100% 자회사다. 아래에 미국 법인 DUNAMU USA를 뒀다.",
+      "pct": "100%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": "",
-      "reported_only": true,
-      "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
+      "reported_only": false,
+      "notes": null,
       "source": {
-        "title": "두나무 자회사 손실과 신규 투자법인 (비즈한국, 2026.11.30)",
-        "url": "https://bizhankook.com/articles/dunamu-subsidiary-losses-new-investment-firm.html",
-        "kind": "secondary"
+        "title": "DART: 두나무 분기보고서(2026.09) 연결재무제표 주석 1. 일반사항(종속기업의 개요)",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001217&dcmNo=11659872&eleId=24&offset=384905&length=280763&dtd=dart4.xsd",
+        "kind": "primary"
       },
-      "short": "투자, 경영 관리"
+      "short": "국내외 투자"
     },
     {
       "from": "shinhan-bank",
@@ -8909,7 +8882,7 @@
       "type": "required_contract",
       "kind": "contract",
       "label": "대출 자격검증에 기와체인 도입",
-      "fact": "신한은행은 2026년 5월 의사 전용 신용대출의 자격검증을 두나무의 기와체인 기반으로 바꾼다.",
+      "fact": "신한은행은 의사 전용 신용대출의 자격검증을 2026년 5월 두나무의 기와체인 기반으로 바꾸기로 했다.",
       "pct": null,
       "pct_as_of": null,
       "date": null,
@@ -8935,7 +8908,7 @@
       "type": "mou",
       "kind": "poc",
       "label": "스테이블코인 결제 실증",
-      "fact": "업비트와 기와월렛을 연동해 스테이블코인으로 결제하고 가맹점에 실시간 정산하는 구조를 검증한다.",
+      "fact": "하나금융과 두나무는 업비트와 기와월렛을 연동해 스테이블코인으로 결제하고 가맹점에 실시간 정산하는 구조를 검증한다.",
       "pct": null,
       "pct_as_of": null,
       "date": null,
@@ -8961,7 +8934,7 @@
       "type": "mou",
       "kind": "poc",
       "label": "기와체인 해외송금 기술검증",
-      "fact": "2026년 5월부터 하나금융의 외국환 네트워크와 포스코인터내셔널의 공급망을 기와체인에 연결하는 실시간 해외송금을 검증하고 있다.",
+      "fact": "하나금융의 외국환 네트워크와 포스코인터내셔널의 공급망을 기와체인에 연결하는 실시간 해외송금을 검증한다. 2026년 4월 3자 협약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
       "date": null,
@@ -9579,14 +9552,14 @@
       "from_type": "bank",
       "from_company": "hana-financial",
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "하나증권은 조각투자 장외거래소 넥스체인지(NXT 컨소시엄)의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
+      "fact": "하나증권은 조각투자 장외거래소 넥스체인지의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
       "pct": "5% 이상",
       "pct_as_of": "2026-02-13",
       "date": "2026-02-13",
@@ -10463,14 +10436,14 @@
       "from_type": "securities",
       "from_company": "shinhan-securities",
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "신한투자증권은 조각투자 장외거래소 넥스체인지(NXT 컨소시엄)의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
+      "fact": "신한투자증권은 조각투자 장외거래소 넥스체인지의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
       "pct": "5% 이상",
       "pct_as_of": "2026-02-13",
       "date": "2026-02-13",
@@ -10489,7 +10462,7 @@
       "from_type": "securities",
       "from_company": "shinhan-securities",
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "mou",
@@ -10515,7 +10488,7 @@
       "from_type": "securities",
       "from_company": "shinhan-securities",
       "to": "kdx",
-      "to_name": "KDX(가칭)",
+      "to_name": "KDX",
       "to_col": "other",
       "to_company": "kdx",
       "type": "equity",
@@ -11328,7 +11301,7 @@
       "kind": "contract",
       "label": "수탁자산 보험",
       "short": "수탁자산 보험",
-      "fact": "KB손해보험은 코다가 맡은 디지털자산이 사라지거나 도난당했을 때 최대 4천만 달러를 보상하는 보험 계약을 맺었다. 2026년 8월 3일 발표했다.",
+      "fact": "KB손해보험은 코다가 맡은 디지털자산이 사라지거나 도난당했을 때 최대 4,000만 달러를 보상하는 보험 계약을 맺었다. 2026년 8월 3일 발표했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-03",
@@ -11361,32 +11334,6 @@
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: KB국민카드는 아발란체·오픈에셋과 협력해 카드 결제 인프라에 스테이블코인을 결합한 하이브리드 결제모델 구현을 본격화한다고 31일 밝혔다.",
-      "source": {
-        "title": "아시아경제: KB국민카드, 아발란체와 오픈에셋과 스테이블코인 결제 협력 (2026.03.31)",
-        "url": "https://view.asiae.co.kr/article/2026033109565545486",
-        "kind": "secondary"
-      }
-    },
-    {
-      "from": "kb-card",
-      "from_name": "KB국민카드",
-      "from_type": "other",
-      "from_company": "kb-card",
-      "to": "openasset",
-      "to_name": "오픈에셋",
-      "to_col": "stablecoin_payment",
-      "to_company": "openasset",
-      "type": "mou",
-      "kind": "mou",
-      "label": "충전과 정산 협력",
-      "short": "충전과 정산 협력",
-      "fact": "KB국민카드는 2026년 3월 31일 오픈에셋과 스테이블코인 충전, 결제, 정산을 잇는 과정을 함께 만든다고 밝혔다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-03-31",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 또 스테이블코인 발행 및 유통 인프라의 기술 표준을 선도하는 '오픈에셋'과 디지털 자산 인프라를 활용해 스테이블코인 충전, 결제, 정산까지 이어지는 프로세스도 구현하고 있다.",
       "source": {
         "title": "아시아경제: KB국민카드, 아발란체와 오픈에셋과 스테이블코인 결제 협력 (2026.03.31)",
         "url": "https://view.asiae.co.kr/article/2026033109565545486",
@@ -11546,32 +11493,6 @@
       "source": {
         "title": "SBS Biz: KB국민카드, 문페이, 핑거와 디지털자산 결제 협력 (2026.10.06)",
         "url": "https://biz.sbs.co.kr/amp/article/20000338373",
-        "kind": "secondary"
-      }
-    },
-    {
-      "from": "kb-card",
-      "from_name": "KB국민카드",
-      "from_type": "other",
-      "from_company": "kb-card",
-      "to": "moonpay",
-      "to_name": "문페이",
-      "to_col": "stablecoin_payment",
-      "to_company": "moonpay",
-      "type": "mou",
-      "kind": "poc",
-      "label": "외국인 결제 실증",
-      "short": "외국인 결제 실증",
-      "fact": "KB국민카드는 문페이와 외국인이 디지털자산으로 국내 가맹점에서 결제하는 서비스를 함께 실증한다. 2026년 10월 6일 알려졌다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-10-06",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 문페이와 KB국민카드는 실제 서비스 출시에 앞서 공동 PoC를 통해 기술적 안전성과 편의성, 서로 다른 결제망 간 상호운영성을 확인한다.",
-      "source": {
-        "title": "벤처스퀘어: 문페이·KB국민카드, 외국인 스테이블코인 결제 실험 (2026.10.06)",
-        "url": "https://www.venturesquare.net/1118199/",
         "kind": "secondary"
       }
     },
@@ -14050,32 +13971,6 @@
       "from_name": "교보생명",
       "from_type": "bank",
       "from_company": "kyobo-life",
-      "to": "ripple",
-      "to_name": "리플",
-      "to_col": "stablecoin_payment",
-      "to_company": "ripple",
-      "type": "mou",
-      "kind": "mou",
-      "label": "국채 토큰 결제",
-      "short": "국채 토큰 결제",
-      "fact": "교보생명은 2026년 4월 15일 리플과 전략적 파트너십을 맺었다. 리플의 수탁 기술로 국채를 토큰으로 만들어 결제하는 방법을 검증한다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-04-15",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: SEOUL, KOREA, 15 April 2026 — Ripple, the leading provider of blockchain-based enterprise solutions across traditional and digital finance, today announced a landmark strategic partnership with Kyobo ",
-      "source": {
-        "title": "리플: Ripple and Kyobo Life Insurance Partner to Pioneer Korea’s First Tokenised Government Bond Settlement (2026.04.15)",
-        "url": "https://ripple.com/ripple-press/ripple-and-kyobo-life-insurance-partner-to-pioneer-korea-s-first-tokenised-government-bond-settlement-on-blockchain/",
-        "kind": "primary"
-      }
-    },
-    {
-      "from": "kyobo-life",
-      "from_name": "교보생명",
-      "from_type": "bank",
-      "from_company": "kyobo-life",
       "to": "sbi",
       "to_name": "SBI그룹",
       "to_col": "other",
@@ -14214,17 +14109,17 @@
       "kind": "equity",
       "label": "공동 최대주주",
       "short": "공동 최대주주",
-      "fact": "교보생명은 키움증권, 카카오페이증권과 함께 조각투자 장외거래소 KDX의 공동 최대주주다. KDX는 2026년 2월 13일 예비인가를 받았다.",
+      "fact": "교보생명은 키움증권과 함께 조각투자 장외거래소 KDX의 최대주주다. KDX는 2026년 8월 본인가를 신청해 심사를 받고 있다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-02-13",
+      "date": "2026-12-07",
       "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: (최대주주) 키움증권, 교보생명, 카카오페이증권 [공동]",
+      "reported_only": true,
+      "notes": "원문: 전통 금융사인 키움증권과 교보생명이 최대주주로 참여하고 있다. 또 KRX(한국거래소)를 비롯, 카카오페이증권, 흥국증권, BNK금융 계열 3사 등도 각각 5% 이상의 지분을 확보한 주요 주주로 참여하고 있다.",
       "source": {
-        "title": "금융위원회: 수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (2026.02.13)",
-        "url": "https://www.fsc.go.kr/no010101/86295",
-        "kind": "primary"
+        "title": "한국금융신문: '증권맨' 정중락 KDX 대표, 이사회에 키움, 교보, KRX (2026.12.07)",
+        "url": "https://www.fntimes.com/html/view.php?ud=202612042327554773dd55077bc2_18",
+        "kind": "secondary"
       }
     },
     {
@@ -15143,24 +15038,24 @@
       "from_type": "securities",
       "from_company": "kakaopay-securities",
       "to": "kdx",
-      "to_name": "KDX(가칭)",
+      "to_name": "KDX",
       "to_col": "other",
       "to_company": "kdx",
       "type": "equity",
       "kind": "equity",
-      "label": "공동 최대주주",
-      "short": "공동 최대주주",
-      "fact": "카카오페이증권은 조각투자 장외거래소 KDX의 공동 최대주주다. 키움증권, 교보생명과 함께 참여했고 금융위가 2026년 2월 13일 예비인가를 냈다.",
+      "label": "지분 5% 이상",
+      "short": "지분 5% 이상",
+      "fact": "카카오페이증권은 조각투자 장외거래소 KDX의 지분을 5% 이상 가진 주요 주주다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-02-13",
+      "date": "2026-12-07",
       "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: KDX - (최대주주) 키움증권, 교보생명, 카카오페이증권 [공동]",
+      "reported_only": true,
+      "notes": "원문: 전통 금융사인 키움증권과 교보생명이 최대주주로 참여하고 있다. 또 KRX(한국거래소)를 비롯, 카카오페이증권, 흥국증권, BNK금융 계열 3사 등도 각각 5% 이상의 지분을 확보한 주요 주주로 참여하고 있다.",
       "source": {
-        "title": "금융위: 수익증권 장외거래중개업 예비인가 (2026.02.13)",
-        "url": "https://www.fsc.go.kr/no010101/86295",
-        "kind": "primary"
+        "title": "한국금융신문: '증권맨' 정중락 KDX 대표, 이사회에 키움, 교보, KRX (2026.12.07)",
+        "url": "https://www.fntimes.com/html/view.php?ud=202612042327554773dd55077bc2_18",
+        "kind": "secondary"
       }
     },
     {
@@ -17067,7 +16962,7 @@
       "from_type": "other",
       "from_company": "galaxia-moneytree",
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "mou",
@@ -17100,7 +16995,7 @@
       "kind": "mou",
       "label": "코인 결제 협약",
       "short": "코인 결제 협약",
-      "fact": "갤럭시아머니트리는 2026년 4월 9일 코빗과 협약을 맺었다. 코빗에 있는 디지털자산으로 머니트리 앱을 충전해 결제하게 한다.",
+      "fact": "갤럭시아머니트리는 2026년 4월 9일 코빗(현 디지털엑스)과 협약을 맺었다. 코빗에 있는 디지털자산으로 머니트리 앱을 충전해 결제하게 한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-04-09",
@@ -17334,7 +17229,7 @@
       "kind": "mou",
       "label": "코인 결제 협약",
       "short": "코인 결제 협약",
-      "fact": "KG파이낸셜은 2026년 3월 30일 코빗과 협약을 맺었다. 코빗이 이용자의 디지털자산을 팔아 주면 그 돈을 모빌카드에 충전해 쓰게 한다.",
+      "fact": "KG파이낸셜은 2026년 3월 30일 코빗(현 디지털엑스)과 협약을 맺었다. 코빗이 이용자의 디지털자산을 팔아 주면 그 돈을 모빌카드에 충전해 쓰게 한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-03-30",
@@ -18452,17 +18347,17 @@
       "kind": "equity",
       "label": "공동 최대주주",
       "short": "공동 최대주주",
-      "fact": "키움증권은 교보생명, 카카오페이증권과 함께 조각투자 장외거래소 KDX의 공동 최대주주다. KDX는 2026년 2월 13일 예비인가를 받았다.",
+      "fact": "키움증권은 교보생명과 함께 조각투자 장외거래소 KDX의 최대주주다. KDX는 2026년 8월 본인가를 신청해 심사를 받고 있다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-02-13",
+      "date": "2026-12-07",
       "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: (최대주주) 키움증권, 교보생명, 카카오페이증권 [공동]",
+      "reported_only": true,
+      "notes": "원문: 전통 금융사인 키움증권과 교보생명이 최대주주로 참여하고 있다. 또 KRX(한국거래소)를 비롯, 카카오페이증권, 흥국증권, BNK금융 계열 3사 등도 각각 5% 이상의 지분을 확보한 주요 주주로 참여하고 있다.",
       "source": {
-        "title": "금융위원회: 수익증권 장외거래중개업(조각투자 장외거래소) 예비인가 (2026.02.13)",
-        "url": "https://www.fsc.go.kr/no010101/86295",
-        "kind": "primary"
+        "title": "한국금융신문: '증권맨' 정중락 KDX 대표, 이사회에 키움, 교보, KRX (2026.12.07)",
+        "url": "https://www.fntimes.com/html/view.php?ud=202612042327554773dd55077bc2_18",
+        "kind": "secondary"
       }
     },
     {
@@ -18783,7 +18678,7 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
@@ -18809,14 +18704,14 @@
       "from_type": "other",
       "from_company": "musicow",
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "뮤직카우는 조각투자 장외거래소 넥스체인지의 지분 5% 이상을 갖는 주주다. 거래 플랫폼도 뮤직카우의 기존 플랫폼을 바탕으로 만든다.",
+      "fact": "뮤직카우는 2026년 2월 예비인가 신청 때 조각투자 장외거래소 넥스체인지의 5% 이상 주주로 참여했다. 거래 플랫폼도 뮤직카우의 기존 플랫폼을 바탕으로 만든다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-13",
@@ -18835,14 +18730,14 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "한양증권은 조각투자 장외거래소 넥스체인지의 지분 5% 이상을 갖는 주주다. 넥스체인지는 2026년 2월 13일 예비인가를 받았다.",
+      "fact": "한양증권은 조각투자 장외거래소 넥스체인지의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-13",
@@ -18861,14 +18756,14 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "유진투자증권은 조각투자 장외거래소 넥스체인지의 지분 5% 이상을 갖는 주주다. 넥스체인지는 2026년 2월 13일 예비인가를 받았다.",
+      "fact": "유진투자증권은 조각투자 장외거래소 넥스체인지의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-13",
@@ -18887,14 +18782,14 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "아이앤에프컨설팅은 조각투자 장외거래소 넥스체인지의 지분 5% 이상을 갖는 주주다. 넥스체인지는 2026년 2월 13일 예비인가를 받았다.",
+      "fact": "아이앤에프컨설팅은 조각투자 장외거래소 넥스체인지의 5% 이상 주주다. 2026년 2월 13일 예비인가 때 신청 기준이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-13",
@@ -18913,7 +18808,7 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
@@ -18939,7 +18834,7 @@
       "from_type": "other",
       "from_company": null,
       "to": "nexchange",
-      "to_name": "넥스체인지(NXT 컨소시엄)",
+      "to_name": "넥스체인지",
       "to_col": "other",
       "to_company": "nexchange",
       "type": "equity",
@@ -19558,8 +19453,8 @@
       }
     },
     {
-      "from": "hanwha-am",
-      "from_name": "한화투자증권, 한화자산운용",
+      "from": "hanwha-investment",
+      "from_name": "한화투자증권",
       "from_type": "securities",
       "from_company": "hanwha-investment",
       "to": "securitize",
@@ -19570,7 +19465,7 @@
       "kind": "mou",
       "label": "토큰화 상품 협약",
       "short": "토큰화 상품 협약",
-      "fact": "한화투자증권은 2026년 12월 10일 시큐리타이즈, 핀스트리트와 토큰화 상품 3자 협약을 맺었다고 밝혔다. 한화자산운용도 2026년 12월 7일 시큐리타이즈와 ETF 토큰화 협약을 맺었다.",
+      "fact": "한화투자증권은 2026년 12월 10일 시큐리타이즈, 핀스트리트와 토큰화 상품 3자 협약을 맺었다고 밝혔다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-12-10",
@@ -20558,7 +20453,7 @@
       "kind": "contract",
       "label": "디지털자산 보험",
       "short": "디지털자산 보험",
-      "fact": "삼성화재는 DSRV와 최대 2000만달러를 보장하는 디지털자산 보험 계약을 맺었다.",
+      "fact": "삼성화재는 DSRV와 최대 2,000만 달러를 보장하는 디지털자산 보험 계약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-07-31",
@@ -21312,7 +21207,7 @@
       "kind": "contract",
       "label": "압류 코인 보관",
       "short": "압류 코인 보관",
-      "fact": "케이닥은 국세청이 압류한 디지털자산을 맡아 보관하는 계약을 맺었다고 2026년 5월 29일 밝혔다. 사업은 2026년 6월부터 시작한다.",
+      "fact": "케이닥은 국세청이 압류한 디지털자산을 맡아 보관하는 계약을 맺었다고 2026년 5월 29일 밝혔다. 사업은 2026년 6월부터다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-05-29",
@@ -21397,32 +21292,6 @@
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 한화투자증권, IBK캐피탈, 교보증권이 신규 주주로 합류했다.",
-      "source": {
-        "title": "헤럴드경제: 한국디지털에셋(KODA), 100억원 규모 시리즈A 투자 유치 (2025.11.26)",
-        "url": "https://biz.heraldcorp.com/article/10623922",
-        "kind": "secondary"
-      }
-    },
-    {
-      "from": "hashed",
-      "from_name": "해시드",
-      "from_type": "other",
-      "from_company": "hashed",
-      "to": "koda",
-      "to_name": "코다",
-      "to_col": "custody",
-      "to_company": "koda",
-      "type": "equity",
-      "kind": "equity",
-      "label": "추가 투자",
-      "short": "추가 투자",
-      "fact": "해시드는 코다의 기존 주주로 2025년 11월 추가 투자에 다시 참여했다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2025-11-26",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 이번 투자에는 기존 투자사인 해시드, KB국민은행, 알토스벤처스, 해치랩스 등이 모두 참여했다.",
       "source": {
         "title": "헤럴드경제: 한국디지털에셋(KODA), 100억원 규모 시리즈A 투자 유치 (2025.11.26)",
         "url": "https://biz.heraldcorp.com/article/10623922",
@@ -21546,7 +21415,7 @@
       "kind": "equity",
       "label": "프리A 투자",
       "short": "프리A 투자",
-      "fact": "에치에프알은 Sh수협은행, iM뱅크와 함께 인피닛블록에 30억원을 투자했다고 2026년 8월 21일 알려졌다.",
+      "fact": "에치에프알은 Sh수협은행, iM뱅크와 함께 인피닛블록에 30억 원을 투자했다고 2026년 8월 21일 알려졌다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-21",
@@ -22802,7 +22671,7 @@
       "reported_only": true,
       "notes": "원문: [블록미디어 김해원 기자] 빗썸이 스테이블코인 유에스디코인(USDC) 발행사 써클 인터넷 그룹과 디지털자산 인프라 및 스테이블코인 기술과 관련한 협력 기회를 모색하기 위한 업무협약(MOU)을 체결했다고 13일 밝혔다.",
       "source": {
-        "title": "블록미디어: 빗썸, 써클과 맞손…디지털자산 인프라·스테이블코인 협력 (2026.04.13)",
+        "title": "블록미디어: 빗썸, 써클과 맞손, 디지털자산 인프라, 스테이블코인 협력 (2026.04.13)",
         "url": "https://www.blockmedia.co.kr/archives/1077640",
         "kind": "secondary"
       }
@@ -23036,7 +22905,7 @@
       "reported_only": true,
       "notes": "원문: 코인원은 한국투자증권, OKX벤처스, 컴투스홀딩스와 전략적 지분투자 계약을 체결해 각 사가 코인원 지분 20%씩을 확보했다.",
       "source": {
-        "title": "블록미디어: 코인원, 한국투자증권·OKX벤처스 투자 유치 (2026.05.29)",
+        "title": "블록미디어: 코인원, 한국투자증권, OKX벤처스 투자 유치 (2026.05.29)",
         "url": "https://www.blockmedia.co.kr/archives/1098573",
         "kind": "secondary"
       }
@@ -23270,7 +23139,7 @@
       "reported_only": true,
       "notes": "원문: [블록미디어 오수환 기자] 위메이드가 글로벌 블록체인 기업 체이널리시스(Chainalysis), 서틱(CerTiK), 센트비(SentBe)와 함께 원화 스테이블코인 연합체 ‘GAKS(Global Alliance for KRW Stablecoin)’를 공식 출범했다고 28일 밝혔다.",
       "source": {
-        "title": "블록미디어: 위메이드, 원화 스테이블코인 연합체 GAKS 출범…체이널리시스·서틱과 협력 (2025.11.28)",
+        "title": "블록미디어: 위메이드, 원화 스테이블코인 연합체 GAKS 출범, 체이널리시스, 서틱과 협력 (2025.11.28)",
         "url": "https://www.blockmedia.co.kr/archives/1012317",
         "kind": "secondary"
       }
@@ -23701,7 +23570,7 @@
     },
     {
       "id": "futurewiz",
-      "name": "퓨처위즈",
+      "name": "퓨쳐위즈",
       "group": "etc",
       "logo": "assets/logos/co/futurewiz.co.kr-icon.png"
     },

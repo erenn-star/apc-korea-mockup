@@ -58,7 +58,7 @@
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS_ALL = [["exchange", "거래소"], ["custody", "수탁"], ["stablecoin_payment", "스테이블코인, 결제"]];
   const relCols = () => REL_COLS_ALL.filter(([c]) => arr(CO.relationships).some((r) => r.to_col === c));
-  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", FIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png", MOEF: "moef.go.kr-952f9e.png" };
+  const REG_LOGO = { FSC: "fsc.go.kr-952f9e.png", FSS: "fss.or.kr-f905ec.png", KoFIU: "kofiu.go.kr-952f9e.png", FIU: "kofiu.go.kr-952f9e.png", BOK: "bok.or.kr-4550a3.jpg", NTS: "nts.go.kr-952f9e.png", MOFE: "moef.go.kr-952f9e.png" };
   const LOGO_URI = window.LOGO_URI_MAP || {};
   const PALETTE = ["#123886", "#1f49a6", "#3a6fc4", "#5d79a8", "#d08a2e", "#2b7a6f", "#7a4fb5", "#b0483f", "#33475b", "#0e7490"];
 
@@ -760,7 +760,7 @@
     // 답은 칸 이름을 붙여 적는다(개인 가능). 답이 없는 칸은 비워 둔다
     const cid = (rows, cols, keys, lg = "") => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><div class="cid-h"><h3>${cols[0]}</h3>${lg}</div></th></tr></thead><tbody>
       ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? `<span class="cid-who">${cols[n + 1]}</span>${ans(r[k])}` : ""}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
-      <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${ext(r.source.url, "출처")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
+      <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${[r.source, r.source2].filter(Boolean).map((x, i, a) => ext(x.url, a.length > 1 ? `출처 ${i + 1}` : "출처")).join(" ")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
     const qa = `<div class="cid-top">${cid(arr(REG.qa_users), ["투자", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;
 
@@ -835,7 +835,7 @@
     }
   }
 
-  /* 같은 날 함께 심사된 의원 법안(해설 없는 것)은 한 묶음으로 */
+  /* 같은 날의 의원 법안(해설 없는 것)은 한 묶음으로 */
   function bundleBills(items) {
     const key = (i) => (i.status === "bill" && !(i.fp && i.fp.url) ? i.date : null);
     const groups = {};
@@ -854,8 +854,8 @@
   }
   function bundleItem(g, hide) {
     return `<li class="rg-row" ${hide ? "hidden" : ""}><div class="rg-when"><time>${d(g.date)}</time>${stChip("bill")}</div><div class="rg-what">
-      <h4>함께 심사되는 의원 법안 ${g.items.length}건</h4>
-      <p class="rg-sum">디지털자산법 제정안과 병합 심사되는 법안이다.</p>
+      <h4>먼저 발의된 의원 법안 ${g.items.length}건</h4>
+      <p class="rg-sum">사업자 인가와 스테이블코인 발행 규율을 담은 법안이다.</p>
       <details class="rg-bundle"><summary>법안 ${g.items.length}건 보기</summary>${billList(g.items)}</details>
     </div></li>`;
   }
@@ -957,7 +957,7 @@
     if (v) {
       const hs = arr(v.holders);
       const holders = hs.length ? `<ul class="holders">${hs.map((h) => `<li><span>${holderLine(h)}</span><small>${[h.as_of ? d(h.as_of) : "", h.kind === "미확인" ? "지분율 미확인" : h.kind, h.note].filter(Boolean).map(esc).join(", ")}</small></li>`).join("")}</ul>${v.holders_unknown_top ? `<p class="mut" style="font-size:13.5px;margin-top:6px">최대주주는 확인되지 않았다. 막대의 빈 부분은 확인하지 못한 몫이다.</p>` : ""}`
-        : `<span class="mut">${v.holders_state === "확인 전" ? "확인 전" : "공시 없음(DART에 등록되지 않은 회사)"}</span>`;
+        : `<span class="mut">공시 없음</span>`;
       detail = `<div class="co-detail">
         <div class="mut" style="font-size:14px">${esc(VCAT[v.category] || "")}${v.formerly ? `, ${esc(v.formerly)}` : ""}</div>
         <h3>${T(v, "name")} ${B(v)}</h3>${vaspOp(v) ? `<div class="mut" style="font-size:14px;margin-bottom:4px">${esc(vaspOp(v))}</div>` : ""}
@@ -981,7 +981,7 @@
     } else if (pick && pick.exp) {
       const x = pick.exp;
       detail = `<div class="co-detail"><div class="mut" style="font-size:14px">${esc(LIC_SHORT[x.licence] || "")}, 유효기간 만료</div><h3>${esc(x.name)}</h3>${x.operator && opName(x.operator) !== x.name ? `<div class="mut" style="font-size:14px;margin-bottom:4px">${esc(opName(x.operator))}</div>` : ""}
-        <dl>${row("최초 수리", d(x.first_registered))}${row("만료일", x.date_note ? esc(x.date_note) : d(x.date))}${row("상태", "3년 유효기간이 끝난 뒤 갱신하지 않았다. 이용자 자산을 모두 돌려줄 때까지는 가상자산이용자보호법상 사업자로 남는다.")}</dl></div>`;
+        <dl>${row("최초 수리", d(x.first_registered))}${row("만료일", x.date_note ? esc(x.date_note) : d(x.date))}${row("상태", "3년 유효기간이 끝난 뒤 갱신하지 않았다.")}</dl></div>`;
     } else if (pick && pick.pre) {
       detail = `<div class="co-detail"><div class="mut" style="font-size:14px">장외거래중개업, 예비인가</div><h3>${esc(pick.pre.name)}</h3><dl>${row("예비인가", d(pick.pre.date))}${row("상태", esc(pick.pre.detail))}</dl></div>`;
     }
