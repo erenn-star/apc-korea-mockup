@@ -1603,4 +1603,3 @@ body.rm-open{overflow:hidden}
 .sl-quotes.open{display:grid;gap:26px}
 .sl-q{margin:0;padding:2px 0 2px 22px;border-left:2px solid var(--rule-2);font-size:17px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
 .sl-q .pb{display:block;height:10px}
-.glance .more-btn span{display:inline-block;width:12px;color:var(--ink-3)}
