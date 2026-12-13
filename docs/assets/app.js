@@ -943,11 +943,12 @@
     const n = +l.holders_count || 0;
     const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "", items: arr(l.requirements) }];
     const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
+    const law = l.law ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : "";
     const info = `<div class="licence" id="lic-${esc(l.id)}">
-        <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3><p class="licence-by">${esc(l.regulator)}, ${l.law_short && nReq ? esc(l.law_short) : T(l, "law")}</p>
+        <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
-        ${nReq ? `<details><summary>요건 ${nReq}가지</summary>${groups.map((g) => `${g.name ? `<h5 class="req-h">${esc(g.name)}</h5>` : ""}<ul>${arr(g.items).map((r, k2) => `<li>${T(g.items, k2)}</li>`).join("")}</ul>`).join("")}${l.law_short ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : ""}</details>` : ""}</div>
+        ${nReq ? `<details><summary>요건 ${nReq}가지</summary>${groups.map((g) => `${g.name ? `<h5 class="req-h">${esc(g.name)}</h5>` : ""}<ul>${arr(g.items).map((r, k2) => `<li>${T(g.items, k2)}</li>`).join("")}</ul>`).join("")}${law}</details>` : law}</div>
         <div class="licence-side"><strong class="${n ? "" : "zero"}">${n}<small>곳</small></strong><span>${future(l) ? `${d(l.effective)} 시행 전` : `${esc(l.count_label || "보유")}, ${d(l.holders_as_of || VA.as_of)}${l.count_note ? `<br>${T(l, "count_note")}` : ""}`}</span>
           ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
       </div>`;
