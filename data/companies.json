@@ -23324,7 +23324,7 @@
     {
       "id": "dunamu-im",
       "name": "두나무투자일임",
-      "group": "etc",
+      "group": "sec",
       "logo": "assets/logos/co/dunamu.com-icon.png"
     },
     {
@@ -23348,13 +23348,13 @@
     {
       "id": "dunamu-global",
       "name": "두나무글로벌",
-      "group": "etc",
+      "group": "exch",
       "logo": "assets/logos/co/dunamu.com-icon.png"
     },
     {
       "id": "dunamu-central",
       "name": "두나무센트럴",
-      "group": "etc",
+      "group": "exch",
       "logo": "assets/logos/co/dunamu.com-icon.png"
     },
     {
@@ -23414,7 +23414,7 @@
     {
       "id": "bok",
       "name": "한국은행",
-      "group": "etc",
+      "group": "gov",
       "logo": "assets/logos/co/p-bok.png"
     },
     {
@@ -23432,13 +23432,13 @@
     {
       "id": "ok-savings-bank",
       "name": "OK저축은행",
-      "group": "etc",
+      "group": "bank",
       "logo": "assets/logos/co/p-ok-savings-bank.png"
     },
     {
       "id": "buysell-standards",
       "name": "바이셀스탠다드(피스)",
-      "group": "etc",
+      "group": "sto",
       "logo": ""
     },
     {
@@ -23540,25 +23540,25 @@
     {
       "id": "together-art",
       "name": "투게더아트",
-      "group": "etc",
+      "group": "sto",
       "logo": ""
     },
     {
       "id": "stockeeper",
       "name": "스탁키퍼(뱅카우)",
-      "group": "etc",
+      "group": "sto",
       "logo": ""
     },
     {
       "id": "apanda",
       "name": "에이판다파트너스",
-      "group": "etc",
+      "group": "invest",
       "logo": ""
     },
     {
       "id": "lotte",
       "name": "롯데미래전략연구소",
-      "group": "etc",
+      "group": "plat",
       "logo": "assets/logos/co/p-lotte.png"
     },
     {
@@ -23672,13 +23672,13 @@
     {
       "id": "fsec",
       "name": "금융보안원",
-      "group": "etc",
+      "group": "gov",
       "logo": ""
     },
     {
       "id": "obdia",
       "name": "오픈블록체인인공지능협회",
-      "group": "etc",
+      "group": "gov",
       "logo": ""
     },
     {
@@ -23918,7 +23918,7 @@
     {
       "id": "hancom-with",
       "name": "한컴위드",
-      "group": "etc",
+      "group": "secd",
       "logo": "assets/logos/co/p-hancom-with.png"
     },
     {
@@ -23972,7 +23972,7 @@
     {
       "id": "kst-exchange",
       "name": "한국에스티거래",
-      "group": "etc",
+      "group": "sto",
       "logo": ""
     },
     {
@@ -23996,7 +23996,7 @@
     {
       "id": "zeropay",
       "name": "한국간편결제진흥원",
-      "group": "etc",
+      "group": "gov",
       "logo": "assets/logos/co/p-zeropay.png"
     },
     {
@@ -24038,7 +24038,7 @@
     {
       "id": "heungkuk-securities",
       "name": "흥국증권",
-      "group": "etc",
+      "group": "sec",
       "logo": ""
     },
     {
@@ -24050,13 +24050,13 @@
     {
       "id": "hanyang-securities",
       "name": "한양증권",
-      "group": "etc",
+      "group": "sec",
       "logo": ""
     },
     {
       "id": "eugene-securities",
       "name": "유진투자증권",
-      "group": "etc",
+      "group": "sec",
       "logo": "assets/logos/co/p-eugene-securities.png"
     },
     {
@@ -24140,7 +24140,7 @@
     {
       "id": "hyundai-motor",
       "name": "현대자동차그룹(제로원 펀드)",
-      "group": "etc",
+      "group": "plat",
       "logo": "assets/logos/co/p-hyundai-motor.png"
     },
     {
@@ -24158,7 +24158,7 @@
     {
       "id": "samsung-fire",
       "name": "삼성화재",
-      "group": "etc",
+      "group": "bank",
       "logo": "assets/logos/co/p-samsung-fire.png"
     },
     {
@@ -24170,7 +24170,7 @@
     {
       "id": "nonghyup",
       "name": "농협상호금융",
-      "group": "etc",
+      "group": "bank",
       "logo": ""
     },
     {
@@ -24224,13 +24224,13 @@
     {
       "id": "nts",
       "name": "국세청",
-      "group": "etc",
+      "group": "gov",
       "logo": "assets/logos/co/p-nts.png"
     },
     {
       "id": "taekwang",
       "name": "태광그룹(흥국생명, 티시스)",
-      "group": "etc",
+      "group": "bank",
       "logo": ""
     },
     {
@@ -24278,7 +24278,7 @@
     {
       "id": "ahnlab",
       "name": "안랩",
-      "group": "etc",
+      "group": "secd",
       "logo": "assets/logos/co/p-ahnlab.png"
     },
     {
@@ -24332,7 +24332,7 @@
     {
       "id": "knpa",
       "name": "경찰청",
-      "group": "etc",
+      "group": "gov",
       "logo": "assets/logos/co/p-knpa.png"
     },
     {
@@ -24347,5 +24347,12 @@
       "group": "global",
       "logo": "assets/logos/co/p-trm-labs.png"
     }
+  ],
+  "relationship_criteria": [
+    "국내 기업과 기관이 맺은 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 관계를 수록",
+    "관계마다 공시, 보도자료, 기사 등 출처 1건 이상 표기",
+    "관계 3건 이상인 곳은 카드로 표시하고, 2건 이하인 곳은 묶음 아래 접힌 목록으로 표시",
+    "관계도 창에서는 건수와 상관없이 모든 관계를 표시",
+    "묶음은 마켓맵 카테고리를 따르고, 해외 기업은 글로벌 기업, 블록체인 네트워크는 체인, 정부, 공공기관, 협회는 공공기관, 협회로 분류"
   ]
 }

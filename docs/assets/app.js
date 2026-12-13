@@ -372,7 +372,7 @@
     return `
       <div class="page-h"><h2>디지털자산 생태계</h2></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}`, 'id="relSec"')}`;
+      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}${arr(CO.relationship_criteria).length ? `<details class="legend-lvl cm-criteria"><summary>관계도 포함 기준</summary><ol class="sub">${arr(CO.relationship_criteria).map((x, i) => `<li>${T(CO.relationship_criteria, i)}</li>`).join("")}</ol></details>` : ""}`, 'id="relSec"')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
@@ -520,16 +520,16 @@
   const relState = { row: null, to: null };
   // 관계도에만 나오는 상대(체인, 글로벌 기업, 기관)는 partners 에 있다. 마켓맵의 기업 수에는 넣지 않는다
   const relEnt = (id) => { const c = companyById(id); if (c) return c; const p = arr(CO.partners).find((x) => x.id === id); return p || null; };
-  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰 증권"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 빅테크"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 컴플라이언스, 데이터"], ["etc", "기관, 그 외"]];
-  const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sto", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "secd" };
-  const REL_FIX = { kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "etc", ksd: "etc", kftc: "etc" };
+  const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰 증권"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 빅테크"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 컴플라이언스, 데이터"], ["invest", "투자사"], ["web3", "웹3, 게임"], ["media", "미디어, 리서치"], ["gov", "공공기관, 협회"], ["etc", "그 외"]];
+  const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sto", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "secd", investor: "invest", web3_gaming: "web3", media_research: "media" };
+  const REL_FIX = { kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "gov", ksd: "gov", kftc: "gov" };
   const relGroup = (id) => { if (REL_FIX[id]) return REL_FIX[id]; const c = companyById(id); if (c) return REL_CAT[c.category] || "etc"; const p = relEnt(id); return p && REL_GROUPS.some(([g]) => g === p.group) ? p.group : "etc"; };
   const relLogo = (id) => { const e = relEnt(id); return (e && e.logo) || (CO.partner_logos || {})[id] || ""; };
   const relOther = (r, id) => (relKey(r, "from") === id || r.from === id ? relKey(r, "to") : relKey(r, "from"));
   function relPicker() {
     const ids = uniq(arr(CO.relationships).flatMap((r) => [relKey(r, "from"), relKey(r, "to")])).filter((id) => relEnt(id));
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
-    const order = ["bank", "sec", "sto", "pay", "plat", "exch", "cust", "infra", "secd", "chain", "global", "etc"];
+    const order = ["bank", "sec", "sto", "pay", "plat", "exch", "cust", "infra", "secd", "invest", "web3", "media", "chain", "global", "gov", "etc"];
     const by = {};
     // 관계 3건 이상은 카드로, 2건 이하는 묶음 아래 접힌 이름 목록으로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
     ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
