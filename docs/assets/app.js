@@ -1224,14 +1224,14 @@
     if (isOverlay(full)) {
       const path = full.slice("#companies/rm:".length).split("+").map(decodeURIComponent).filter(Boolean);
       if (!$("#cm")) { renderView(rmUnder && !isOverlay(rmUnder) ? rmUnder : "#companies", y); }
-      else if (y != null) window.scrollTo(0, y);
+      else if (y != null) window.scrollTo({ top: y, behavior: "instant" });
       showRelMap(path);
       return;
     }
     const same = $("#relm") && full === rmUnder && $("#cm");
     closeRelMap();
     lastHash = full;
-    if (same) { if (y != null) window.scrollTo(0, y); return; }
+    if (same) { if (y != null) window.scrollTo({ top: y, behavior: "instant" }); return; }
     renderView(full, y);
   }
   function renderView(full, y) {
@@ -1244,7 +1244,8 @@
     $("#hero").classList.toggle("is-sub", cur !== "overview");
     document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
-    if (cur !== lastTab) { v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); }
+    const newTab = cur !== lastTab;
+    if (newTab) { v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); }
     lastTab = cur;
     const decHere = arr(DEC.items).filter((x) => x.tab === cur && x.status !== "decided");
     v.innerHTML = (decHere.length ? `<aside class="dec-pin"><b>이 탭에서 결정이 필요한 것 ${decHere.length}개</b><ul>${decHere.map((x) => `<li><span class="dec-block">${esc(x.block || "")}</span> ${esc(x.question)}</li>`).join("")}</ul><a class="more" href="#plan">구성안에서 자세히 →</a></aside>` : "") + { overview: viewOverview, companies: viewCompanies, regulation: viewRegulation, licences: viewLicences, news: viewNews, plan: viewPlan }[cur](arg);
@@ -1258,9 +1259,10 @@
     if (cur === "licences") { if (!arg) setHash(licHash(), false); renderFinder(); renderTrend(); }
     if (cur === "news") renderNews();
     const target = back ? null : arg === "qa" ? $("#qa") : cur === "licences" && (arg.startsWith("lic:") || arg.startsWith("co:")) ? $("#licFinder") : null;
-    if (back) { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 80); }
+    if (back) { window.scrollTo({ top: y, behavior: "instant" }); setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 80); }
     else if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-    else if (!(cur === "companies" && arg && !arg.startsWith("cat:"))) window.scrollTo({ top: Math.min(window.scrollY, $(".subnav").offsetTop), behavior: "instant" in window ? "instant" : "auto" });
+    // 다른 탭으로 옮기면 항상 맨 위에서 시작. 같은 탭 안의 이동은 자리를 지킴
+    else if (newTab) window.scrollTo({ top: 0, behavior: "instant" });
     $("#sidebar").classList.remove("open");
     buildRail();
   }
