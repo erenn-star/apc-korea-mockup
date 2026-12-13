@@ -1293,7 +1293,7 @@
   document.addEventListener("click", (e) => {
     const r = e.target.closest("[data-rail]");
     if (r) { e.preventDefault(); const el = document.getElementById(r.dataset.rail); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: "smooth" }); return; }
-    const t = e.target.closest("button, [data-act], tr[data-act]");
+    const t = e.target.closest("button, [data-act], [data-jump], tr[data-act]");
     if (!t) return;
     const act = t.dataset.act;
     if (act === "mm") { const on = t.parentElement.classList.toggle("open"); t.setAttribute("aria-expanded", on); t.nextElementSibling.inert = !on; return; }
