@@ -532,8 +532,8 @@
     const order = arr(CO.categories).map((c) => REL_CAT[c.id]).filter(Boolean).concat(["chain", "global", "gov", "etc"]);
     const by = {};
     // 관계 3건 이상인 곳만 카드로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
-    // 그 외 묶음과 REL_HIDE 는 카드만 뺌. 관계도 창에서는 그대로 보임
-    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN && g !== "etc" && !REL_HIDE.has(id)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
+    // 그 외, 투자사, 웹3 게임 묶음과 REL_HIDE 는 카드만 뺌. 관계도 창에서는 그대로 보임
+    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN && !["etc", "invest", "web3"].includes(g) && !REL_HIDE.has(id)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.assign(Object.fromEntries(REL_GROUPS), Object.fromEntries(arr(CO.categories).filter((c) => REL_CAT[c.id]).map((c) => [REL_CAT[c.id], c.name])));
     return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
       const all = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko"));

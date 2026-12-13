@@ -23439,7 +23439,7 @@
       "id": "buysell-standards",
       "name": "바이셀스탠다드(피스)",
       "group": "sto",
-      "logo": ""
+      "logo": "assets/logos/co/p-buysell-standards.png"
     },
     {
       "id": "visa",
@@ -23541,7 +23541,7 @@
       "id": "together-art",
       "name": "투게더아트",
       "group": "sto",
-      "logo": ""
+      "logo": "assets/logos/co/p-together-art.png"
     },
     {
       "id": "stockeeper",
@@ -23679,7 +23679,7 @@
       "id": "obdia",
       "name": "오픈블록체인인공지능협회",
       "group": "gov",
-      "logo": ""
+      "logo": "assets/logos/co/p-obdia.png"
     },
     {
       "id": "evertreasure",
@@ -23889,7 +23889,7 @@
       "id": "line-next",
       "name": "라인 넥스트",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/p-line-next.png"
     },
     {
       "id": "squid",
