@@ -372,7 +372,7 @@
     return `
       <div class="page-h"><h2>디지털자산 생태계</h2></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}${arr(CO.relationship_criteria).length ? `<details class="legend-lvl cm-criteria"><summary>관계도 포함 기준</summary><ol class="sub">${arr(CO.relationship_criteria).map((x, i) => `<li>${T(CO.relationship_criteria, i)}</li>`).join("")}</ol></details>` : ""}`, 'id="relSec"')}`;
+      ${sec("c-rel", "기관 관계도", "", `<div class="page-h rel-h"><h2>기관 관계도</h2></div><p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}${arr(CO.relationship_criteria).length ? `<details class="legend-lvl cm-criteria"><summary>관계도 포함 기준</summary><ol class="sub">${arr(CO.relationship_criteria).map((x, i) => `<li>${T(CO.relationship_criteria, i)}</li>`).join("")}</ol></details>` : ""}`, 'id="relSec" no-head')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
@@ -424,9 +424,9 @@
         <input class="cm-search" id="coSearch" placeholder="회사 찾기" value="${esc(coState.q)}" autocomplete="off"></div>
       <div class="cm-cats" id="coCats"><button data-cat="all" class="${coState.cat === "all" && !q ? "is-active" : ""}">전체 <span>${cos.length}</span></button>${cats.map((c) => `<button data-cat="${esc(c.id)}" class="${coState.cat === c.id && !q ? "is-active" : ""}">${esc(c.name)} <span>${c.n}</span></button>`).join("")}</div></div>
       <div id="cmBody">${body}</div>
-      <details class="legend-lvl cm-criteria"><summary>기업 커버리지 기준</summary>
+      ${coState.cat === "all" && !q ? `<details class="legend-lvl cm-criteria"><summary>기업 커버리지 기준</summary>
         <ol class="sub">${arr(CO.inclusion_criteria).map((x, i) => `<li>${T(CO.inclusion_criteria, i)}</li>`).join("")}</ol>
-        <div class="ed-only">${arr(CO.categories).map((c) => `<div>${T(c, "name")}: <span class="sub">${T(c, "desc")}</span> ${B(c)}</div>`).join("")}</div></details>`;
+        <div class="ed-only">${arr(CO.categories).map((c) => `<div>${T(c, "name")}: <span class="sub">${T(c, "desc")}</span> ${B(c)}</div>`).join("")}</div></details>` : ""}`;
     if (coState.open) openCompany(coState.open);
   }
   function renderCoGrid() { renderCm(); }
@@ -529,18 +529,18 @@
   function relPicker() {
     const ids = uniq(arr(CO.relationships).flatMap((r) => [relKey(r, "from"), relKey(r, "to")])).filter((id) => relEnt(id));
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
-    const order = ["bank", "sec", "sto", "pay", "plat", "exch", "cust", "infra", "secd", "invest", "web3", "media", "chain", "global", "gov", "etc"];
+    const order = arr(CO.categories).map((c) => REL_CAT[c.id]).filter(Boolean).concat(["chain", "global", "gov", "etc"]);
     const by = {};
-    // 관계 3건 이상은 카드로, 2건 이하는 묶음 아래 접힌 이름 목록으로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
-    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
-    const gs = order.filter((g) => by[g]), nm = Object.fromEntries(REL_GROUPS);
-    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].filter((x) => x.n >= REL_MIN).length || by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
+    // 관계 3건 이상인 곳만 카드로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
+    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
+    const gs = order.filter((g) => by[g]), nm = Object.assign(Object.fromEntries(REL_GROUPS), Object.fromEntries(arr(CO.categories).filter((c) => REL_CAT[c.id]).map((c) => [REL_CAT[c.id], c.name])));
+    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
       const all = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko"));
-      const l = all.filter((x) => x.n >= REL_MIN), low = all.filter((x) => x.n < REL_MIN), more = l.length - REL_MAX;
+      const l = all, more = l.length - REL_MAX;
       return `<section class="rel-sec" id="rel-${g}" ${g === (relState.group || gs[0]) ? "" : "hidden"}><ul class="rel-pick">${l.map(({ id, e, n }, k) => {
         const os = uniq(relsOf(id).map((r) => relOther(r, id))).filter((o) => o !== id);
         return `<li ${k >= REL_MAX ? "hidden" : ""}><button data-relfocus="${esc(id)}"><span class="rel-top">${mono(e.name, "", e.website, relLogo(id))}<b>${esc(e.name)}</b><em>${n}</em></span><span class="rel-with">${os.slice(0, 7).map((o) => { const x = relEnt(o), r = relsOf(id).find((y) => relOther(y, id) === o); return mono(x ? x.name : relSideName(r, relKey(r, "from") === o ? "from" : "to"), "sm", x && x.website, relLogo(o)); }).join("")}${os.length > 7 ? `<span class="cm-ocard-more">+${os.length - 7}</span>` : ""}</span></button></li>`;
-      }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}${low.length ? `<details class="rel-low"${l.length ? "" : " open"}><summary>관계 2건 이하 ${low.length}곳</summary><ul>${low.map(({ id, e, n }) => `<li><button data-relfocus="${esc(id)}">${mono(e.name, "sm", e.website, relLogo(id))}<span>${esc(e.name)}</span><em>${n}</em></button></li>`).join("")}</ul></details>` : ""}</section>`;
+      }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}</section>`;
     }).join("")}`;
   }
   const REL_MAX = 18, REL_MIN = 3;

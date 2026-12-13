@@ -1214,7 +1214,7 @@ td .chip:not([style]){font-size:inherit}
 .cm-cat-pager button{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;font-size:16px;font-weight:500;transition:color .2s}
 .cm-cat-pager button.is-next{margin-left:auto;text-align:right}
 .cm-cat-pager button:hover{color:var(--blue)}
-.rel-lead{margin-top:20px;max-width:760px;font-size:16px}
+.rel-lead{margin-top:20px;max-width:880px;font-size:16px}
 .rel-pick{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--rule)}
 .rel-pick li{border-bottom:1px solid var(--rule)}
 .rel-pick button{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;text-align:left}
