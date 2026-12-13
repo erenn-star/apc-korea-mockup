@@ -227,7 +227,7 @@
             ${ratings.map((r) => `
               <div class="rating">
                 <button data-act="rating"><span class="nm" title="${esc(r.name || "")}">${esc(r.name_ko || r.name)}</span>${lvlTag(r.level)}</button>
-                <div class="why">${T(r, "reason")} ${r.source ? `<br>${srcLink(r.source)}` : ""} ${B(r)}</div>
+                <div class="why">${T(r, "reason")} ${B(r)}${r.source ? `<p class="why-src">${srcLink(r.source)}</p>` : ""}</div>
               </div>`).join("")}
           </div>
           <details class="legend-lvl"><summary>등급 기준 보기</summary>

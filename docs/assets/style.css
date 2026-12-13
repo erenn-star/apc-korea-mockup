@@ -79,6 +79,7 @@ p{margin:0}
 .lvl{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;white-space:nowrap}
 .rating .why{display:none;padding:0 0 14px;font-size:14px;color:var(--ink-2)}
 .rating.open .why{display:block}
+.why-src{margin:10px 0 0;font-size:13px;line-height:1.45}
 .legend-lvl{margin-top:14px}
 .legend-lvl summary,.howto summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--blue);font-size:14px;font-weight:500;list-style:none}
 .legend-lvl summary:after,.howto summary:after{content:"+";font-size:18px;line-height:1;font-weight:400;transition:transform .2s}
