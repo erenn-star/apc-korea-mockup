@@ -776,7 +776,7 @@
     const cnt = (s) => items.filter((i) => i.status === s).length;
     const num = (g) => g.of.reduce((n, x) => n + cnt(x), 0);
     const board = `<div class="rg-glance" id="board">${BOARD.map((g) =>
-      `<button class="rg-tile" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><strong>${num(g)}</strong><span class="rg-tile-k">${g.name}</span></button>`).join("")}</div>`;
+      `<button class="rg-tile" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><svg class="rg-tile-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><strong>${num(g)}</strong><span class="rg-tile-k">${g.name}</span></button>`).join("")}</div>`;
 
     const rmap = regMap();
 

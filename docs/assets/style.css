@@ -1638,3 +1638,8 @@ body.rm-open{overflow:hidden}
 .req-law{margin:14px 0 0;font-size:14px;color:var(--ink-3)}.req-law span{margin-right:10px;color:var(--ink-2)}
 .cp-hero h1 .flag.flag-round{width:54px;height:36px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px #0000001f}
 .cp-hero.is-sub h1 .flag.flag-round{width:42px;height:28px}
+.rg-tile{position:relative;cursor:pointer;transition:border-color .15s,background .15s}
+.rg-tile-arr{position:absolute;right:18px;top:20px;width:18px;height:18px;fill:none;stroke:var(--ink-3);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s,stroke .15s}
+.rg-tile:hover .rg-tile-arr,.rg-tile[aria-pressed=true] .rg-tile-arr{stroke:var(--blue)}
+.rg-tile:hover .rg-tile-arr{transform:translateX(3px)}
+.rg-tile[aria-pressed=true]{background:var(--blue-50)}
