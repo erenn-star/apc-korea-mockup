@@ -305,7 +305,7 @@
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
       <p class="rg-sum">${T(i, "summary")}</p>${steps}
       <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.bill_no ? `<span>의안 ${esc(i.bill_no)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "보도 보기" : "원문 보기"} ↗</a>` : ""}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}</div>
-      ${i.fp && i.fp.url ? `<div class="fp">포필러스 해설: ${ext(i.fp.url, i.fp.title)}</div>` : ""}
+      ${i.fp && i.fp.url ? `<div class="fp">포필러스 리서치: ${ext(i.fp.url, i.fp.title)}</div>` : ""}
     </div></div>`;
   }
   function stepsBar(i) {
@@ -811,7 +811,7 @@
     return `${d(i.effective || i.date)} 시행${i.status === "upcoming" ? " 예정" : ""}`;
   }
   function progDoc(i) {
-    const links = [i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : "", i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" target="_blank" rel="noopener">포필러스 해설 ↗</a>` : ""].join("");
+    const links = [i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : "", i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" target="_blank" rel="noopener">포필러스 리서치 ↗</a>` : ""].join("");
     return `<li><details><summary><span>${esc(i.short || i.title)}</span><time>${esc(progWhen(i))}</time></summary><div class="rp-i"><p>${T(i, "summary")} ${B(i)}</p><p class="rmx-links">${links}</p></div></details></li>`;
   }
   function regMap() {
@@ -830,7 +830,7 @@
     return `<li class="rg-row" ${hide ? "hidden" : ""}><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}</div><div class="rg-what">
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
       <p class="rg-sum">${T(i, "summary")}</p>
-      <p class="rg-meta">${[i.issuer, i.bill_no ? `의안 ${i.bill_no}` : "", st ? `국회 ${st}` : "", i.effective && i.effective > TODAY ? `${d(i.effective)} 시행` : ""].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : ""}${i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" title="${esc(i.fp.title || "")}" target="_blank" rel="noopener">포필러스 해설 ↗</a>` : ""}</p>
+      <p class="rg-meta">${[i.issuer, i.bill_no ? `의안 ${i.bill_no}` : "", st ? `국회 ${st}` : "", i.effective && i.effective > TODAY ? `${d(i.effective)} 시행` : ""].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : ""}${i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" title="${esc(i.fp.title || "")}" target="_blank" rel="noopener">포필러스 리서치 ↗</a>` : ""}</p>
     </div></li>`;
   }
   const DOC_MAX = 5; // 묶음(연도, 주제)마다 먼저 보여 주는 문서 수. 상태로 거른 때는 모두 보여 준다
@@ -1184,7 +1184,7 @@
         <table class="plan-table"><thead><tr><th>영역</th><th>현재 policy.4pillars.io</th><th>시안</th></tr></thead><tbody>
           <tr><td>탭</td><td>Overview, Regulatory progress, Licences, News, Companies</td><td>개요, 기업, 규제, 라이선스, 뉴스. 탭 안 블록은 원본 구조에 노션 확정안을 더함</td></tr>
           <tr><td>등급</td><td>5항목, Comprehensive/Developing</td><td>7항목, Established/Developing/Limited/Absent/Prohibited + 보조 지표 3개 + 기준 공개</td></tr>
-          <tr><td>규제 진척</td><td>날짜, 제목 목록</td><td>상태, 주제 라벨 + 법안 진척도 막대 + 포필러스 해설</td></tr>
+          <tr><td>규제 진척</td><td>날짜, 제목 목록</td><td>상태, 주제 라벨 + 법안 진척도 막대 + 포필러스 리서치</td></tr>
           <tr><td>규제</td><td>문서 목록</td><td>현황판 숫자 + 규제 지도 + 문서(타임라인/표) + Can I do</td></tr>
           <tr><td>라이선스</td><td>보유사 수만</td><td>보유사 이름, 주주, 은행 표, 기업으로 찾기, 연도별 추이</td></tr>
           <tr><td>기업</td><td>카테고리 카드(로그인 벽)</td><td>기업 카드 + 상세 패널 + 관계 그리드(지분/필수 계약/MOU)</td></tr>
