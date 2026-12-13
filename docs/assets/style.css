@@ -1679,3 +1679,4 @@ body.rm-open{overflow:hidden}
 .licence .req-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s ease}
 .licence.req-open .req-d{display:grid;grid-template-rows:1fr;opacity:1}
 .licence .req-in{overflow:hidden;min-height:0}
+.cm-ocard-body{min-height:46px}.cm-ocard-body .cm-ocard-blurb{top:0}
