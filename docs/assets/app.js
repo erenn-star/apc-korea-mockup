@@ -403,8 +403,8 @@
     } else if (coState.cat === "all") {
       body = `<ul class="cm-overview">${cats.map((c) => `<li><button class="cm-ocard" data-cat="${esc(c.id)}">
         <span class="cm-ocard-top"><strong>${esc(c.name)}</strong><span class="cm-ocard-n">${c.n}</span></span>
-        <span class="cm-ocard-blurb">${esc(c.desc || "")}</span>
-        <span class="cm-ocard-foot"><span class="cm-ocard-logos">${cmLogos(c.list)}</span>${c.news ? `<span class="cm-ocard-news">이번 달 신규 소식 ${c.news}곳</span>` : ""}</span>
+        <span class="cm-ocard-body"><span class="cm-ocard-foot"><span class="cm-ocard-logos">${cmLogos(c.list)}</span>${c.news ? `<span class="cm-ocard-news">이번 달 신규 소식 ${c.news}곳</span>` : ""}</span>
+        <span class="cm-ocard-blurb">${esc(c.desc || "")}</span></span>
       </button></li>`).join("")}</ul>`;
     } else {
       const k = cats.findIndex((c) => c.id === coState.cat);

@@ -1656,3 +1656,8 @@ body.rm-open{overflow:hidden}
 .req3:has(.req-col:nth-child(2):last-child){grid-template-columns:1fr 1fr}
 .licence-main .req-law{margin-top:18px}
 .nw-month{font-size:18px;font-weight:700}
+.cm-ocard-body{position:relative;display:block;margin-top:auto}
+.cm-ocard-body .cm-ocard-foot{margin-top:0;transition:opacity .15s}
+.cm-ocard-body .cm-ocard-blurb{position:absolute;left:0;right:0;top:8px;opacity:0;transition:opacity .15s;pointer-events:none}
+.cm-ocard:hover .cm-ocard-foot,.cm-ocard:focus-visible .cm-ocard-foot{opacity:0}
+.cm-ocard:hover .cm-ocard-blurb,.cm-ocard:focus-visible .cm-ocard-blurb{opacity:1}
