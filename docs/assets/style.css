@@ -1342,6 +1342,7 @@ td .chip:not([style]){font-size:inherit}
 :root[data-theme=dark] .rm{--orb:#191918;--ring:#ffffff26;--axis:#ffffff12;--spoke:#9db4ea}
 .ro-head h3{margin:0;font-size:34px;font-weight:600;letter-spacing:-.035em;line-height:1.15;word-break:keep-all;color:var(--ink)}
 .ro-head p{margin:8px 0 0;font-size:15.5px;color:var(--ink-3)}
+.ro-head p.ro-desc{margin-top:10px;max-width:560px;font-size:15.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .ro-back{display:block;margin:-6px 0 10px;font-size:15px;color:var(--ink-3)}
 .ro-back:hover{color:var(--blue)}
 .ro{container-type:size;position:relative;width:calc(100% + 32px);max-width:min(600px,calc(100vh - 290px));aspect-ratio:1;margin:auto -16px;align-self:center}

@@ -372,7 +372,7 @@
     return `
       <div class="page-h"><h2>디지털자산 생태계</h2></div>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 체인, 글로벌 기업이 맺은 지분, 인수, 사업 계약, 공동 실증, 업무협약 관계 ${arr(CO.relationships).length}건을 원문과 대조해 정리</p>${relPicker()}`, 'id="relSec"')}`;
+      ${sec("c-rel", "기관 관계도", "", `<p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}`, 'id="relSec"')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
@@ -673,7 +673,7 @@
     const prevId = relmState.path[relmState.path.length - 2];
     const sub = c ? [op ? "운영사 " + op : "", c.category ? catName(c.category) : Object.fromEntries(REL_GROUPS)[c.group]].filter(Boolean).join(", ") : "";
     $("#rmOrb").innerHTML = `
-      <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p></div>
+      <div class="ro-head">${prevId ? `<button class="ro-back" data-act="rmback">← ${esc((relEnt(prevId) || { name: prevId }).name)}</button>` : ""}<h3>${esc(name)}</h3><p>${esc(sub)}</p>${c && c.one_liner ? `<p class="ro-desc">${esc(c.one_liner)}</p>` : ""}</div>
       <div class="ro ${named ? "named" : ""}" style="--sz:${size.toFixed(2)}cqw">
         <svg viewBox="0 0 100 100" aria-hidden="true"><line class="ax" x1="50" y1="2" x2="50" y2="98"/><line class="ax" x1="2" y1="50" x2="98" y2="50"/>${R.slice().reverse().map((x) => `<circle cx="50" cy="50" r="${x.toFixed(2)}"/>`).join("")}${inner.map((x) => `<line data-o="${esc(x.oid)}" x1="50" y1="50" x2="${pos[x.oid][0].toFixed(2)}" y2="${pos[x.oid][1].toFixed(2)}" pathLength="1"/>`).join("")}</svg>
         <div class="ro-c">${mono(name, "", c && c.website, (c && c.logo) || relLogo(id))}</div>
