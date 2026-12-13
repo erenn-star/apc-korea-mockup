@@ -372,7 +372,7 @@
     return `
       <div class="page-h"><h2>디지털자산 생태계</h2></div><p class="sub rel-lead">한국 디지털자산 산업에 참여하는 거래소, 금융사, 결제사, 인프라 기업 등 ${arr(CO.companies).length}곳을 ${arr(CO.categories).length}개 카테고리로 정리</p>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
-      ${sec("c-rel", "기관 관계도", "", `<div class="page-h rel-h"><h2>기관 관계도</h2></div><p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}${arr(CO.relationship_criteria).length ? `<details class="legend-lvl cm-criteria"><summary>관계도 포함 기준</summary><ol class="sub">${arr(CO.relationship_criteria).map((x, i) => `<li>${T(CO.relationship_criteria, i)}</li>`).join("")}</ol></details>` : ""}`, 'id="relSec" no-head')}`;
+      ${sec("c-rel", "기관 관계도", "", `<div class="page-h rel-h"><h2>기관 관계도</h2></div><p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}`, 'id="relSec" no-head')}`;
   }
   function cmLogos(list, k = 5) {
     return list.slice(0, k).map((x) => mono(x.name, "", x.website, x.logo)).join("") + (list.length > k ? `<span class="cm-ocard-more">+${list.length - k}</span>` : "");
@@ -522,7 +522,7 @@
   const relEnt = (id) => { const c = companyById(id); if (c) return c; const p = arr(CO.partners).find((x) => x.id === id); return p || null; };
   const REL_GROUPS = [["chain", "체인"], ["global", "글로벌 기업"], ["bank", "은행, 보험, 금융그룹"], ["sec", "증권, 자산운용"], ["sto", "토큰 증권"], ["pay", "스테이블코인, 결제"], ["plat", "대기업, 빅테크"], ["exch", "거래소"], ["cust", "수탁, 지갑"], ["infra", "블록체인, 인프라"], ["secd", "보안, 컴플라이언스, 데이터"], ["invest", "투자사"], ["web3", "웹3, 게임"], ["media", "미디어, 리서치"], ["gov", "공공기관, 협회"], ["etc", "그 외"]];
   const REL_CAT = { bank_group: "bank", securities_am: "sec", sto_rwa: "sto", stablecoin_payment: "pay", bigtech_platform: "plat", exchange: "exch", custody_wallet: "cust", infra: "infra", security_data: "secd", investor: "invest", web3_gaming: "web3", media_research: "media" };
-  const REL_FIX = { kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "gov", ksd: "gov", kftc: "gov" };
+  const REL_FIX = { bis: "gov", adgm: "gov", kaia: "chain", giwa: "chain", circle: "global", ripple: "global", moonpay: "global", binance: "global", okx: "global", "cryptocom-korea": "global", chainalysis: "global", krx: "gov", ksd: "gov", kftc: "gov" };
   const relGroup = (id) => { if (REL_FIX[id]) return REL_FIX[id]; const c = companyById(id); if (c) return REL_CAT[c.category] || "etc"; const p = relEnt(id); return p && REL_GROUPS.some(([g]) => g === p.group) ? p.group : "etc"; };
   const relLogo = (id) => { const e = relEnt(id); return (e && e.logo) || (CO.partner_logos || {})[id] || ""; };
   const relOther = (r, id) => (relKey(r, "from") === id || r.from === id ? relKey(r, "to") : relKey(r, "from"));
@@ -532,7 +532,8 @@
     const order = arr(CO.categories).map((c) => REL_CAT[c.id]).filter(Boolean).concat(["chain", "global", "gov", "etc"]);
     const by = {};
     // 관계 3건 이상인 곳만 카드로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
-    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
+    // 그 외 묶음과 REL_HIDE 는 카드만 뺌. 관계도 창에서는 그대로 보임
+    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN && g !== "etc" && !REL_HIDE.has(id)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.assign(Object.fromEntries(REL_GROUPS), Object.fromEntries(arr(CO.categories).filter((c) => REL_CAT[c.id]).map((c) => [REL_CAT[c.id], c.name])));
     return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
       const all = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko"));
@@ -543,7 +544,7 @@
       }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}</section>`;
     }).join("")}`;
   }
-  const REL_MAX = 18, REL_MIN = 3;
+  const REL_MAX = 18, REL_MIN = 3, REL_HIDE = new Set(["partior", "scbx", "hecto-wallet-one"]);
   document.addEventListener("click", (e) => {
     const j = e.target.closest && e.target.closest("[data-reljump]"), m = e.target.closest && e.target.closest("[data-relmore]"), v = e.target.closest && e.target.closest("[data-relview]");
     if (j) { relState.group = j.dataset.reljump; $$(".rel-jump button").forEach((b) => b.classList.toggle("is-active", b === j)); $$(".rel-sec").forEach((x) => { x.hidden = x.id !== "rel-" + relState.group; }); }
