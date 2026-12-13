@@ -82,10 +82,14 @@
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   // 자체 배경이 있는 아이콘(logo_fit: "full")은 여백 없이 칸을 꽉 채운다
   const LOGO_FULL = new Set(arr(CO.companies).filter((c) => c.logo_fit === "full").map((c) => c.logo).concat(["samsung-securities", "dunamu-partners", "vivre", "levvels", "posco-international", "optimism"].map((k) => (CO.partner_logos || {})[k])).concat(arr(VA.vasps).concat(arr(VA.pipeline)).filter((x) => x.logo_fit === "full").map((x) => x.logo)));
+  // 로고가 없으면 회색 테두리 칸에 영문 첫 글자 하나. 영문 이름이 없으면 영문 id 의 첫 글자
+  const EN_INIT = {};
+  arr(CO.partners).concat(arr(CO.companies), arr(REG.regulators)).forEach((x) => { const s = String(x.name_en || x.abbr || x.id || "").replace(/[^A-Za-z0-9]/g, ""); if (!x.name || !s) return; [x.name, x.name.replace(/\s*\(.*?\)\s*/g, "")].forEach((k) => { if (!EN_INIT[k]) EN_INIT[k] = s[0].toUpperCase(); }); });
+  const enInit = (name) => { const n = String(name || ""); if (EN_INIT[n]) return EN_INIT[n]; const m = n.replace(/\(.*?\)/g, "").match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : initials(n); };
   const mono = (name, cls = "", url = "", logo = "") => {
     const h = hostOf(url);
     const src = logo || (h ? favUrl(h, 64) : "");
-    return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" data-nm="${esc(name)}" aria-hidden="true">${esc(initials(name))}${src ? `<img class="fav ${logo ? "real" : ""} ${LOGO_FULL.has(logo) ? "full" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
+    return `<span class="mono-logo ${cls} ${logo ? "has-logo" : ""}" style="--c:${colorOf(name)}" data-nm="${esc(name)}" aria-hidden="true">${esc(enInit(name))}${src ? `<img class="fav ${logo ? "real" : ""} ${LOGO_FULL.has(logo) ? "full" : ""}" alt="" loading="lazy" src="${esc(src)}">` : ""}</span>`;
   };
   // 날짜, 수치, 괄호가 든 어절이 줄 끝에서 쪼개지지 않게 묶기
   const keepTok = (x) => esc(x || "").split(" ").map((w) => (/[\d)]/.test(w) && w.length < 18 ? `<span class="nb">${w}</span>` : w)).join(" ");
@@ -1218,7 +1222,16 @@
     } catch (e) { /* 미리보기 창 등 주소를 못 바꾸는 환경 */ }
     if (!isOverlay(h)) lastHash = h;
   }
-  function go(h) { setHash(h, true); route(); }
+  // 다른 탭으로 갈 때는 화면을 잠깐 흐리게 한 뒤 맨 위에서 새 탭을 보여줌
+  let goT = null;
+  function go(h) {
+    const tabOf = (x) => (x || "#overview").slice(1).split("/")[0];
+    const switching = tabOf(h) !== tabOf(curHash) && !isOverlay(h);
+    setHash(h, true);
+    if (!switching) { route(); return; }
+    const m = $("#main"); m.classList.add("is-leaving"); clearTimeout(goT);
+    goT = setTimeout(() => { route(); m.classList.remove("is-leaving"); }, 160);
+  }
   // y 가 있으면 뒤로가기, 앞으로가기로 온 것: 그 자리로 스크롤을 되돌림
   function route(y) {
     const full = curHash || "#overview";
