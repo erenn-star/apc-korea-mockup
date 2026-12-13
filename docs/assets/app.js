@@ -425,7 +425,7 @@
     el.innerHTML = `
       <div class="cm-bar"><div class="cm-top"><div class="cm-stats"><span><strong>${cos.length}</strong>기업</span><span><strong>${cats.length}</strong>카테고리</span><span><strong>${inNews}</strong>이번 달 신규 소식${newDot}</span></div>
         <input class="cm-search" id="coSearch" placeholder="회사 찾기" value="${esc(coState.q)}" autocomplete="off"></div>
-      <div class="cm-cats" id="coCats"><button data-cat="all" class="${coState.cat === "all" && !q ? "is-active" : ""}">전체 <span>${cos.length}</span></button>${cats.map((c) => `<button data-cat="${esc(c.id)}" class="${coState.cat === c.id && !q ? "is-active" : ""}">${esc(c.name)} <span>${c.n}</span></button>`).join("")}</div></div>
+      <div class="cm-cats" id="coCats"><button data-cat="all" class="${coState.cat === "all" && !q ? "is-active" : ""}"><b class="tl" data-t="전체">전체</b><span>${cos.length}</span></button>${cats.map((c) => `<button data-cat="${esc(c.id)}" class="${coState.cat === c.id && !q ? "is-active" : ""}"><b class="tl" data-t="${esc(c.name)}">${esc(c.name)}</b><span>${c.n}</span></button>`).join("")}</div></div>
       <div id="cmBody">${body}</div>
       ${coState.cat === "all" && !q ? `<details class="legend-lvl cm-criteria"><summary>기업 포함 기준</summary>
         <ol class="sub">${arr(CO.inclusion_criteria).map((x, i) => `<li>${T(CO.inclusion_criteria, i)}</li>`).join("")}</ol>
@@ -537,7 +537,7 @@
     // 그 외, 투자사, 웹3 게임 묶음과 REL_HIDE 는 카드만 뺌. 관계도 창에서는 그대로 보임
     ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n >= REL_MIN && !["etc", "invest", "web3"].includes(g) && !REL_HIDE.has(id)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.assign(Object.fromEntries(REL_GROUPS), Object.fromEntries(arr(CO.categories).filter((c) => REL_CAT[c.id]).map((c) => [REL_CAT[c.id], c.name])));
-    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
+    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}"><b class="tl" data-t="${nm[g]}">${nm[g]}</b><span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
       const all = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko"));
       const l = all, more = l.length - REL_MAX;
       return `<section class="rel-sec" id="rel-${g}" ${g === (relState.group || gs[0]) ? "" : "hidden"}><ul class="rel-pick">${l.map(({ id, e, n }, k) => {

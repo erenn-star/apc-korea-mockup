@@ -1683,3 +1683,7 @@ body.rm-open{overflow:hidden}
 .cm-co-news>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .siblings{display:none}
 .ftr{display:none}
+.cm-cats .tl,.rel-jump .tl{font-weight:inherit}
+.cm-cats button,.rel-jump button{transition:none}
+.cm-cats button,.cm-cats button.is-active,.rel-jump button,.rel-jump button.is-active{font-weight:400}
+.cm-cats button.is-active .tl,.rel-jump button.is-active .tl{-webkit-text-stroke:.6px currentColor}
