@@ -1230,7 +1230,7 @@
     setHash(h, true);
     if (!switching) { route(); return; }
     const m = $("#main"); m.classList.add("is-leaving"); clearTimeout(goT);
-    goT = setTimeout(() => { route(); m.classList.remove("is-leaving"); }, 160);
+    goT = setTimeout(() => { route(); m.classList.remove("is-leaving"); }, 100);
   }
   // y 가 있으면 뒤로가기, 앞으로가기로 온 것: 그 자리로 스크롤을 되돌림
   function route(y) {
