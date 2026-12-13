@@ -1666,3 +1666,4 @@ body.rm-open{overflow:hidden}
 .licence details .req3 li{padding:10px 0;font-size:14.5px}
 .licence details .req3 li:before{display:none}
 .licence details .req3{margin-top:18px}
+.cm-cats button,.rel-jump button{transition:color .12s}
