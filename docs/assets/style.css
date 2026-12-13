@@ -1644,3 +1644,4 @@ body.rm-open{overflow:hidden}
 .rg-tile[aria-pressed=true]{background:var(--blue-50)}
 .sec-h h2{font-size:17.5px;font-weight:600;color:var(--ink-2)}
 .rp{padding-top:22px}
+#cite{display:none}

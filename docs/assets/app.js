@@ -794,7 +794,7 @@
 
     return `
       <div class="page-h"><h2>규제</h2></div>
-      ${sec("r-board", "제도 현황판", `<span class="mut" style="font-size:13px">${d(REG.as_of)} 기준, 전체 ${items.length}건${cnt("repealed") ? `(폐기된 법안 ${cnt("repealed")}건 포함)` : ""}</span>`, board)}
+      ${sec("r-board", "제도 현황판", "", board)}
       ${sec("r-map", "규제 지도", "", rmap)}
       ${sec("r-qa", "자주 묻는 질문", `<button class="more" data-act="cidall">답 모두 펼치기</button>`, qa, 'id="qa"')}
       ${sec("r-docs", "제도 문서", "", docs)}
@@ -846,7 +846,7 @@
     if (regState.status) items = items.filter((i) => boardOf(regState.status).includes(i.status));
     items.sort(byDateDesc);
     const g = BOARD.find((x) => x.id === regState.status);
-    $("#docStatusNote").innerHTML = g ? `${g.name} ${items.length}건 <button class="link" data-act="clearstatus">전체 보기</button>` : `전체 ${items.length}건`;
+    $("#docStatusNote").innerHTML = g ? `${g.name} ${items.length}건 <button class="link" data-act="clearstatus">전체 보기</button>` : "";
     if (!items.length) { el.innerHTML = `<div class="empty">해당하는 문서가 없다.</div>`; return; }
     const rows = (list) => {
       const bs = bundleBills(list), max = regState.status ? Infinity : DOC_MAX;
