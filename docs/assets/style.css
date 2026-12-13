@@ -1728,3 +1728,4 @@ body.rm-open{overflow:hidden}
 .co-step button:hover{border-color:var(--ink-3);color:var(--ink)}
 .cm-co-news>span{white-space:normal;overflow:visible;text-overflow:clip;min-height:3em}
 .cm-co-news>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
+.lf-card b{margin-top:0}.licence-main .licence-by{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink-3)}

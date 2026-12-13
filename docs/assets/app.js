@@ -941,14 +941,14 @@
     const future = (x) => x.effective && x.effective > TODAY;
     const kd = (iso) => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : d(iso); };
     const cards = `<div class="lf-cards" id="licCards">${lics.map((x) => { const n = +x.holders_count || 0;
-      return `<button class="lf-card" data-lic="${esc(x.id)}" aria-pressed="${x.id === l.id}"><span class="k">${esc(x.regulator)}, ${esc(x.law_short || "")}</span><b>${esc(LIC_CARD[x.id] || x.name)}</b>
+      return `<button class="lf-card" data-lic="${esc(x.id)}" aria-pressed="${x.id === l.id}"><b>${esc(LIC_CARD[x.id] || x.name)}</b>
         <span class="n ${n ? "" : "zero"}">${future(x) ? "시행 전" : `${n}<small>곳</small>`}</span><span class="k">${arr(x.prelim).length ? `예비인가 ${x.prelim.length}곳` : x.holders_unlisted ? "명단 미공개" : future(x) ? `${d(x.effective)} 시행` : "&nbsp;"}</span></button>`; }).join("")}</div>`;
     const n = +l.holders_count || 0;
     const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "요건", items: arr(l.requirements), keys: arr(l.requirement_keys) }];
     const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
     const law = l.law ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : "";
     const info = `<div class="licence${licState.req ? " req-open" : ""}" id="lic-${esc(l.id)}">
-        <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
+        <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3><p class="licence-by">${esc(l.regulator)}${l.law_short ? `, ${esc(l.law_short)}` : ""}</p>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
         ${nReq ? `<div class="req-d"><div class="req-in"><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</div></div>` : law}</div>
