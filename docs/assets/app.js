@@ -781,8 +781,9 @@
       <div id="docs"></div>`;
 
     // 답은 칸 이름을 붙여 적는다(개인 가능). 답이 없는 칸은 비워 둔다
-    const cid = (rows, cols, keys, lg = "") => `<table class="cid"><thead><tr><th colspan="${cols.length + 1}"><div class="cid-h"><h3>${cols[0]}</h3>${lg}</div></th></tr></thead><tbody>
-      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? `<span class="cid-who">${cols[n + 1]}</span>${ans(r[k])}` : ""}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
+    // 열 머리글에 "개인", "법인"을 한 번만 쓰고 칸에는 상태만 둠
+    const cid = (rows, cols, keys, lg = "") => `${lg ? `<div class="cid-lg">${lg}</div>` : ""}<table class="cid"><thead><tr><th class="cid-t"><h3>${cols[0]}</h3></th>${keys.map((k, n) => `<th class="cid-col">${cols[n + 1]}</th>`).join("")}<th class="pmc"></th></tr></thead><tbody>
+      ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? ans(r[k]) : `<span class="cid-na">–</span>`}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
       <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${[r.source, r.source2].filter(Boolean).map((x, i, a) => ext(x.url, a.length > 1 ? `출처 ${i + 1}` : "출처")).join(" ")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
     const qa = `<div class="cid-top">${cid(arr(REG.qa_users), ["투자", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;

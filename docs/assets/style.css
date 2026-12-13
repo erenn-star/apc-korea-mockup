@@ -1624,3 +1624,8 @@ body.rm-open{overflow:hidden}
 .cm-cats button.is-active,.rel-jump button.is-active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
 .cm-cats span,.rel-jump span{margin-left:6px;font-size:13px;color:var(--ink-3)}
 .cm-cats button.is-active span,.rel-jump button.is-active span{color:#c9d3ea}
+/* 자주 묻는 질문: 열 머리글 */
+.cid-lg{display:flex;justify-content:flex-end;margin-top:8px}
+.cid th.cid-t h3{margin:0;font-size:inherit;font-weight:500;color:var(--ink-3)}
+.cid th.cid-col{font-size:14.5px;font-weight:600;color:var(--ink)}
+.cid .cid-na{color:var(--rule-2)}
