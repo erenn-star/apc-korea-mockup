@@ -1298,6 +1298,16 @@ td .chip:not([style]){font-size:inherit}
 .rel-sec h3{font-size:21px;font-weight:600;letter-spacing:-.025em}
 .rel-sec .rmx-more{margin-top:18px;font-size:15px}
 .rel-sec .rel-pick{margin-top:16px}
+.rel-low{margin-top:30px;border-top:1px solid var(--rule);padding-top:18px}
+.rel-low summary{font-size:15px;color:var(--ink-2);cursor:pointer;list-style:none}
+.rel-low summary::-webkit-details-marker{display:none}
+.rel-low summary::after{content:" +";color:var(--ink-3)}
+.rel-low[open] summary::after{content:" −"}
+.rel-low summary:hover{color:var(--blue)}
+.rel-low ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:18px}
+.rel-low button{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.rel-low button:hover span{color:var(--blue)}
+.rel-low button em{font-style:normal;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .rel-sec .rel-pick button{display:block;padding:20px 22px}
 .rel-sec .rel-pick .rel-top{display:flex;align-items:center;gap:13px}
 .rel-sec .rel-pick .rel-top b{flex:1;min-width:0;font-size:17px;font-weight:600;line-height:1.3}

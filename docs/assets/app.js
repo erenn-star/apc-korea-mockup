@@ -531,17 +531,19 @@
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
     const order = ["bank", "sec", "sto", "pay", "plat", "exch", "cust", "infra", "secd", "chain", "global", "etc"];
     const by = {};
-    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n && (companyById(id) || g === "chain" || g === "global" || n >= 3) && !(g === "etc" && n < 2)) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
+    // 관계 3건 이상은 카드로, 2건 이하는 묶음 아래 접힌 이름 목록으로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
+    ids.forEach((id) => { const n = relsOf(id).length; const g = relGroup(id); if (n) (by[g] = by[g] || []).push({ id, e: relEnt(id), n }); });
     const gs = order.filter((g) => by[g]), nm = Object.fromEntries(REL_GROUPS);
-    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
-      const l = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko")), more = l.length - REL_MAX;
+    return `<nav class="rel-jump" aria-label="관계도 묶음">${gs.map((g) => `<button data-reljump="${g}" class="${g === (relState.group || gs[0]) ? "is-active" : ""}">${nm[g]}<span>${by[g].filter((x) => x.n >= REL_MIN).length || by[g].length}</span></button>`).join("")}</nav>${gs.map((g) => {
+      const all = by[g].sort((a, b) => b.n - a.n || a.e.name.localeCompare(b.e.name, "ko"));
+      const l = all.filter((x) => x.n >= REL_MIN), low = all.filter((x) => x.n < REL_MIN), more = l.length - REL_MAX;
       return `<section class="rel-sec" id="rel-${g}" ${g === (relState.group || gs[0]) ? "" : "hidden"}><ul class="rel-pick">${l.map(({ id, e, n }, k) => {
         const os = uniq(relsOf(id).map((r) => relOther(r, id))).filter((o) => o !== id);
         return `<li ${k >= REL_MAX ? "hidden" : ""}><button data-relfocus="${esc(id)}"><span class="rel-top">${mono(e.name, "", e.website, relLogo(id))}<b>${esc(e.name)}</b><em>${n}</em></span><span class="rel-with">${os.slice(0, 7).map((o) => { const x = relEnt(o), r = relsOf(id).find((y) => relOther(y, id) === o); return mono(x ? x.name : relSideName(r, relKey(r, "from") === o ? "from" : "to"), "sm", x && x.website, relLogo(o)); }).join("")}${os.length > 7 ? `<span class="cm-ocard-more">+${os.length - 7}</span>` : ""}</span></button></li>`;
-      }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}</section>`;
+      }).join("")}</ul>${more > 0 ? `<button class="rmx-more" data-relmore="${g}">${more}곳 더 보기</button>` : ""}${low.length ? `<details class="rel-low"${l.length ? "" : " open"}><summary>관계 2건 이하 ${low.length}곳</summary><ul>${low.map(({ id, e, n }) => `<li><button data-relfocus="${esc(id)}">${mono(e.name, "sm", e.website, relLogo(id))}<span>${esc(e.name)}</span><em>${n}</em></button></li>`).join("")}</ul></details>` : ""}</section>`;
     }).join("")}`;
   }
-  const REL_MAX = 18;
+  const REL_MAX = 18, REL_MIN = 3;
   document.addEventListener("click", (e) => {
     const j = e.target.closest && e.target.closest("[data-reljump]"), m = e.target.closest && e.target.closest("[data-relmore]"), v = e.target.closest && e.target.closest("[data-relview]");
     if (j) { relState.group = j.dataset.reljump; $$(".rel-jump button").forEach((b) => b.classList.toggle("is-active", b === j)); $$(".rel-sec").forEach((x) => { x.hidden = x.id !== "rel-" + relState.group; }); }
