@@ -946,7 +946,7 @@
         <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
-        ${nReq ? `<div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}${law}</div>
+        ${nReq ? `<details class="req-d"><summary>요건 ${nReq}가지</summary><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</details>` : law}</div>
         <div class="licence-side"><strong class="${n ? "" : "zero"}">${n}<small>곳</small></strong>${future(l) ? `<span>${d(l.effective)} 시행 전</span>` : ""}
           ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
       </div>`;

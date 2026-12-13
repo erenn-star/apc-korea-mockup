@@ -1662,3 +1662,7 @@ body.rm-open{overflow:hidden}
 .cm-ocard:hover .cm-ocard-foot,.cm-ocard:focus-visible .cm-ocard-foot{opacity:0}
 .cm-ocard:hover .cm-ocard-blurb,.cm-ocard:focus-visible .cm-ocard-blurb{opacity:1}
 .cm-cats button.is-active,.rel-jump button.is-active{font-weight:700}
+.licence details .req3 ul{margin:0;max-width:none}
+.licence details .req3 li{padding:10px 0;font-size:14.5px}
+.licence details .req3 li:before{display:none}
+.licence details .req3{margin-top:18px}
