@@ -258,11 +258,11 @@
     const lics = arr(VA.licences).map((l) => {
       const n = l.holders_count || 0, future = l.effective && l.effective > TODAY;
       return `<a class="licrow" href="#licences/lic:${esc(l.id)}">
-        <div><h4>${esc(l.name)}</h4><p>${esc(l.regulator)}, ${esc(l.law_short || l.law)}${future ? `, ${d(l.effective)} 시행` : ""}</p></div>
+        <div><h4>${esc(l.name)}</h4>${future ? `<p>${d(l.effective)} 시행</p>` : ""}</div>
         <div class="cnt"><b class="${n ? "" : "zero"}">${n}<small>곳</small></b><span>${future ? "시행 전" : `${esc(l.count_label || "보유")}${l.count_note ? `, ${esc(l.count_note.replace(/\s*\(.*\)$/, ""))}` : ""}`}</span></div></a>`;
     }).join("");
 
-    const news = `<ul class="ov-peek">${arr(NW.news).slice().sort(byDateDesc).slice(0, 4).map((n) => `<li><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><strong>${T(n, "title")} <span aria-hidden="true">↗</span></strong><span>${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${esc(n.outlet || "")}</span></a></li>`).join("")}</ul>`;
+    const news = `<ul class="ov-peek">${arr(NW.news).slice().sort(byDateDesc).slice(0, 4).map((n) => `<li><time>${d(n.date)}</time><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><strong>${T(n, "title")} <span aria-hidden="true">↗</span></strong><span>${esc(n.outlet || "")}${n.source_kind === "secondary" ? ` <em class="sec-tag">보도</em>` : ""}</span></a></li>`).join("")}</ul>`;
     const coMini = `<ul class="mm">${catStats().map((c) => `<li>
       <button data-act="mm" aria-expanded="false"><span class="mm-nm">${esc(c.name)}<b>${c.n}</b></span><span class="mm-logos">${cmLogos(c.list)}</span><span class="pm" aria-hidden="true">+</span></button>
       <div class="mm-body" inert><ul class="mm-cos">${c.list.map((x) => `<li><a href="#companies/${esc(x.id)}"><span class="mm-co">${mono(x.name, "", x.website, x.logo)}<strong>${esc(x.name)}</strong></span><span class="mm-what">${keepTok(x.one_liner)}</span></a></li>`).join("")}</ul></div>
@@ -1125,7 +1125,7 @@
   function newsItem(n) {
     const h = hostOf(n.url);
     const tags = [KIND[n.kind]].concat(arr(n.topics).map((t) => NEWS_TOPIC[t] || t)).filter(Boolean);
-    return `<details class="news-item"><summary><time>${d(n.date)}</time><span class="news-k">${KIND[n.kind] || ""}</span><span class="news-title">${T(n, "title")}</span><span class="news-src">${n.source_kind === "secondary" ? `<em class="sec-tag">보도</em>` : ""}${newsFav(h) ? `<img class="fav-s" src="${esc(newsFav(h))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}</span></summary>
+    return `<details class="news-item"><summary><time>${d(n.date)}</time><span class="news-k">${KIND[n.kind] || ""}</span><span class="news-title">${T(n, "title")}</span><span class="news-src">${newsFav(h) ? `<img class="fav-s" src="${esc(newsFav(h))}" alt="" loading="lazy">` : ""}${esc(n.outlet || "")}${n.source_kind === "secondary" ? ` <em class="sec-tag">보도</em>` : ""}</span></summary>
       <div class="news-body">${n.summary != null ? `<p>${T(n, "summary")}</p>` : ""}
         <div class="news-tags">${tags.map((x) => `<span>${esc(x)}</span>`).join("")}${arr(n.companies).map((c) => `<a href="#news/co:${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}${B(n)}</div>
         <a class="more" href="${esc(n.url || "")}" target="_blank" rel="noopener">${n.source_kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a></div></details>`;

@@ -2756,163 +2756,6 @@
       "vasp_id": "wavebridge-prime"
     },
     {
-      "id": "flybit",
-      "name": "플라이빗",
-      "name_en": "Flybit",
-      "operator": "한국디지털거래소",
-      "category": "exchange",
-      "one_liner": "한국디지털거래소가 운영하는 코인마켓 거래소. 위허브와 양재석 회장이 2026년 5월 지분 인수 계약 체결",
-      "since": null,
-      "website": "https://flybit.com",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-01",
-        "vasp_renewed": "2025-03-22"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2026-05-28",
-          "title": "위허브와 양재석 회장, 플라이빗 지분 65% 인수 계약",
-          "outlet": "파이낸셜뉴스",
-          "url": "https://www.fnnews.com/news/202605280957352617",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "플라이빗 공식 사이트",
-          "url": "https://flybit.com",
-          "kind": "primary"
-        },
-        {
-          "title": "파이낸셜뉴스: 위허브, 플라이빗 인수 (2026.05.28)",
-          "url": "https://www.fnnews.com/news/202605280957352617",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "사이트 열림(첫 화면은 정상, 공지 API는 봇 차단이라 열지 않음). 인수가 끝났다는 공시나 보도는 찾지 못했다. FIU 명단에는 등기임원 변경이 2026-07-01 수리됐고 대표는 김석진 그대로다. 계약 발표문은 최대주주 지배회사 위허브 쪽 발표다.",
-      "vasp_id": "flybit",
-      "logo": "assets/logos/co/flybit.png"
-    },
-    {
-      "id": "coredax",
-      "name": "코어닥스",
-      "name_en": "Coredax",
-      "operator": "코어닥스",
-      "category": "exchange",
-      "one_liner": "2021년 FIU에 신고한 코인마켓 거래소. 갱신 신고 심사 중",
-      "since": null,
-      "website": "https://www.coredax.com",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-17"
-      },
-      "shareholders": null,
-      "group": null,
-      "news": [
-        {
-          "date": "2026-09-02",
-          "title": "금감원 자료, 코어닥스 이용자 보호 보험 미가입",
-          "outlet": "토큰포스트",
-          "url": "https://www.tokenpost.kr/news/policy/401716",
-          "kind": "secondary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "코어닥스 공식 사이트",
-          "url": "https://www.coredax.com",
-          "kind": "primary"
-        },
-        {
-          "title": "토큰포스트: 보험 미가입 거래소 2곳 (2026.09.02)",
-          "url": "https://www.tokenpost.kr/news/policy/401716",
-          "kind": "secondary"
-        }
-      ],
-      "unverified": [],
-      "notes": "사이트는 열리지만 고객 공지는 2026-01-02, 주주 공고는 2026-03-06이 마지막이다. 2024-09-26 본사 이전으로 전면 중단한다고 공지했고 재개 공지는 찾지 못해 실제 거래 여부는 확인 못 함. 2026-03-24 주주총회 안건에 상호 변경이 있었으나 FIU 2026-11-30 명단의 법인명은 코어닥스 그대로다. 대표는 김찬우(2026-03 공고)에서 권웅(FIU 명단)으로 바뀌었다. 보험 미가입은 2026-08-14 기준.",
-      "vasp_id": "coredax",
-      "logo": "assets/logos/co/coredax.png"
-    },
-    {
-      "id": "fobl",
-      "name": "포블",
-      "name_en": "FOBL",
-      "operator": "포블게이트",
-      "category": "exchange",
-      "one_liner": "포블게이트가 운영하는 코인마켓 거래소. 2025년 3월 FIU 갱신 신고 수리",
-      "since": 2019,
-      "website": "https://www.foblgate.com",
-      "licences": [
-        "vasp_exchange_coin"
-      ],
-      "licence_detail": {
-        "vasp_type": "이전, 보관관리, 중개",
-        "vasp_registered": "2021-12-21",
-        "vasp_renewed": "2025-03-22"
-      },
-      "shareholders": "안현준 33.94%, 어국선 30.50%, 이철이 10.00% (2021년 말 기준)",
-      "group": null,
-      "news": [
-        {
-          "date": "2026-04-16",
-          "title": "포블, 2026년 1분기 자산 실사 결과 공개",
-          "outlet": "포블 보도자료",
-          "url": "https://www.foblgate.com/press-release/343",
-          "kind": "primary"
-        },
-        {
-          "date": "2026-03-24",
-          "title": "포블, 타이거리서치와 리서치 제공 협약",
-          "outlet": "포블 보도자료",
-          "url": "https://www.foblgate.com/press-release/340",
-          "kind": "primary"
-        }
-      ],
-      "sources": [
-        {
-          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
-          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
-          "kind": "primary"
-        },
-        {
-          "title": "포블게이트 감사보고서(2021.12) 주석 1. 회사의 개요(주요 주주현황)",
-          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20220413000293&dcmNo=8606349&eleId=3&offset=10356&length=118564&dtd=dart3.xsd",
-          "kind": "primary"
-        },
-        {
-          "title": "포블 공식 사이트",
-          "url": "https://www.foblgate.com",
-          "kind": "primary"
-        }
-      ],
-      "unverified": [],
-      "notes": "영업 중. 공지가 2026-12까지 올라온다(12월 9일 시스템 점검 안내). 2026년 3분기 실사 보고서(10월 1일 기준 100.17%)도 공지했으나 공지 날짜를 확인하지 못해 1분기 보도자료를 소식으로 썼다. 보도자료 게시판은 2026-04-16이 마지막이다. 공지와 보도자료는 자바스크립트 페이지라 API 주소로 읽었다(화면용: https://www.foblgate.com/press-release/343). 주주는 2021년 말 감사보고서가 마지막 공시다.",
-      "vasp_id": "fobl",
-      "logo": "assets/logos/co/fobl.png",
-      "logo_fit": "full"
-    },
-    {
       "id": "cryptocom-korea",
       "name": "크립토닷컴",
       "name_en": "Crypto.com Korea",
@@ -3087,6 +2930,163 @@
       "unverified": [],
       "notes": "OKX벤처스 20%는 공시 원문이 없다(코인원은 감사보고서만 내고 2025년 말 기준이라 거래 전 수치). 회사 발표를 전한 기사와 FIU 대주주 변경 수리(2026-07-22) 기사로 확인했다. 영문 매체(더블록, 코인텔레그래프)는 구주와 신주를 합쳐 19.6%로도 적었다. 같은 조건으로 산 한국투자증권의 2026년 3분기 보고서는 20.00%다. 한국투자증권 글의 게시일은 2026-07-06으로 보이지만 본문은 4일(6월 간담회) 발표다.",
       "logo": "assets/logos/co/okx.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "flybit",
+      "name": "플라이빗",
+      "name_en": "Flybit",
+      "operator": "한국디지털거래소",
+      "category": "exchange",
+      "one_liner": "한국디지털거래소가 운영하는 코인마켓 거래소. 위허브와 양재석 회장이 2026년 5월 지분 인수 계약 체결",
+      "since": null,
+      "website": "https://flybit.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-01",
+        "vasp_renewed": "2025-03-22"
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [
+        {
+          "date": "2026-05-28",
+          "title": "위허브와 양재석 회장, 플라이빗 지분 65% 인수 계약",
+          "outlet": "파이낸셜뉴스",
+          "url": "https://www.fnnews.com/news/202605280957352617",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "플라이빗 공식 사이트",
+          "url": "https://flybit.com",
+          "kind": "primary"
+        },
+        {
+          "title": "파이낸셜뉴스: 위허브, 플라이빗 인수 (2026.05.28)",
+          "url": "https://www.fnnews.com/news/202605280957352617",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [],
+      "notes": "사이트 열림(첫 화면은 정상, 공지 API는 봇 차단이라 열지 않음). 인수가 끝났다는 공시나 보도는 찾지 못했다. FIU 명단에는 등기임원 변경이 2026-07-01 수리됐고 대표는 김석진 그대로다. 계약 발표문은 최대주주 지배회사 위허브 쪽 발표다.",
+      "vasp_id": "flybit",
+      "logo": "assets/logos/co/flybit.png"
+    },
+    {
+      "id": "coredax",
+      "name": "코어닥스",
+      "name_en": "Coredax",
+      "operator": "코어닥스",
+      "category": "exchange",
+      "one_liner": "2021년 FIU에 신고한 코인마켓 거래소. 갱신 신고 심사 중",
+      "since": null,
+      "website": "https://www.coredax.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "매도와 매수, 교환, 이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-17"
+      },
+      "shareholders": null,
+      "group": null,
+      "news": [
+        {
+          "date": "2026-09-02",
+          "title": "금감원 자료, 코어닥스 이용자 보호 보험 미가입",
+          "outlet": "토큰포스트",
+          "url": "https://www.tokenpost.kr/news/policy/401716",
+          "kind": "secondary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "코어닥스 공식 사이트",
+          "url": "https://www.coredax.com",
+          "kind": "primary"
+        },
+        {
+          "title": "토큰포스트: 보험 미가입 거래소 2곳 (2026.09.02)",
+          "url": "https://www.tokenpost.kr/news/policy/401716",
+          "kind": "secondary"
+        }
+      ],
+      "unverified": [],
+      "notes": "사이트는 열리지만 고객 공지는 2026-01-02, 주주 공고는 2026-03-06이 마지막이다. 2024-09-26 본사 이전으로 전면 중단한다고 공지했고 재개 공지는 찾지 못해 실제 거래 여부는 확인 못 함. 2026-03-24 주주총회 안건에 상호 변경이 있었으나 FIU 2026-11-30 명단의 법인명은 코어닥스 그대로다. 대표는 김찬우(2026-03 공고)에서 권웅(FIU 명단)으로 바뀌었다. 보험 미가입은 2026-08-14 기준.",
+      "vasp_id": "coredax",
+      "logo": "assets/logos/co/coredax.png"
+    },
+    {
+      "id": "fobl",
+      "name": "포블",
+      "name_en": "FOBL",
+      "operator": "포블게이트",
+      "category": "exchange",
+      "one_liner": "포블게이트가 운영하는 코인마켓 거래소. 2025년 3월 FIU 갱신 신고 수리",
+      "since": 2019,
+      "website": "https://www.foblgate.com",
+      "licences": [
+        "vasp_exchange_coin"
+      ],
+      "licence_detail": {
+        "vasp_type": "이전, 보관관리, 중개",
+        "vasp_registered": "2021-12-21",
+        "vasp_renewed": "2025-03-22"
+      },
+      "shareholders": "안현준 33.94%, 어국선 30.50%, 이철이 10.00% (2021년 말 기준)",
+      "group": null,
+      "news": [
+        {
+          "date": "2026-04-16",
+          "title": "포블, 2026년 1분기 자산 실사 결과 공개",
+          "outlet": "포블 보도자료",
+          "url": "https://www.foblgate.com/press-release/343",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-03-24",
+          "title": "포블, 타이거리서치와 리서치 제공 협약",
+          "outlet": "포블 보도자료",
+          "url": "https://www.foblgate.com/press-release/340",
+          "kind": "primary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "FIU, 가상자산사업자 신고 현황(2026.11.30. 기준) 및 첨부 「가상자산사업자 신고에 관한 정보공개 현황」",
+          "url": "https://www.kofiu.go.kr/kor/notification/notice_view.do?ntcnYardOrdrNo=194",
+          "kind": "primary"
+        },
+        {
+          "title": "포블게이트 감사보고서(2021.12) 주석 1. 회사의 개요(주요 주주현황)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20220413000293&dcmNo=8606349&eleId=3&offset=10356&length=118564&dtd=dart3.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "포블 공식 사이트",
+          "url": "https://www.foblgate.com",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [],
+      "notes": "영업 중. 공지가 2026-12까지 올라온다(12월 9일 시스템 점검 안내). 2026년 3분기 실사 보고서(10월 1일 기준 100.17%)도 공지했으나 공지 날짜를 확인하지 못해 1분기 보도자료를 소식으로 썼다. 보도자료 게시판은 2026-04-16이 마지막이다. 공지와 보도자료는 자바스크립트 페이지라 API 주소로 읽었다(화면용: https://www.foblgate.com/press-release/343). 주주는 2021년 말 감사보고서가 마지막 공시다.",
+      "vasp_id": "fobl",
+      "logo": "assets/logos/co/fobl.png",
       "logo_fit": "full"
     },
     {
