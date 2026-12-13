@@ -243,7 +243,7 @@
     pool.forEach((i) => { const t = arr(i.topics)[0]; if (recent.length < 4 && !seen.has(t)) { seen.add(t); recent.push(i); } });
     pool.forEach((i) => { if (recent.length < 4 && !recent.includes(i)) recent.push(i); });
     recent.sort(byDateDesc);
-    const progress = `<ul class="ov-peek ov-progress">${recent.map((i) => `<li><time>${d(i.date)}</time><div><a href="#regulation"><strong>${T(i, "title")}</strong><span>${stChip(i.status)} ${[i.status === "bill" ? evName(i) : "", i.issuer].filter(Boolean).map(esc).join(", ")} ${B(i)}</span></a>${stepsBar(i)}</div></li>`).join("")}</ul>`;
+    const progress = `<ul class="ov-peek ov-progress">${recent.map((i) => `<li><time>${d(i.date)}</time><div><a href="#regulation"><strong>${T(i, "title")}</strong>${i.one_liner ? `<span class="ov-desc">${T(i, "one_liner")}</span>` : ""}<span>${stChip(i.status)} ${[i.status === "bill" ? evName(i) : "", i.issuer].filter(Boolean).map(esc).join(", ")} ${B(i)}</span></a>${stepsBar(i)}</div></li>`).join("")}</ul>`;
 
     const regs = `<ul class="regs">${arr(REG.regulators).map((r) => `
       <li class="acc">
