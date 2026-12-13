@@ -924,6 +924,7 @@
   }
   function vaspCat(v) { return v.category === "custody" || v.category === "wallet" ? "custody_wallet" : v.category; }
   const LT_MAX = 10; // 표에서 먼저 보여 주는 회사 수
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-reqtoggle]"); if (!b) return; licState.req = !licState.req; const box = b.closest(".licence"); if (box) box.classList.toggle("req-open", licState.req); b.setAttribute("aria-expanded", licState.req); });
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-ltmore]")) { licState.more = true; renderFinder(); } });
   /* 라이선스로 찾기: 카드로 라이선스를 고르고, 그 라이선스의 설명과 요건, 가진 회사를 차례로 본다 */
   function renderFinder() {
@@ -942,13 +943,14 @@
     const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "요건", items: arr(l.requirements), keys: arr(l.requirement_keys) }];
     const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
     const law = l.law ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : "";
-    const info = `<div class="licence" id="lic-${esc(l.id)}">
+    const info = `<div class="licence${licState.req ? " req-open" : ""}" id="lic-${esc(l.id)}">
         <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
-        ${nReq ? `<details class="req-d"><summary>요건 ${nReq}가지</summary><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</details>` : law}</div>
+        ${nReq ? `<div class="req-d"><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</div>` : law}</div>
         <div class="licence-side"><strong class="${n ? "" : "zero"}">${n}<small>곳</small></strong>${future(l) ? `<span>${d(l.effective)} 시행 전</span>` : ""}
-          ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
+          ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}
+          ${nReq ? `<button class="req-btn" data-reqtoggle aria-expanded="${!!licState.req}">요건 ${nReq}가지<i></i></button>` : ""}</div>
       </div>`;
     // 가진 회사
     const hs = arr(VA.vasps).filter((v) => v.licence === l.id), gone = arr(VA.pipeline).filter((p) => p.licence === l.id);

@@ -1667,3 +1667,12 @@ body.rm-open{overflow:hidden}
 .licence details .req3 li:before{display:none}
 .licence details .req3{margin-top:18px}
 .cm-cats button,.rel-jump button{transition:color .12s}
+.licence .req-d{display:none}
+.licence.req-open .req-d{display:block}
+.licence .req-d .req3{margin-top:26px}
+.req-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:200px;margin-top:22px;padding:9px 14px;border:1px solid var(--rule-2);border-radius:10px;background:var(--surface);font-size:15px;font-weight:500;color:var(--ink);transition:border-color .15s,color .15s,background .15s}
+.req-btn i{width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.req-btn:hover{border-color:var(--blue);color:var(--blue)}
+.req-btn[aria-expanded=true]{background:var(--blue-50);border-color:var(--blue);color:var(--blue)}
+.req-btn[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
+.licence-side .more{display:block}
