@@ -1680,3 +1680,6 @@ body.rm-open{overflow:hidden}
 .licence.req-open .req-d{display:grid;grid-template-rows:1fr;opacity:1}
 .licence .req-in{overflow:hidden;min-height:0}
 .cm-ocard-body{min-height:46px}.cm-ocard-body .cm-ocard-blurb{top:0}
+.cm-co-news>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.siblings{display:none}
+.ftr{display:none}

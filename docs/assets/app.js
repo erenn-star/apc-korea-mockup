@@ -387,7 +387,7 @@
     const n = coNews(c)[0];
     return `<li><button class="cm-co ${coState.open === c.id ? "is-open" : ""}" data-co="${esc(c.id)}">
       ${isNew(c) ? newDot : ""}<span class="cm-co-head">${mono(c.name, "lg", c.website, c.logo)}<span class="cm-name"><span>${esc(c.name)}</span>${coSub(c) ? `<em>${esc(coSub(c))}</em>` : ""}</span></span>
-      <span class="cm-co-what">${esc(c.one_liner || "")}</span>
+      <span class="cm-co-what">${esc(String(c.one_liner || "").split(/\.\s/)[0].replace(/\.$/, ""))}</span>
       ${n ? `<span class="cm-co-news"><span><time>${d(n.date)}</time>${esc(n.title)}</span></span>` : ""}
     </button></li>`;
   }
