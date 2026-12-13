@@ -441,31 +441,44 @@
     if (!c || !cm) return;
     coState.open = id; cmByHover = false;
     $$(".cm-co", cm).forEach((b) => b.classList.toggle("is-open", b.dataset.co === id));
-    const old = $("#cmCard"); if (old) old.remove();
+    const old = $("#cmCard"), had = !!old; if (old) old.remove();
     const rels = arr(CO.relationships).filter((r) => r.to === id || r.from === id || r.from_company === id || r.to_company === id);
     const vasp = arr(VA.vasps).find((v) => v.id === (c.vasp_id || id));
     const gl = CO.licence_glossary || {};
-    const news = coNews(c).slice(0, 3);
-    const facts = [
-      arr(c.licences).length ? `라이선스: ${c.licences.map((l) => esc(gl[l] || CO_LIC[l] || l)).join(", ")}` : "",
-      vasp && vasp.bank ? `원화 실명계좌: ${esc(vasp.bank)}` : arr(c.licences).includes("vasp_exchange_coin") ? "원화 실명계좌: 없음(코인마켓)" : "",
+    const allNews = coNews(c), news = allNews.slice(0, 4);
+    const site = c.website ? c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
+    const rows = [
+      ["카테고리", esc(catName(c.category))],
+      c.since ? ["설립", `${esc(c.since)}년`] : null,
+      arr(c.licences).length ? ["라이선스", c.licences.map((l) => esc(gl[l] || CO_LIC[l] || l)).join(", ")] : null,
+      vasp && vasp.bank ? ["원화 실명계좌", esc(vasp.bank)] : arr(c.licences).includes("vasp_exchange_coin") ? ["원화 실명계좌", "없음(코인마켓)"] : null,
+      site ? ["웹사이트", `<a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(site)} ↗</a>`] : null,
     ].filter(Boolean);
-    const card = document.createElement("div");
-    card.className = "cm-card"; card.id = "cmCard"; card.setAttribute("role", "dialog");
+    const order = $$(".cm-co", cm).map((b) => b.dataset.co), ix = order.indexOf(id);
+    const step = (k) => (order.length > 1 && ix >= 0 ? order[(ix + k + order.length) % order.length] : "");
+    const relRow = (r) => { const mine = r.from === id || r.from_company === id; return `<li><span>${esc(mine ? r.to_name : r.from_name)}</span><em>${esc(r.short || r.label || "")}</em></li>`; };
+    const REL_SHOW = 6;
+    let dim = $("#cmDim");
+    if (!dim) { dim = document.createElement("div"); dim.id = "cmDim"; dim.className = "co-dim"; document.body.appendChild(dim); }
+    const card = document.createElement("aside");
+    card.className = "co-panel"; card.id = "cmCard"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", c.name);
     card.innerHTML = `
-      <div class="cm-card-head">${mono(c.name, "lg", c.website, c.logo)}<div><strong>${T(c, "name")}</strong><em>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(", "))}</em></div><button class="cm-card-x" data-act="cmclose" aria-label="닫기">×</button></div>
-      <div class="cm-card-meta"><span class="tag">${esc(catName(c.category))}</span>${c.since ? `<span>운영 법인 ${esc(c.since)}년 설립</span>` : ""}${B(c, "편집")}</div>
-      <p class="cm-card-what">${T(c, "one_liner")}</p>
-      ${facts.length ? `<ul class="cm-card-facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
-      ${news.length ? `<div class="cm-card-news"><h4>최근 소식 <span>${coNews(c).length}건</span></h4>
-        <ul>${news.map((n) => `<li><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><time>${d(n.date)}</time><span>${T(n, "title")}${n.kind === "secondary" ? ` <em class="sec-tag">보도</em>` : ""}</span></a></li>`).join("")}</ul></div>` : ""}
-      <div class="cm-card-foot">${c.website ? `<a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))} ↗</a>` : "<span></span>"}${rels.length ? `<button class="link" data-relfocus="${esc(id)}">관계 ${rels.length}건 보기 →</button>` : ""}</div>
-      ${arr(c.sources).length ? `<details class="cm-card-src"><summary>출처 ${c.sources.length}건</summary>${c.sources.map((x) => `<p>${srcLink(x)}</p>`).join("")}</details>` : ""}`;
-    cm.appendChild(card);
-    const btn = $(`.cm-co[data-co="${CSS.escape(id)}"]`, cm);
-    if (window.innerWidth < 720 || !btn) { card.classList.add("is-sheet"); }
-    else placeCard(card, btn, cm);
-    requestAnimationFrame(() => card.classList.add("is-in"));
+      <div class="co-panel-top"><div class="cm-card-head">${mono(c.name, "lg", c.website, c.logo)}<div><strong>${T(c, "name")}</strong><em>${esc([c.name_en, c.operator && c.operator !== c.name ? c.operator : ""].filter(Boolean).join(", "))}</em></div><button class="cm-card-x" data-act="cmclose" aria-label="닫기">×</button></div>
+        <div class="co-chips"><span class="is-cat">${esc(catName(c.category))}</span>${c.since ? `<span>${esc(c.since)}년 설립</span>` : ""}${isNew(c) ? `<span>${newDot}이번 달 신규 소식</span>` : ""}${B(c, "편집")}</div></div>
+      <div class="co-panel-body">
+        <p class="co-lead">${T(c, "one_liner")}</p>
+        <section><h4>기본 정보</h4><dl class="co-kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></section>
+        ${news.length ? `<section><h4>최근 소식 <span>${allNews.length}건</span></h4>
+          <ul class="co-list co-news">${news.map((n) => `<li><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><time>${d(n.date)}</time><span>${T(n, "title")}${n.outlet ? `<small>${esc(n.outlet)}${n.kind === "secondary" ? ", 보도" : ""}</small>` : ""}</span></a></li>`).join("")}</ul></section>` : ""}
+        ${rels.length ? `<section><h4>관계 <span>${rels.length}건</span></h4>
+          <ul class="co-list co-rels">${rels.slice(0, REL_SHOW).map(relRow).join("")}</ul>${rels.length > REL_SHOW ? `<p class="co-more">외 ${rels.length - REL_SHOW}건</p>` : ""}</section>` : ""}
+        ${arr(c.sources).length ? `<details class="cm-card-src"><summary>출처 ${c.sources.length}건</summary>${c.sources.map((x) => `<p>${srcLink(x)}</p>`).join("")}</details>` : ""}
+      </div>
+      <div class="co-panel-foot">${rels.length ? `<button class="co-go" data-relfocus="${esc(id)}">관계도에서 보기 →</button>` : "<span></span>"}
+        ${step(1) ? `<div class="co-step"><button data-costep="${esc(step(-1))}" aria-label="이전 기업">←</button><button data-costep="${esc(step(1))}" aria-label="다음 기업">→</button></div>` : ""}</div>`;
+    document.body.appendChild(card);
+    if (had) { card.classList.add("is-in", "no-anim"); dim.classList.add("is-in"); }
+    else requestAnimationFrame(() => { card.classList.add("is-in"); dim.classList.add("is-in"); });
   }
   /* 상세 팝업 자리: 아래, 위, 옆 순서로 잘리지 않고 다 보이는 쪽에 띄운다.
      셋 다 안 되면 회사 카드를 덮더라도 화면 안에 다 보이게 하고, 화면보다 길 때만 안에서 스크롤한다 */
@@ -489,19 +502,9 @@
   /* 마우스가 있는 화면에서는 회사 카드에 올리면 바로 상세가 열린다. 팝업 안으로 옮겨도 유지, 둘 다 벗어나면 닫힘 */
   const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   let cmHoverT = null, cmByHover = false;
-  document.addEventListener("mouseover", (e) => {
-    if (!canHover() || !e.target.closest) return;
-    const b = e.target.closest("#cm .cm-co");
-    if (e.target.closest("#cmCard")) { clearTimeout(cmHoverT); return; }
-    if (b) {
-      clearTimeout(cmHoverT);
-      if (coState.open !== b.dataset.co) cmHoverT = setTimeout(() => { setHash("#companies/" + b.dataset.co); openCompany(b.dataset.co); cmByHover = true; }, 150);
-      return;
-    }
-    if (cmByHover && coState.open && $("#cmCard")) { clearTimeout(cmHoverT); cmHoverT = setTimeout(closeCompany, 250); }
-  });
   function closeCompany() {
     const card = $("#cmCard"); if (card) card.remove();
+    const dim = $("#cmDim"); if (dim) dim.remove();
     coState.open = null;
     $$(".cm-co.is-open").forEach((b) => b.classList.remove("is-open"));
     if (/^#companies\/(?!cat:|rel$|rm:)/.test(curHash)) setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat);
@@ -604,6 +607,7 @@
     relmState.path.pop(); setHash(rmHash(relmState.path), false); renderRelMap();
   }
   function showRelMap(path) {
+    { const cc = $("#cmCard"), dd = $("#cmDim"); if (cc) cc.remove(); if (dd) dd.remove(); coState.open = null; $$(".cm-co.is-open").forEach((b) => b.classList.remove("is-open")); }
     relmState.path = path.slice();
     let m = $("#relm");
     if (!m) {
@@ -1328,11 +1332,12 @@
     // 기업
     if (act === "cmclose") { closeCompany(); return; }
     if (t.dataset.cat && t.closest("#cm")) { coState.cat = t.dataset.cat; coState.q = ""; coState.open = null; setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat, true); renderCm(); if (!t.closest("#coCats")) $("#cm").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (t.dataset.costep) { setHash("#companies/" + t.dataset.costep); openCompany(t.dataset.costep); return; }
     if (t.dataset.co) {
       const c = companyById(t.dataset.co);
       if (!c) return;
       if (!t.closest("#cm")) { go("#companies/" + c.id); return; }
-      if (coState.open === c.id) { if (!canHover()) closeCompany(); return; }
+      if (coState.open === c.id) return;
       setHash("#companies/" + c.id); openCompany(c.id); return;
     }
     if (t.dataset.relfocus) { openRelMap(t.dataset.relfocus); return; }
@@ -1363,7 +1368,7 @@
     if (e.target.id === "licSearch") { licState.q = e.target.value; renderFinder(); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeCompany(); leaveRelMap(); } });
-  document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest('[data-co], a[href^="#companies/"]')) closeCompany(); });
+  document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest('[data-co], [data-costep], a[href^="#companies/"], .rq-bar, .rq-pop, .rq-list')) closeCompany(); });
   // 파비콘이 없거나 너무 작으면 이니셜만 남김
   document.addEventListener("error", (e) => { if (e.target.classList && e.target.classList.contains("fav")) e.target.remove(); }, true);
   document.addEventListener("load", (e) => { const t = e.target; if (t.classList && t.classList.contains("fav")) { if (!t.classList.contains("real") && t.naturalWidth < 32) t.remove(); else t.classList.add("ok"); } }, true);
