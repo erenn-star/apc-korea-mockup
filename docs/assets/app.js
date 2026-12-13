@@ -308,7 +308,7 @@
     return `<div class="prog rg-row"><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}${eff ? `<span class="rg-eff">${eff.replace(/<[^>]+>/g, "")}</span>` : ""}</div><div class="rg-what">
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
       <p class="rg-sum">${T(i, "summary")}</p>${steps}
-      <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.bill_no ? `<span>의안 ${esc(i.bill_no)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "보도 보기" : "원문 보기"} ↗</a>` : ""}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}</div>
+      <div class="rg-meta">${arr(i.topics).map((t) => `<span>${esc(TOPIC[t] || t)}</span>`).join("")}${i.issuer ? `<span>${esc(i.issuer)}</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "보도 보기" : "원문 보기"} ↗</a>` : ""}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}</div>
       ${i.fp && i.fp.url ? `<div class="fp">포필러스 리서치: ${ext(i.fp.url, i.fp.title)}</div>` : ""}
     </div></div>`;
   }
@@ -837,7 +837,7 @@
     return `<li class="rg-row" ${hide ? "hidden" : ""}><div class="rg-when"><time>${d(i.date)}</time>${stChip(i.status)}</div><div class="rg-what">
       <h4>${i.source && i.source.url ? `<a href="${esc(i.source.url)}" target="_blank" rel="noopener">${T(i, "title")}</a>` : T(i, "title")} ${B(i)}</h4>
       <p class="rg-sum">${T(i, "summary")}</p>
-      <p class="rg-meta">${[i.issuer, i.bill_no ? `의안 ${i.bill_no}` : "", st ? `국회 ${st}` : "", i.effective && i.effective > TODAY ? `${d(i.effective)} 시행` : ""].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : ""}${i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" title="${esc(i.fp.title || "")}" target="_blank" rel="noopener">포필러스 리서치 ↗</a>` : ""}</p>
+      <p class="rg-meta">${[i.issuer, st ? `국회 ${st}` : "", i.effective && i.effective > TODAY ? `${d(i.effective)} 시행` : ""].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("")}${i.source && i.source.kind === "secondary" ? `<span class="sec-tag">보도</span>` : ""}${i.source && i.source.url ? `<a class="more" href="${esc(i.source.url)}" target="_blank" rel="noopener">${i.source.kind === "secondary" ? "기사 보기" : "원문 보기"} ↗</a>` : ""}${i.fp && i.fp.url ? `<a class="more" href="${esc(i.fp.url)}" title="${esc(i.fp.title || "")}" target="_blank" rel="noopener">포필러스 리서치 ↗</a>` : ""}</p>
     </div></li>`;
   }
   const DOC_MAX = 5; // 묶음(연도, 주제)마다 먼저 보여 주는 문서 수. 상태로 거른 때는 모두 보여 준다
@@ -880,7 +880,7 @@
   }
   function stageLabel(i) { return i.stage ? STAGES[i.stage.current] || "" : ""; }
   function billList(list) {
-    return `<table class="doc-table" style="margin-top:12px"><tbody>${list.map((b) => `<tr><td style="white-space:normal">${b.source && b.source.url ? `<a href="${esc(b.source.url)}" target="_blank" rel="noopener">${T(b, "title")}</a>` : T(b, "title")} ${B(b)}<div class="mut" style="font-size:13px;margin-top:3px">${T(b, "summary")}</div></td><td class="hide-sm" style="white-space:nowrap">${b.bill_no ? `의안 ${esc(b.bill_no)}` : ""}</td><td style="white-space:nowrap">${esc(stageLabel(b))}</td></tr>`).join("")}</tbody></table>`;
+    return `<table class="doc-table" style="margin-top:12px"><tbody>${list.map((b) => `<tr><td style="white-space:normal">${b.source && b.source.url ? `<a href="${esc(b.source.url)}" target="_blank" rel="noopener">${T(b, "title")}</a>` : T(b, "title")} ${B(b)}<div class="mut" style="font-size:13px;margin-top:3px">${T(b, "summary")}</div></td><td style="white-space:nowrap">${esc(stageLabel(b))}</td></tr>`).join("")}</tbody></table>`;
   }
   function bundleItem(g, hide) {
     return `<li class="rg-row" ${hide ? "hidden" : ""}><div class="rg-when"><time>${d(g.date)}</time>${stChip("bill")}</div><div class="rg-what">
@@ -946,7 +946,7 @@
     const n = +l.holders_count || 0;
     const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "요건", items: arr(l.requirements), keys: arr(l.requirement_keys) }];
     const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
-    const law = l.law ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : "";
+    const law = l.law ? `<p class="req-law"><span>근거 법령</span>${l.law_url ? `<a class="link ext" href="${esc(l.law_url)}" target="_blank" rel="noopener">${T(l, "law")}</a>` : T(l, "law")}</p>` : "";
     const info = `<div class="licence${licState.req ? " req-open" : ""}" id="lic-${esc(l.id)}">
         <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3><p class="licence-by">${esc(l.regulator)}${l.law_short ? `, ${esc(l.law_short)}` : ""}</p>
         <p class="licence-covers">${T(l, "covers")}</p>
