@@ -1224,14 +1224,14 @@
     if (isOverlay(full)) {
       const path = full.slice("#companies/rm:".length).split("+").map(decodeURIComponent).filter(Boolean);
       if (!$("#cm")) { renderView(rmUnder && !isOverlay(rmUnder) ? rmUnder : "#companies", y); }
-      else if (y != null) window.scrollTo({ top: y, behavior: "instant" });
+      else if (y != null) window.scrollTo({ top: y, behavior: "smooth" });
       showRelMap(path);
       return;
     }
     const same = $("#relm") && full === rmUnder && $("#cm");
     closeRelMap();
     lastHash = full;
-    if (same) { if (y != null) window.scrollTo({ top: y, behavior: "instant" }); return; }
+    if (same) { if (y != null) window.scrollTo({ top: y, behavior: "smooth" }); return; }
     renderView(full, y);
   }
   function renderView(full, y) {
@@ -1259,7 +1259,7 @@
     if (cur === "licences") { if (!arg) setHash(licHash(), false); renderFinder(); renderTrend(); }
     if (cur === "news") renderNews();
     const target = back ? null : arg === "qa" ? $("#qa") : cur === "licences" && (arg.startsWith("lic:") || arg.startsWith("co:")) ? $("#licFinder") : null;
-    if (back) { window.scrollTo({ top: y, behavior: "instant" }); setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 80); }
+    if (back) { window.scrollTo({ top: y, behavior: "smooth" }); setTimeout(() => window.scrollTo({ top: y, behavior: "smooth" }), 80); }
     else if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     // 다른 탭으로 옮기면 항상 맨 위에서 시작. 같은 탭 안의 이동은 자리를 지킴
     else if (newTab) window.scrollTo({ top: 0, behavior: "instant" });
