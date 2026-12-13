@@ -1618,11 +1618,12 @@ body.rm-open{overflow:hidden}
 .sl-q .pb{display:block;height:10px}
 .rel-lead + .sec{margin-top:36px}
 /* 카테고리 탭: 얇은 테두리 칩 (마켓맵, 관계도 공통) */
-.cm-cats,.rel-jump{gap:12px 30px}
-.cm-cats button,.rel-jump button{padding:0 0 9px;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:17px;font-weight:500;color:var(--ink-2);background:transparent;white-space:nowrap}
+.cm-cats,.rel-jump{display:flex;flex-wrap:wrap;gap:0 24px;padding:0;margin-bottom:30px;border-bottom:1px solid var(--rule-2)}
+.cm-cats button,.rel-jump button{padding:10px 0 11px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:15.5px;font-weight:400;color:var(--ink-3);background:transparent;white-space:nowrap}
 .cm-cats button:hover,.rel-jump button:hover{color:var(--ink)}
-.cm-cats button.is-active,.rel-jump button.is-active{color:var(--blue);font-weight:600;border-bottom-color:var(--blue)}
-.cm-cats span,.rel-jump span{margin-left:6px;font-size:13px;font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.cm-cats button.is-active,.rel-jump button.is-active{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.cm-cats span,.rel-jump span{margin-left:5px;font-size:13px;font-weight:400;color:var(--rule-2);font-variant-numeric:tabular-nums}
+.cm-cats button.is-active span,.rel-jump button.is-active span{color:var(--ink-3)}
 /* 자주 묻는 질문: 열 머리글 */
 .cid-lg{display:flex;justify-content:flex-end;margin-top:8px}
 .cid th.cid-t h3{margin:0;font-size:inherit;font-weight:500;color:var(--ink-3)}
