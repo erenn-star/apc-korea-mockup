@@ -361,6 +361,8 @@
       <div class="foot"><span class="${c.news ? "live" : ""}">${c.news ? `이번 달 뉴스에 ${c.news}곳` : "이번 달 뉴스 없음"}</span><span>→</span></div></a>`;
   }
 
+  // 해시 인자 "lic:exchange&sub:won" 을 { lic: "exchange", sub: "won" } 로 읽음
+  const argMap = (arg) => Object.fromEntries((arg || "").split("&").filter(Boolean).map((s) => { const i = s.indexOf(":"); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 1)]; }));
   const coState = { cat: "all", q: "", open: null };
   function viewCompanies(arg) {
     coState.open = null;
@@ -500,7 +502,7 @@
     const card = $("#cmCard"); if (card) card.remove();
     coState.open = null;
     $$(".cm-co.is-open").forEach((b) => b.classList.remove("is-open"));
-    if (/^#companies\/(?!cat:|rel$)/.test(curHash)) setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat);
+    if (/^#companies\/(?!cat:|rel$|rm:)/.test(curHash)) setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat);
   }
   function closeDrawer() {
     $("#drawer").classList.remove("open");
@@ -576,10 +578,28 @@
   const REL_KIND = { equity: "지분", subsidiary: "계열사", contract: "사업 계약", poc: "공동 실증", mou: "업무협약" };
   const relmState = { path: [] };
   function relsOf(id) { return arr(CO.relationships).filter((r) => relKey(r, "from") === id || r.from === id || relKey(r, "to") === id || r.to === id); }
-  function openRelMap(id, push) {
+  const rmHash = (path) => "#companies/rm:" + path.map(encodeURIComponent).join("+");
+  function openRelMap(id, deeper) {
     id = (relEnt(id) || {}).id || id;
-    if (push) relmState.path.push(id); else relmState.path = [id];
-    closeCompany();
+    const open = !!$("#relm") && isOverlay(curHash);
+    const path = deeper && open ? relmState.path.concat(id) : [id];
+    if (!open) { closeCompany(); rmUnder = curHash; }
+    const depth = open && history.state && history.state.rmDepth ? history.state.rmDepth + 1 : 1;
+    setHash(rmHash(path), true, { rmDepth: depth });
+    showRelMap(path);
+  }
+  function leaveRelMap() {
+    if (!$("#relm")) return;
+    const n = history.state && history.state.rmDepth;
+    if (n) { history.go(-n); return; }
+    closeRelMap(); setHash(rmUnder || "#companies", false);
+  }
+  function relMapBack() {
+    if (history.state && history.state.rmDepth > 1) { history.back(); return; }
+    relmState.path.pop(); setHash(rmHash(relmState.path), false); renderRelMap();
+  }
+  function showRelMap(path) {
+    relmState.path = path.slice();
     let m = $("#relm");
     if (!m) {
       m = document.createElement("div"); m.id = "relm"; m.className = "rm-wrap";
@@ -865,10 +885,16 @@
      ========================================================= */
   const licState = { mode: "lic", lic: "exchange", sub: "all", co: null, q: "" };
   // 라이선스 카드에 쓰는 짧은 이름
+  const licHash = () => (licState.mode === "co" ? "#licences/co" + (licState.co ? ":" + licState.co : "") : "#licences/lic:" + licState.lic + (licState.sub && licState.sub !== "all" ? "&sub:" + licState.sub : ""));
   const LIC_CARD = { exchange: "거래소 신고", custody_wallet: "수탁, 지갑 신고", fx_transfer: "가상자산이전업 등록", sto_otc: "장외거래중개업 인가", sto_issuer_account: "발행인계좌관리기관 등록" };
   function viewLicences(arg) {
-    if (arg && arg.startsWith("lic:")) { licState.mode = "lic"; licState.lic = arg.slice(4); licState.sub = "all"; licState.more = false; }
-    if (arg && arg.startsWith("co:")) { licState.mode = "co"; licState.co = arg.slice(3); }
+    const kv = argMap(arg);
+    if ("co" in kv) { licState.mode = "co"; if (kv.co) licState.co = kv.co; }
+    else {
+      licState.mode = "lic";
+      if (kv.lic && kv.lic !== licState.lic) { licState.lic = kv.lic; licState.more = false; }
+      licState.sub = kv.sub || "all";
+    }
     const finder = `
       <div class="lf-mode" id="licMode"><button data-mode="lic" aria-pressed="${licState.mode === "lic"}">라이선스로 찾기</button><button data-mode="co" aria-pressed="${licState.mode === "co"}">기업으로 찾기</button></div>
       <div id="licFinder"></div>`;
@@ -1060,8 +1086,12 @@
      (5) 뉴스
      ========================================================= */
   const newsState = { kind: "all", topic: null, co: null, limit: 20 };
+  const newsHash = () => { const a = [newsState.topic && "topic:" + newsState.topic, newsState.kind !== "all" && "kind:" + newsState.kind, newsState.co && "co:" + encodeURIComponent(newsState.co)].filter(Boolean).join("&"); return "#news" + (a ? "/" + a : ""); };
   function viewNews(arg) {
-    if (arg && arg.startsWith("co:")) newsState.co = decodeURIComponent(arg.slice(3));
+    const kv = argMap(arg);
+    const topic = kv.topic || null, kind = kv.kind || "all";
+    if (topic !== newsState.topic || kind !== newsState.kind) newsState.limit = 20;
+    newsState.topic = topic; newsState.kind = kind; newsState.co = kv.co ? decodeURIComponent(kv.co) : null;
     const asa = arr(NW.asa);
     const asaBlock = asa.length ? `<div class="asa"><h3><img class="on-light" src="assets/brand/logo-wordmark-color.svg" alt="Asia Stablecoin Alliance" height="28"><img class="on-dark" src="assets/brand/asa-wordmark-white.svg" alt="Asia Stablecoin Alliance" height="28"><span class="asa-tag">파트너</span></h3>
       <div class="items">${asa.slice(0, 3).map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener"><time>${d(a.date)}</time> ${B(a)}<b>${T(a, "title")}</b><p>${T(a, "summary")}</p></a>`).join("")}</div></div>` : `<div class="asa"><h3>ASIA STABLECOIN ALLIANCE</h3><p class="sub" style="margin-top:8px;font-size:14.5px">한국 관련 ASA 소식이 여기에 표시된다.</p></div>`;
@@ -1169,13 +1199,41 @@
      라우터와 이벤트
      ========================================================= */
   let curHash = (() => { try { return location.hash || window.APC_START || "#overview"; } catch (e) { return window.APC_START || "#overview"; } })();
-  function setHash(h, push) {
+  // 뒤로가기 원칙: 탭, 카테고리, 라이선스 카드, 찾기 방식, 고른 기업, 뉴스 주제, 관계도 창은 기록을 남김.
+  // 검색어, 세부 필터, 펼치기는 주소만 바꾸고 기록은 남기지 않음. 돌아오면 스크롤 위치까지 되살림
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  const isOverlay = (h) => /^#companies\/rm:/.test(h || "");
+  let rmUnder = null, lastHash = null, lastTab = null, yT = null;
+  const saveY = () => { try { history.replaceState(Object.assign({}, history.state, { y: window.scrollY }), ""); } catch (e) {} };
+  function setHash(h, push, extra) {
     curHash = h;
-    try { if (location.hash !== h) history[push ? "pushState" : "replaceState"](null, "", h); } catch (e) { /* 미리보기 창 등 주소를 못 바꾸는 환경 */ }
+    try {
+      if (location.hash === h) return;
+      if (push) { clearTimeout(yT); saveY(); history.pushState(Object.assign({ y: window.scrollY }, extra), "", h); }
+      else history.replaceState(Object.assign({}, history.state, extra), "", h);
+    } catch (e) { /* 미리보기 창 등 주소를 못 바꾸는 환경 */ }
+    if (!isOverlay(h)) lastHash = h;
   }
   function go(h) { setHash(h, true); route(); }
-  function route() {
-    const h = (curHash || "#overview").slice(1);
+  // y 가 있으면 뒤로가기, 앞으로가기로 온 것: 그 자리로 스크롤을 되돌림
+  function route(y) {
+    const full = curHash || "#overview";
+    if (isOverlay(full)) {
+      const path = full.slice("#companies/rm:".length).split("+").map(decodeURIComponent).filter(Boolean);
+      if (!$("#cm")) { renderView(rmUnder && !isOverlay(rmUnder) ? rmUnder : "#companies", y); }
+      else if (y != null) window.scrollTo(0, y);
+      showRelMap(path);
+      return;
+    }
+    const same = $("#relm") && full === rmUnder && $("#cm");
+    closeRelMap();
+    lastHash = full;
+    if (same) { if (y != null) window.scrollTo(0, y); return; }
+    renderView(full, y);
+  }
+  function renderView(full, y) {
+    const back = y != null;
+    const h = full.slice(1);
     const [tab, ...rest] = h.split("/");
     const arg = rest.join("/");
     const cur = ["overview", "companies", "regulation", "licences", "news", "plan"].includes(tab) ? tab : "overview";
@@ -1183,20 +1241,22 @@
     $("#hero").classList.toggle("is-sub", cur !== "overview");
     document.body.classList.toggle("sub-tab", cur !== "overview");
     const v = $("#view");
-    v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
+    if (cur !== lastTab) { v.classList.remove("view"); void v.offsetWidth; v.classList.add("view"); }
+    lastTab = cur;
     const decHere = arr(DEC.items).filter((x) => x.tab === cur && x.status !== "decided");
     v.innerHTML = (decHere.length ? `<aside class="dec-pin"><b>이 탭에서 결정이 필요한 것 ${decHere.length}개</b><ul>${decHere.map((x) => `<li><span class="dec-block">${esc(x.block || "")}</span> ${esc(x.question)}</li>`).join("")}</ul><a class="more" href="#plan">구성안에서 자세히 →</a></aside>` : "") + { overview: viewOverview, companies: viewCompanies, regulation: viewRegulation, licences: viewLicences, news: viewNews, plan: viewPlan }[cur](arg);
     closeDrawerSilently();
     if (cur === "companies") {
       renderCm(); applyRelHighlight();
-      if (arg === "rel") setTimeout(() => $("#relSec") && $("#relSec").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      if (arg === "rel" && !back) setTimeout(() => $("#relSec") && $("#relSec").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
       if (coState.open) setTimeout(() => { const b = $(`.cm-co[data-co="${CSS.escape(coState.open)}"]`); if (b) b.scrollIntoView({ block: "center", behavior: "instant" }); openCompany(coState.open); }, 60);
     }
     if (cur === "regulation") renderDocs();
-    if (cur === "licences") { renderFinder(); renderTrend(); }
+    if (cur === "licences") { if (!arg) setHash(licHash(), false); renderFinder(); renderTrend(); }
     if (cur === "news") renderNews();
-    const target = arg === "qa" ? $("#qa") : arg.startsWith("lic:") || arg.startsWith("co:") ? $("#licFinder") : null;
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    const target = back ? null : arg === "qa" ? $("#qa") : cur === "licences" && (arg.startsWith("lic:") || arg.startsWith("co:")) ? $("#licFinder") : null;
+    if (back) { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 80); }
+    else if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     else if (!(cur === "companies" && arg && !arg.startsWith("cat:"))) window.scrollTo({ top: Math.min(window.scrollY, $(".subnav").offsetTop), behavior: "instant" in window ? "instant" : "auto" });
     $("#sidebar").classList.remove("open");
     buildRail();
@@ -1244,10 +1304,10 @@
     if (act === "relreset") { relState.row = null; relState.to = null; applyRelHighlight(); return; }
     if (act === "clearstatus") { regState.status = null; $$("#board button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderDocs(); return; }
     if (act === "trendtable") { trendState.table = !trendState.table; renderTrend(); return; }
-    if (act === "clearnco") { newsState.co = null; setHash("#news"); renderNews(); return; }
+    if (act === "clearnco") { newsState.co = null; setHash(newsHash(), true); renderNews(); return; }
     // 기업
     if (act === "cmclose") { closeCompany(); return; }
-    if (t.dataset.cat && t.closest("#cm")) { coState.cat = t.dataset.cat; coState.q = ""; coState.open = null; setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat); renderCm(); if (!t.closest("#coCats")) $("#cm").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (t.dataset.cat && t.closest("#cm")) { coState.cat = t.dataset.cat; coState.q = ""; coState.open = null; setHash(coState.cat === "all" ? "#companies" : "#companies/cat:" + coState.cat, true); renderCm(); if (!t.closest("#coCats")) $("#cm").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (t.dataset.co) {
       const c = companyById(t.dataset.co);
       if (!c) return;
@@ -1260,29 +1320,29 @@
     if (t.dataset.relrow) { openRelMap(t.dataset.relrow); return; }
     if (t.dataset.relto) { const r = arr(CO.relationships).find((x) => x.to === t.dataset.relto); openRelMap(r ? relKey(r, "to") : t.dataset.relto); return; }
     if (t.dataset.rmgo) { openRelMap(t.dataset.rmgo, true); return; }
-    if (act === "rmclose") { closeRelMap(); return; }
-    if (act === "rmback") { relmState.path.pop(); renderRelMap(); return; }
+    if (act === "rmclose") { leaveRelMap(); return; }
+    if (act === "rmback") { relMapBack(); return; }
     // 규제
     if (t.dataset.status) { regState.status = regState.status === t.dataset.status ? null : t.dataset.status; $$("#board button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.status === regState.status)); renderDocs(); $("#docs").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     if (t.dataset.topic !== undefined && t.closest("#docTopics")) { regState.topic = t.dataset.topic || null; $$("#docTopics .fbtn").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderDocs(); return; }
     if (t.dataset.view) { regState.view = t.dataset.view; $$("#docView button").forEach((b) => b.classList.toggle("is-on", b === t)); renderDocs(); return; }
     if (act === "rmxmore") { $$("li[hidden]", t.parentNode).forEach((li) => { li.hidden = false; }); t.remove(); return; }
     // 라이선스
-    if (t.dataset.mode) { licState.mode = t.dataset.mode; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b === t)); renderFinder(); return; }
-    if (t.dataset.sub && t.closest("#licSubs")) { licState.sub = t.dataset.sub; licState.more = false; renderFinder(); return; }
-    if (t.dataset.lic && t.closest("#licCards")) { licState.lic = t.dataset.lic; licState.sub = "all"; licState.more = false; renderFinder(); return; }
-    if (t.dataset.coid) { licState.co = t.dataset.coid; renderFinder(); return; }
+    if (t.dataset.mode) { if (licState.mode === t.dataset.mode) return; licState.mode = t.dataset.mode; $$("#licMode button").forEach((b) => b.setAttribute("aria-pressed", b === t)); setHash(licHash(), true); renderFinder(); return; }
+    if (t.dataset.sub && t.closest("#licSubs")) { licState.sub = t.dataset.sub; licState.more = false; setHash(licHash(), false); renderFinder(); return; }
+    if (t.dataset.lic && t.closest("#licCards")) { if (licState.lic === t.dataset.lic) return; licState.lic = t.dataset.lic; licState.sub = "all"; licState.more = false; setHash(licHash(), true); renderFinder(); return; }
+    if (t.dataset.coid) { if (licState.co === t.dataset.coid) return; licState.co = t.dataset.coid; setHash(licHash(), true); renderFinder(); return; }
     if (t.dataset.tl) { trendState.lic = t.dataset.tl; trendState.table = !!($("#trend details") && $("#trend details").open); renderTrend(); return; }
     // 뉴스
     if (act === "newsmore") { newsState.limit += 20; renderNews(); return; }
-    if (t.dataset.kind) { newsState.limit = 20; newsState.kind = t.dataset.kind; $$("#newsKind [data-kind]").forEach((b) => b.classList.toggle("is-active", b === t)); renderNews(); return; }
-    if (t.dataset.ntopic !== undefined && t.closest("#newsKind")) { newsState.limit = 20; newsState.topic = t.dataset.ntopic || null; renderNews(); return; }
+    if (t.dataset.kind) { newsState.limit = 20; newsState.kind = t.dataset.kind; $$("#newsKind [data-kind]").forEach((b) => b.classList.toggle("is-active", b === t)); setHash(newsHash(), false); renderNews(); return; }
+    if (t.dataset.ntopic !== undefined && t.closest("#newsKind")) { const nt = t.dataset.ntopic || null; if (nt === newsState.topic) return; newsState.limit = 20; newsState.topic = nt; setHash(newsHash(), true); renderNews(); return; }
   });
   document.addEventListener("input", (e) => {
     if (e.target.id === "coSearch") { coState.q = e.target.value; coState.open = null; renderCm(true); }
     if (e.target.id === "licSearch") { licState.q = e.target.value; renderFinder(); }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeCompany(); closeRelMap(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeDrawer(); closeCompany(); leaveRelMap(); } });
   document.addEventListener("click", (e) => { const card = $("#cmCard"); if (card && !card.contains(e.target) && !e.target.closest('[data-co], a[href^="#companies/"]')) closeCompany(); });
   // 파비콘이 없거나 너무 작으면 이니셜만 남김
   document.addEventListener("error", (e) => { if (e.target.classList && e.target.classList.contains("fav")) e.target.remove(); }, true);
@@ -1324,8 +1384,15 @@
     ENUMS: { STATUS, TOPIC, LVL, IND, NEWS_TOPIC, KIND, VCAT, LIC_SHORT, CO_LIC, REL_TYPE, REL_COLS: Object.fromEntries(REL_COLS_ALL), FT: { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" } },
     rerenderHeader() { $("#lede").innerHTML = KR.meta ? T(KR.meta, "headline") : ""; },
   };
-  window.addEventListener("hashchange", () => { curHash = location.hash || "#overview"; route(); });
-  window.addEventListener("popstate", () => { try { curHash = location.hash || "#overview"; } catch (e) {} route(); });
+  window.addEventListener("popstate", (e) => {
+    clearTimeout(yT);
+    try { curHash = location.hash || "#overview"; } catch (err) {}
+    const y = e.state && typeof e.state.y === "number" ? e.state.y : 0;
+    route(y);
+  });
+  // 주소창에서 직접 바꾼 경우만. 뒤로가기는 popstate 가 이미 처리함
+  window.addEventListener("hashchange", () => { const h = location.hash || "#overview"; if (h !== curHash) { curHash = h; route(); } });
+  window.addEventListener("scroll", () => { clearTimeout(yT); yT = setTimeout(saveY, 150); }, { passive: true });
   // 페이지 안 링크(#…)는 브라우저 이동 대신 직접 화면을 바꿈
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
