@@ -1686,7 +1686,7 @@ body.rm-open{overflow:hidden}
 .cm-cats .tl,.rel-jump .tl{font-weight:inherit}
 .cm-cats button,.rel-jump button{transition:none}
 .cm-cats button,.cm-cats button.is-active,.rel-jump button,.rel-jump button.is-active{font-weight:400}
-.cm-cats button.is-active .tl,.rel-jump button.is-active .tl{-webkit-text-stroke:.3px currentColor}
+.cm-cats button.is-active .tl,.rel-jump button.is-active .tl{-webkit-text-stroke:.15px currentColor}
 /* 기업 상세: 오른쪽 패널 */
 .co-dim{position:fixed;inset:0;z-index:1150;background:#11141a29;opacity:0;transition:opacity .2s ease}
 .co-dim.is-in{opacity:1}
