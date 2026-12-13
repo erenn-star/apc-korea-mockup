@@ -218,8 +218,8 @@
         <div class="story-text">
           <p class="sl-lead">${T(s, "title", glanceTitle(s))} ${B(s)}</p>
           <ul class="sl-lines">${arr(s.bullets).map((b, k) => `<li class="sl-line">${T(s.bullets, k)}</li>`).join("")}</ul>
-          <ul class="sl-lines story" id="story">${arr(s.story).map((p, k) => `<li class="sl-line">${T(s.story, k)}</li>`).join("")}</ul>
-          ${arr(s.story).length ? `<button class="more-btn" data-act="story">자세히 보기 <span>+</span></button>` : ""}
+          ${arr(s.story).length ? `<button class="more-btn" data-act="story">전체 이야기 읽기 <span>+</span></button>` : ""}
+          <div class="sl-quotes" id="story">${arr(s.story).map((p, k) => `<blockquote class="sl-q">${T(s.story, k).replace(/\n/g, '<i class="pb"></i>')}</blockquote>`).join("")}</div>
         </div>
         <div>
           <h3 class="h-small">규제 현황</h3>
@@ -1234,7 +1234,7 @@
     if (!t) return;
     const act = t.dataset.act;
     if (act === "mm") { const on = t.parentElement.classList.toggle("open"); t.setAttribute("aria-expanded", on); t.nextElementSibling.inert = !on; return; }
-    if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = s.classList.contains("open") ? "접기 <span>−</span>" : "자세히 보기 <span>+</span>"; return; }
+    if (act === "story") { const s = $("#story"); s.classList.toggle("open"); t.innerHTML = `전체 이야기 읽기 <span>${s.classList.contains("open") ? "×" : "+"}</span>`; return; }
     if (act === "rating") { t.parentElement.classList.toggle("open"); return; }
     if (act === "acc") { t.parentElement.classList.toggle("open"); return; }
     if (act === "qa") { t.parentElement.classList.toggle("open"); return; }

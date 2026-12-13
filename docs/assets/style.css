@@ -1597,3 +1597,10 @@ body.rm-open{overflow:hidden}
 .cf-ax em{position:absolute;top:-40px;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--blue);white-space:nowrap}
 .cf-note{margin:14px 0 0;font-size:14.5px;color:var(--ink-2)}
 .cf-detail dl{margin-top:10px}
+
+/* 개요 요약: 전체 이야기는 인용 블록으로 */
+.sl-quotes{display:none;margin-top:22px}
+.sl-quotes.open{display:grid;gap:26px}
+.sl-q{margin:0;padding:2px 0 2px 22px;border-left:2px solid var(--rule-2);font-size:17px;line-height:1.75;color:var(--ink-2);word-break:keep-all}
+.sl-q .pb{display:block;height:10px}
+.glance .more-btn span{display:inline-block;width:12px;color:var(--ink-3)}
