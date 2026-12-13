@@ -414,9 +414,8 @@
       const prev = cats[(k - 1 + cats.length) % cats.length], next = cats[(k + 1) % cats.length];
       body = `<section class="cm-cat">
         <div class="cm-cat-head"><button class="cm-back" data-cat="all">← 모든 카테고리</button>
-          <p class="cm-cat-no">${[cats.indexOf(cat) + 1, cats.length].map((x) => String(x).padStart(2, "0")).join(" / ")}</p>
           <h3>${esc(cat.name)}</h3><p class="cm-cat-blurb">${esc(cat.desc || "")}</p>
-          <dl class="cm-cat-stats">${[["기업", cat.n], ["소식에 나온 기업", cat.inNews], [`이번 달 신규 소식${newDot}`, cat.news]].map(([l, v]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl></div>
+          <dl class="cm-cat-stats">${[["기업", cat.n], [`이번 달 신규 소식${newDot}`, cat.news]].map(([l, v]) => `<div><dd>${v}</dd><dt>${l}</dt></div>`).join("")}</dl></div>
         <ul class="cm-cards">${cat.list.map(cmCo).join("")}</ul>
         ${uniqNews.length ? `<div class="cm-cat-news"><h4>이 카테고리 최근 소식</h4><ul>${uniqNews.map((n) => `<li><a href="${esc(n.url || "")}" target="_blank" rel="noopener"><span><strong>${esc(n.title)}</strong><small>${d(n.date)}, ${esc(n.co)}${n.outlet ? `, ${esc(n.outlet)}` : ""}</small></span></a></li>`).join("")}</ul></div>` : ""}
         <div class="cm-cat-pager"><button data-cat="${esc(prev.id)}"><small>이전</small>← ${esc(prev.name)}</button><button class="is-next" data-cat="${esc(next.id)}"><small>다음</small>${esc(next.name)} →</button></div>
