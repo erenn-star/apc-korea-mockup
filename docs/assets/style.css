@@ -1654,3 +1654,4 @@ body.rm-open{overflow:hidden}
 .req3.is-one ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
 .req3:has(.req-col:nth-child(2):last-child){grid-template-columns:1fr 1fr}
 .licence-main .req-law{margin-top:18px}
+.nw-month{font-size:18px;font-weight:700}
