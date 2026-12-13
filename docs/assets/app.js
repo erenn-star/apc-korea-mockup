@@ -941,14 +941,14 @@
       return `<button class="lf-card" data-lic="${esc(x.id)}" aria-pressed="${x.id === l.id}"><span class="k">${esc(x.regulator)}, ${esc(x.law_short || "")}</span><b>${esc(LIC_CARD[x.id] || x.name)}</b>
         <span class="n ${n ? "" : "zero"}">${future(x) ? "시행 전" : `${n}<small>곳</small>`}</span><span class="k">${arr(x.prelim).length ? `예비인가 ${x.prelim.length}곳` : x.holders_unlisted ? "명단 미공개" : future(x) ? `${d(x.effective)} 시행` : "&nbsp;"}</span></button>`; }).join("")}</div>`;
     const n = +l.holders_count || 0;
-    const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "", items: arr(l.requirements) }];
+    const groups = arr(l.requirement_groups).length ? l.requirement_groups : [{ name: "요건", items: arr(l.requirements), keys: arr(l.requirement_keys) }];
     const nReq = groups.reduce((a, g) => a + arr(g.items).length, 0);
     const law = l.law ? `<p class="req-law"><span>근거 법령</span>${T(l, "law")}</p>` : "";
     const info = `<div class="licence" id="lic-${esc(l.id)}">
         <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
-        ${nReq ? `<details><summary>요건 ${nReq}가지</summary>${groups.map((g) => `${g.name ? `<h5 class="req-h">${esc(g.name)}</h5>` : ""}<ul>${arr(g.items).map((r, k2) => `<li>${T(g.items, k2)}</li>`).join("")}</ul>`).join("")}${law}</details>` : law}</div>
+        ${nReq ? `<div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}${law}</div>
         <div class="licence-side"><strong class="${n ? "" : "zero"}">${n}<small>곳</small></strong><span>${future(l) ? `${d(l.effective)} 시행 전` : `${esc(l.count_label || "보유")}, ${d(l.holders_as_of || VA.as_of)}${l.count_note ? `<br>${T(l, "count_note")}` : ""}`}</span>
           ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}</div>
       </div>`;
