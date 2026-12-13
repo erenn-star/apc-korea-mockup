@@ -370,7 +370,7 @@
     else if (arg && arg !== "rel") { const c = companyById(arg); if (c) { coState.cat = c.category; coState.open = c.id; coState.q = ""; } }
     else if (!arg) coState.cat = "all";
     return `
-      <div class="page-h"><h2>디지털자산 생태계</h2></div>
+      <div class="page-h"><h2>디지털자산 생태계</h2></div><p class="sub rel-lead">한국 디지털자산 시장에 참여하는 거래소, 금융사, 결제사, 인프라 기업 등 ${arr(CO.companies).length}곳을 ${arr(CO.categories).length}개 카테고리로 정리</p>
       ${sec("c-map", "마켓맵", "", `<div class="cm" id="cm"></div>`, "no-head")}
       ${sec("c-rel", "기관 관계도", "", `<div class="page-h rel-h"><h2>기관 관계도</h2></div><p class="sub rel-lead">국내 금융사와 거래소, 블록체인 네트워크, 글로벌 기업 간 지분 투자, 인수, 사업 계약, 공동 실증, 업무협약 등 ${arr(CO.relationships).length}건의 협력 관계</p>${relPicker()}${arr(CO.relationship_criteria).length ? `<details class="legend-lvl cm-criteria"><summary>관계도 포함 기준</summary><ol class="sub">${arr(CO.relationship_criteria).map((x, i) => `<li>${T(CO.relationship_criteria, i)}</li>`).join("")}</ol></details>` : ""}`, 'id="relSec" no-head')}`;
   }
