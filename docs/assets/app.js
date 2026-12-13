@@ -776,7 +776,7 @@
     const cnt = (s) => items.filter((i) => i.status === s).length;
     const num = (g) => g.of.reduce((n, x) => n + cnt(x), 0);
     const board = `<div class="rg-glance" id="board">${BOARD.map((g) =>
-      `<button class="rg-tile" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><strong>${num(g)}</strong><span class="rg-tile-k">${g.name}</span><span class="rg-tile-hint">${g.hint}</span></button>`).join("")}</div>`;
+      `<button class="rg-tile" data-status="${g.id}" aria-pressed="${regState.status === g.id}"><strong>${num(g)}</strong><span class="rg-tile-k">${g.name}</span></button>`).join("")}</div>`;
 
     const rmap = regMap();
 
@@ -789,7 +789,7 @@
     const cid = (rows, cols, keys, lg = "") => `${lg ? `<div class="cid-lg">${lg}</div>` : ""}<table class="cid"><thead><tr><th class="cid-t"><h3>${cols[0]}</h3></th>${keys.map((k, n) => `<th class="cid-col">${cols[n + 1]}</th>`).join("")}<th class="pmc"></th></tr></thead><tbody>
       ${rows.map((r) => `<tr data-act="cid"><td class="q">${T(r, "q")} ${B(r)}</td>${keys.map((k, n) => `<td class="st ${r[k] ? "" : "no"}">${r[k] ? ans(r[k]) : `<span class="cid-na">–</span>`}</td>`).join("")}<td class="pmc"><span class="pm" aria-hidden="true">+</span></td></tr>
       <tr class="cid-d"><td colspan="${cols.length + 1}"><dl>${keys.map((k, n) => r[k] ? `<div><dt>${cols[n + 1]}</dt><dd>${T(r[k], "text")}</dd></div>` : "").join("")}</dl>${r.source ? `<p class="cid-src">${[r.source, r.source2].filter(Boolean).map((x, i, a) => ext(x.url, a.length > 1 ? `출처 ${i + 1}` : "출처")).join(" ")}</p>` : ""}</td></tr>`).join("")}</tbody></table>`;
-    const qa = `<div class="cid-top">${cid(arr(REG.qa_users), ["투자", "개인", "법인"], ["individual", "corporate"], ansLegend())}</div>
+    const qa = `<div class="cid-top">${cid(arr(REG.qa_users), ["투자", "개인", "법인"], ["individual", "corporate"])}</div>
       <div class="cid-gap"></div><div>${cid(arr(REG.qa_business), ["사업", "국내 사업자", "해외 사업자"], ["domestic", "foreign"])}</div>`;
 
     return `
