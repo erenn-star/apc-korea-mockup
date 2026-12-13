@@ -449,7 +449,6 @@
     const facts = [
       arr(c.licences).length ? `라이선스: ${c.licences.map((l) => esc(gl[l] || CO_LIC[l] || l)).join(", ")}` : "",
       vasp && vasp.bank ? `원화 실명계좌: ${esc(vasp.bank)}` : arr(c.licences).includes("vasp_exchange_coin") ? "원화 실명계좌: 없음(코인마켓)" : "",
-      c.shareholders ? `주요 주주: ${T(c, "shareholders")}` : "",
     ].filter(Boolean);
     const card = document.createElement("div");
     card.className = "cm-card"; card.id = "cmCard"; card.setAttribute("role", "dialog");

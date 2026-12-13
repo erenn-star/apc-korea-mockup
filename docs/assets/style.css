@@ -1661,3 +1661,4 @@ body.rm-open{overflow:hidden}
 .cm-ocard-body .cm-ocard-blurb{position:absolute;left:0;right:0;top:8px;opacity:0;transition:opacity .15s;pointer-events:none}
 .cm-ocard:hover .cm-ocard-foot,.cm-ocard:focus-visible .cm-ocard-foot{opacity:0}
 .cm-ocard:hover .cm-ocard-blurb,.cm-ocard:focus-visible .cm-ocard-blurb{opacity:1}
+.cm-cats button.is-active,.rel-jump button.is-active{font-weight:700}
