@@ -1676,3 +1676,6 @@ body.rm-open{overflow:hidden}
 .req-btn[aria-expanded=true]{background:var(--blue-50);border-color:var(--blue);color:var(--blue)}
 .req-btn[aria-expanded=true] i{transform:translateY(2px) rotate(-135deg)}
 .licence-side .more{display:block}
+.licence .req-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease),opacity .3s ease}
+.licence.req-open .req-d{display:grid;grid-template-rows:1fr;opacity:1}
+.licence .req-in{overflow:hidden;min-height:0}

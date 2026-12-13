@@ -947,7 +947,7 @@
         <div class="licence-main"><h3>${T(l, "name")} ${B(l)}</h3>
         <p class="licence-covers">${T(l, "covers")}</p>
         ${l.outlook ? `<p class="licence-next">${T(l, "outlook")}</p>` : ""}
-        ${nReq ? `<div class="req-d"><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</div>` : law}</div>
+        ${nReq ? `<div class="req-d"><div class="req-in"><div class="req3${groups.length === 1 ? " is-one" : ""}">${groups.map((g) => `<div class="req-col"><h5>${esc(g.name)}</h5><ul>${arr(g.items).map((r, k2) => `<li>${arr(g.keys)[k2] ? `<b>${esc(g.keys[k2])}</b>` : ""}${T(g.items, k2)}</li>`).join("")}</ul></div>`).join("")}</div>${law}</div></div>` : law}</div>
         <div class="licence-side"><strong class="${n ? "" : "zero"}">${n}<small>곳</small></strong>${future(l) ? `<span>${d(l.effective)} 시행 전</span>` : ""}
           ${l.register_url ? `<a class="more" href="${esc(l.register_url)}" target="_blank" rel="noopener">FIU 신고 현황 ↗</a>` : ""}
           ${nReq ? `<button class="req-btn" data-reqtoggle aria-expanded="${!!licState.req}">요건 ${nReq}가지<i></i></button>` : ""}</div>
@@ -1080,8 +1080,8 @@
       <div class="lh-pick" id="trendTabs">${["exchange", "custody_wallet"].filter((k) => arr((VA.trend || {})[k]).length).map((k) => `<button data-tl="${k}" class="${trendState.lic === k ? "is-active" : ""}">${names[k] || k}</button>`).join("")}</div>
       <dl class="lh-stats">
         <div><dt><i class="lh-key lh-key-line"></i>현재 사업자 수</dt><dd>${last.holders}</dd></div>
-        <div><dt><i class="lh-key lh-key-new"></i>${last.year}년 신규</dt><dd>+${last.new || 0}</dd></div>
-        <div><dt><i class="lh-key lh-key-gone"></i>${last.year}년 만료</dt><dd>−${last.cancelled || 0}</dd></div>
+        <div><dt><i class="lh-key lh-key-new"></i>${last.year}년 신규 수리</dt><dd>+${last.new || 0}</dd></div>
+        <div><dt><i class="lh-key lh-key-gone"></i>${last.year}년 유효기간 만료</dt><dd>−${last.cancelled || 0}</dd></div>
       </dl>
       <div class="lh-plot"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="연도별 신규, 만료, 사업자 수 추이">${grid.replace(/stroke="var\(--rule\)"/g, 'class="lh-grid"').replace(/<text /g, '<text class="lh-tick" ')}<path class="lh-area" d="${line} L${x(rows.length - 1)},${y(0)} L${x(0)},${y(0)} Z"/><line class="lh-base" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>${bars.replace(/fill="var\(--new\)"/g, 'class="lh-new"').replace(/fill="var\(--cancel\)"/g, 'class="lh-gone"').replace(/<text /g, '<text class="lh-tick" ')}
         ${rows.map((r, k) => `${r.new ? `<text class="lh-v${r.new >= 5 ? " in" : ""}" x="${x(k)}" y="${r.new >= 5 ? y(r.new) + 24 : y(r.new) - 7}">+${r.new}</text>` : ""}${r.cancelled ? `<text class="lh-v g" x="${x(k)}" y="${y(-r.cancelled) + 17}">−${r.cancelled}</text>` : ""}`).join("")}<path class="lh-halo" d="${line}"/><path class="lh-line" d="${line}"/>
