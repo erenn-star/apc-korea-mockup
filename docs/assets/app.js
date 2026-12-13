@@ -14,7 +14,7 @@
   /* ---------- 공통 사전 ---------- */
   // 법적 효력이 강한 순서: 시행 중 > 시행 예정(확정) > 입법 중(법안, 입법예고) > 당국 가이드라인(법 아님). 폐기는 기록용
   const STATUS = { in_force: "시행 중", upcoming: "시행 예정", bill: "입법 중", guidance: "당국 가이드라인", repealed: "폐기" };
-  const TOPIC = { exchange_custody: "거래소와 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
+  const TOPIC = { exchange_custody: "거래소 및 이용자 보호", stablecoin: "스테이블코인과 발행", sto_etf: "토큰증권과 ETF", tax: "세금", institutional: "법인 참여" };
   const TOPIC_ORDER = ["exchange_custody", "stablecoin", "sto_etf", "tax", "institutional"];
   const LVL = {
     established: ["시행", "제도가 마련되어 시행 중"],
