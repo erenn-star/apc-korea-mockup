@@ -64,8 +64,8 @@
     },
     {
       "id": "treasury",
-      "name": "비트코인 트레저리",
-      "desc": "비트코인 보유를 주요 사업으로 내세운 상장사"
+      "name": "디지털자산 트레저리",
+      "desc": "디지털자산 보유를 주요 사업 전략으로 내세운 상장사"
     },
     {
       "id": "web3_gaming",
@@ -6583,6 +6583,128 @@
       "logo": "assets/logos/co/bitplanet.png"
     },
     {
+      "id": "parataxis-eth",
+      "name": "파라택시스이더리움",
+      "name_en": "Parataxis Ethereum",
+      "operator": null,
+      "category": "treasury",
+      "one_liner": "코스닥 상장 DB 보안 기업(옛 신시웨이). 2026년 1월 이더리움 트레저리 전략을 채택했고 10월 기준 이더리움 약 1만 1,730개 보유",
+      "since": 2005,
+      "website": "https://parataxiseth.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": "Parataxis Korea Fund IV LLC 22.08%, 파라택시스코리아 17.25%, Parataxis Korea Fund III LLC 11.18%, Parataxis Korea Holdings LLC 5.49%",
+      "group": null,
+      "news": [
+        {
+          "date": "2026-11-23",
+          "title": "파라택시스이더리움, 합병 철회로 불성실공시법인 지정",
+          "outlet": "코스닥시장본부",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123900755",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-11-19",
+          "title": "파라택시스이더리움, 10억원 규모 자기주식취득 신탁계약 체결",
+          "outlet": "DART 공시",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119000183",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-10-14",
+          "title": "파라택시스이더리움, 솔리오스에서 이더리움 1,279개 양수",
+          "outlet": "DART 공시",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000429",
+          "kind": "primary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "DART: 파라택시스이더리움 분기보고서(2026.09)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001424&dcmNo=11655989&eleId=26&offset=244275&length=341494&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "DART: 파라택시스이더리움 중요한자산양수도결정(2026.10.14)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261014000429&dcmNo=11614043&eleId=4&offset=5295&length=14427&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "파라택시스이더리움 공식 사이트",
+          "url": "https://parataxiseth.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [],
+      "notes": "2026-12-14 사용자 요청(비트코인 트레저리를 디지털자산 트레저리로 넓힘)으로 추가. 2026년 9월 30일 기준 10,449.94 ETH, 2026-10-13 Solios, Inc.에서 1,279.67 ETH를 41.8억원에 양수해 합계 약 11,730 ETH. 수탁은 Anchorage Digital Singapore, KestrelX에서 ETH 3,318.86개를 담보로 USDC 500만 개 차입. 2026-11-04 2:1 주식병합 신주 상장. 주주는 분기보고서 VII. 주주에 관한 사항, 특수관계인 합계 56.00%.",
+      "logo": "assets/logos/co/parataxis-eth.png",
+      "logo_fit": "full"
+    },
+    {
+      "id": "parataxis-korea",
+      "name": "파라택시스코리아",
+      "name_en": "Parataxis Korea",
+      "operator": null,
+      "category": "treasury",
+      "one_liner": "코스닥 상장 바이오 기업(옛 브릿지바이오테라퓨틱스). 2026년 9월 말 기준 비트코인 256개 보유, 상장폐지 결정에 대해 가처분 소송 중",
+      "since": 2015,
+      "website": "https://parataxis.co.kr",
+      "licences": [],
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
+      "shareholders": "PARATAXIS HOLDINGS LLC 22.98%, PARATAXIS KOREA FUND I LLC 21.96%, 이정규 3.94%, PARATAXIS KOREA HOLDINGS LLC 3.31%",
+      "group": null,
+      "news": [
+        {
+          "date": "2026-10-06",
+          "title": "파라택시스코리아, 파라택시스이더리움과의 합병 철회",
+          "outlet": "DART 공시",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006900379",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-08-20",
+          "title": "파라택시스코리아, 상장폐지 결정 효력정지 가처분 신청",
+          "outlet": "DART 공시",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260820900408",
+          "kind": "primary"
+        },
+        {
+          "date": "2026-08-19",
+          "title": "코스닥시장위원회, 파라택시스코리아 상장폐지 결정",
+          "outlet": "코스닥시장본부",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819900647",
+          "kind": "primary"
+        }
+      ],
+      "sources": [
+        {
+          "title": "DART: 파라택시스코리아 분기보고서(2026.09)",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000433&dcmNo=11651377&eleId=24&offset=240007&length=311551&dtd=dart4.xsd",
+          "kind": "primary"
+        },
+        {
+          "title": "DART: 코스닥시장위원회 상장폐지 결정(2026.08.19)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260819900647",
+          "kind": "primary"
+        },
+        {
+          "title": "파라택시스코리아 공식 사이트",
+          "url": "https://parataxis.co.kr",
+          "kind": "primary"
+        }
+      ],
+      "unverified": [],
+      "notes": "2026-12-14 사용자 요청으로 추가. 2026년 9월 30일 기준 256.14 BTC(채굴분 약 22.4개 포함), 이 가운데 229.56 BTC는 USDT 차입 담보. 2025년 6월 비트코인을 재무 준비자산으로 채택. 2026-08-19 상장폐지 결정, 가처분(2026카합71)으로 정리매매 보류, 매매정지 상태. 2026-12-14 KRX 상장법인 목록에는 남아 있다. 주주는 분기보고서 연결재무제표 주석 1 기준(주주 항목 생략 보고서).",
+      "logo": "assets/logos/co/parataxis-korea.png",
+      "logo_fit": "full"
+    },
+    {
       "id": "hashed",
       "name": "해시드",
       "name_en": "Hashed",
@@ -7434,7 +7556,7 @@
       ],
       "unverified": [],
       "notes": "한 줄 소개는 사용자가 정한 문구라 그대로 뒀다. 공식 사이트는 봇 차단으로 열지 못했다. 관계 자료에는 포필러스가 제로 검증자로 참여한다고 적혀 있으나, 원문은 삼성카드의 검증자를 포필러스가 대신 운영하는 구조다. 설립 연도와 주주는 원문으로 확인하지 못해 비웠다.",
-      "logo": "assets/logos/co/four-pillars.png"
+      "logo": "assets/logos/co/four-pillars.svg"
     },
     {
       "id": "tiger-research",
@@ -23193,6 +23315,32 @@
       "short": "계열사가 개발",
       "label": "계열사가 개발",
       "kind": "subsidiary"
+    },
+    {
+      "from": "parataxis-korea",
+      "from_name": "파라택시스코리아",
+      "from_type": "other",
+      "from_company": "parataxis-korea",
+      "to": "parataxis-eth",
+      "to_name": "파라택시스이더리움",
+      "to_col": "other",
+      "to_company": "parataxis-eth",
+      "type": "equity",
+      "fact": "파라택시스코리아는 파라택시스이더리움 지분 17.25%를 가지고 있다. 두 회사의 합병은 2026년 10월 철회됐다.",
+      "pct": "17.25%",
+      "pct_as_of": "2026-09-30",
+      "date": null,
+      "reg_note": null,
+      "reported_only": false,
+      "notes": "파라택시스이더리움 분기보고서(2026.09) VII. 주주에 관한 사항 기준. 최대주주는 Parataxis Korea Fund IV LLC 22.08%. 합병 철회는 파라택시스코리아 공시(2026-10-06).",
+      "source": {
+        "title": "DART: 파라택시스이더리움 분기보고서(2026.09) VII. 주주에 관한 사항",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001424&dcmNo=11655989&eleId=46&offset=744292&length=42917&dtd=dart4.xsd",
+        "kind": "primary"
+      },
+      "label": "지분 17.25%",
+      "kind": "equity",
+      "short": "지분 17.25%"
     }
   ],
   "notes": [

@@ -283,7 +283,7 @@
       ${sec("o-licences", "라이선스", moreLink("#licences", "라이선스 바로 가기"), lics)}
       ${arr(REG.watch).length ? sec("o-watch", "다가오는 일정", "", watchList()) : ""}
       ${sec("o-news", "최근 뉴스", moreLink("#news", "뉴스 바로 가기"), news)}
-      ${sec("o-companies", "마켓맵", moreLink("#companies", "마켓맵 바로 가기"), coMini)}
+      ${sec("o-companies", "디지털자산 생태계", moreLink("#companies", "디지털자산 생태계 바로 가기"), coMini)}
       ${sec("o-qa", "자주 묻는 질문", moreLink("#regulation/qa", "자주 묻는 질문 바로 가기"), quickAnswers())}
       ${sec("o-timeline", "타임라인", "", timeline())}
     `;
@@ -411,7 +411,7 @@
     </button></li>`;
   }
   // 영문 탭은 짧은 이름(한국어 탭처럼 두 줄에 들어가게). 제목과 카드에는 전체 이름
-  const CAT_TAB_EN = { exchange: "Exchanges", bank_group: "Banks", securities_am: "Securities", sto_rwa: "Security Tokens", bigtech_platform: "Conglomerates", stablecoin_payment: "Stablecoins", custody_wallet: "Custody", infra: "Blockchain", security_data: "Compliance", media_research: "Media", investor: "Investors", treasury: "BTC Treasury", web3_gaming: "Gaming" };
+  const CAT_TAB_EN = { exchange: "Exchanges", bank_group: "Banks", securities_am: "Securities", sto_rwa: "Security Tokens", bigtech_platform: "Conglomerates", stablecoin_payment: "Stablecoins", custody_wallet: "Custody", infra: "Blockchain", security_data: "Compliance", media_research: "Media", investor: "Investors", treasury: "Treasury", web3_gaming: "Gaming" };
   const catTab = (c) => (EN && CAT_TAB_EN[c.id]) || c.name;
   function renderCm(typing) {
     const el = $("#cm");
@@ -556,7 +556,7 @@
   function relPicker() {
     const ids = uniq(arr(CO.relationships).flatMap((r) => [relKey(r, "from"), relKey(r, "to")])).filter((id) => relEnt(id));
     if (!ids.length) return `<div class="empty">관계 데이터 준비 중</div>`;
-    const order = arr(CO.categories).map((c) => REL_CAT[c.id]).filter(Boolean).concat(["chain", "global", "gov", "etc"]);
+    const order = arr(CO.categories).map((c) => REL_CAT[c.id]).filter(Boolean).flatMap((g) => (g === "pay" ? [g, "global"] : [g])).concat(["chain", "gov", "etc"]);
     const by = {};
     // 관계 3건 이상인 곳만 카드로. 관계 데이터는 모두 남기고 관계도 창에서는 전부 보임
     // 그 외, 투자사, 웹3 게임 묶음과 REL_HIDE 는 카드만 뺌. 관계도 창에서는 그대로 보임
@@ -715,6 +715,22 @@
         ${used.map((k, i) => `<span class="ro-l" style="top:${(50 - R[i]).toFixed(2)}%">${RINGS[k]}<b>${rels.filter((r) => ring(r) === k).length}</b></span>`).join("")}
         ${inner.map((x) => `<button class="ro-n" data-rmgo="${esc(x.oid)}" data-o="${esc(x.oid)}" style="left:${pos[x.oid][0].toFixed(2)}%;top:${pos[x.oid][1].toFixed(2)}%;${szOf(x)}" aria-label="${esc(nmOf(x.r))}">${logoOf(x.oid, nmOf(x.r))}<span><b>${esc(nmOf(x.r))}</b>${named ? "" : `<small>${esc(x.t)}</small>`}</span></button>`).join("")}
       </div>`;
+
+    // 이름이 보이는 작은 관계도: 이름이 궤도 밖으로 나가거나 다른 로고에 닿으면 옆으로 밀거나 로고 위로 올린다
+    if (named) requestAnimationFrame(() => {
+      const orb = $("#rmOrb .ro"); if (!orb) return;
+      const ob = orb.getBoundingClientRect(), ns = $$("#rmOrb .ro-n"), hit = (a, b) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2;
+      const logos = ns.map((n) => n.querySelector(".mono-logo").getBoundingClientRect()).concat([$("#rmOrb .ro-c").getBoundingClientRect()]);
+      const placed = [];
+      ns.forEach((n, i) => {
+        const lb = n.querySelector("span:not(.mono-logo)"); if (!lb) return;
+        let r = lb.getBoundingClientRect(), dx = 0;
+        if (r.left < ob.left + 4) dx = ob.left + 4 - r.left; else if (r.right > ob.right - 4) dx = ob.right - 4 - r.right;
+        if (dx) { lb.style.transform = `translateX(calc(-50% + ${dx.toFixed(1)}px))`; r = lb.getBoundingClientRect(); }
+        if (logos.some((b, j) => j !== i && hit(r, b)) || placed.some((b) => hit(r, b))) { lb.style.top = "auto"; lb.style.bottom = "calc(100% + 6px)"; r = lb.getBoundingClientRect(); }
+        placed.push(r);
+      });
+    });
 
     // 목록
     const vw = $("#rmView"); vw.innerHTML = [["kind", "관계 종류"], ["who", "상대 업종"]].map(([k, t]) => `<button data-relview="${k}" aria-pressed="${(relmState.view || "kind") === k}">${t}</button>`).join("");
