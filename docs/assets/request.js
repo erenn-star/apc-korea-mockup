@@ -381,7 +381,6 @@
       <button class="rq-a" data-rq="list" aria-expanded="${open}">목록 ${n}</button>
       ${msg ? `<span class="rq-msg ${noteBad || !storeOk ? "rq-bad" : ""}" role="status">${esc(msg)}</span>` : ""}
       ${done.length ? `<button class="rq-btn" data-rq="reload">새로고침</button>` : ""}
-      ${how === "sheet" ? `<input class="rq-name" id="rqName" placeholder="이름" aria-label="이름" value="${esc(flag(NAME) || "")}">` : ""}
       <button class="rq-btn rq-main" data-rq="${how ? "send" : "copy"}" ${(how ? u : n) ? "" : "disabled"}>${how === "sheet" ? `보내기${u ? ` ${u}` : ""}` : how ? `Claude에게 보내기${u ? ` ${u}` : ""}` : `복사하기${n ? ` ${n}` : ""}`}</button>
       <button class="rq-x" data-rq="off" aria-label="닫기">×</button>`;
   }
@@ -467,7 +466,6 @@
   async function send() {
     const list = unsent();
     if (!list.length || sending) return;
-    if (canSend() === "sheet" && !flag(NAME)) { say("이름을 적어 주세요", true); const i = $("#rqName", panel); if (i) i.focus(); return; }
     sending = true; clearTimeout(saveT); closePop();
     const stamp = Date.now();
     list.forEach((r) => { r.was = r.sentAt; r.sentAt = stamp; });

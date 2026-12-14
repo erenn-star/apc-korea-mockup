@@ -1739,3 +1739,10 @@ html[data-lang=en] .ind-dl dt{width:92px;overflow-wrap:break-word}
 .rating.ind .ind-h{align-items:baseline}
 html[data-lang=en] .rating.ind .lvl{min-width:0}
 .mm-what .nb{display:inline;margin:0;border:0;gap:0}
+/* 라이선스 탐색: 박스와 상세, 상세와 필터 사이 여백 */
+#licFinder .licence{padding-top:64px;padding-bottom:56px}
+#licFinder .lf-cats{margin-top:40px}
+#licFinder .licence .lic-desc,#licFinder .licence-main p{line-height:1.75}
+#licFinder .lt td{padding-top:20px;padding-bottom:20px;padding-right:24px;line-height:1.6}
+#licFinder .lt td:nth-child(2){white-space:nowrap}
+#licFinder .lt td:nth-child(2) *{white-space:nowrap}
