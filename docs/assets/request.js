@@ -285,7 +285,10 @@
   window.addEventListener("mouseover", (e) => { if (state.on && state.pick && state.sel && e.target.closest && !e.target.closest(".rm-wrap")) e.stopPropagation(); }, true);
 
   /* ---------- 메모 만들고 고치기 ---------- */
-  const canSend = () => (CFG.isLocalServer ? "local" : CFG.token && CFG.repo ? "github" : "");
+  // 배포 사이트의 팀원 코멘트: index.html 의 apc-comment-url(구글 시트 Apps Script 웹 앱 주소)로 보낸다
+  const SHEET = ((document.querySelector('meta[name="apc-comment-url"]') || {}).content || "").trim();
+  const canSend = () => (CFG.isLocalServer ? "local" : CFG.token && CFG.repo ? "github" : SHEET ? "sheet" : "");
+  const NAME = "apc-commenter";
   const repaint = (r) => { if (r.kind === "text") (blocks.get(r.base || r.key) || []).forEach(paint); else { clearTimeout(scanT); scanT = setTimeout(scan, 30); } };
   function upsert(patch) {
     const s = state.sel;
@@ -326,6 +329,7 @@
       const t = e.target;
       if (t.id === "rqMemo") upsert({ memo: t.value });
       if (t.id === "rqText") upsert({ text: t.value });
+      if (t.id === "rqName") { flag(NAME, t.value.trim()); return; }
       fit(t); place();
     });
     panel.addEventListener("keydown", (e) => {
@@ -377,7 +381,8 @@
       <button class="rq-a" data-rq="list" aria-expanded="${open}">목록 ${n}</button>
       ${msg ? `<span class="rq-msg ${noteBad || !storeOk ? "rq-bad" : ""}" role="status">${esc(msg)}</span>` : ""}
       ${done.length ? `<button class="rq-btn" data-rq="reload">새로고침</button>` : ""}
-      <button class="rq-btn rq-main" data-rq="${how ? "send" : "copy"}" ${(how ? u : n) ? "" : "disabled"}>${how ? `Claude에게 보내기${u ? ` ${u}` : ""}` : `복사하기${n ? ` ${n}` : ""}`}</button>
+      ${how === "sheet" ? `<input class="rq-name" id="rqName" placeholder="이름" aria-label="이름" value="${esc(flag(NAME) || "")}">` : ""}
+      <button class="rq-btn rq-main" data-rq="${how ? "send" : "copy"}" ${(how ? u : n) ? "" : "disabled"}>${how === "sheet" ? `보내기${u ? ` ${u}` : ""}` : how ? `Claude에게 보내기${u ? ` ${u}` : ""}` : `복사하기${n ? ` ${n}` : ""}`}</button>
       <button class="rq-x" data-rq="off" aria-label="닫기">×</button>`;
   }
   const say = (m, bad) => { note = m || ""; noteBad = !!bad; renderBar(); };
@@ -447,18 +452,30 @@
       catch (e) { say("내 맥 서버에 저장하지 못했어요", true); }
     }, 500);
   }
+  async function sendSheet(list) {
+    const body = JSON.stringify({ name: flag(NAME) || "", lang: window.APC_LANG || "ko", page: location.origin + location.pathname + location.search, requests: list.map(strip) });
+    try {
+      const p = await fetch(SHEET, { method: "POST", body });
+      const j = await p.json().catch(() => ({ ok: p.ok }));
+      if (!j.ok) throw new Error(j.error || "저장 실패");
+    } catch (e) {
+      if (e instanceof TypeError) await fetch(SHEET, { method: "POST", mode: "no-cors", body }); // 응답을 못 읽는 브라우저: 보내기만 한다
+      else throw e;
+    }
+  }
   let sending = false;
   async function send() {
     const list = unsent();
     if (!list.length || sending) return;
+    if (canSend() === "sheet" && !flag(NAME)) { say("이름을 적어 주세요", true); const i = $("#rqName", panel); if (i) i.focus(); return; }
     sending = true; clearTimeout(saveT); closePop();
     const stamp = Date.now();
     list.forEach((r) => { r.was = r.sentAt; r.sentAt = stamp; });
     say("보내는 중");
     try {
-      await (canSend() === "local" ? sendLocal(reqs, true) : sendGitHub(list));
+      await (canSend() === "local" ? sendLocal(reqs, true) : canSend() === "sheet" ? sendSheet(list) : sendGitHub(list));
       reqs = reqs.filter((r) => !r.cancelled);
-      say(canSend() === "local" ? "보냈어요. Claude가 확인하고 있어요." : "보냈어요. Claude에게 알려 주세요.");
+      say(canSend() === "local" ? "보냈어요. Claude가 확인하고 있어요." : canSend() === "sheet" ? "보냈어요. 고마워요." : "보냈어요. Claude에게 알려 주세요.");
     } catch (e) {
       list.forEach((r) => { r.sentAt = r.was; });
       say([401, 403, 404].includes(e.status) ? "보낼 권한이 없어요" : "보내지 못했어요. 메모는 남아 있어요.", true);

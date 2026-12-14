@@ -144,8 +144,8 @@ FIU	KoFIU	verified	the unit calls itself KoFIU in English (kofiu.go.kr); FIU acc
 국세청	National Tax Service (NTS)	verified	https://www.nts.go.kr/english
 관세청	Korea Customs Service	verified	customs.go.kr English site
 경찰청	Korean National Police Agency (KNPA)	verified	police.go.kr English site
-공정거래위원회	Korea Fair Trade Commission (KFTC)	verified	ftc.go.kr English site; note KFTC also abbreviates 금융결제원
-공정위	KFTC	verified	short form of 공정거래위원회
+공정거래위원회	Korea Fair Trade Commission (FTC)	verified	ftc.go.kr English site; note KFTC also abbreviates 금융결제원
+공정위	FTC	verified	short form of 공정거래위원회
 디지털자산거래소 공동협의체	Digital Asset eXchange Alliance (DAXA)	verified	https://kdaxa.org footer
 DAXA	DAXA	verified	https://kdaxa.org
 DAXA(자율규제)	DAXA (self-regulation)	verified	https://kdaxa.org
@@ -209,18 +209,18 @@ DAXA(자율규제)	DAXA (self-regulation)	verified	https://kdaxa.org
 김영진	Kim Young-jin	likely	common English press form
 차명훈 측	Cha Myung-hoon and related parties	verified	https://www.digitaltoday.co.kr/en/view/41851/coinone-shifts-to-sole-leadership-under-cha-myung-hoon
 거래소	Exchanges	likely	editorial market-map label (category name, not a proper noun)
-은행, 보험, 금융그룹	Banks, Insurers and Financial Groups	likely	editorial market-map label (category name, not a proper noun)
-증권, 자산운용	Securities and Asset Management	likely	editorial market-map label (category name, not a proper noun)
-토큰 증권	Tokenized Securities	likely	editorial market-map label (category name, not a proper noun)
-대기업, 핀테크	Big Tech and Conglomerates	likely	editorial market-map label (category name, not a proper noun)
-스테이블코인, 결제	Stablecoins and Payments	likely	editorial market-map label (category name, not a proper noun)
-수탁, 지갑	Custody and Wallets	likely	editorial market-map label (category name, not a proper noun)
-블록체인, 인프라	Blockchain Infrastructure	likely	editorial market-map label (category name, not a proper noun)
-보안, 컴플라이언스, 데이터	Security, Compliance and Data	likely	editorial market-map label (category name, not a proper noun)
-미디어, 리서치	Media and Research	likely	editorial market-map label (category name, not a proper noun)
+은행, 보험, 금융그룹	Banks, Insurers, Holdings	likely	editorial market-map label (category name, not a proper noun)
+증권, 자산운용	Securities, Asset Management	likely	editorial market-map label (category name, not a proper noun)
+토큰 증권	Security Tokens	likely	editorial market-map label (category name, not a proper noun)
+대기업, 핀테크	Conglomerates, Fintech	likely	editorial market-map label (category name, not a proper noun)
+스테이블코인, 결제	Stablecoins, Payments	likely	editorial market-map label (category name, not a proper noun)
+수탁, 지갑	Custody, Wallets	likely	editorial market-map label (category name, not a proper noun)
+블록체인, 인프라	Blockchain, Infrastructure	likely	editorial market-map label (category name, not a proper noun)
+보안, 컴플라이언스, 데이터	Security, Compliance, Data	likely	editorial market-map label (category name, not a proper noun)
+미디어, 리서치	Media, Research	likely	editorial market-map label (category name, not a proper noun)
 투자사	Investors	likely	editorial market-map label (category name, not a proper noun)
-비트코인 트레저리	Bitcoin Treasury Companies	likely	editorial market-map label (category name, not a proper noun)
-웹3, 게임	Web3 and Gaming	likely	editorial market-map label (category name, not a proper noun)
+비트코인 트레저리	Bitcoin Treasury	likely	editorial market-map label (category name, not a proper noun)
+웹3, 게임	Web3, Gaming	likely	editorial market-map label (category name, not a proper noun)
 비씨카드	BC Card	verified	hint in data (BC카드); bccard.com
 카이아 재단	Kaia DLT Foundation	verified	kaia.io foundation name (same as 카이아 DLT 재단)
 NH농협금융지주	NongHyup Financial Group Inc.	verified	holding company English name (nhfngroup.com)
@@ -710,7 +710,7 @@ MTN 머니투데이방송	MTN (Money Today Network)	likely	news.mtn.co.kr og:sit
 부산디지털자산거래소(비단)	Busan Digital Asset Exchange (BDAN)	verified	https://www.asiae.co.kr/en/article/2024102816030101362; BDAN brand
 부산디지털자산거래소(BDAN)	Busan Digital Asset Exchange (BDAN)	verified	https://www.asiae.co.kr/en/article/2024102816030101362; BDAN brand
 두나무(업비트)	Dunamu (Upbit)	verified	combined from rows: 두나무, 업비트
-삼성증권(삼성 금융계열)	Samsung Securities (Samsung financial affiliates)	verified	combined from rows: 삼성증권
+삼성증권(삼성 금융계열)	Samsung Securities (Samsung Financial)	verified	combined from rows: 삼성증권
 미래에셋그룹(미래에셋컨설팅)	Mirae Asset Financial Group (Mirae Asset Consulting)	verified	combined from rows: 미래에셋그룹, 미래에셋컨설팅
 비댁스(BDACS)	BDACS	verified	combined from rows: 비댁스
 하나카드, 하나은행	Hana Card, Hana Bank	verified	combined from rows: 하나카드, 하나은행

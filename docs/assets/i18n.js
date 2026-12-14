@@ -11,8 +11,14 @@
   // 1) 데이터
   const walk = (v) => {
     if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = typeof v[i] === "string" ? tr(v[i]) : (walk(v[i]), v[i]); return; }
-    if (v && typeof v === "object") for (const k of Object.keys(v)) { if (k === "notes" || k === "url") continue; const x = v[k]; if (typeof x === "string") v[k] = tr(x); else walk(x); }
+    if (v && typeof v === "object") for (const k of Object.keys(v)) {
+      if (k === "notes" || k === "url") continue;
+      const x = v[k];
+      if (typeof x === "string") { const y = tr(x); if (y !== x) { koOf(v)[k] = x; v[k] = y; } } else { if (Array.isArray(x) && x.some((y) => typeof y === "string")) koOf(v)[k] = x.slice(); walk(x); }
+    }
   };
+  // 번역 전 한국어 원문을 남겨 둔다(정렬, 문장 자르기, 상태 판별용). 열거되지 않는 속성이라 다른 코드에 안 보인다
+  const koOf = (o) => { if (!Object.prototype.hasOwnProperty.call(o, "_ko")) Object.defineProperty(o, "_ko", { value: {}, enumerable: false }); return o._ko; };
   const NUM = /\d[\d,]*(?:\.\d+)?/g;
   const sub = (x) => { const y = tr(x); return HAN.test(y) ? null : y; };
   const RULES = [

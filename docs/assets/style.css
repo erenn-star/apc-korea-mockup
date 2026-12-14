@@ -1729,10 +1729,13 @@ body.rm-open{overflow:hidden}
 .cm-co-news>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
 .lf-card b{margin-top:0}.licence-main .licence-by{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
 /* 언어 전환 */
-.lang-sw{position:absolute;top:18px;right:28px;z-index:5;display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--soft)}
+.lang-sw{position:fixed;top:12px;right:28px;z-index:60;display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--soft)}
 .lang-sw button{height:26px;padding:0 10px;border-radius:6px;font-size:12.5px;color:var(--ink-3);transition:background .15s,color .15s}
 .lang-sw button:hover{color:var(--ink)}
 .lang-sw button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px #0000001f}
 html[data-lang=en] .cp-hero h1{white-space:nowrap}
 html[data-lang=en] .rating .lvl{min-width:118px}
 html[data-lang=en] .ind-dl dt{width:92px;overflow-wrap:break-word}
+.rating.ind .ind-h{align-items:baseline}
+html[data-lang=en] .rating.ind .lvl{min-width:0}
+.mm-what .nb{display:inline;margin:0;border:0;gap:0}
