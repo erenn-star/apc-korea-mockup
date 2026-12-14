@@ -1,0 +1,809 @@
+korean	english	confidence	basis
+바이낸스	Binance	verified	company brand (binance.com)
+OKX	OKX	verified	company brand (okx.com)
+OKX벤처스	OKX Ventures	verified	OKX investment arm brand (okx.com/ventures)
+OKX(OKX벤처스)	OKX (OKX Ventures)	verified	combined from OKX and OKX Ventures
+서클	Circle	verified	company brand (circle.com)
+서클(아크)	Circle (Arc)	verified	Circle's own blockchain is named Arc (circle.com)
+리플	Ripple	verified	company brand (ripple.com)
+문페이	MoonPay	verified	company brand (moonpay.com)
+테더	Tether	verified	company brand (tether.to)
+옵티미즘	Optimism	verified	project brand (optimism.io)
+옵티미즘 재단	Optimism Foundation	verified	optimism.io
+스탠다드차타드	Standard Chartered	verified	sc.com
+스탠다드차타드그룹	Standard Chartered Group	verified	sc.com group name
+아부다비 글로벌 마켓	Abu Dhabi Global Market	verified	adgm.com
+아부다비 글로벌 마켓(ADGM)	Abu Dhabi Global Market (ADGM)	verified	adgm.com
+유로클리어	Euroclear	verified	euroclear.com
+국제결제은행	Bank for International Settlements	verified	bis.org
+국제결제은행(BIS)	Bank for International Settlements (BIS)	verified	bis.org
+국제결제은행(프로젝트 아고라)	Bank for International Settlements (Project Agorá)	verified	bis.org project page spells Project Agorá
+비자	Visa	verified	visa.com
+솔라나	Solana	verified	solana.com
+솔라나 재단	Solana Foundation	verified	solana.org
+체인링크	Chainlink	verified	chain.link
+체인링크(프로젝트 판게아)	Chainlink (Project Pangea)	verified	https://cointelegraph.com/news/chainlink-europe-korea-banks-stablecoin-fx-settlement-project-pangea
+프로젝트 판게아	Project Pangea	verified	https://cointelegraph.com/news/chainlink-europe-korea-banks-stablecoin-fx-settlement-project-pangea
+프로그맷(프로젝트 팍스)	Progmat (Project Pax)	verified	progmat.co.jp; Project Pax stablecoin remittance project
+프로젝트 팍스(프로그맷)	Project Pax (Progmat)	verified	progmat.co.jp
+헤데라	Hedera	verified	hedera.com
+마스터카드	Mastercard	verified	mastercard.com
+파이어블록스	Fireblocks	verified	fireblocks.com
+SBI그룹	SBI Group	verified	sbigroup.co.jp
+SBI홀딩스	SBI Holdings	verified	sbigroup.co.jp
+SBI그룹(SBI VC트레이드, SBI XDC 네트워크 APAC)	SBI Group (SBI VC Trade, SBI XDC Network APAC)	verified	https://fxnewsgroup.com/forex-news/payments/sbi-xdc-network-apac-sbi-vc-trade-sign-mou-with-shinhan-card/
+SBI 디지트러스트	SBI DigiTrust	likely	SBI group stablecoin/settlement subsidiary; English press spelling
+캔톤	Canton	verified	canton.network
+캔톤 네트워크	Canton Network	verified	canton.network
+캔톤 재단	Canton Foundation	verified	canton.foundation
+캔톤 파운데이션	Canton Foundation	verified	canton.foundation
+디지털에셋	Digital Asset	verified	digitalasset.com (Canton Network developer; not the Korean media outlet 디지털애셋)
+디지털에셋(캔톤 네트워크)	Digital Asset (Canton Network)	verified	digitalasset.com
+이더퓨즈	Etherfuse	verified	etherfuse.com
+오르카	Orca	verified	orca.so (Solana DEX)
+플룸	Plume	verified	plume.org
+JP모간	J.P. Morgan	verified	jpmorgan.com brand style
+JP모간 키넥시스	J.P. Morgan Kinexys	verified	jpmorgan.com/kinexys
+뉴욕멜론은행(BNY)	BNY	verified	bny.com (legal name The Bank of New York Mellon)
+MUFG은행	MUFG Bank	verified	bk.mufg.jp
+아발란체	Avalanche	verified	avax.network
+아바랩스	Ava Labs	verified	avalabs.org
+아발란체(아바랩스)	Avalanche (Ava Labs)	verified	avax.network; avalabs.org
+아발란체 블리자드 펀드	Avalanche Blizzard Fund	verified	blizzard.fund
+시큐리타이즈	Securitize	verified	securitize.io
+템포	Tempo	verified	tempo.xyz (Stripe-incubated payments chain)
+BNB체인	BNB Chain	verified	bnbchain.org
+베터 페이먼트 네트워크	Better Payment Network	likely	English press on the BPN stablecoin network
+베터 페이먼트 네트워크(BPN)	Better Payment Network (BPN)	likely	English press on the BPN stablecoin network
+월드페이	Worldpay	verified	worldpay.com
+파티오르	Partior	verified	partior.com
+BTQ 테크놀로지스	BTQ Technologies	verified	btq.com (BTQ Technologies Corp.)
+BTQ 테크놀로지	BTQ Technologies	verified	btq.com (BTQ Technologies Corp.)
+리베라	Libeara	verified	libeara.com (SC Ventures)
+그랩	Grab	verified	grab.com
+온도파이낸스	Ondo Finance	verified	ondo.finance
+디나리	Dinari	verified	dinari.com
+해시키	HashKey	verified	hashkey.com
+해시키그룹	HashKey Group	verified	group.hashkey.com
+카시콘뱅크	Kasikornbank	verified	kasikornbank.com (brand styled KASIKORNBANK)
+오빅스	Orbix	verified	orbix.co.th
+오빅스테크놀로지	Orbix Technology	verified	orbix.co.th (Orbix Technology Co., Ltd.)
+조디아마켓츠	Zodia Markets	verified	zodia-markets.com
+코인베이스	Coinbase	verified	coinbase.com
+배스천	Bastion	verified	bastion.com
+수이	Sui	verified	sui.io
+베가엑스	VegaX	likely	VegaX Holdings English press
+베가엑스 홀딩스	VegaX Holdings	likely	VegaX Holdings English press
+오픈스탠다드(OUSD)	Open Standard (OUSD)	verified	https://thedefiant.io/news/tradfi-and-fintech/open-standard-open-usd-ousd-stablecoin-consortium-blackrock-visa-mastercard
+오픈스탠다드(오픈USD)	Open Standard (Open USD)	verified	https://thedefiant.io/news/tradfi-and-fintech/open-standard-open-usd-ousd-stablecoin-consortium-blackrock-visa-mastercard
+엑셀라	Axelar	verified	axelar.network
+액셀라 재단	Axelar Foundation	verified	axelar.foundation
+스퀴드	Squid	verified	squidrouter.com
+피아트24	Fiat24	verified	fiat24.com
+피아트24(SR Saphirstein)	Fiat24 (SR Saphirstein AG)	verified	fiat24.com imprint (SR Saphirstein AG)
+아드그룹	Ard Group	likely	https://www.digitaltoday.co.kr/en/view/136470/danal-pushes-into-mongolia-payments-market-with-paycoin-listing-and-usdc-remittance-tie-up
+사하라 AI	Sahara AI	verified	saharaai.com
+트리플에이	Triple-A	verified	triple-a.io
+x402 재단	x402 Foundation	verified	x402 protocol foundation name
+이더리움	Ethereum	verified	ethereum.org
+미국 예탁결제기관 DTCC	DTCC (US securities depository)	verified	dtcc.com
+DTCC	DTCC	verified	dtcc.com
+카나리캐피털	Canary Capital	verified	canary.capital
+크리스탈 인텔리전스	Crystal Intelligence	verified	crystalintelligence.com
+서틱	CertiK	verified	certik.com
+레이어제로	LayerZero	verified	layerzero.network
+알케미	Alchemy	verified	alchemy.com
+카이트	Kite	likely	gokite.ai (Kite AI payments chain)
+라디우스	Radius	likely	radiustech.xyz
+모카 네트워크	Moca Network	verified	mocaverse / moca.network
+갤럭시디지털	Galaxy Digital	verified	galaxy.com
+갤럭시디지털(GK8)	Galaxy Digital (GK8)	verified	galaxy.com; GK8 is Galaxy's custody unit
+레인	Rain	verified	rain.xyz (stablecoin card issuer)
+피그먼트	Figment	verified	figment.io
+바빌론랩스	Babylon Labs	verified	babylonlabs.io
+롬바드	Lombard	verified	lombard.finance
+롬바드 파이낸스	Lombard Finance	verified	lombard.finance
+시그나	Sygna	verified	sygna.io
+앱토스	Aptos	verified	aptosfoundation.org
+폴리곤	Polygon	verified	polygon.technology
+인젝티브	Injective	verified	injective.com
+팍소스	Paxos	verified	paxos.com
+비트고	BitGo	verified	bitgo.com
+엘립틱	Elliptic	verified	elliptic.co
+TRM랩스	TRM Labs	verified	trmlabs.com
+체이널리시스	Chainalysis	verified	chainalysis.com
+지토	Jito	verified	jito.network
+지토 재단	Jito Foundation	verified	jito.network
+지토재단	Jito Foundation	verified	jito.network
+ADI 재단	ADI Foundation	likely	English press on Abu Dhabi ADI Foundation (ADI Chain)
+DDSC(디르함 스테이블코인)	DDSC (UAE dirham stablecoin)	likely	DDSC is the AED stablecoin; descriptive gloss
+크리서스	Kresus	verified	kresus.com
+스피어 랩스	Sphere Labs	likely	SpherePay operator; same as 스피어랩스
+노드 인프라	Nodeinfra	verified	nodeinfra.com (spacing variant of 노드인프라)
+HSBC	HSBC	verified	hsbc.com
+SCBX	SCBX	verified	scbx.com
+OSL	OSL	verified	osl.com
+DFNS	Dfns	verified	dfns.co (brand styled Dfns)
+NHN KCP	NHN KCP	verified	name_en in data; kcp.co.kr
+EQBR	EQBR	verified	EQBR Holdings brand
+KDX	KDX	verified	name_en in data
+DSRV	DSRV	verified	name_en in data; dsrv.com
+LG CNS	LG CNS	verified	lgcns.com
+금융위원회	Financial Services Commission (FSC)	verified	https://www.fsc.go.kr/eng
+금융위	FSC	verified	short form of 금융위원회; fsc.go.kr/eng
+금융감독원	Financial Supervisory Service (FSS)	verified	https://www.fsc.go.kr/eng/pr010101/87500
+금감원	FSS	verified	short form of 금융감독원
+금융정보분석원	Korea Financial Intelligence Unit (KoFIU)	verified	https://www.fsc.go.kr/eng/pr010101/87500 (data uses the abbreviation FIU)
+FIU	KoFIU	verified	the unit calls itself KoFIU in English (kofiu.go.kr); FIU acceptable generic form
+금융위(FIU)	FSC (KoFIU)	verified	KoFIU is under the FSC
+한국은행	Bank of Korea (BOK)	verified	https://www.bok.or.kr/eng
+재정경제부	Ministry of Finance and Economy (MOFE)	verified	https://english.mofe.go.kr (name since the January 2, 2026 reorganization)
+재경부	MOFE	verified	short form of 재정경제부; english.mofe.go.kr
+기획재정부	Ministry of Economy and Finance (MOEF)	verified	name of the ministry before the January 2, 2026 split into MOFE and the Ministry of Planning and Budget; appears only as the wording in an older bill text
+기획예산처	Ministry of Planning and Budget	likely	https://www.koreatimes.co.kr/economy/20260102/finance-ministry-divided-into-2-bodies-in-govt-reorganization
+국세청	National Tax Service (NTS)	verified	https://www.nts.go.kr/english
+관세청	Korea Customs Service	verified	customs.go.kr English site
+경찰청	Korean National Police Agency (KNPA)	verified	police.go.kr English site
+공정거래위원회	Korea Fair Trade Commission (KFTC)	verified	ftc.go.kr English site; note KFTC also abbreviates 금융결제원
+공정위	KFTC	verified	short form of 공정거래위원회
+디지털자산거래소 공동협의체	Digital Asset eXchange Alliance (DAXA)	verified	https://kdaxa.org footer
+DAXA	DAXA	verified	https://kdaxa.org
+DAXA(자율규제)	DAXA (self-regulation)	verified	https://kdaxa.org
+금융위, DAXA(자율규제)	FSC and DAXA (self-regulation)	verified	combined from verified names
+금융위, 금감원, DAXA	FSC, FSS and DAXA	verified	combined from verified names
+금융위, 한국은행	FSC and Bank of Korea	verified	combined from verified names
+정부(금융위 등)	Government (FSC and others)	verified	combined from verified names
+가상자산위원회	Virtual Asset Committee	verified	https://www.fsc.go.kr/eng/pr010101/88214
+디지털자산위원회	Digital Asset Committee	likely	body proposed in bills; https://www.koreaherald.com/article/10931104 coverage
+국회	National Assembly	verified	assembly.go.kr English site
+정무위원회	National Policy Committee	verified	National Assembly English site committee list; some press uses Political Affairs Committee
+정무위	National Policy Committee	verified	short form of 정무위원회
+정무위원장	Chair of the National Policy Committee	verified	committee name as above
+재정경제기획위원회	Finance and Economy Planning Committee	likely	successor of the Strategy and Finance Committee after the 2026 reorganization; https://mbiz.heraldcorp.com/article/10886551 (other press: Finance and Economic Planning Committee)
+재정경제기획위원장	Chair of the Finance and Economy Planning Committee	likely	committee name as above
+국회(재정경제기획위원장 대안)	National Assembly (alternative bill by the Chair of the Finance and Economy Planning Committee)	likely	committee name as above
+조세소위원회	Tax Subcommittee	likely	subcommittee of the Finance and Economy Planning Committee; descriptive
+법제사법위원회	Legislation and Judiciary Committee	verified	National Assembly English site
+법제처	Ministry of Government Legislation (MOLEG)	verified	moleg.go.kr English site
+국무회의	Cabinet meeting	verified	standard English rendering (State Council)
+과학기술정보통신부	Ministry of Science and ICT (MSIT)	verified	msit.go.kr English site
+개인정보보호위원회	Personal Information Protection Commission (PIPC)	verified	pipc.go.kr English site
+방송미디어통신심의위원회	Korea Media and Communications Standards Commission	likely	successor (Oct 2025) of the Korea Communications Standards Commission; no official English form found
+예금보험공사	Korea Deposit Insurance Corporation (KDIC)	verified	kdic.or.kr English site
+자본시장연구원	Korea Capital Market Institute (KCMI)	verified	kcmi.re.kr English site
+증권거래위원회	Securities and Exchange Commission (SEC)	verified	US SEC (context: 미국 증권거래위원회)
+국가법령정보센터	Korean Law Information Center	verified	https://law.go.kr/LSW/eng/engInformation.do
+의안정보시스템	Bill Information System	verified	likms.assembly.go.kr English name
+국회 의안정보시스템	National Assembly Bill Information System	verified	likms.assembly.go.kr
+국회 회의록	National Assembly minutes	verified	descriptive source label
+서울고법	Seoul High Court	verified	standard English name of 서울고등법원
+가상통화 관계기관 합동TF	Joint Inter-agency Task Force on Virtual Currency	likely	descriptive; 2017-2018 government task force
+권대영	Kwon Dae-young	verified	FSC English releases (former FSC vice chairman), now MOFE first vice minister
+국회(김성원 의원 등 10인)	National Assembly (Rep. Kim Sung-won et al., 10 members)	likely	common English romanization of Rep. Kim Sung-won (PPP)
+국회(김은혜 의원 등 10인)	National Assembly (Rep. Kim Eun-hye et al., 10 members)	likely	Kim Eun-hye romanization used in English press
+국회(김재섭 의원 등 10인)	National Assembly (Rep. Kim Jae-seop et al., 10 members)	likely	Kim Jae-seop romanization used in English press
+국회(김현정 의원 등 12인)	National Assembly (Rep. Kim Hyun-jung et al., 12 members)	likely	Kim Hyun-jung romanization used in English press
+국회(민병덕 의원 등 20인)	National Assembly (Rep. Min Byoung-dug et al., 20 members)	verified	https://www.koreaherald.com/article/10931104 (Min Byoung-dug)
+국회(민병덕 의원 등 37인)	National Assembly (Rep. Min Byoung-dug et al., 37 members)	verified	https://www.koreaherald.com/article/10931104 (Min Byoung-dug)
+국회(박상혁 의원 등 10인)	National Assembly (Rep. Park Sang-hyuk et al., 10 members)	likely	standard romanization; not found in English crypto press
+국회(안도걸 의원 등 10인)	National Assembly (Rep. Ahn Do-geol et al., 10 members)	likely	https://www.asiae.co.kr/en/article/2025061216180297649 (writes Ahn Dogeol; Ahn Do-geol elsewhere)
+국회(유동수 의원 등 12인)	National Assembly (Rep. Yoo Dong-soo et al., 12 members)	verified	https://en.fnnews.com/news/202607061551509562 (Yoo Dong-soo)
+국회(이강일 의원 등 11인)	National Assembly (Rep. Lee Kang-il et al., 11 members)	verified	English press on digital asset bills (crypto.news, Lee Kang-il)
+국회(이성권 의원 등 11인)	National Assembly (Rep. Lee Sung-kwon et al., 11 members)	guess	standard romanization; no English source found
+국회(최보윤 의원 등 10인)	National Assembly (Rep. Choi Bo-yoon et al., 10 members)	likely	standard romanization; not found in English crypto press
+민병덕	Min Byoung-dug	verified	https://www.koreaherald.com/article/10931104
+유동수	Yoo Dong-soo	verified	https://en.fnnews.com/news/202607061551509562
+이강일	Lee Kang-il	verified	English press on digital asset bills
+안도걸	Ahn Do-geol	likely	https://www.asiae.co.kr/en/article/2025061216180297649 (Ahn Dogeol)
+김은혜	Kim Eun-hye	likely	common English press form
+김현정	Kim Hyun-jung	likely	common English press form
+김성원	Kim Sung-won	likely	common English press form
+김재섭	Kim Jae-seop	likely	common English press form
+박상혁	Park Sang-hyuk	likely	standard romanization
+최보윤	Choi Bo-yoon	likely	standard romanization
+이성권	Lee Sung-kwon	guess	standard romanization
+박민규	Park Min-kyu	guess	standard romanization
+김상훈	Kim Sang-hoon	likely	common English press form
+송언석	Song Eon-seog	likely	English press form for the PPP floor leader
+이달희	Lee Dal-hee	guess	standard romanization
+김영진	Kim Young-jin	likely	common English press form
+차명훈 측	Cha Myung-hoon and related parties	verified	https://www.digitaltoday.co.kr/en/view/41851/coinone-shifts-to-sole-leadership-under-cha-myung-hoon
+거래소	Exchanges	likely	editorial market-map label (category name, not a proper noun)
+은행, 보험, 금융그룹	Banks, Insurers and Financial Groups	likely	editorial market-map label (category name, not a proper noun)
+증권, 자산운용	Securities and Asset Management	likely	editorial market-map label (category name, not a proper noun)
+토큰 증권	Tokenized Securities	likely	editorial market-map label (category name, not a proper noun)
+대기업, 핀테크	Big Tech and Conglomerates	likely	editorial market-map label (category name, not a proper noun)
+스테이블코인, 결제	Stablecoins and Payments	likely	editorial market-map label (category name, not a proper noun)
+수탁, 지갑	Custody and Wallets	likely	editorial market-map label (category name, not a proper noun)
+블록체인, 인프라	Blockchain Infrastructure	likely	editorial market-map label (category name, not a proper noun)
+보안, 컴플라이언스, 데이터	Security, Compliance and Data	likely	editorial market-map label (category name, not a proper noun)
+미디어, 리서치	Media and Research	likely	editorial market-map label (category name, not a proper noun)
+투자사	Investors	likely	editorial market-map label (category name, not a proper noun)
+비트코인 트레저리	Bitcoin Treasury Companies	likely	editorial market-map label (category name, not a proper noun)
+웹3, 게임	Web3 and Gaming	likely	editorial market-map label (category name, not a proper noun)
+비씨카드	BC Card	verified	hint in data (BC카드); bccard.com
+카이아 재단	Kaia DLT Foundation	verified	kaia.io foundation name (same as 카이아 DLT 재단)
+NH농협금융지주	NongHyup Financial Group Inc.	verified	holding company English name (nhfngroup.com)
+특정 금융거래정보의 보고 및 이용 등에 관한 법률	Act on Reporting and Using Specified Financial Transaction Information	verified	KLRI elaw English title; https://www.fsc.go.kr/eng/pr010101/87500
+특금법	Specified Financial Information Act	verified	short form common in English legal and financial press
+특정금융정보법	Specified Financial Information Act	verified	short form common in English legal and financial press
+개정 특금법	amended Specified Financial Information Act	verified	short form as above
+개정 특정금융정보법	amended Specified Financial Information Act	verified	short form as above
+특금법 시행령	Enforcement Decree of the Specified Financial Information Act	verified	official: Enforcement Decree of the Act on Reporting and Using Specified Financial Transaction Information (https://www.fsc.go.kr/eng/pr010101/87500)
+특정금융정보법 시행령	Enforcement Decree of the Specified Financial Information Act	verified	official: Enforcement Decree of the Act on Reporting and Using Specified Financial Transaction Information (https://www.fsc.go.kr/eng/pr010101/87500)
+특금법 제7조	Specified Financial Information Act, Article 7	verified	short form as above
+특금법 제7조, 같은 법 시행령 제10조의11~제10조의15	Specified Financial Information Act, Article 7; Enforcement Decree of the same Act, Articles 10-11 to 10-15	verified	short form as above; Korean article numbering 제10조의11 = Article 10-11
+가상자산 이용자 보호 등에 관한 법률	Act on the Protection of Virtual Asset Users	verified	KLRI elaw English title (https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=63752); https://fsc.go.kr/eng/pr010101/82683
+가상자산이용자보호법	Virtual Asset User Protection Act	verified	short form used by the FSC (https://fsc.go.kr/eng/pr010101/82683)
+이용자보호법	Virtual Asset User Protection Act	verified	short form used by the FSC (https://fsc.go.kr/eng/pr010101/82683)
+가상자산이용자보호법 시행령	Enforcement Decree of the Virtual Asset User Protection Act	verified	FSC: Enforcement Decree on the Protection of Virtual Asset Users (https://fsc.go.kr/eng/pr010101/82534)
+가상자산업감독규정	Regulations on Supervision of Virtual Asset Business	likely	FSC supervisory regulation; no official English title found, follows KLRI pattern for 은행업감독규정 (Regulations on Supervision of Banking Business)
+감독규정	Supervisory Regulations	likely	generic reference to 가상자산업감독규정 in context
+시행령	Enforcement Decree	verified	standard KLRI term
+자본시장과 금융투자업에 관한 법률	Financial Investment Services and Capital Markets Act	verified	KLRI elaw English title; https://fsc.go.kr/eng/pr010101/86076
+자본시장법	Capital Markets Act	verified	short form used by the FSC (https://fsc.go.kr/eng/pr010101/86076)
+자본시장법 시행령	Enforcement Decree of the Capital Markets Act	verified	short form as above
+자본시장법 시행령. 조각투자 장외거래는 2025.09.23 시행, 토큰증권은 2027.02.04부터	Enforcement Decree of the Capital Markets Act. OTC trading of fractional investments took effect September 23, 2025; security tokens from February 4, 2027	verified	short form as above
+주식·사채 등의 전자등록에 관한 법률	Act on Electronic Registration of Stocks and Bonds	verified	KLRI elaw English title (https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=38455)
+주식, 사채 등의 전자등록에 관한 법률	Act on Electronic Registration of Stocks and Bonds	verified	KLRI elaw English title (hseq=38455)
+사채 등의 전자등록에 관한 법률	Act on Electronic Registration of Stocks and Bonds	verified	fragment of the full title; KLRI elaw English title (hseq=38455)
+전자증권법	Electronic Securities Act	verified	short form common in English press
+전자증권법 시행령	Enforcement Decree of the Electronic Securities Act	verified	short form as above
+전자증권법과 자본시장법	Electronic Securities Act and Capital Markets Act	verified	short forms as above
+전자증권법·자본시장법	Electronic Securities Act and Capital Markets Act	verified	short forms as above
+토큰증권 관련 전자증권법과 자본시장법	security token amendments to the Electronic Securities Act and Capital Markets Act	verified	short forms as above
+토큰증권 도입 전자증권법과 자본시장법 개정	amendments to the Electronic Securities Act and Capital Markets Act introducing security tokens	verified	short forms as above; https://fsc.go.kr/eng/pr010101/86076
+토큰증권법	security token legislation	likely	informal name for the Electronic Securities Act and Capital Markets Act amendments
+외국환거래법	Foreign Exchange Transactions Act	verified	KLRI elaw English title
+개정 외국환거래법	amended Foreign Exchange Transactions Act	verified	KLRI elaw English title
+외국환거래법 시행령	Enforcement Decree of the Foreign Exchange Transactions Act	verified	KLRI elaw English title
+외국환거래규정	Foreign Exchange Transaction Regulations	likely	MOFE regulation; common English rendering
+외국환거래법 제8조의2	Foreign Exchange Transactions Act, Article 8-2	verified	KLRI elaw English title; Korean article numbering 제8조의2 = Article 8-2
+외국환거래법 제8조의2, 2026.12.03 시행	Foreign Exchange Transactions Act, Article 8-2 (effective December 3, 2026)	verified	KLRI elaw English title
+소득세법	Income Tax Act	verified	KLRI elaw English title
+소득세법 개정안	Income Tax Act amendment bill	verified	KLRI elaw English title
+상속세 및 증여세법	Inheritance Tax and Gift Tax Act	verified	KLRI elaw English title
+지방세징수법	Local Tax Collection Act	verified	KLRI elaw English title
+전자금융거래법	Electronic Financial Transactions Act	verified	KLRI elaw English title
+여신전문금융업법	Specialized Credit Finance Business Act	verified	KLRI elaw English title
+여신전문금융업법 시행령	Enforcement Decree of the Specialized Credit Finance Business Act	verified	KLRI elaw English title
+신용정보법	Credit Information Act	verified	short form; official KLRI title Credit Information Use and Protection Act
+신용정보의 이용 및 보호에 관한 법률	Credit Information Use and Protection Act	verified	KLRI elaw English title
+예금자보호법	Depositor Protection Act	verified	KLRI elaw English title (laws-ko 금자보호법 is a cut-off fragment of 예금자보호법)
+개인정보 보호법	Personal Information Protection Act	verified	KLRI elaw English title
+공정거래법	Fair Trade Act	verified	short form; official KLRI title Monopoly Regulation and Fair Trade Act
+독점규제 및 공정거래에 관한 법률	Monopoly Regulation and Fair Trade Act	verified	KLRI elaw English title
+국회법	National Assembly Act	verified	KLRI elaw English title
+금융회사의 지배구조에 관한 법률	Act on Corporate Governance of Financial Companies	verified	https://www.fsc.go.kr/eng/pr010101/87500
+디지털자산업의 혁신과 이용자 보호에 관한 법률	Act on Innovation in the Digital Asset Industry and User Protection	likely	FSC English release (https://www.fsc.go.kr/eng/pr010101/88214) gives no title; English press rendering (https://www.digitaltoday.co.kr/en/view/130162)
+디지털자산법	Digital Asset Act	likely	short form for the bill above; not enacted
+디지털자산법 제정안	Digital Asset Act enactment bill	likely	short form for the bill above; not enacted
+디지털자산기본법	Digital Asset Basic Act	likely	common English press form (Korea Herald, Korea Times); not enacted
+디지털자산 기본법	Digital Asset Basic Act	likely	common English press form; not enacted
+한국 디지털자산기본법	Korea's Digital Asset Basic Act	likely	common English press form; not enacted
+기본법	Basic Act	likely	short reference to the Digital Asset Basic Act
+디지털자산기본법안	Digital Asset Basic Act (bill)	likely	Rep. Min Byoung-dug bill 2210736; English press form
+가치안정형 디지털자산 발행업 등에 관한 법률안	Bill on the Value-Stable Digital Asset Issuance Business	likely	descriptive translation of bill 2212298 (Rep. Kim Hyun-jung)
+가치고정형 디지털자산을 활용한 지급 혁신에 관한 법률안	Bill on Payment Innovation Using Value-Pegged Digital Assets	likely	descriptive translation of bill 2211777 (Rep. Kim Eun-hye)
+가치안정형 디지털자산의 발행 및 유통에 관한 법률안	Bill on the Issuance and Circulation of Value-Stable Digital Assets	likely	descriptive translation of bill 2211784 (Rep. Ahn Do-geol)
+가상자산기본법안	Virtual Asset Basic Act (bill)	likely	descriptive translation of bill 2218219 (Rep. Kim Sung-won)
+가상자산이용자보호법 전부개정법률안	Bill for a Full Revision of the Virtual Asset User Protection Act	likely	descriptive translation of bill 2215245 (Rep. Lee Sung-kwon)
+디지털자산의 시장 및 산업에 관한 법률안	Bill on the Digital Asset Market and Industry	likely	descriptive translation of bill 2214492 (Rep. Park Sang-hyuk); digitalpolicyalert.org uses Bill on Digital Asset Market and Digital Asset Industry
+디지털자산 육성 기본법안	Basic Act on Fostering Digital Assets (bill)	likely	descriptive translation of bill 2213449 (Rep. Choi Bo-yoon)
+디지털자산시장통합법안	Digital Asset Market Integration Act (bill)	likely	descriptive translation of bill 2213266 (Rep. Kim Jae-seop)
+디지털자산시장의 혁신과 성장에 관한 법률안	Bill on Innovation and Growth of the Digital Asset Market	likely	descriptive translation of bill 2213166 (Rep. Lee Kang-il)
+일부개정법률안	partial amendment bill	verified	standard legislative term
+일부개정법률	partial amendment	verified	standard legislative term
+제정안	enactment bill	verified	standard legislative term
+가상자산 대여 서비스 가이드라인	Guidelines on Virtual Asset Lending Services	likely	FSC and DAXA guideline (2025-09-05); descriptive English title
+가상자산 대여 가이드라인	Virtual Asset Lending Guidelines	likely	short form of the above
+대여 가이드라인	lending guidelines	likely	short form of the above
+가상자산 거래지원 모범사례	Best Practices for Virtual Asset Listing	likely	DAXA self-regulatory guideline; FSC English releases call it the listing best-practice guidelines (https://fsc.go.kr/eng/pr010101/84489)
+토큰증권 가이드라인	Security Token Guidelines	likely	FSC 2023-02-06 guideline; descriptive English title
+NFT의 가상자산 판단 가이드라인	Guidelines on Determining Whether NFTs Are Virtual Assets	likely	FSC guideline; descriptive English title
+가상자산사업자 신고에 관한 정보공개 현황	Disclosure of VASP Registration Information	likely	KoFIU periodic disclosure; descriptive English title
+디지털자산 기반 금융서비스 및 인프라 협력을 위한 업무협약(MOU)	MOU on Cooperation in Digital Asset-Based Financial Services and Infrastructure	likely	descriptive translation of the MOU title
+한국은행 디지털화폐 시스템 내 예금토큰 기반 지급결제 테스트(1단계)	Deposit token payment test on the Bank of Korea digital currency system (Phase 1)	likely	Project Hangang; descriptive translation
+한국은행 디지털화폐 시스템 내 예금토큰 기반 지급결제 테스트(2단계)	Deposit token payment test on the Bank of Korea digital currency system (Phase 2)	likely	Project Hangang; descriptive translation
+프로젝트 한강	Project Hangang	verified	Bank of Korea English releases
+카카오페이	Kakao Pay	verified	hint in data; company IR uses Kakao Pay Corp.
+카카오페이증권	Kakao Pay Securities	verified	hint in data; company English press
+토스	Toss	verified	hint in data; toss.im/en-us
+비바리퍼블리카	Viva Republica	verified	hint in data; Toss operator, English press
+토스뱅크	Toss Bank	verified	hint in data; English press
+토스페이먼츠	Toss Payments	verified	https://pages.tosspayments.com/terms/privacy/consent1/en
+네이버파이낸셜	Naver Financial	verified	hint in data; English press
+네이버	NAVER	verified	hint in data; NAVER Corporation brand
+카카오	Kakao	verified	hint in data
+카카오뱅크	KakaoBank	verified	hint in data; company brand KakaoBank
+케이뱅크	K Bank	likely	hint in data; English press splits between K Bank, K bank and Kbank (Asiae, Korea Herald, Wikipedia)
+다날	Danal	verified	hint in data; English press
+다날핀테크	Danal Fintech	verified	https://www.cbinsights.com/company/danal-fintech; Asiae English
+SK텔레콤	SK Telecom	verified	hint in data
+삼성전자	Samsung Electronics	verified	hint in data
+쿠팡	Coupang	verified	hint in data
+GS리테일	GS Retail	verified	hint in data
+BGF리테일	BGF Retail	verified	company English name
+CU	CU	verified	BGF Retail convenience store brand
+미래에셋증권	Mirae Asset Securities	verified	hint in data; company English site
+미래에셋자산운용	Mirae Asset Global Investments	verified	company English site (investments.miraeasset.com)
+미래에셋그룹	Mirae Asset Financial Group	verified	group English site
+한국투자증권	Korea Investment & Securities	verified	hint in data
+한국투자부동산신탁	Korea Investment Real Estate Trust	likely	https://en.sedaily.com/finance/2026/04/29/korea-investment-real-estate-trust-signs-mou-for-sillim-6; CB Insights; not Real Asset (that is 한국투자리얼에셋운용)
+키움증권	Kiwoom Securities	verified	hint in data
+한화투자증권	Hanwha Investment & Securities	verified	https://hanwha.com/en/products_and_services/affiliates/Hanwha_investment_securities.html
+한화자산운용	Hanwha Asset Management	verified	Hanwha group English affiliate list
+한화그룹	Hanwha Group	verified	hanwha.com
+파인트리증권	Pinetree Securities	verified	https://pinetree.sg/; Hanwha Singapore subsidiary
+NH투자증권	NH Investment & Securities	verified	hint in data
+삼성증권	Samsung Securities	verified	hint in data
+KB증권	KB Securities	verified	hint in data
+신한투자증권	Shinhan Securities	verified	https://shinhangroup.com/en/about/group/history6 (2022 rename to Shinhan Securities)
+대신증권	Daishin Securities	verified	hint in data
+다올투자증권	Daol Investment & Securities	verified	hint in data
+IBK투자증권	IBK Securities	verified	hint in data; company English name
+DB증권	DB Securities	verified	https://www.asiae.co.kr/en/article/2025040109345878192 (renamed from DB Financial Investment, Apr 2025)
+유안타증권	Yuanta Securities Korea	verified	hint in data
+우리투자증권	Woori Investment & Securities	verified	https://www.wooriib.com/ir/en/main/main.do; Korea Times; hint lacked &
+BNK투자증권	BNK Investment & Securities	likely	Asiae English press; App Store developer uses BNK Securities Co., Ltd.
+신한자산운용	Shinhan Asset Management	verified	hint in data
+교보증권	Kyobo Securities	verified	https://stockanalysis.com/quote/krx/030610/company
+흥국증권	Heungkuk Securities	likely	https://www.cbinsights.com/investor/heungkuk-securities
+한양증권	Hanyang Securities	verified	https://en.sedaily.com/finance/2026/03/31/hanyang-securities-unveils-brand-film-be-hynd-with-ci; KRX listing
+유진투자증권	Eugene Investment & Securities	likely	English press (Asiae); standard English name
+SK증권	SK Securities	verified	company English name
+메리츠증권	Meritz Securities	verified	company English name
+빅토리증권	Victory Securities	likely	Hong Kong broker (Wavebridge MOU); https://venturesquare.net/964348
+iM증권	iM Securities	verified	https://www.kedglobal.com/banking-finance/newsView/ked202408060009 (renamed from HI Investment & Securities)
+하나증권	Hana Securities	verified	company English name since 2022 rename; Asiae English
+넥스트레이드	Nextrade (NXT)	verified	https://www.nextrade.co.kr/en/marketOverview/content.do
+한국거래소	Korea Exchange (KRX)	verified	hint in data
+코스콤	Koscom	verified	https://english.koscom.co.kr/eng/main.do
+금융결제원	Korea Financial Telecommunications & Clearings Institute (KFTC)	verified	https://fsc.go.kr/eng/pr010101/22523; en.wikipedia
+한국예탁결제원	Korea Securities Depository (KSD)	verified	https://en.wikipedia.org/wiki/Korea_Securities_Depository; ksd.or.kr/eng
+한국조폐공사	Korea Minting and Security Printing Corporation (KOMSCO)	likely	https://en.wikipedia.org/wiki/Korea_Minting_and_Security_Printing_Corporation; own site uses only KOMSCO; long form also seen
+금융보안원	Financial Security Institute (FSI)	verified	https://www.fsec.or.kr/uploadFile/contFile/en/Welcome to FSI(ENG)_FN.pdf
+한국간편결제진흥원	Korea Easy Payment Foundation	verified	App Store developer name on Zero Pay apps; older press used other forms
+하나금융그룹	Hana Financial Group	verified	hint in data; hanafn.com English
+하나금융지주	Hana Financial Group Inc.	verified	holding company English name
+KB금융그룹	KB Financial Group	verified	hint in data; kbfg.com/eng
+KB금융지주	KB Financial Group Inc.	verified	holding company English name (kbfg.com)
+신한금융그룹	Shinhan Financial Group	verified	hint in data; shinhangroup.com/en
+신한금융지주	Shinhan Financial Group	verified	holding company is Shinhan Financial Group Co., Ltd. (suffix dropped)
+우리금융그룹	Woori Financial Group	verified	hint in data
+우리금융지주	Woori Financial Group Inc.	verified	holding company English name
+NH농협금융그룹	NongHyup Financial Group	verified	hint in data; nhfngroup.com
+농협금융지주	NongHyup Financial Group Inc.	verified	holding company English name
+JB금융그룹	JB Financial Group	verified	hint in data
+JB금융지주	JB Financial Group	verified	holding company is JB Financial Group Co., Ltd. (suffix dropped)
+BNK금융그룹	BNK Financial Group	verified	hint in data
+iM금융그룹	iM Financial Group	verified	hint in data (renamed from DGB Financial Group)
+iM금융지주	iM Financial Group	verified	holding company is iM Financial Group Co., Ltd. (suffix dropped)
+하나은행	Hana Bank	verified	company English name (KEB dropped 2020)
+KB국민은행	KB Kookmin Bank	verified	company English name
+신한은행	Shinhan Bank	verified	company English name
+우리은행	Woori Bank	verified	company English name
+NH농협은행	NH NongHyup Bank	verified	company English name; en.wikipedia Nonghyup_Bank
+농협상호금융	NongHyup Mutual Finance	guess	descriptive; no official English name found (NACF mutual finance business)
+IBK기업은행	Industrial Bank of Korea (IBK)	verified	hint in data; bank brand IBK
+중소기업은행	Industrial Bank of Korea	verified	legal English name
+IBK캐피탈	IBK Capital	verified	company English name
+Sh수협은행	Sh Suhyup Bank	verified	company English name
+OK저축은행	OK Savings Bank	verified	company English name
+BNK부산은행	BNK Busan Bank	verified	company English name
+BNK경남은행	BNK Kyongnam Bank	verified	company English name
+iM뱅크	iM Bank	verified	company English name (renamed from DGB Daegu Bank)
+JB전북은행	JB Jeonbuk Bank	likely	Asiae English (Danal Fintech and JB Jeonbuk Bank PoC); brand form
+전북은행	Jeonbuk Bank	verified	company English name; thevc.kr/jeonbukbank
+광주은행	Kwangju Bank	verified	company English name
+JB우리캐피탈	JB Woori Capital	verified	company English name
+JB자산운용	JB Asset Management	likely	company English name pattern
+SC제일은행	SC First Bank	verified	https://www.standardchartered.co.kr/np/en/cms/cm/bi/EnHistory1.jsp (2016 brand name SC First Bank)
+한국스탠다드차타드은행	Standard Chartered Bank Korea	verified	legal name Standard Chartered Bank Korea Limited (bank history page, App Store)
+교보생명	Kyobo Life Insurance	verified	hint in data
+교보그룹	Kyobo Group	likely	English press usage
+삼성화재	Samsung Fire & Marine Insurance	verified	company English name
+KB손해보험	KB Insurance	verified	company English name
+신한EZ손해보험	Shinhan EZ General Insurance	verified	App Store developer Shinhan EZ General Insurance, Ltd.; English press
+태광그룹	Taekwang Group	verified	company English name
+흥국생명	Heungkuk Life Insurance	verified	company English name
+티시스	tsis	verified	https://www.tsis.co.kr (brand tsis; legal Total service & Information System Co., Ltd.)
+신한카드	Shinhan Card	verified	hint in data
+KB국민카드	KB Kookmin Card	verified	hint in data
+삼성카드	Samsung Card	verified	hint in data
+현대카드	Hyundai Card	verified	hint in data
+BC카드	BC Card	verified	hint in data
+하나카드	Hana Card	verified	company English name
+우리카드	Woori Card	verified	company English name
+헥토파이낸셜	Hecto Financial	verified	hint in data
+갤럭시아머니트리	Galaxia Moneytree	verified	hint in data; Asiae English
+갤럭시아메타버스	Galaxia Metaverse	likely	https://coinranking.com/coin/V7N6Hl33_P+galaxia-gxa/about (GXA developer)
+갤럭시아에프엔	Galaxia FN	likely	https://view.asiae.co.kr/en/article/2026080410422290846
+KG이니시스	KG Inicis	verified	hint in data
+KG파이낸셜	KG Financial	likely	https://www.digitaltoday.co.kr/en/view/137394/kg-financial-joins-circle-alliance-to-expand-stablecoin-payments
+NICE정보통신	NICE Information & Telecommunication	verified	hint in data; legal NICE Information & Telecommunication, Inc.
+나이스정보통신	NICE Information & Telecommunication	verified	same entity as NICE정보통신
+케이에스넷	KSNET	verified	https://www.ksnet.co.kr
+쿠콘	Coocon	likely	listed as COOCON Corporation (KOSDAQ 294570); English press writes Coocon
+더즌	Dozn	verified	https://www.dozn.co.kr (footer Dozn Inc.)
+엔비티	NBT	verified	https://view.asiae.co.kr/en/article/2025100110482877983 (Cashslide operator)
+핑거	Finger	verified	KOSDAQ 163730 Finger, Inc. (stockanalysis.com)
+센트비	SentBe	verified	https://corporate.sentbe.com/sentbe
+트래블월렛	Travel Wallet	verified	https://www.travel-wallet.com (page title Travel Wallet)
+오픈에셋	OpenAsset	verified	hint in data; English press
+하나벤처스	Hana Ventures	verified	https://www.crunchbase.com/organization/hana-ventures; English press
+하나비욘드파이낸스펀드	Hana Beyond Finance Fund	likely	https://www.asiae.co.kr/en/article/2022050211261943710
+카카오벤처스	Kakao Ventures	verified	hint in data
+카카오인베스트먼트	Kakao Investment	verified	hint in data
+우리기술투자	Woori Technology Investment	verified	KOSDAQ 041190; Asiae English
+삼성넥스트	Samsung Next	likely	hint in data; older materials style it Samsung NEXT
+현대자동차그룹	Hyundai Motor Group	verified	hyundai.com newsroom
+제로원 펀드	ZER01NE Fund	verified	https://www.hyundai.com/worldwide/en/newsroom/detail/0000000958
+롯데미래전략연구소	Lotte Future Strategy Institute	likely	https://www.asiae.co.kr/en/article/2025022710542852565
+포스코인터내셔널	POSCO International	verified	company English name
+원스토어	ONE store	likely	company brand styling; trademark owner One store Co., Ltd.
+한컴위드	Hancom WITH	verified	https://www.hancomwith.com (footer HANCOM WITH Inc.); App Store Hancom WITH Inc.
+삼성SDS	Samsung SDS	verified	hint in data
+KT	KT	verified	company brand; legal KT Corporation
+업비트	Upbit	verified	hint in data; Upbit Global/VerifyVASP press releases
+두나무	Dunamu	verified	https://www.koreatimes.co.kr/economy/cryptocurrency/20261203/dunamu-vice-chairman-quits-as-regulatory-hurdles-mount-over-naver-merger
+두나무투자일임	Dunamu Investment Management	likely	English press on Dunamu subsidiaries (bizhankook, EMIS)
+두나무글로벌	Dunamu Global	likely	EMIS profile lists Dunamu Global Limited
+두나무센트럴	Dunamu Central	likely	English press on Dunamu US subsidiary (bloomingbit)
+업비트 글로벌	Upbit Global	verified	https://www.newswire.ca/news-releases/verifyvasp-acquires-sygna-consolidating-the-global-travel-rule-network-872539614.html (Upbit Global Pte. Ltd.)
+베리파이바스프	VerifyVASP	verified	https://www.newswire.ca/news-releases/verifyvasp-acquires-sygna-consolidating-the-global-travel-rule-network-872539614.html
+송치형	Song Chi-hyung	verified	Korea Times and other English press
+김형년	Kim Hyoung-nyon	verified	https://www.koreatimes.co.kr/economy/cryptocurrency/20261203/dunamu-vice-chairman-quits-as-regulatory-hurdles-mount-over-naver-merger
+빗썸	Bithumb	verified	hint in data; English press
+빗썸홀딩스	Bithumb Holdings	verified	https://www.asiae.co.kr/en/article/2023033116291889299
+비덴트	Vidente	verified	https://www.koreatimes.co.kr/economy/20211125/vidente-considers-acquiring-controlling-stake-in-bithumb
+티사이언티픽	T Scientific	likely	https://www.asiae.co.kr/en/article/2022072509395183768
+코인원	Coinone	verified	hint in data; English press
+차명훈	Cha Myung-hoon	verified	https://www.digitaltoday.co.kr/en/view/41851/coinone-shifts-to-sole-leadership-under-cha-myung-hoon (variants Myung-hun/Myoung-hoon exist)
+디지털엑스	Digital X	verified	company notices use Digital X (formerly Korbit); https://cointelegraph.com/news/korbit-rebrand-digital-x-mirae-asset
+미래에셋컨설팅	Mirae Asset Consulting	verified	https://koreatimes.co.kr/economy/cryptocurrency/20260723/mirae-asset-completes-korbit-acquisition-becomes-1st-financial-group-to-control-crypto-exchange
+고팍스	GOPAX	verified	hint in data; exchange branding
+스트리미	Streami	verified	English press on Binance stake in Streami (theblock, financemagnates)
+비에프랩스	BF Labs	likely	English press on GOPAX stake sale (iq.wiki/gopax)
+비트고코리아	BitGo Korea	verified	https://cointelegraph.com/news/bitgo-korea-vasp-registration-institutional-crypto-custody
+코다	KODA	verified	https://kodax.com page title
+한국디지털에셋	Korea Digital Asset	verified	https://kodax.com footer (Korea Digital Asset Co., Ltd.)
+케이닥	KDAC	verified	https://en.wowtale.net/2025/11/26/232926/
+한국디지털자산수탁	Korea Digital Asset Custody	likely	Dealroom/CB Insights company name; kdac.io blocked fetch
+비댁스	BDACS	verified	https://ripple.com/ripple-press/bdacs-signs-digital-asset-custody-partnership-with-ripple/
+인피닛블록	InfiniteBlock	verified	https://inbl.io footer (InfiniteBlock Corp.); hint spacing "Infinite Block" differs
+커스텔라	Custella	likely	brandfetch custellax.com; custellax.com blocked fetch
+마인드시프트	Mindshift	likely	brandfetch custellax.com (operated by Mindshift Inc.)
+람다256	Lambda256	verified	hint in data; English press
+디에스알브이랩스	DSRV Labs	verified	https://www.dsrv.com footer (DSRV labs) and English press
+웨이브릿지	Wavebridge	verified	https://chainwire.org/2025/01/09/wavebridge-secures-korean-vasp-license-to-expand-global-operations
+웨이브릿지 프라임	Wavebridge Prime	verified	https://en.bloomingbit.io/feed/news/93712
+오종욱	Oh Jong-wook	verified	https://biz.heraldcorp.com/article/10821390 (Wavebridge CEO; LinkedIn uses Jongwook Oh)
+이지훈	Lee Ji-hun	guess	Revised Romanization, conventional surname
+조태흠	Cho Tae-heum	guess	Revised Romanization, conventional surname
+크립토닷컴	Crypto.com	verified	company brand; data name_en for the Korean unit is Crypto.com Korea
+포리스닥스코리아리미티드	Foris DAX Korea Limited	verified	https://www.theblock.co/post/289781/south-korea-crypto-com
+플라이빗	Flybit	verified	https://www.businesswire.com/news/home/20211119005385/en/Flybit-Obtains-Official-Registration-From-the-FIU-of-Korea
+한국디지털거래소	Korea Digital Exchange	verified	https://www.businesswire.com/news/home/20210520005370/en
+코어닥스	Coredax	likely	hint in data and English press; site styles it COREDAX
+포블	FOBL	verified	https://www.foblgate.com page title
+포블게이트	FOBLGATE	likely	CoinMarketCap exchange page; operator company name
+안현준	Ahn Hyeon-jun	guess	Revised Romanization, conventional surname
+어국선	Eo Guk-seon	guess	Revised Romanization
+이철이	Lee Cheol-i	guess	Revised Romanization, conventional surname
+BTX	BTX	verified	https://btx.kr page title
+차일들리	Childly	guess	no English source found; romanization
+비블록	Beeblock	likely	https://thevc.kr/beeblock
+그레이브릿지	Graybridge	likely	Korean press with English rendering (thevc.kr)
+빗크몬	Bitkmon	guess	no English source found; one Korean outlet writes Bitcmon
+골든퓨쳐스	Golden Futures	guess	no English source found; romanization
+프라뱅	Prabang	likely	https://www.asiae.co.kr/en/article/2021092519155685756
+보라비트	Borabit	likely	https://www.asiae.co.kr/en/article/2021092519155685756; domain borabit.com
+오아시스거래소	Oasis Exchange	likely	https://www.asiae.co.kr/en/article/2021092519155685756; site brands OASIS
+가디언홀딩스	Guardian Holdings	verified	https://oasisexc.com footer
+INEX	INEX	verified	https://www.inexcoin.com
+인엑스	INEX	verified	https://www.inexcoin.com
+한국온체인인프라	Korea Onchain Infra	guess	site gives Korean name only; romanization
+로빗	Robit	verified	https://blosafe.com page title (Robit Enterprise Custody)
+블로세이프	Blosafe	likely	https://partners.circle.com/partner/blosafe; site footer styles it BLOSAFE
+바우맨	Bowman	likely	https://en.bloomingbit.io/feed/news/84270
+해피블록	HappyBlock	verified	https://en.bloomingbit.io/feed/news/81957; Kaiko client story
+ABC Cloud Wallet	ABC Cloud Wallet	verified	https://biz.heraldcorp.com/article/10964933
+안랩블록체인컴퍼니	AhnLab Blockchain Company	verified	https://partners.circle.com/partner/ahnlab-blockchain-company-abc; App Store developer name
+안랩	AhnLab	verified	company branding
+오하이월렛	O-HI Wallet	likely	https://ohiwallet.com uses "O-HI" app name; press also writes Ohi/Ohai Wallet
+헥토월렛원	Hecto Walletone	verified	https://ohiwallet.com footer (Hecto Walletone Co., Ltd); press also writes Hecto WalletOne
+헥토이노베이션	Hecto Innovation	verified	https://view.asiae.co.kr/en/article/2026011508355891890
+부산디지털자산거래소	Busan Digital Asset Exchange	verified	https://www.asiae.co.kr/en/article/2024102816030101362
+비단	BDAN	verified	https://www.theblock.co/press-releases/bdan-hashed-and-npay-sign-agreement-to-develop-web3-wallet-for-busan-citizens-356364
+BDAN	BDAN	verified	https://www.theblock.co/press-releases/bdan-hashed-and-npay-sign-agreement-to-develop-web3-wallet-for-busan-citizens-356364
+컴투스홀딩스	Com2uS Holdings	verified	hint in data
+하이퍼리즘	Hyperithm	verified	https://prnewswire.com/news-releases/hyperithm-acquires-virtual-asset-service-provider-vasp-license-in-korea-301450343.html
+하이퍼리즘 유한책임회사	Hyperithm LLC	likely	유한책임회사 = limited liability company
+코인빗	Coinbit	likely	https://coin360.com/exchange/coinbit; https://en.bloomingbit.io/feed/news/82998
+엑시아소프트	Exiasoft	guess	no English source found; romanization
+페이코인	Paycoin	verified	https://medium.com/payprotocol/announcement-paycoins-new-business-model-roadmap-9e6dfceab461
+페이프로토콜	PayProtocol	verified	hint in data (PayProtocol AG); iq.wiki/pay-protocol
+델리오	Delio	verified	https://cointelegraph.com/news/delio-bankruptcy-south-korea-ftx-impact
+큐비트	Qbit	guess	no English source found; bloomingbit EN writes Qubit
+카르도	Cardo	likely	https://en.bloomingbit.io/feed/news/82998
+에이프로빗	Aprobit	likely	https://www.coingecko.com/en/exchanges/aprobit (press also writes APRObit)
+에이프로코리아	Apro Korea	likely	https://en.bloomingbit.io/feed/news/82998
+캐셔레스트	Cashierest	verified	https://www.coingecko.com/en/exchanges/cashierest
+뉴링크	Newlink	likely	https://en.bloomingbit.io/feed/news/82998; App Store developer name
+텐앤텐	Tennten	guess	https://en.bloomingbit.io/feed/news/82998 (other press writes TenAndTen)
+마이키핀월렛	MyKeepin Wallet	likely	https://en.bloomingbit.io/feed/news/82998 (MyKeepinWallet)
+씨피랩스	CPLabs	likely	https://en.bloomingbit.io/feed/news/82998
+코인엔코인	Coin&Coin	likely	https://en.bloomingbit.io/feed/news/82998
+코엔코코리아	Coenco Korea	guess	no English source found; romanization
+플랫타익스체인지	Flata Exchange	likely	https://coinmarketcap.com/sv/exchanges/flata-exchange
+플랫타이엑스	Flataex	guess	no English source found; romanization
+한빗코	Hanbitco	verified	https://coinmarketcap.com/exchanges/hanbitco
+한빗코코리아	Hanbitco Korea	likely	https://en.bloomingbit.io/feed/news/82998
+비트레이드	Bitrade	likely	https://www.asiae.co.kr/en/article/2021092519155685756 (bloomingbit writes Btrade)
+블록체인컴퍼니	Blockchain Company	likely	https://en.bloomingbit.io/feed/news/82998
+후오비코리아	Huobi Korea	verified	English press
+후오비	Huobi	verified	English press
+프로비트	ProBit	verified	https://medium.com/probit-exchange/probit-exchange-to-list-coins-from-coinnest-and-trebit-7f2109de1b34
+오션스	Oceans	likely	English press on ProBit Korea closure (Oceans Co., Ltd.)
+지닥	GDAC	verified	https://blockspot.io/exchange/gdac/
+피어테크	Peertec	likely	https://www.cbinsights.com/company/peertec (bloomingbit writes PeerTech)
+해시드	Hashed	verified	name_en in data; hashed.com
+해시드오픈파이낸스	Hashed Open Finance	verified	https://www.theblock.co/post/400449 (English press release)
+마루	Maroo	verified	https://www.theblock.co/post/400449 (English press release)
+두나무앤파트너스	Dunamu & Partners	verified	name_en in data; dunamupartners.com
+에프앤가이드	FnGuide	verified	name_en in data; fnguide.com
+쟁글	Xangle	verified	name_en in data; xangle.io
+크로스앵글	CrossAngle	verified	Xangle operator per English press (bloomingbit.io/feed/news/104955)
+오리엔트	Orient	guess	romanization only; Xangle Abu Dhabi unit, no English source found
+체인라이트	ChainLight	verified	name_en in data; chainlight.io
+티오리	Theori	verified	company site theori.io
+웁살라시큐리티	Uppsala Security	verified	name_en in data; uppsalasecurity.com
+코드	CODE	verified	name_en in data; codevasp.com
+코드(CODE)	CODE	verified	name_en in data; codevasp.com
+크립토퀀트	CryptoQuant	verified	name_en in data; cryptoquant.com
+라온시큐어	RaonSecure	verified	name_en in data; raonsecure.com
+수호아이오	SOOHO.IO	verified	name_en in data; sooho.io
+데이터맥시 플러스	DataMaxi+	verified	name_en in data; datamaxiplus.com
+포필러스	Four Pillars	verified	name_en in data; 4pillars.io
+타이거리서치	Tiger Research	verified	name_en in data; tiger-research.com
+토큰포스트	TokenPost	verified	name_en in data; tokenpost.kr
+블록미디어	Blockmedia	verified	name_en in data; blockmedia.co.kr
+디지털애셋	Digital Asset	verified	https://www.digitalasset.works site title "디지털애셋 (Digital Asset)"
+디애셋	DAsset	guess	romanization; footer lists only (주)디애셋, no English form found
+디센터	Decenter	verified	https://www.decenter.kr footer "Copyright ⓒ Decenter"
+런앤이매진	Learn & Imagine	guess	romanization; footer lists only (주)런앤이매진, no English form found
+블루밍비트	Bloomingbit	verified	name_en in data; bloomingbit.io
+코인니스	CoinNess	verified	https://coinness.com site title and og:site_name "CoinNess" (hint "Coinness" differs)
+팩트블록	Factblock	verified	name_en in data; factblock.com
+넥스체인지	NexChange	verified	https://www.digitaltoday.co.kr/en/view/108658 (English press)
+루센트블록	Lucentblock	verified	https://linkedin.com/company/lucentblock
+소유	SOU	verified	hint; sou.place platform of Lucentblock
+루센트블록(소유)	Lucentblock (SOU)	verified	name_en in data
+소유(루센트블록)	SOU (Lucentblock)	verified	name_en in data, Korean order kept
+뮤직카우	Musicow	verified	name_en in data; musicow.com
+테사	TESSA	verified	name_en in data; tessa.art
+소투	SOTWO	verified	name_en in data; sotwo.com
+서울옥션블루	Seoul Auction Blue	verified	https://www.kedglobal.com/newsView/ked202111170007
+아트앤가이드	Art n Guide	likely	hint; site is artnguide.co.kr, Dealroom writes "Art & Guide"
+열매컴퍼니	Yeolmae Company	likely	https://app.dealroom.co/companies/art_guide_1 (KED writes "Yeolmae Co.")
+카이아	Kaia	verified	name_en in data; kaia.io
+카이아 DLT 재단	Kaia DLT Foundation	verified	kaia.io foundation name
+기와	GIWA	verified	name_en in data; giwa.io
+블로코	Blocko	verified	name_en in data; blocko.io
+파라메타	Parameta	verified	hint; company site styles it "PARAMETA" (parametacorp.com)
+크레아타체인	CreataChain	verified	name_en in data; creatachain.com
+페어스퀘어랩	FairSquareLab	verified	name_en in data; fairsquarelab.com
+비피엠지	BPMG	verified	name_en in data; bpmg.biz
+아라코어	ARACORE	verified	https://www.digitaltoday.co.kr/en/view/131753 (BPMG US subsidiary, company styles ARACORE)
+위메이드	Wemade	verified	hint; wemade.com English releases style it "WEMADE"
+스테이블넷	StableNet	verified	https://wemade.com/news/eng153
+넥슨	Nexon	verified	name_en in data; nexon.com
+넥스페이스	Nexpace	verified	https://decrypt.co/246560 (press releases also style NEXPACE)
+마브렉스	Marblex	verified	hint; marblex.io styles it "MARBLEX"
+메타보라	Metabora	verified	name_en in data; metabora.io
+플라네타리움 랩스	Planetarium Labs	verified	name_en in data; planetariumlabs.com
+넷마블	Netmarble	verified	ch.netmarble.com press release
+라인 넥스트	LINE NEXT	verified	https://www.linecorp.com/pr/news/global/20260120/
+비트맥스	Bitmax	verified	name_en in data; bitmax.im
+비트플래닛	Bitplanet	verified	name_en in data; bit-planet.kr
+투게더아트	Together Art	likely	https://www.asiae.co.kr/en/article/2022122613570775652 (K-Auction unit; platform Artogether)
+스탁키퍼	Stockeeper	verified	Korea Herald and job listing "스탁키퍼(stockeeper)"
+뱅카우	Bancow	likely	Korea Herald "Bancow"; app listing spells "bankcow"
+스탁키퍼(뱅카우)	Stockeeper (Bancow)	likely	combined from rows above
+바이셀스탠다드	Buysell Standards	verified	https://www.thesaasnews.com/news/buysell-standards-raises-3-45m-series-a/ (buysellstandards.com)
+피스	PIECE	verified	https://www.thesaasnews.com/news/buysell-standards-raises-3-45m-series-a/
+바이셀스탠다드(피스)	Buysell Standards (PIECE)	verified	combined from rows above
+에이판다파트너스	A Panda Partners	likely	thevc.kr "A PANDA Partners"; Asiae writes "Apanda Partners"
+블루어드	Blueward	verified	https://www.blueward.co.kr footer "Blueward Inc."
+퓨쳐위즈	Futurewiz	likely	futurewiz.co.kr footer "futurewiz"
+바이버	VIVER	verified	https://www.viver.co.kr/en (VIVER Inc.)
+레벨스	Levvels	verified	https://musicbusinessworldwide.com (HYBE/Dunamu JV, LEVVELS Inc.)
+아톤	ATON	verified	https://www.atoncorp.com footer "ATON Inc."
+블록오디세이	Block Odyssey	verified	https://blockodyssey.io footer "Block Odyssey Corp."
+노드인프라	Nodeinfra	verified	https://www.nodeinfra.com footer "Nodeinfra Inc."
+아이오트러스트	IoTrust	verified	https://view.asiae.co.kr/en/article/2026040908424966748
+디센트	D'CENT	verified	IoTrust wallet brand (dcentwallet.com)
+아이오트러스트(디센트)	IoTrust (D'CENT)	verified	combined from rows above
+이큐비알홀딩스	EQBR Holdings	verified	https://www.venturesquare.net/en/1025501
+에버트레져	EverTreasure	likely	https://crypto.news/bnk-investment-securities-expands-tokenized-securities-push-with-evertreasure/
+인텔렉추얼디스커버리	Intellectual Discovery	verified	https://mbiz.heraldcorp.com/article/10880838
+밸리데이터	Validator	likely	standard transliteration; bloomingbit English renders it "Valley Data" (machine translation)
+비토즈	BEATOZ	verified	https://www.beatoz.io
+부치고	Buchigo	verified	https://www.digitaltoday.co.kr/en/view/49381
+다윈KS	Darwin KS	verified	https://www.asiae.co.kr/en/article/2025090215455850791
+한국 딜로이트 그룹	Deloitte Korea	likely	Deloitte uses "Deloitte Korea"; Asiae renders "Deloitte Korea Group"
+보난자랩	Bonanza Lab	verified	https://www.oracle.com/kr/news/announcement/bonanza-lab-enhances-digital-asset-data-service-operations-with-oci-2026-05-06/
+보난자팩토리	Bonanza Factory	verified	https://www.digitaltoday.co.kr/en/view/106835
+체인저	Changer	verified	https://changer.ae site title "Changer" (Changer.ae Limited)
+서니사이드랩스	Sunnyside Labs	verified	https://toss.im/en-us/newsroom/52031
+블록웨이브랩스	BlockWaveLabs	likely	https://en.bloomingbit.io/feed/news/101119; crunchbase "blockwavelabs"
+슈퍼블록	Superblock	verified	https://beincrypto.com/superblock-raises-8m-for-over-protocol-a-new-layer-1-blockchain-focusing-on-lightweight-full-nodes/
+크로스허브	CrossHub	verified	https://biz.heraldcorp.com/article/10779584
+하이파이브랩	HiFive Lab	likely	English press varies "HiFive Lab"/"Hi-Five Lab" (cbinsights hi-five-lab)
+와이즈케어	WiseCare	likely	https://www.digitaltoday.co.kr/en/view/57637
+한국에스티거래	Korea ST Exchange	likely	https://www.asiae.co.kr/en/article/2023090409412494180
+세빛섬	Some Sevit	likely	official English name of Seoul's floating islands (somesevit.co.kr)
+유큐브	UCUBE	likely	u-cube.kr footer "UCUBE"; Asiae writes "U-Cube"
+슈퍼커넥트	SuperConnect	likely	https://en.edaily.co.kr/news/eda202607205458/
+아이앤에프컨설팅	INF Consulting	likely	Korean press "INF컨설팅"; merged into Blueward
+스피어랩스	Sphere Labs	likely	SpherePay operator; crypto-reporter.com English report
+K웨이브미디어	K Wave Media	verified	https://www.businesswire.com/news/home/20260316040280/en (Nasdaq: KWM)
+K웨이브미디어(KWM)	K Wave Media (KWM)	verified	https://www.businesswire.com/news/home/20260316040280/en
+핀스트리트	Finstreet	verified	https://www.finstreet.ae footer "Finstreet Limited"
+지크립토	ZKRYPTO	likely	https://www.zkrypto.com title "ZKRYPTO", footer "zkrypto Inc."
+리스크엑스	RiskX	verified	https://www.digitaltoday.co.kr/en/view/1820
+머니박스	Moneybox	likely	https://www.venturesquare.net/en/1134477/
+엑스비투	XBITU	verified	https://xbitu.com; specialtimes.co.kr idxno=459288
+에치에프알	HFR	verified	KOSDAQ 230240 HFR Inc. (marketscreener)
+아이티아이즈	ITeyes	likely	https://www.iteyes.co.kr site title "ITeyes"
+원셀프월드	1Self.World	verified	https://1self.world footer "1Self.World Inc."
+오픈블록체인인공지능협회	Open Blockchain & AI Association	likely	formerly Open Blockchain & DID Association (OBDIA); renamed English form not found
+오픈블록체인인공지능협회(OBDIA)	Open Blockchain & AI Association (OBDIA)	likely	as above
+유니카	UniKA	verified	https://cointelegraph.com/news/chainlink-europe-korea-banks-stablecoin-fx-settlement-project-pangea
+유니카(UniKA)	UniKA	verified	as above
+블록체인글로벌	Blockchain Global	likely	https://www.asiae.co.kr/en/article/2025071610022890779
+프로젝트 펄스	Project PULSE	verified	https://www.asiae.co.kr/en/article/2025071610022890779 (Shinhan STO ledger)
+블록체인글로벌(프로젝트 펄스)	Blockchain Global (Project PULSE)	likely	combined from rows above
+이데일리	Edaily	verified	https://en.edaily.co.kr (English edition masthead EDAILY)
+한국금융신문	Korea Financial Times	likely	fntimes.com English pages self-identify as Korea Financial Times ([KFT Topic]); no English About page
+스마트투데이	Smart Today	guess	smarttoday.co.kr shows no English name; romanized
+경향신문	The Kyunghyang Shinmun	verified	https://www.khan.co.kr/english (og:site_name)
+바이라인네트워크	Byline Network	likely	domain byline.network; site blocked automated fetch
+디지털데일리	Digital Daily	verified	ddaily.co.kr footer: DIGITAL DAILY Co.,Ltd
+헤럴드경제	The Herald Business	verified	https://biz.heraldcorp.com/en (og:site_name The Herald Business)
+시대	The Sidae Shinmun	likely	sidae.com copyright meta: THE SIDAE SHINMUN (Korean title 시대신문)
+아시아경제	The Asia Business Daily	verified	https://www.asiae.co.kr/en (og:site_name)
+파이낸셜뉴스	The Financial News	verified	https://en.fnnews.com/info/aboutus
+한스경제	Hans Economy	guess	hansbiz.co.kr shows no English name; romanized
+뉴시스	Newsis	verified	newsis.com copyright meta: NEWSIS Inc.
+이투데이	Etoday	likely	App Store developer Etoday Co., Ltd; no English edition found
+전자신문	Electronic Times	verified	https://en.etnews.com (site title Electronic Times)
+지디넷코리아	ZDNet Korea	verified	zdnet.co.kr (ZDNet Korea newsletter branding)
+연합뉴스	Yonhap News Agency	verified	https://en.yna.co.kr
+더밸류뉴스	The Value News	likely	domain thevaluenews.co.kr; Korean name is a transliteration
+스페셜타임스	Special Times	likely	domain specialtimes.co.kr; Korean name is a transliteration
+이코노믹리뷰	Economic Review	likely	econovill.com masthead ER 이코노믹리뷰 (ER = Economic Review)
+CEO스코어데일리	CEO Score Daily	likely	domain ceoscoredaily.com; Korean name is a transliteration
+이코노미스트	Economist	likely	economist.co.kr brand label ECONOMIST; now published under Edaily, not JoongAng
+비즈월드	Bizworld	guess	bizwnews.com shows no English name; transliteration
+쿠키뉴스	Kukinews	likely	kukinews.com footer: Copyright KUKINEWS
+시사포커스	Sisa Focus	guess	sisafocus.co.kr shows no English name; romanized
+비즈한국	Bizhankook	likely	domain bizhankook.com; no English masthead
+위키리크스한국	WikiLeaks Korea	verified	https://www.wikileaks-kr.org/com/com-1.html
+한국경제	The Korea Economic Daily	verified	https://www.kedglobal.com (KED Global, English edition of The Korea Economic Daily)
+비즈니스포스트	Business Post	verified	businesspost.co.kr site title: 비즈니스포스트 Business Post
+디지털타임스	The Digital Times	likely	dt.co.kr footer: Copyright The DigitalTimes
+벤처스퀘어	VentureSquare	likely	venturesquare.net footer: VENTURESQUARE
+주간한국	Weekly Hankook	guess	weekly.hankooki.com shows no English name; romanized
+인벤글로벌	Inven Global	verified	https://www.invenglobal.com (site title)
+아이뉴스24	iNews24	likely	inews24.com; brand styling, no English About page
+블록체인게이머	BlockchainGamerBiz	verified	https://www.blockchaingamer.biz (og:site_name BlockchainGamerBiz)
+서울경제	Seoul Economic Daily	verified	https://en.sedaily.com (og:site_name)
+와우테일	WOWTALE	verified	wowtale.net footer: 와우테일(WOWTALE)
+뉴스토마토	NewsTomato	likely	newstomato.com/company page uses NewsTomato
+머니투데이	MoneyToday	verified	https://www.mt.co.kr/en (og:site_name MoneyToday)
+MTN 머니투데이방송	MTN (Money Today Network)	likely	news.mtn.co.kr og:site_name MTN NEWS; expansion not seen on site
+소비자가 만드는 신문	Consumernews	guess	domain consumernews.co.kr; no English name found
+뉴스1	News1	verified	https://www.news1.kr/en (English News1)
+한국경제TV	Korea Economic TV	likely	common English usage (wowtv.co.kr); company brochure reportedly uses Korea Economic Broadcasting; operator Korea Business News Co., Ltd.
+부산디지털자산거래소(비단)	Busan Digital Asset Exchange (BDAN)	verified	https://www.asiae.co.kr/en/article/2024102816030101362; BDAN brand
+부산디지털자산거래소(BDAN)	Busan Digital Asset Exchange (BDAN)	verified	https://www.asiae.co.kr/en/article/2024102816030101362; BDAN brand
+두나무(업비트)	Dunamu (Upbit)	verified	combined from rows: 두나무, 업비트
+삼성증권(삼성 금융계열)	Samsung Securities (Samsung financial affiliates)	verified	combined from rows: 삼성증권
+미래에셋그룹(미래에셋컨설팅)	Mirae Asset Financial Group (Mirae Asset Consulting)	verified	combined from rows: 미래에셋그룹, 미래에셋컨설팅
+비댁스(BDACS)	BDACS	verified	combined from rows: 비댁스
+하나카드, 하나은행	Hana Card, Hana Bank	verified	combined from rows: 하나카드, 하나은행
+업비트 글로벌(베리파이바스프 모회사)	Upbit Global (parent of VerifyVASP)	verified	combined from rows: 업비트 글로벌, 베리파이바스프
+BGF리테일(CU)	BGF Retail (CU)	verified	combined from rows: BGF리테일
+CU(BGF리테일)	CU (BGF Retail)	verified	combined from rows: BGF리테일
+하나비욘드파이낸스펀드(하나벤처스)	Hana Beyond Finance Fund (Hana Ventures)	likely	combined from rows: 하나비욘드파이낸스펀드, 하나벤처스
+아트앤가이드(열매컴퍼니)	Art n Guide (Yeolmae Company)	likely	combined from rows: 아트앤가이드, 열매컴퍼니
+소투(서울옥션블루)	SOTWO (Seoul Auction Blue)	verified	combined from rows: 소투, 서울옥션블루
+쟁글(크로스앵글)	Xangle (CrossAngle)	verified	combined from rows: 쟁글, 크로스앵글
+오리엔트(쟁글 아부다비 자회사)	Orient (Xangle's Abu Dhabi subsidiary)	guess	combined from rows: 오리엔트
+한화그룹(한화투자증권, 한화자산운용 펀드 등)	Hanwha Group (Hanwha Investment & Securities, Hanwha Asset Management funds and others)	verified	combined from rows: 한화그룹, 한화투자증권, 한화자산운용
+파인트리증권(한화투자증권 싱가포르 자회사)	Pinetree Securities (Singapore subsidiary of Hanwha Investment & Securities)	verified	combined from rows: 파인트리증권, 한화투자증권
+미래에셋증권 뉴욕법인	Mirae Asset Securities (USA)	likely	combined from rows: 미래에셋증권
+미래에셋증권 홍콩법인	Mirae Asset Securities (HK)	likely	combined from rows: 미래에셋증권
+미래에셋자산운용 홍콩법인	Mirae Asset Global Investments (Hong Kong)	likely	combined from rows: 미래에셋자산운용
+현대자동차그룹(제로원 펀드)	Hyundai Motor Group (ZER01NE Fund)	verified	combined from rows: 현대자동차그룹, 제로원 펀드
+태광그룹(흥국생명, 티시스)	Taekwang Group (Heungkuk Life Insurance, tsis)	verified	combined from rows: 태광그룹, 흥국생명, 티시스
+넥슨(넥스페이스)	Nexon (Nexpace)	verified	combined from rows: 넥슨, 넥스페이스
+스테이블넷(위메이드)	StableNet (Wemade)	verified	combined from rows: 스테이블넷, 위메이드
+비피엠지(아라코어)	BPMG (ARACORE)	verified	combined from rows: 비피엠지, 아라코어
+JB금융그룹(JB은행)	JB Financial Group (JB banks)	likely	combined from rows: JB금융그룹
+JB우리캐피탈, JB자산운용	JB Woori Capital, JB Asset Management	likely	combined from rows: JB우리캐피탈, JB자산운용
+BNK부산은행, BNK경남은행	BNK Busan Bank, BNK Kyongnam Bank	verified	combined from rows: BNK부산은행, BNK경남은행
+부산은행, 경남은행, BNK투자증권	Busan Bank, Kyongnam Bank, BNK Investment & Securities	likely	combined from rows: BNK부산은행, BNK경남은행, BNK투자증권
+부산은행	Busan Bank	verified	combined from rows: BNK부산은행
+토스(비바리퍼블리카)	Toss (Viva Republica)	verified	combined from rows: 토스, 비바리퍼블리카
+KB금융	KB Financial Group	verified	combined from rows: KB금융그룹
+업비트 공지사항	Upbit notice	verified	source label; entity name per glossary row 업비트
+두나무 보도자료	Dunamu press release	verified	source label; entity name per glossary row 두나무
+금융위원회 보도자료	FSC press release	verified	source label; entity name from glossary
+코인원 공지사항	Coinone notice	verified	source label; entity name per glossary row 코인원
+디지털엑스 공지사항	Digital X notice	verified	source label; entity name per glossary row 디지털엑스
+고팍스 공지사항	GOPAX notice	verified	source label; entity name per glossary row 고팍스
+BitGo 보도자료	BitGo press release	verified	source label; entity name from glossary
+KODA 공지사항	KODA notice	verified	source label; entity name from glossary
+비댁스 보도자료	BDACS press release	verified	source label; entity name per glossary row 비댁스
+인피닛블록 공지사항	InfiniteBlock notice	verified	source label; entity name per glossary row 인피닛블록
+람다256 보도자료	Lambda256 press release	verified	source label; entity name per glossary row 람다256
+넷마블 보도자료	Netmarble press release	verified	source label; entity name per glossary row 넷마블
+카카오페이 보도자료	Kakao Pay press release	verified	source label; entity name per glossary row 카카오페이
+토스 보도자료	Toss press release	verified	source label; entity name per glossary row 토스
+네이버파이낸셜 보도자료	Naver Financial press release	verified	source label; entity name per glossary row 네이버파이낸셜
+다날 보도자료	Danal press release	verified	source label; entity name per glossary row 다날
+카카오 보도자료	Kakao press release	verified	source label; entity name per glossary row 카카오
+한국투자증권 보도자료	Korea Investment & Securities press release	verified	source label; entity name per glossary row 한국투자증권
+키움증권(KIND 공시)	Kiwoom Securities (KIND disclosure)	verified	source label; entity name from glossary
+뮤직카우 공지사항	Musicow notice	verified	source label; entity name per glossary row 뮤직카우
+KB국민은행 보도자료	KB Kookmin Bank press release	verified	source label; entity name per glossary row KB국민은행
+신한금융그룹 보도자료	Shinhan Financial Group press release	verified	source label; entity name per glossary row 신한금융그룹
+쿠팡 뉴스룸	Coupang newsroom	verified	source label; entity name per glossary row 쿠팡
+케이뱅크(KIND 공시)	K Bank (KIND disclosure)	verified	source label; entity name from glossary
+포블 보도자료	FOBL press release	verified	source label; entity name per glossary row 포블
+LG CNS 보도자료	LG CNS press release	verified	source label; entity name from glossary
+서클 보도자료	Circle press release	verified	source label; entity name per glossary row 서클
+리플 보도자료	Ripple press release	verified	source label; entity name per glossary row 리플
+NH농협은행 보도자료	NH NongHyup Bank press release	verified	source label; entity name per glossary row NH농협은행
+문페이 보도자료	MoonPay press release	verified	source label; entity name per glossary row 문페이
+레이어제로 블로그	LayerZero blog	verified	source label; entity name per glossary row 레이어제로
+삼성SDS 보도자료	Samsung SDS press release	verified	source label; entity name per glossary row 삼성SDS
+BC카드 보도자료	BC Card press release	verified	source label; entity name per glossary row BC카드
+삼성증권(KIND 공시)	Samsung Securities (KIND disclosure)	verified	source label; entity name from glossary
+한화투자증권 보도자료	Hanwha Investment & Securities press release	verified	source label; entity name per glossary row 한화투자증권
+옵티미즘 블로그	Optimism blog	verified	source label; entity name per glossary row 옵티미즘
+신한금융그룹 뉴스룸	Shinhan Financial Group newsroom	verified	source label; entity name per glossary row 신한금융그룹
+카카오페이증권 보도자료	Kakao Pay Securities press release	verified	source label; entity name per glossary row 카카오페이증권
+플룸 블로그	Plume blog	verified	source label; entity name per glossary row 플룸
+NH농협금융지주 보도자료	NongHyup Financial Group press release	verified	source label; entity name per glossary row NH농협금융지주
+자본시장연구원 보도자료	Korea Capital Market Institute press release	verified	source label; entity name from glossary
+스탁키퍼 보도자료(뉴스와이어)	Stockeeper press release (Newswire)	verified	source label; entity name from glossary
+신한투자증권 보도자료	Shinhan Securities press release	verified	source label; entity name per glossary row 신한투자증권
+DART 공시	DART filing	verified	source label; entity name from glossary
+카이아 블로그	Kaia blog	verified	source label; entity name per glossary row 카이아
+신한카드 보도자료	Shinhan Card press release	verified	source label; entity name per glossary row 신한카드
+블로코 뉴스룸	Blocko newsroom	verified	source label; entity name per glossary row 블로코
+체인링크 보도자료(PR Newswire)	Chainlink press release (PR Newswire)	verified	source label; entity name from glossary
+체인링크 보도자료	Chainlink press release	verified	source label; entity name per glossary row 체인링크
+비피엠지 보도자료	BPMG press release	verified	source label; entity name per glossary row 비피엠지
+삼성전자 미국 뉴스룸	Samsung Newsroom U.S.	verified	source label; entity name from glossary
+쿠팡 보도자료	Coupang press release	verified	source label; entity name per glossary row 쿠팡
+위믹스 공지	WEMIX notice	verified	source label; entity name from glossary
+회사 보도자료	company press release	verified	source label; entity name from glossary
+DART 카카오 분기보고서	DART: Kakao quarterly report	verified	source label; entity name from glossary
+웁살라시큐리티 블로그	Uppsala Security blog	verified	source label; entity name per glossary row 웁살라시큐리티
+코드 홈페이지	CODE website	verified	source label; entity name per glossary row 코드
+체이널리시스 블로그	Chainalysis blog	verified	source label; entity name per glossary row 체이널리시스
+라온시큐어 뉴스룸	RaonSecure newsroom	verified	source label; entity name per glossary row 라온시큐어
+데이터맥시 플러스 블로그	DataMaxi+ blog	verified	source label; entity name per glossary row 데이터맥시 플러스
+GWDC 행사 안내	GWDC event page	verified	source label; entity name from glossary
+한국온체인인프라 뉴스룸	Korea Onchain Infra newsroom	guess	source label; entity name per glossary row 한국온체인인프라
+한국경제TV(한국온체인인프라 뉴스룸)	Korea Economic TV (Korea Onchain Infra newsroom)	likely	source label; Korea Onchain Infra is a romanization (no English name found)
+블로세이프 공지	Blosafe notice	likely	source label; entity name per glossary row 블로세이프
+블로세이프 뉴스룸	Blosafe newsroom	likely	source label; entity name per glossary row 블로세이프
+시큐리타이즈 보도자료	Securitize press release	verified	source label; entity name per glossary row 시큐리타이즈
+DAXA 보도자료	DAXA press release	verified	source label; entity name from glossary
+고팍스 공지	GOPAX notice	verified	source label; entity name per glossary row 고팍스

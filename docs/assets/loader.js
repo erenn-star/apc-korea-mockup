@@ -36,8 +36,11 @@
       catch (e) { window.APC_CONFIG.loadError = String(e.message || e); }
     }
     if (!window.KR) await load("data/kr.js?t=" + Date.now());
+    if (window.APC_LANG === "en") {
+      try { await load("data/en.js?t=" + Date.now()); await load("assets/i18n.js?t=" + Date.now()); } catch (e) {}
+    }
     await load("assets/app.js?t=" + Date.now());
-    await load("assets/edit.js?t=" + Date.now());
+    if (window.APC_LANG !== "en") await load("assets/edit.js?t=" + Date.now());
     const css = document.createElement("link");
     css.rel = "stylesheet"; css.href = "assets/request.css?t=" + Date.now();
     document.head.appendChild(css);

@@ -94,8 +94,8 @@
     },
     {
       "id": "required_contract",
-      "name": "필수 계약",
-      "desc": "원화 거래소 실명계좌처럼 인가와 영업에 꼭 필요한 계약이다."
+      "name": "사업 계약",
+      "desc": "원화 거래소 실명계좌, 서비스 공급과 구축처럼 사업에 쓰는 계약이다."
     },
     {
       "id": "mou",
@@ -487,7 +487,7 @@
       "name_en": "GOPAX",
       "operator": "스트리미",
       "category": "exchange",
-      "one_liner": "스트리미가 운영하는 원화 거래소. 바이낸스가 최대주주",
+      "one_liner": "스트리미가 운영하는 원화 거래소. 바이낸스가 최대주주. 2026년 11월 6일부터 디지털자산 매매와 입출금 중단",
       "since": 2015,
       "website": "https://www.gopax.co.kr",
       "licences": [
@@ -1637,7 +1637,7 @@
       "group": "korea-investment",
       "news": [
         {
-          "date": "2026-10-13",
+          "date": "2026-10-01",
           "title": "한국투자증권, 카카오그룹과 디지털자산 발행과 유통 서비스 MOU",
           "outlet": "한국투자증권 보도자료",
           "url": "https://securities.koreainvestment.com/main/company/pr/Pr.jsp?cmd=TF08da000002&num=3529",
@@ -1729,7 +1729,7 @@
         }
       ],
       "unverified": [],
-      "notes": "KDX 공동 최대주주(교보생명·카카오페이증권과 공동)는 금융위 예비인가 보도자료(2026-02-13)의 신청인 제출 예상지분 기준. 2026-12-02 NH투자증권·코스콤과 MOU를 맺었고, 키움은 사모사채를 맡는다. 빗썸 지분 인수 보도에 대해 2026-06-29 해명공시 후 2026-07-28·2026-10-27 재공시에서 '디지털자산 사업 기반 확보를 위해 다양한 방안을 검토 중이며 확정된 사항은 없다'고 밝혔다. 다음 재공시 예정일 2027-04-26. 최대주주 지분율은 보통주 기준이며 특수관계인 포함 42.51%. since는 법인 설립일 기준이다(키움증권 2000-04-01, DART 기업개황).",
+      "notes": "KDX 최대주주는 키움증권과 교보생명이다(한국금융신문 2026-12-07). 금융위 예비인가 보도자료(2026-02-13)의 신청 기준 예상지분에서는 카카오페이증권까지 3사가 공동 최대주주였다. 2026-12-02 NH투자증권·코스콤과 MOU를 맺었고, 키움은 사모사채를 맡는다. 빗썸 지분 인수 보도에 대해 2026-06-29 해명공시 후 2026-07-28·2026-10-27 재공시에서 '디지털자산 사업 기반 확보를 위해 다양한 방안을 검토 중이며 확정된 사항은 없다'고 밝혔다. 다음 재공시 예정일 2027-04-26. 최대주주 지분율은 보통주 기준이며 특수관계인 포함 42.51%. since는 법인 설립일 기준이다(키움증권 2000-04-01, DART 기업개황).",
       "logo": "assets/logos/co/kiwoom.com-3f4dac.png"
     },
     {
@@ -1898,7 +1898,7 @@
         "since",
         "website"
       ],
-      "notes": "수익증권(신탁수익증권) 장외거래중개업 예비인가(2026-02-13 금융위 정례회의 의결, 외부평가 725점·2위). 투자계약증권 중개는 이 인가에 포함되지 않는다. 참여사: 20여 개 증권사와 카사코리아·세종DX 등 핀테크(금융위). 2026-08-10 넥스체인지와 함께 본인가 신청 서류 제출(데일리안 보도). 본인가 결과는 금융위 보도자료 목록(2026-12-09까지)에서 찾지 못했다. 뉴스 2건은 장외거래소 제도(일반투자자 한도, 채무증권 인가단위 신설 등)를 다룬 금융위 발표다. '한국거래소·코스콤 주도' 보도와 달리 금융위 자료의 공동 최대주주는 키움증권·교보생명·카카오페이증권이다. 주주 구성은 금융위 예비인가 보도자료(2026-02-13)의 신청 기준 예상지분이다.",
+      "notes": "주주 구성은 한국금융신문(2026-12-07) 기준이다. 키움증권과 교보생명이 최대주주이고 한국거래소, 카카오페이증권, 흥국증권, BNK금융 계열 3사가 5% 이상 주주다. 주주사는 43곳이다. 금융위 예비인가 보도자료(2026-02-13)의 신청 기준 예상지분에서는 키움증권, 교보생명, 카카오페이증권이 공동 최대주주였다.",
       "logo": null
     },
     {
@@ -1914,7 +1914,7 @@
         "otc_brokerage_preliminary"
       ],
       "licence_detail": null,
-      "shareholders": "넥스트레이드(최대주주), 뮤직카우인베스트, 신한투자증권, 블루어드, 삼성증권 등 21곳",
+      "shareholders": "넥스트레이드(최대주주), 뮤직카우인베스트, 신한투자증권, 블루어드, 삼성증권 등 21곳(발기인 기준, 보도)",
       "group": null,
       "news": [
         {
@@ -1925,7 +1925,7 @@
           "kind": "primary"
         },
         {
-          "date": "2026-09-29",
+          "date": "2026-09-30",
           "title": "넥스체인지 출범, 발기인 21곳 참여",
           "outlet": "스마트투데이",
           "url": "https://www.smarttoday.co.kr/ko-kr/articles/112087",
@@ -2291,9 +2291,9 @@
         {
           "date": "2026-09-29",
           "title": "신한금융그룹, 디지털에셋, 캔톤 재단과 토큰화 금융 협력 논의",
-          "outlet": "신한금융그룹 보도자료",
-          "url": "https://www.shinhangroup.com/kr/pr/press",
-          "kind": "primary"
+          "outlet": "미주헤럴드경제",
+          "url": "https://www.heraldk.com/article/2026092822361426057",
+          "kind": "secondary"
         }
       ],
       "sources": [
@@ -2726,7 +2726,7 @@
       "since": null,
       "website": "https://www.wavebridge.com",
       "licences": [
-        "vasp_registered_type_unverified"
+        "vasp_exchange_coin"
       ],
       "licence_detail": {
         "vasp_type": "교환, 이전, 보관관리, 중개",
@@ -3231,7 +3231,7 @@
       "name_en": "Galaxia Moneytree",
       "operator": null,
       "category": "stablecoin_payment",
-      "one_liner": "효성 계열 전자결제 기업. 편의점 CU 스테이블코인 결제와 한일 무역송금 실증 완료",
+      "one_liner": "효성 계열 전자결제 기업. 광주은행과 한일 스테이블코인 무역송금 실증을 마쳤고, BGF리테일과 편의점 CU 스테이블코인 결제 실증 진행 중",
       "since": 1994,
       "website": "https://www.galaxiamoneytree.co.kr",
       "licences": [],
@@ -3606,7 +3606,7 @@
       "name_en": "Circle",
       "operator": null,
       "category": "stablecoin_payment",
-      "one_liner": "달러 스테이블코인 USDC를 발행하는 미국 기업. 토스, 카카오, 두나무 등 한국 기업과 협력 협약 체결",
+      "one_liner": "달러 스테이블코인 USDC를 발행하는 미국 기업. 토스, 카카오 계열사, LG CNS 등 한국 기업과 협력 협약 체결",
       "since": null,
       "website": "https://www.circle.com",
       "licences": [],
@@ -4574,7 +4574,7 @@
           "kind": "primary"
         },
         {
-          "date": "2026-09-28",
+          "date": "2026-09-29",
           "title": "카카오페이증권, 온도파이낸스와 한국 주식 해외 유통 MOU",
           "outlet": "카카오페이증권 보도자료",
           "url": "http://www.kakaopaysec.com/company/news_page/dynamicNewsDetail.do?id=133",
@@ -4908,7 +4908,7 @@
       "operator": null,
       "category": "securities_am",
       "one_liner": "우리금융 계열 증권사. 코스콤의 토큰증권 공동 플랫폼 참여",
-      "since": null,
+      "since": 2013,
       "website": "https://www.wooriib.com",
       "licences": [],
       "licence_detail": {
@@ -5258,7 +5258,7 @@
       "category": "sto_rwa",
       "one_liner": "미술품 조각투자에서 시작한 토큰증권 회사. 태양광 자산과 토큰증권 발행 솔루션으로 사업 확대",
       "since": 2019,
-      "website": "https://tessa.art",
+      "website": "https://www.tessa-corp.com",
       "licences": [],
       "licence_detail": {
         "vasp_type": null,
@@ -5664,7 +5664,7 @@
     {
       "id": "lg-cns",
       "name": "LG CNS",
-      "name_en": null,
+      "name_en": "LG CNS",
       "operator": null,
       "category": "infra",
       "one_liner": "LG 계열 IT 서비스 기업. 한국은행 '프로젝트 한강' 주사업자, 디지털자산 플랫폼 '기틀' 출시",
@@ -5816,6 +5816,11 @@
           "title": "이코노미스트: 페어스퀘어랩, DFNS와 은행권 인프라 구축(2026.10.15)",
           "url": "https://economist.co.kr/article/view/ecn202610150025",
           "kind": "secondary"
+        },
+        {
+          "title": "전자신문: 페어스퀘어랩, 체인링크와 협력 (2025.10.30)",
+          "url": "https://www.etnews.com/20251030000172",
+          "kind": "secondary"
         }
       ],
       "unverified": [],
@@ -5879,7 +5884,7 @@
         }
       ],
       "unverified": [],
-      "notes": "회사 대표 사이트는 bpmg.biz다(bpmg.io는 게임과 서비스 모음 페이지). website를 바꾸는 것이 좋다. DART에 없어 주주는 확인하지 못했다."
+      "notes": "회사 대표 사이트는 bpmg.biz다(bpmg.io는 게임과 서비스 모음 페이지).DART에 없어 주주는 확인하지 못했다."
     },
     {
       "id": "maroo",
@@ -5891,7 +5896,10 @@
       "since": null,
       "website": "https://maroo.io",
       "licences": [],
-      "licence_detail": null,
+      "licence_detail": {
+        "vasp_type": null,
+        "vasp_registered": null
+      },
       "shareholders": null,
       "group": null,
       "news": [
@@ -6217,7 +6225,7 @@
       "name_en": "Nexon",
       "operator": null,
       "category": "web3_gaming",
-      "one_liner": "메이플스토리를 만든 게임사. 블록체인 자회사 넥스페이스가 메이플스토리 유니버스와 NXPC 토큰 운영",
+      "one_liner": "메이플스토리를 서비스하는 게임사. 블록체인 자회사 넥스페이스가 메이플스토리 유니버스와 NXPC 토큰 운영",
       "since": null,
       "website": "https://www.nexon.com",
       "licences": [],
@@ -6474,7 +6482,7 @@
         "vasp_type": null,
         "vasp_registered": null
       },
-      "shareholders": "메타플랫폼투자조합 11.83%, 한국첨단솔루션 8.23%",
+      "shareholders": "에스밸류투자조합 14.88%, 메타플랫폼투자조합 11.83%, 블루록스테이지투자조합 10.29%, 한국첨단솔루션(옛 사토시홀딩스) 8.23%",
       "group": null,
       "news": [
         {
@@ -7526,7 +7534,7 @@
       "operator": null,
       "category": "media_research",
       "one_liner": "블록체인 및 디지털자산 전문 매체",
-      "since": 2017,
+      "since": null,
       "website": "https://www.blockmedia.co.kr",
       "licences": [],
       "licence_detail": {
@@ -7920,7 +7928,7 @@
       "date": "2024-05-07",
       "reg_note": "수탁사 지분에는 제정안의 거래소 대주주 20% 한도가 적용되지 않는다.",
       "reported_only": false,
-      "notes": "SK텔레콤 사업보고서(2025.12) 타법인출자 현황의 Bitgo Korea JV 항목 기준(1,000주, 장부가 2,500만 원). 분기보고서(2026.09)는 타법인출자 상세를 싣지 않는다.",
+      "notes": "SK텔레콤 사업보고서(2025.12) 타법인출자 현황의 Bitgo Korea JV 항목 기준(25,000주, 지분 10.0%, 최초취득금액과 장부가 각 10억 원, 최초취득일 2024-05-07). 분기보고서(2026.09)는 타법인출자 상세를 싣지 않는다.",
       "source": {
         "title": "DART: SK텔레콤 사업보고서(2025.12) XII-3. 타법인출자 현황(상세)",
         "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000532&dcmNo=11136386&eleId=147&offset=8962090&length=114299&dtd=dart4.xsd",
@@ -8203,7 +8211,7 @@
       "fact": "우리은행과 비댁스(BDACS)는 전략적 파트너십을 맺고 디지털자산 분야 사업을 함께 추진한다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2024-12-30",
+      "date": "2024-12",
       "reg_note": "제정안이 시행되면 비댁스는 보관업 인가를 받아야 한다.",
       "reported_only": false,
       "notes": "비댁스의 2025-06-18 공식 발표는 2024년 말 우리은행과 전략적 파트너십을 체결하고 디지털자산 분야 사업에 착수했다고 밝힌다. 정확한 체결일은 공개되지 않아 날짜를 비웠다. 우리은행과 우리금융지주 정기보고서의 타법인출자 현황에는 비댁스가 없어 지분 관계는 표시하지 않았다.",
@@ -8373,16 +8381,16 @@
       "short": "전략 협약"
     },
     {
-      "from": "hana-bank",
-      "from_name": "하나은행",
-      "from_type": "bank",
+      "from": "hana-financial",
+      "from_name": "하나금융그룹",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "upbit",
       "to_name": "두나무(업비트)",
       "to_col": "exchange",
       "to_company": "upbit",
       "type": "mou",
-      "fact": "하나은행과 두나무는 2025년 12월 3일 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
+      "fact": "하나금융그룹과 두나무는 2025년 12월 3일 블록체인 해외송금 공동개발 협약을 맺었다. 2026년 2월에는 기와체인으로 SWIFT 외화송금을 대체하는 기술검증을 마쳤다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-12-03",
@@ -8539,8 +8547,8 @@
       "to_company": null,
       "type": "equity",
       "kind": "subsidiary",
-      "label": "하이브와 세운 미국 합작법인",
-      "fact": "레벨스는 두나무가 하이브와 함께 세운 미국 합작법인이다. 두나무 쪽 지분은 74.99%다.",
+      "label": "미국 자회사",
+      "fact": "레벨스는 크리에이터 커머스 플랫폼을 운영하는 미국 법인이다. 두나무가 자회사 두나무글로벌을 통해 지분 74.99%를 가진다.",
       "pct": "74.99%",
       "pct_as_of": "2026-09-30",
       "date": null,
@@ -8592,7 +8600,7 @@
       "type": "equity",
       "kind": "subsidiary",
       "label": "국내외 투자, 관리 법인",
-      "fact": "두나무센트럴은 2026년 9월 16일 설립된 국내외 투자, 관리 법인으로 두나무의 100% 자회사다. 아래에 미국 법인 DUNAMU USA를 뒀다.",
+      "fact": "두나무센트럴은 2026년 3분기에 설립된 국내외 투자, 관리 법인으로 두나무의 100% 자회사다. 아래에 미국 법인 DUNAMU USA를 뒀다.",
       "pct": "100%",
       "pct_as_of": "2026-09-30",
       "date": null,
@@ -8615,9 +8623,9 @@
       "to_name": "두나무(업비트)",
       "to_col": "exchange",
       "to_company": "upbit",
-      "type": "required_contract",
-      "kind": "contract",
-      "label": "대출 자격검증에 기와체인 도입",
+      "type": "mou",
+      "kind": "poc",
+      "label": "대출 자격검증 기와체인 실증",
       "fact": "신한은행은 의사 전용 신용대출의 자격검증을 2026년 5월 두나무의 기와체인 기반으로 바꾸기로 했다.",
       "pct": null,
       "pct_as_of": null,
@@ -8630,7 +8638,7 @@
         "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
         "kind": "secondary"
       },
-      "short": "기와체인"
+      "short": "대출 자격검증 기와체인 실증"
     },
     {
       "from": "hana-financial",
@@ -8647,7 +8655,7 @@
       "fact": "하나금융과 두나무는 업비트와 기와월렛을 연동해 스테이블코인으로 결제하고 가맹점에 실시간 정산하는 구조를 검증한다.",
       "pct": null,
       "pct_as_of": null,
-      "date": null,
+      "date": "2026-10-23",
       "reg_note": "",
       "reported_only": true,
       "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
@@ -8673,14 +8681,14 @@
       "fact": "하나금융의 외국환 네트워크와 포스코인터내셔널의 공급망을 기와체인에 연결하는 실시간 해외송금을 검증한다. 2026년 4월 3자 협약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
-      "date": null,
+      "date": "2026-04-29",
       "reg_note": "",
-      "reported_only": true,
+      "reported_only": false,
       "notes": "업비트 관계 지도 시안(2026-12-08)에서 옮김. 언론 보도 기준.",
       "source": {
-        "title": "두나무 기와체인 협력 (테크M, 2026.05)",
-        "url": "https://www.techm.kr/news/articleView.html?idxno=151533",
-        "kind": "secondary"
+        "title": "하나금융그룹 보도자료: 하나금융, 두나무, 포스코인터내셔널 기와체인 해외송금 협약 (2026.04.29)",
+        "url": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10019953",
+        "kind": "primary"
       },
       "short": "해외송금"
     },
@@ -8771,8 +8779,8 @@
       "to_name": "크립토닷컴",
       "to_col": "exchange",
       "to_company": "cryptocom-korea",
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "mou",
       "label": "외국인 결제 캐시백",
       "short": "외국인 결제 캐시백",
       "fact": "하나카드는 2026년 3월 크립토닷컴과 방한 외국인 결제 행사를 시작했다. USDC를 가진 크립토닷컴 비자 카드 이용자가 국내 가맹점에서 쓰면 결제금액의 5%를 CRO 토큰으로 돌려준다.",
@@ -8817,7 +8825,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "standard-chartered",
       "to_name": "스탠다드차타드그룹",
@@ -8843,7 +8851,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "adgm",
       "to_name": "아부다비 글로벌 마켓(ADGM)",
@@ -8869,7 +8877,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "hanwha-am",
       "to_name": "한화자산운용",
@@ -8895,7 +8903,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "posco-international",
       "to_name": "포스코인터내셔널",
@@ -8953,8 +8961,8 @@
       "to_name": "유로클리어",
       "to_col": "other",
       "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "poc",
       "label": "디지털 채권 발행",
       "short": "디지털 채권 발행",
       "fact": "하나은행은 2026년 9월 18일 유로클리어의 블록체인 플랫폼 D-FMI에서 1억 달러 규모 5년 만기 디지털 채권을 발행했다.",
@@ -9083,11 +9091,11 @@
       "to_name": "두나무(업비트)",
       "to_col": "exchange",
       "to_company": "upbit",
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "mou",
       "label": "디지털자산 시세 제공",
       "short": "디지털자산 시세 제공",
-      "fact": "하나은행은 2025년 9월 하나원큐 앱에 디지털자산 시세 조회 서비스를 열었다. 업비트가 시가총액 상위 5개 종목의 시세를 제공한다.",
+      "fact": "하나은행은 2025년 9월 하나원큐 앱에 디지털자산 시세 조회 서비스를 열었다. 업비트가 시가총액 상위 5개 종목의 시세를 제공한다. 하나은행과 두나무가 맺은 업무협약에 따른 서비스다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-09",
@@ -9103,7 +9111,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "bnk-financial",
       "to_name": "BNK금융그룹",
@@ -9129,7 +9137,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "im-financial",
       "to_name": "iM금융그룹",
@@ -9165,10 +9173,10 @@
       "kind": "mou",
       "label": "원화 코인 컨소시엄",
       "short": "원화 코인 컨소시엄",
-      "fact": "JB금융그룹은 2026년 하나금융그룹이 이끄는 원화 스테이블코인 컨소시엄에 합류했다.",
+      "fact": "JB금융그룹은 2026년 1월 하나금융그룹과 원화 스테이블코인 컨소시엄 업무협약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-05",
+      "date": "2026-01",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 하나금융은 올해 1월 BNK금융그룹과 iM금융그룹·SC제일은행·OK저축은행 등과 원화 스테이블코인 컨소시엄을 구성했고 이후 JB금융그룹도 합류했다.",
@@ -9181,7 +9189,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "sc-first-bank",
       "to_name": "SC제일은행",
@@ -9207,7 +9215,7 @@
     {
       "from": "hana-financial",
       "from_name": "하나금융그룹",
-      "from_type": "bank",
+      "from_type": "financial_group",
       "from_company": "hana-financial",
       "to": "ok-savings-bank",
       "to_name": "OK저축은행",
@@ -9376,7 +9384,7 @@
       "fact": "하나금융의 하나벤처스는 오픈에셋에 투자했다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-02",
+      "date": null,
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 오픈에셋은 현재까지 하나벤처스, 한국투자파트너스, 매쉬업벤처스, 더즌, IBK캐피탈 등으로부터 투자를 유치했다.",
@@ -10015,8 +10023,8 @@
       "from_name": "신한투자증권",
       "from_type": "securities",
       "from_company": "shinhan-securities",
-      "to": "canton",
-      "to_name": "디지털에셋(캔톤 네트워크)",
+      "to": "digital-asset",
+      "to_name": "디지털에셋",
       "to_col": "other",
       "to_company": null,
       "type": "equity",
@@ -10354,7 +10362,7 @@
       "from_type": "securities",
       "from_company": "shinhan-securities",
       "to": "musicow",
-      "to_name": "뮤직카우",
+      "to_name": "뮤직카우(뮤직카우인베스트)",
       "to_col": "other",
       "to_company": "musicow",
       "type": "mou",
@@ -10539,10 +10547,10 @@
       "to_name": "캔톤 재단",
       "to_col": "other",
       "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
-      "label": "핵심 검증인",
-      "short": "핵심 검증인",
+      "type": "mou",
+      "kind": "mou",
+      "label": "캔톤 핵심 검증인 참여",
+      "short": "캔톤 핵심 검증인 참여",
       "fact": "신한자산운용은 캔톤 네트워크의 핵심 검증인인 슈퍼 밸리데이터로 승인받았다. 2026년 9월 14일 발표했다.",
       "pct": null,
       "pct_as_of": null,
@@ -10695,11 +10703,11 @@
       "to_name": "JP모간 키넥시스",
       "to_col": "other",
       "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "mou",
       "label": "블록체인 달러결제",
       "short": "블록체인 달러결제",
-      "fact": "KB국민은행은 JP모간 키넥시스의 블록체인 결제망을 쓰는 수출입 기업결제 서비스를 2026년 8월에 내놓는다고 2026년 7월 26일 밝혔다.",
+      "fact": "KB국민은행은 JP모간과 맺은 블록체인 송금 업무협약을 바탕으로 키넥시스 결제망을 쓰는 수출입 기업결제 서비스를 2026년 8월 내놓는다고 밝혔다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-07-26",
@@ -10747,8 +10755,8 @@
       "to_name": "HSBC",
       "to_col": "other",
       "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "poc",
       "label": "디지털 채권 발행",
       "short": "디지털 채권 발행",
       "fact": "KB국민은행은 2026년 6월 HSBC의 디지털자산 플랫폼 오리온으로 2년 만기 1억 달러 디지털 채권을 발행했다. 국내 은행 가운데 처음이다.",
@@ -10785,7 +10793,7 @@
       "reported_only": true,
       "notes": "원문: KB국민은행은 국내 시중은행 가운데 처음으로 일본 MUFG은행과 협력해 아직 법제화되지 않은 예금토큰 기반 지급결제 서비스를 엔화로 시험했다.",
       "source": {
-        "title": "머니S: 예금토큰으로 한일 결제 실험, KB국민은행 글로벌 인프라 검증 (2026.07.30)",
+        "title": "시대신문: 예금토큰으로 한일 결제 실험, KB국민은행 글로벌 인프라 검증 (2026.07.30)",
         "url": "https://www.sidae.com/article/2026073015554962585",
         "kind": "secondary"
       }
@@ -11033,11 +11041,11 @@
       "to_name": "코다",
       "to_col": "custody",
       "to_company": "koda",
-      "type": "required_contract",
-      "kind": "contract",
+      "type": "mou",
+      "kind": "mou",
       "label": "수탁자산 보험",
       "short": "수탁자산 보험",
-      "fact": "KB손해보험은 코다가 맡은 디지털자산이 사라지거나 도난당했을 때 최대 4,000만 달러를 보상하는 보험 계약을 맺었다. 2026년 8월 3일 발표했다.",
+      "fact": "KB손해보험은 코다가 맡은 디지털자산이 사라지거나 도난당했을 때 최대 4,000만 달러를 보상하는 보험 계약을 맺었다. 2026년 8월 3일 발표했다. 법정 보상 한도와 별도로 든 자율 보험이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-03",
@@ -11453,7 +11461,7 @@
       "kind": "mou",
       "label": "토큰증권 동맹",
       "short": "토큰증권 동맹",
-      "fact": "한화투자증권과 KB증권은 2026년 11월 30일 토큰증권 업무협약을 맺었다. 서로의 메인넷에 참여하고 사모사채와 MMF 상품을 함께 만든다.",
+      "fact": "한화투자증권과 KB증권은 2026년 11월 30일 토큰증권 업무협약을 맺었다. 서로의 메인넷에 노드로 참여하고 토큰증권 상품을 함께 발굴해 교차판매한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-11-30",
@@ -11692,12 +11700,12 @@
       "pct_as_of": null,
       "date": "2026-07-15",
       "reg_note": null,
-      "reported_only": true,
+      "reported_only": false,
       "notes": "원문: 금융위는 경남은행과 iM뱅크를 신규 사업자로 지정하면서 기존 KB국민·신한·우리·하나·NH농협·IBK기업·부산은행 등 7개 은행과 함께 총 9개 은행이 예금토큰 기반 지급결제 테스트에 참여하게 됐다.",
       "source": {
-        "title": "딜사이트: CBDC 활용 실험 확대, 프로젝트 한강 2단계 돌입 (2026.07.15)",
-        "url": "https://dealsite.co.kr/articles/165415",
-        "kind": "secondary"
+        "title": "금융위원회 보도자료 (프로젝트 한강 2단계)",
+        "url": "https://www.fsc.go.kr/no010101/87338",
+        "kind": "primary"
       }
     },
     {
@@ -11718,12 +11726,12 @@
       "pct_as_of": null,
       "date": "2026-05-28",
       "reg_note": null,
-      "reported_only": true,
+      "reported_only": false,
       "notes": "원문: 신한은행과 우리은행, NH농협은행이 국제결제은행(BIS)과 국제금융협회(IIF)가 공동 추진하는 '프로젝트 아고라(Project Agorá)'에 참여해 국경 간 지급결제 개선 가능성을 확인했다.",
       "source": {
-        "title": "더팩트: 신한, 우리, NH농협은행 프로젝트 아고라 참여 (2026.05.28)",
-        "url": "https://news.tf.co.kr/read/ogmeta/2326937.htm",
-        "kind": "secondary"
+        "title": "BIS: Project Agorá",
+        "url": "https://www.bis.org/about/bisih/topics/fmis/agora.htm",
+        "kind": "primary"
       }
     },
     {
@@ -11924,7 +11932,7 @@
       "fact": "NH농협은행은 외국인 관광객의 부가세를 스테이블코인으로 돌려주는 실증을 2025년 11월 공개했다. 환급을 자동으로 처리하는 전용 블록체인을 아발란체가 제공한다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2025-11",
+      "date": "2025-11-13",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 사업에는 글로벌 블록체인 및 결제 기업인 파이어블록스, 아발란체, 마스터카드, 월드페이 등이 협력사로 참여했다. 농협은행에 따르면 아발란체가 제공하는 규제준수형 전용 블록체인 네트워크를 기반으로 스마트계약을 활용해 환급 절차의 자동화를 검증 중이다.",
@@ -12021,10 +12029,10 @@
       "to_name": "아톤",
       "to_col": "other",
       "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
-      "label": "예금토큰 시스템 구축",
-      "short": "예금토큰 시스템 구축",
+      "type": "mou",
+      "kind": "poc",
+      "label": "예금토큰 시스템 구축 용역",
+      "short": "예금토큰 시스템 구축 용역",
       "fact": "NH농협은행은 한국은행 프로젝트 한강 2단계에 대응하는 시스템 구축을 아톤에 맡겼다. 아톤이 2026년 5월 18일 계약 사실을 밝혔다.",
       "pct": null,
       "pct_as_of": null,
@@ -12160,12 +12168,12 @@
       "pct_as_of": null,
       "date": "2026-05-28",
       "reg_note": null,
-      "reported_only": true,
+      "reported_only": false,
       "notes": "원문: 신한은행과 우리은행, NH농협은행이 국제결제은행(BIS)과 국제금융협회(IIF)가 공동 추진하는 '프로젝트 아고라(Project Agorá)'에 참여해 국경 간 지급결제 개선 가능성을 확인했다.",
       "source": {
-        "title": "더팩트: 신한, 우리, 농협은행, BIS '아고라 프로젝트' 참여 (2026.05.28)",
-        "url": "https://news.tf.co.kr/read/economy/2326937.htm",
-        "kind": "secondary"
+        "title": "BIS: Project Agorá",
+        "url": "https://www.bis.org/about/bisih/topics/fmis/agora.htm",
+        "kind": "primary"
       }
     },
     {
@@ -12173,8 +12181,8 @@
       "from_name": "NH농협은행",
       "from_type": "bank",
       "from_company": "nh-financial",
-      "to": "fairsquarelab",
-      "to_name": "페어스퀘어랩",
+      "to": "project-pax",
+      "to_name": "프로젝트 팍스",
       "to_col": "other",
       "to_company": "fairsquarelab",
       "type": "mou",
@@ -13047,7 +13055,7 @@
       "reported_only": true,
       "notes": "원문: 비토즈(BEATOZ)가 iM뱅크(은행장 강정훈)와 ‘차세대 지역 거점형 디지털 금융 인프라 구축 및 지역 경제 활성화’를 위한 전략적 업무협약(MOU)을 체결했다고 28일 밝혔다.",
       "source": {
-        "title": "헤럴드경제: iM뱅크와 비토즈 업무협약 (2026.05.28)",
+        "title": "미주헤럴드경제: iM뱅크와 비토즈 업무협약 (2026.05.28)",
         "url": "https://www.heraldk.com/article/2026052716061867771",
         "kind": "secondary"
       }
@@ -13276,7 +13284,7 @@
       "fact": "iM뱅크는 오픈블록체인인공지능협회(당시 오픈블록체인DID협회)에 가입해 스테이블코인 분과에 참여한다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2025-07",
+      "date": null,
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 앞서 iM뱅크는 오픈블록체인·DID협회(OBDIA)에 가입해 스테이블코인 분과에 합류한 바 있다.",
@@ -13325,7 +13333,7 @@
       "kind": "contract",
       "label": "해외송금 계약",
       "short": "해외송금 계약",
-      "fact": "전북은행은 국내 지방은행 처음으로 리플의 해외송금 서비스 리플 페이먼츠를 도입하기로 했다. 리플이 2026년 8월 18일 발표했고 아직 상용 서비스 전이다.",
+      "fact": "전북은행은 국내 지방은행 처음으로 리플의 해외송금 서비스 리플 페이먼츠를 도입하기로 했다. 리플이 2026년 8월 18일 발표했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-18",
@@ -14365,10 +14373,10 @@
       "kind": "mou",
       "label": "디지털자산 협약",
       "short": "디지털자산 협약",
-      "fact": "카카오뱅크는 카카오, 카카오페이와 함께 교보생명과 디지털자산 업무협약을 맺었다. 2026년 3월부터 디지털자산 금융서비스 개념검증을 함께 준비한다.",
+      "fact": "카카오뱅크는 카카오, 카카오페이와 함께 교보생명과 디지털자산 업무협약을 맺었다. 2026년 9월 23일 발표했다. 2026년 3월부터 개념검증을 함께 하고 있다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-03",
+      "date": "2026-09-23",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 카카오그룹은 교보생명과 올해 3월부터 디지털 자산을 활용한 금융서비스 제공과 관련 업무 추진을 위한 PoC(개념검증) 등 공동대응에 나섰다.",
@@ -14547,10 +14555,10 @@
       "kind": "mou",
       "label": "디지털자산 협약",
       "short": "디지털자산 협약",
-      "fact": "카카오페이는 카카오, 카카오뱅크와 함께 교보생명과 디지털자산 업무협약을 맺었다. 2026년 3월부터 디지털자산 금융서비스 개념검증을 함께 준비한다.",
+      "fact": "카카오페이는 카카오, 카카오뱅크와 함께 교보생명과 디지털자산 업무협약을 맺었다. 2026년 9월 23일 발표했다. 2026년 3월부터 개념검증을 함께 하고 있다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-03",
+      "date": "2026-09-23",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 카카오그룹은 교보생명과 올해 3월부터 디지털 자산을 활용한 금융서비스 제공과 관련 업무 추진을 위한 PoC(개념검증) 등 공동대응에 나섰다.",
@@ -14919,7 +14927,7 @@
       "reported_only": true,
       "notes": "원문: 케이뱅크는 UAE 디지털자산 전문기업 ‘체인저(Changer.ae limited)’, 국내 블록체인 기업 ‘비피엠지(BPMG)’와 ‘한-UAE 디지털자산 및 스테이블코인 글로벌 송금 인프라 구축을 위한 업무협약(MOU)’을 체결했다고 15일 밝혔다.",
       "source": {
-        "title": "헤럴드경제: 케이뱅크, UAE 기업과 디지털자산 송금결제 협업 (2026.01.15)",
+        "title": "미주헤럴드경제: 케이뱅크, UAE 기업과 디지털자산 송금결제 협업 (2026.01.15)",
         "url": "https://www.heraldk.com/article/2026011417270606237",
         "kind": "secondary"
       }
@@ -15101,7 +15109,7 @@
       "reported_only": true,
       "notes": "원문: 25일 금융권에 따르면 신한은행과 우리은행·케이뱅크·전북은행 등 국내 은행권 10여 곳이 참여하는 원화 스테이블코인 연합체 ‘유니카(UniKA)’는 유럽 은행권과 함께 자국 통화 기반 스테이블코인을 활용한 해외송금·지급결제 모델을 공동 검증하는 프로젝트 ‘판게아(Pangea)’에 참여한다.",
       "source": {
-        "title": "헤럴드경제: 한국과 유럽 스테이블코인 협력 추진 (2026.06.25)",
+        "title": "미주헤럴드경제: 한국과 유럽 스테이블코인 협력 추진 (2026.06.25)",
         "url": "https://www.heraldk.com/article/2026062418130880058",
         "kind": "secondary"
       }
@@ -15413,7 +15421,7 @@
       "reported_only": true,
       "notes": "원문: 토스뱅크는 19일 서울 서초동 토스 신논현 오피스에서 솔라나 재단과 ‘블록체인 기반 차세대 금융 인프라 협력’을 위한 전략적 업무협약(MOU)을 체결했다(사진)고 22일 밝혔다.",
       "source": {
-        "title": "헤럴드경제: 토스뱅크, 솔라나 재단과 디지털 금융 인프라 맞손 (2026.06.22)",
+        "title": "미주헤럴드경제: 토스뱅크, 솔라나 재단과 디지털 금융 인프라 맞손 (2026.06.22)",
         "url": "https://www.heraldk.com/article/2026062118252378340",
         "kind": "secondary"
       }
@@ -15483,7 +15491,7 @@
       "kind": "poc",
       "label": "기관 간 전송 실증",
       "short": "기관 간 전송 실증",
-      "fact": "토스뱅크는 2026년 11월 30일 조디아마켓츠와 스테이블코인 기관 간 전송 기술검증을 마쳤다고 발표했다. 이더리움 시험망에서 USDC를 주고받았다.",
+      "fact": "토스뱅크는 조디아마켓츠와 스테이블코인 기관 간 전송 기술검증을 마쳤다고 2026년 11월 30일 알려졌다. 이더리움 시험망에서 USDC를 주고받았다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-11-30",
@@ -15509,7 +15517,7 @@
       "kind": "mou",
       "label": "부산 웹3 지갑",
       "short": "부산 웹3 지갑",
-      "fact": "네이버파이낸셜은 2025년 5월 30일 부산디지털자산거래소, 해시드와 웹3 지갑 업무협약을 맺었다고 발표했다. 함께 만든 지갑 비단주머니는 2025년 12월 22일 공개됐다.",
+      "fact": "네이버파이낸셜은 2025년 5월 30일 부산디지털자산거래소, 해시드와 웹3 지갑 업무협약을 맺었다고 발표했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-05-30",
@@ -15535,7 +15543,7 @@
       "kind": "mou",
       "label": "부산 웹3 지갑",
       "short": "부산 웹3 지갑",
-      "fact": "네이버파이낸셜은 2025년 5월 30일 해시드, 부산디지털자산거래소와 웹3 지갑 업무협약을 맺었다고 발표했다. 함께 만든 지갑 비단주머니는 2025년 12월 22일 공개됐다.",
+      "fact": "네이버파이낸셜은 2025년 5월 30일 해시드, 부산디지털자산거래소와 웹3 지갑 업무협약을 맺었다고 발표했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2025-05-30",
@@ -15562,8 +15570,8 @@
       "label": "결제 자회사",
       "short": "결제 자회사",
       "fact": "네이버파이낸셜은 네이버의 연결종속회사다. 네이버파이낸셜이 두나무를 100% 자회사로 편입한 뒤에도 네이버 종속회사로 남을 예정이다.",
-      "pct": null,
-      "pct_as_of": null,
+      "pct": "89.21%",
+      "pct_as_of": "2026-09-30",
       "date": null,
       "reg_note": null,
       "reported_only": false,
@@ -15691,7 +15699,7 @@
       "kind": "equity",
       "label": "템포 투자",
       "short": "템포 투자",
-      "fact": "쿠팡은 2026년 초 스트라이프가 키운 결제용 블록체인 템포에 투자했다.",
+      "fact": "쿠팡은 2026년 초 스테이블코인 결제용 블록체인 템포에 투자했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026",
@@ -15699,7 +15707,7 @@
       "reported_only": false,
       "notes": "원문: Tempo, a San Francisco-based payments-first Layer 1 blockchain, purpose-built for stablecoin payments at scale, is taking the next step toward accelerated growth following an investment from Coupang, ",
       "source": {
-        "title": "쿠팡: Tempo accelerates growth following Coupang investment for payments innovation (2026.09.07)",
+        "title": "쿠팡: Tempo accelerates growth following Coupang investment for payments innovation (2026.09.08)",
         "url": "https://www.aboutcoupang.com/?p=7312",
         "kind": "primary"
       }
@@ -15725,7 +15733,7 @@
       "reported_only": true,
       "notes": "원문: [헤럴드경제=김진 기자] GS리테일은 IBK기업은행, 한국은행과 전략적 파트너십을 체결하고 예금 토큰 상용화를 위한 인프라 구축에 나선다고 2일 밝혔다.",
       "source": {
-        "title": "헤럴드경제: GS25서 예금 토큰 결제, GS리테일과 기업은행, 한국은행 업무협약 (2026.04.02)",
+        "title": "미주헤럴드경제: GS25서 예금 토큰 결제, GS리테일과 기업은행, 한국은행 업무협약 (2026.04.02)",
         "url": "https://www.heraldk.com/article/2026040118034242772",
         "kind": "secondary"
       }
@@ -15821,10 +15829,10 @@
       "kind": "contract",
       "label": "바이낸스페이 운영",
       "short": "바이낸스페이 운영",
-      "fact": "다날은 2025년 12월 4일 바이낸스 페이의 한국 서비스 운영 계약을 맺었다. 방한 외국인이 바이낸스 자산으로 국내에서 결제하게 하는 사업으로, 2026년 8월에는 오프라인 QR 결제 기술을 검증하고 있다.",
+      "fact": "다날은 2025년 12월 바이낸스 페이의 국내 서비스 운영 계약을 맺었다. 방한 외국인이 바이낸스 자산으로 국내에서 결제하게 하는 사업으로, 2026년 8월에는 오프라인 QR 결제 기술을 검증하고 있다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2025-12-04",
+      "date": "2025-12",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 다날은 서클의 스테이블코인 USDC 온보딩과 바이낸스페이 한국 계약에 이어 라인 넥스트와 일본 스테이블코인 JPYC 결제 협업을 추진하고 있다.",
@@ -16233,11 +16241,11 @@
       "to_name": "해시드",
       "to_col": "other",
       "to_company": "hashed",
-      "type": "equity",
-      "kind": "equity",
-      "label": "펀드 30억 원 출자",
-      "short": "펀드 30억 원 출자",
-      "fact": "헥토그룹은 2026년 4월 20일 해시드벤처스의 '해시드 벤처투자조합 3호'에 30억 원을 출자했다.",
+      "type": "required_contract",
+      "kind": "contract",
+      "label": "해시드 펀드 30억 원 출자",
+      "short": "펀드 출자",
+      "fact": "헥토그룹은 2026년 4월 20일 해시드벤처스가 만든 '해시드 벤처투자조합 3호'에 30억 원을 출자했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-04-20",
@@ -16292,7 +16300,7 @@
       "fact": "헥토파이낸셜은 2025년 10월 서클의 블록체인 아크 공개 테스트넷에 결제 분야 파트너로 참여했다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2025-10-28",
+      "date": "2025-10",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 헥토파이낸셜은 지난해 10월 서클의 아크 퍼블릭 테스트넷 결제 분야 국내 유일 파트너사로 참여한 데 이어, 최근에는 서클의 CPN(Circle Payments Network)에 합류했다.",
@@ -16895,7 +16903,7 @@
       "reported_only": true,
       "notes": "원문: [헤럴드경제=정호원 기자] 전자결제대행(PG) 사업자 KG이니시스는 가상자산 플랫폼 사업자 크립토닷컴과 글로벌 상거래의 디지털 전환 인프라 조성을 위한 업무협약(MOU)을 체결했다고 17일 밝혔다.",
       "source": {
-        "title": "헤럴드경제: KG이니시스, 크립토닷컴과 디지털 자산 결제 인프라 협력 (2026.03.17)",
+        "title": "미주헤럴드경제: KG이니시스, 크립토닷컴과 디지털 자산 결제 인프라 협력 (2026.03.17)",
         "url": "https://www.heraldk.com/article/2026031617302734103",
         "kind": "secondary"
       }
@@ -16991,7 +16999,7 @@
       "kind": "poc",
       "label": "결제 메인넷 구축",
       "short": "결제 메인넷 구축",
-      "fact": "NHN KCP는 2026년 4월 14일 아바랩스와 협약을 맺고 아발란체 기반 결제 전용 메인넷을 만들었다. 2026년 7월 공동 행사에서 스테이블코인 결제와 정산을 공개했다.",
+      "fact": "NHN KCP는 아발란체 기반 결제 전용 메인넷으로 스테이블코인 결제와 정산을 2026년 7월 공동 행사에서 공개했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-07-24",
@@ -17280,7 +17288,7 @@
       "fact": "IBK기업은행의 IBK캐피탈은 오픈에셋에 투자했다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-02",
+      "date": null,
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 오픈에셋은 현재까지 하나벤처스, 한국투자파트너스, 매쉬업벤처스, 더즌, IBK캐피탈 등으로부터 투자를 유치했다.",
@@ -17329,7 +17337,7 @@
       "kind": "poc",
       "label": "USDC 결제 실증",
       "short": "USDC 결제 실증",
-      "fact": "BC카드는 2025년 12월 코인베이스와 협약을 맺고, 베이스 지갑의 USDC로 국내 QR 가맹점에서 결제하는 실증을 2026년 8월 12일 마쳤다고 밝혔다.",
+      "fact": "BC카드는 웨이브릿지와 함께 코인베이스 베이스 지갑의 USDC로 국내 QR 가맹점에서 결제하는 실증을 마쳤다고 2026년 8월 12일 밝혔다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-08-12",
@@ -17381,7 +17389,7 @@
       "kind": "poc",
       "label": "페이북 코인 결제",
       "short": "페이북 코인 결제",
-      "fact": "BC카드는 2025년 10월 DSRV와 협약을 맺고, 2026년 11월 26일 페이북 앱 안의 지갑에서 스테이블코인으로 결제하는 기술검증을 마쳤다고 밝혔다.",
+      "fact": "BC카드는 DSRV와 함께 페이북 앱 안의 지갑에서 스테이블코인으로 결제하는 기술검증을 마쳤다고 2026년 11월 26일 밝혔다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-11-26",
@@ -17889,58 +17897,6 @@
       }
     },
     {
-      "from": "mirae-asset",
-      "from_name": "미래에셋증권 홍콩법인",
-      "from_type": "securities",
-      "from_company": "mirae-asset",
-      "to": "solana",
-      "to_name": "솔라나",
-      "to_col": "other",
-      "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
-      "label": "디지털 채권 발행망",
-      "short": "디지털 채권 발행망",
-      "fact": "미래에셋증권 홍콩법인은 2026년 10월 28일 달러 디지털 채권 1,250만 달러어치를 발행하며 솔라나 네트워크를 썼다. 재단과 따로 협약을 맺은 것은 아니다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-10-28",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: 발행에는 솔라나(Solana)와 이더리움(Ethereum) 네트워크를 활용했으며, 총 1,250만 달러가 판매됐다.",
-      "source": {
-        "title": "미래에셋증권 사보: 홍콩법인, 자체 기술로 美 달러 디지털 채권 현지 발행 (2026.11호)",
-        "url": "https://webzine.securities.miraeasset.com/webzine2611/vol2611_page31.php",
-        "kind": "primary"
-      }
-    },
-    {
-      "from": "mirae-asset",
-      "from_name": "미래에셋증권 홍콩법인",
-      "from_type": "securities",
-      "from_company": "mirae-asset",
-      "to": "ethereum",
-      "to_name": "이더리움",
-      "to_col": "other",
-      "to_company": null,
-      "type": "required_contract",
-      "kind": "contract",
-      "label": "디지털 채권 발행망",
-      "short": "디지털 채권 발행망",
-      "fact": "미래에셋증권 홍콩법인은 2026년 10월 28일 달러 디지털 채권 1,250만 달러어치를 발행하며 이더리움 네트워크를 썼다. 재단과 따로 협약을 맺은 것은 아니다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2026-10-28",
-      "reg_note": null,
-      "reported_only": false,
-      "notes": "원문: 발행에는 솔라나(Solana)와 이더리움(Ethereum) 네트워크를 활용했으며, 총 1,250만 달러가 판매됐다.",
-      "source": {
-        "title": "미래에셋증권 사보: 홍콩법인, 자체 기술로 美 달러 디지털 채권 현지 발행 (2026.11호)",
-        "url": "https://webzine.securities.miraeasset.com/webzine2611/vol2611_page31.php",
-        "kind": "primary"
-      }
-    },
-    {
       "from": "mirae-am",
       "from_name": "미래에셋자산운용 홍콩법인",
       "from_type": "other",
@@ -17979,10 +17935,10 @@
       "kind": "poc",
       "label": "토큰증권 시험",
       "short": "토큰증권 시험",
-      "fact": "미래에셋증권은 한국예탁결제원의 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
+      "fact": "미래에셋증권은 2025년 6월까지 진행된 한국예탁결제원 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-07",
+      "date": "2025-06",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 테스트베드에는 미래에셋증권과 신한투자증권, 유진투자증권, 하나증권 등 증권사 4곳과 카사코리아, 테사, 펀블 등 핀테크 기업 3곳, 코스콤이 참여했다.",
@@ -18005,10 +17961,10 @@
       "kind": "poc",
       "label": "토큰증권 시험",
       "short": "토큰증권 시험",
-      "fact": "코스콤은 한국예탁결제원의 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
+      "fact": "코스콤은 2025년 6월까지 진행된 한국예탁결제원 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-07",
+      "date": "2025-06",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 테스트베드에는 미래에셋증권과 신한투자증권, 유진투자증권, 하나증권 등 증권사 4곳과 카사코리아, 테사, 펀블 등 핀테크 기업 3곳, 코스콤이 참여했다.",
@@ -18031,10 +17987,10 @@
       "kind": "poc",
       "label": "토큰증권 시험",
       "short": "토큰증권 시험",
-      "fact": "테사는 한국예탁결제원의 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
+      "fact": "테사는 2025년 6월까지 진행된 한국예탁결제원 토큰증권 테스트베드에 참여해 시스템 연계를 시험했다. 참여 회사는 모두 8곳이다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-07",
+      "date": "2025-06",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 테스트베드에는 미래에셋증권과 신한투자증권, 유진투자증권, 하나증권 등 증권사 4곳과 카사코리아, 테사, 펀블 등 핀테크 기업 3곳, 코스콤이 참여했다.",
@@ -18057,7 +18013,7 @@
       "kind": "contract",
       "label": "토큰증권 플랫폼 구축",
       "short": "토큰증권 플랫폼 구축",
-      "fact": "삼성SDS는 한국예탁결제원의 토큰증권 플랫폼 구축 사업을 따냈다. 플랫폼은 2027년 2월 4일 문을 열 예정이다.",
+      "fact": "삼성SDS는 한국예탁결제원의 토큰증권 플랫폼 구축 사업을 따냈다. 2027년 2월 구축 완료를 목표로 한다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-05-06",
@@ -18447,7 +18403,7 @@
       "kind": "equity",
       "label": "지분 5% 이상",
       "short": "지분 5% 이상",
-      "fact": "뮤직카우는 2026년 2월 예비인가 신청 때 조각투자 장외거래소 넥스체인지의 5% 이상 주주로 참여했다. 거래 플랫폼도 뮤직카우의 기존 플랫폼을 바탕으로 만든다.",
+      "fact": "뮤직카우는 2026년 2월 예비인가 신청 때 조각투자 장외거래소 넥스체인지의 5% 이상 주주로 참여했다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-13",
@@ -18549,8 +18505,8 @@
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
-      "label": "NXT 주주",
-      "short": "NXT 주주",
+      "label": "넥스체인지 주주",
+      "short": "넥스체인지 주주",
       "fact": "아톤은 조각투자 장외거래소 넥스체인지에 주주로 참여한 핀테크 회사다. 넥스체인지는 2026년 2월 13일 예비인가를 받았다.",
       "pct": null,
       "pct_as_of": null,
@@ -18575,8 +18531,8 @@
       "to_company": "nexchange",
       "type": "equity",
       "kind": "equity",
-      "label": "NXT 주주",
-      "short": "NXT 주주",
+      "label": "넥스체인지 주주",
+      "short": "넥스체인지 주주",
       "fact": "블록체인글로벌은 조각투자 장외거래소 넥스체인지에 주주로 참여한 핀테크 회사다. 넥스체인지는 2026년 2월 13일 예비인가를 받았다.",
       "pct": null,
       "pct_as_of": null,
@@ -19115,8 +19071,8 @@
       "from_name": "한화투자증권",
       "from_type": "securities",
       "from_company": "hanwha-investment",
-      "to": "canton",
-      "to_name": "디지털에셋(캔톤 네트워크)",
+      "to": "digital-asset",
+      "to_name": "디지털에셋",
       "to_col": "other",
       "to_company": null,
       "type": "equity",
@@ -19166,7 +19122,7 @@
       "from": "hanwha-am",
       "from_name": "한화그룹(한화투자증권, 한화자산운용 펀드 등)",
       "from_type": "securities",
-      "from_company": "hanwha-investment",
+      "from_company": null,
       "to": "securitize",
       "to_name": "시큐리타이즈",
       "to_col": "other",
@@ -19372,7 +19328,7 @@
     },
     {
       "from": "hanwha-investment",
-      "from_name": "파인트리증권(한화투자증권 싱가포르 자회사)",
+      "from_name": "파인트리증권(한화투자증권 자회사)",
       "from_type": "securities",
       "from_company": "hanwha-investment",
       "to": "kaia",
@@ -19383,7 +19339,7 @@
       "kind": "mou",
       "label": "선박 토큰화 협약",
       "short": "선박 토큰화 협약",
-      "fact": "한화투자증권의 싱가포르 자회사 파인트리증권은 카이아, 갈락티카와 실물자산 토큰화 3자 협약을 맺었다. 첫 사업은 인도네시아 선박금융이다.",
+      "fact": "한화투자증권의 자회사 파인트리증권은 카이아, 갈락티카와 실물자산 토큰화 3자 협약을 맺었다. 첫 사업은 인도네시아 선박금융이다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-07",
@@ -20241,68 +20197,16 @@
       "kind": "mou",
       "label": "공동 리서치 협약",
       "short": "공동 리서치 협약",
-      "fact": "DSRV와 타이거리서치는 2026년 11월 13일 블록체인 금융 연구와 사업을 함께하는 업무협약을 맺었다고 밝혔다.",
+      "fact": "DSRV와 타이거리서치는 블록체인 금융 연구와 사업을 함께하는 업무협약을 맺었다고 2026년 11월 14일 알려졌다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-11-13",
+      "date": "2026-11",
       "reg_note": null,
       "reported_only": true,
       "notes": "원문: 타이거리서치가 디에스알브이랩스(DSRV)와 블록체인 금융 산업 협력을 위한 업무협약(MOU)을 체결했다.",
       "source": {
         "title": "게임톡: 타이거리서치, DSRV와 디지털자산 공동 리서치 추진한다 (2026.11.14)",
         "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=113056",
-        "kind": "secondary"
-      }
-    },
-    {
-      "from": "fairsquarelab",
-      "from_name": "페어스퀘어랩",
-      "from_type": "other",
-      "from_company": "fairsquarelab",
-      "to": "shinhan-bank",
-      "to_name": "신한은행",
-      "to_col": "other",
-      "to_company": "shinhan-financial",
-      "type": "mou",
-      "kind": "poc",
-      "label": "프로젝트 팍스",
-      "short": "프로젝트 팍스",
-      "fact": "신한은행은 페어스퀘어랩이 주도하는 한일 스테이블코인 송금 실증 프로젝트 팍스에 참여한다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2025-12-15",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 한국 측에서는 페어스퀘어랩과 함께 NH농협은행, 신한은행, 케이뱅크(K Bank)가 참여해 실증 협력 기반을 확대하고 있다.",
-      "source": {
-        "title": "경향게임스: 페어스퀘어랩, NH농협은행과 국가 간 송금 API 개발 완료 (2025.12.15)",
-        "url": "https://www.khgames.co.kr/news/articleView.html?idxno=247682",
-        "kind": "secondary"
-      }
-    },
-    {
-      "from": "fairsquarelab",
-      "from_name": "페어스퀘어랩",
-      "from_type": "other",
-      "from_company": "fairsquarelab",
-      "to": "kbank",
-      "to_name": "케이뱅크",
-      "to_col": "other",
-      "to_company": "kbank",
-      "type": "mou",
-      "kind": "poc",
-      "label": "프로젝트 팍스",
-      "short": "프로젝트 팍스",
-      "fact": "케이뱅크는 페어스퀘어랩이 주도하는 한일 스테이블코인 송금 실증 프로젝트 팍스에 참여한다.",
-      "pct": null,
-      "pct_as_of": null,
-      "date": "2025-12-15",
-      "reg_note": null,
-      "reported_only": true,
-      "notes": "원문: 한국 측에서는 페어스퀘어랩과 함께 NH농협은행, 신한은행, 케이뱅크(K Bank)가 참여해 실증 협력 기반을 확대하고 있다.",
-      "source": {
-        "title": "경향게임스: 페어스퀘어랩, NH농협은행과 국가 간 송금 API 개발 완료 (2025.12.15)",
-        "url": "https://www.khgames.co.kr/news/articleView.html?idxno=247682",
         "kind": "secondary"
       }
     },
@@ -21463,7 +21367,7 @@
       "kind": "mou",
       "label": "토큰증권 협약",
       "short": "토큰증권 협약",
-      "fact": "DB증권은 2026년 2월 5일 솔라나 재단과 토큰증권 기반 디지털 자본시장 구축 업무협약을 맺었다. 2026년 11월에는 후속으로 부산에서 해커톤을 함께 열었다.",
+      "fact": "DB증권은 2026년 2월 5일 솔라나 재단과 토큰증권 기반 디지털 자본시장 구축 업무협약을 맺었다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-02-05",
@@ -22183,7 +22087,7 @@
       "from_name": "신한금융그룹",
       "from_type": "bank",
       "from_company": "shinhan-financial",
-      "to": "canton",
+      "to": "digital-asset",
       "to_name": "디지털에셋",
       "to_col": "other",
       "to_company": null,
@@ -22324,7 +22228,7 @@
       "fact": "DB증권은 옵티미즘 기술로 제주 스마트팜과 축산 자산, 국내 지식재산권을 토큰화하는 2년 사업을 추진한다.",
       "pct": null,
       "pct_as_of": null,
-      "date": "2026-07",
+      "date": "2026-08",
       "reg_note": null,
       "reported_only": false,
       "notes": "원문: Over a two-year phased build, it plans to bring assets including Jeju smart-farming and livestock projects, along with Korean intellectual property, into tokenized securities and real-world asset mark",
@@ -22633,7 +22537,7 @@
       "kind": "equity",
       "label": "지분 약 20%",
       "short": "지분 약 20%",
-      "fact": "OKX벤처스는 2026년 5월 29일 코인원과 지분투자 계약을 맺고 지분 약 20%를 확보했다. 코인원 이사회에도 참여한다.",
+      "fact": "OKX벤처스는 2026년 5월 29일 코인원과 지분투자 계약을 맺었다. 투자가 끝나면 한국투자증권과 함께 코인원 지분 20%씩을 갖는 공동 3대 주주가 된다.",
       "pct": "20%",
       "pct_as_of": "2026-05-29",
       "date": "2026-05-29",
@@ -22737,7 +22641,7 @@
       "kind": "mou",
       "label": "디지털자산 인프라",
       "short": "디지털자산 인프라",
-      "fact": "LG CNS는 2026년 10월 22일 체인링크와 전략적 파트너십을 맺었다. 원화 스테이블코인 활용을 넓히고 체인링크 기술을 플랫폼에 넣는다.",
+      "fact": "LG CNS는 2026년 10월 6일 기틀을 내며 체인링크와 업무협약을 맺었고, 10월 22일 전략적 파트너십을 공식 발표했다. 원화 스테이블코인 활용을 넓히고 체인링크 기술을 플랫폼에 넣는다.",
       "pct": null,
       "pct_as_of": null,
       "date": "2026-10-22",
@@ -23206,7 +23110,7 @@
       "pct": "67.45%",
       "pct_as_of": "2025-12-31",
       "date": null,
-      "reg_note": "제정안의 거래소 대주주 한도 20%를 넘는다. 거래소 지정 당시 한도 초과 지분의 의결권은 3년 유예 뒤 제한된다.",
+      "reg_note": "제정안의 거래소 대주주 한도 20%는 물론 금융위 승인 때 허용되는 34%도 넘는다. 초과 지분은 거래소 지정 뒤 3년 유예를 거쳐 의결권이 제한되고, 중소형 거래소는 유예를 3년까지 더 늘릴 수 있다.",
       "reported_only": false,
       "notes": "2026-12-11 전수조사 반영: 라이선스 표의 주주와 관계도를 맞추려고 추가했다.",
       "source": {
@@ -23256,7 +23160,7 @@
       "pct": "24.54%",
       "pct_as_of": "2026-09-30",
       "date": null,
-      "reg_note": "제정안의 거래소 대주주 한도는 특수관계인 합산 20%다. 24.54%는 이보다 높다.",
+      "reg_note": "제정안은 거래소 대주주 지분을 20%로 제한하되 금융위 승인을 받으면 34%까지 허용할 계획이다. 24.54%는 20%를 넘는다. 초과분은 거래소 지정 뒤 3년 유예를 거쳐 의결권이 제한된다.",
       "reported_only": false,
       "notes": "2026-12-11 전수조사 반영: 라이선스 표의 주주와 관계도를 맞추려고 추가했다.",
       "source": {
@@ -24346,6 +24250,12 @@
       "name": "TRM랩스",
       "group": "global",
       "logo": "assets/logos/co/p-trm-labs.png"
+    },
+    {
+      "id": "digital-asset",
+      "name": "디지털에셋",
+      "group": "global",
+      "logo": "assets/logos/co/p-digital-asset.png"
     }
   ],
   "relationship_criteria": [

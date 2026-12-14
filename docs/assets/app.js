@@ -54,7 +54,7 @@
   const VCAT_DO = { krw_exchange: "원화 거래소", coin_exchange: "코인마켓 거래소", custody: "수탁", wallet: "지갑 서비스", other: "기관 중개" };
   const LIC_SHORT = { exchange: "거래소", custody_wallet: "수탁, 지갑", sto_issuer_account: "토큰증권 계좌관리", sto_otc: "장외거래중개", fx_transfer: "가상자산이전업" };
   const CO_LIC = { vasp_exchange_krw: "가상자산사업자 신고(거래소)", vasp_exchange_coin: "가상자산사업자 신고(거래소)", vasp_custody: "가상자산사업자 신고(수탁, 지갑)", vasp_registered_type_unverified: "가상자산사업자 신고", bank: "은행", securities: "증권", asset_management: "자산운용", e_money_payment: "전자금융", innovative_finance_sandbox: "혁신금융서비스", otc_brokerage_preliminary: "장외중개 예비인가", electronic_registration_agency: "전자등록기관" };
-  const REL_TYPE = { equity: "지분", required_contract: "인가에 필요한 계약", mou: "MOU, 실증" };
+  const REL_TYPE = { equity: "지분", required_contract: "사업 계약", mou: "MOU, 실증" };
   const REL_RANK = { equity: 0, required_contract: 1, mou: 2 };
   const REL_COLS_ALL = [["exchange", "거래소"], ["custody", "수탁"], ["stablecoin_payment", "스테이블코인, 결제"]];
   const relCols = () => REL_COLS_ALL.filter(([c]) => arr(CO.relationships).some((r) => r.to_col === c));
@@ -67,6 +67,8 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const arr = (x) => (Array.isArray(x) ? x : []);
+  const EN = window.APC_LANG === "en";
+  const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const d = (s) => (s ? String(s).slice(0, 10).replace(/-/g, ".") : "");
   const ym = (s) => (s ? String(s).slice(0, 7) : "");
   const year = (s) => (s ? String(s).slice(0, 4) : "");
@@ -569,7 +571,7 @@
     const FT = { financial_group: "금융그룹", bank: "은행", platform: "플랫폼", telco: "통신사", securities: "증권" };
     return `
       <p class="sub" style="margin-top:16px;max-width:760px">행은 지분이나 계약으로 뒤에 선 금융그룹, 은행, 플랫폼, 열은 사업 영역이다.</p>
-      <div class="rel-legend"><span><i class="str equity"></i>지분</span><span><i class="str required_contract"></i>인가에 필요한 계약(실명계좌 등)</span><span><i class="str mou"></i>MOU, 실증, 컨소시엄</span><button class="link" data-act="relreset" style="margin-left:auto;font-size:13.5px">전체 보기</button></div>
+      <div class="rel-legend"><span><i class="str equity"></i>지분</span><span><i class="str required_contract"></i>사업 계약(실명계좌 포함)</span><span><i class="str mou"></i>MOU, 실증, 컨소시엄</span><button class="link" data-act="relreset" style="margin-left:auto;font-size:13.5px">전체 보기</button></div>
       <div class="rel-wrap">
         <div style="overflow-x:auto"><table class="rel-grid" id="relGrid">
           <thead><tr><th></th>${relCols().map((c) => `<th>${c[1]}</th>`).join("")}</tr></thead>
@@ -741,7 +743,7 @@
     }
     if (!list.length) {
       const n = rels.length, eq = rels.filter((r) => r.type === "equity").length, rc = rels.filter((r) => r.type === "required_contract").length;
-      p.innerHTML = `<h4>관계 ${n}건</h4><p class="hint">지분 ${eq}건, 인가에 필요한 계약 ${rc}건, MOU, 실증 ${n - eq - rc}건. 왼쪽에서 회사나 그룹을 선택하세요.</p>
+      p.innerHTML = `<h4>관계 ${n}건</h4><p class="hint">지분 ${eq}건, 사업 계약 ${rc}건, MOU, 실증 ${n - eq - rc}건. 왼쪽에서 회사나 그룹을 선택하세요.</p>
         <h5 style="margin:18px 0 6px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--ink-3)">규제와 연결되는 지점</h5>
         <ul class="sub" style="font-size:14px;padding-left:18px;margin:0">${uniq(rels.map((r) => r.reg_note).filter(Boolean)).slice(0, 4).map((x) => `<li style="margin:5px 0">${esc(x)}</li>`).join("")}</ul>`;
       return;
@@ -939,7 +941,7 @@
     const l = lics.find((x) => x.id === licState.lic) || lics[0];
     if (!l) { el.innerHTML = ""; return; }
     const future = (x) => x.effective && x.effective > TODAY;
-    const kd = (iso) => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : d(iso); };
+    const kd = (iso) => { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (EN ? `${MON[+m[2] - 1]} ${+m[3]}, ${m[1]}` : `${m[1]}년 ${+m[2]}월 ${+m[3]}일`) : d(iso); };
     const cards = `<div class="lf-cards" id="licCards">${lics.map((x) => { const n = +x.holders_count || 0;
       return `<button class="lf-card" data-lic="${esc(x.id)}" aria-pressed="${x.id === l.id}"><b>${esc(LIC_CARD[x.id] || x.name)}</b>
         <span class="n ${n ? "" : "zero"}">${future(x) ? "시행 전" : `${n}<small>곳</small>`}</span><span class="k">${arr(x.prelim).length ? `예비인가 ${x.prelim.length}곳` : x.holders_unlisted ? "명단 미공개" : future(x) ? `${d(x.effective)} 시행` : "&nbsp;"}</span></button>`; }).join("")}</div>`;
@@ -1015,7 +1017,7 @@
         const st = v.renewed || v.first_registered, a = Date.parse(st), b = Date.parse(v.expires), p = Math.max(0, Math.min(1, (Date.parse(TODAY) - a) / (b - a))) * 100;
         term = `<div class="cf-term"><div class="cf-bar" style="--p:${p.toFixed(1)}%"><i></i></div><div class="cf-ax"><span>${d(st)} ${v.renewed ? "갱신" : "최초 수리"}</span><em style="left:${p.toFixed(1)}%">오늘</em><span>${d(v.expires)} 만료</span></div></div>`;
       } else if (pend) {
-        term = `<div class="cf-term"><div class="cf-bar p"></div><div class="cf-ax"><span>${d(v.first_registered)} 최초 수리</span><span>${d(v.original_term_end)} 최초 유효기간 만료, 갱신 심사 중(결과 통보 전까지 신고 유효)</span></div></div>`;
+        term = `<div class="cf-term"><div class="cf-bar p"></div><div class="cf-ax"><span>${d(v.first_registered)} 최초 수리</span><span>${d(v.original_term_end)} 만료, 갱신 심사 중</span></div></div>`;
       }
       detail = `${head(pick, vaspOp(v), `${esc(VCAT[v.category] || "")}${v.formerly ? `, ${esc(v.formerly)}` : ""}`)}
         ${strip([["라이선스", esc(LIC_CARD[v.licence] || (lic && lic.name) || "가상자산사업자 신고")], ["상태", pend ? "갱신 심사 중" : "신고 유효", pend ? "w" : ""], ["유효기간", v.expires ? `${d(v.expires)}까지` : pend ? "심사 결과 대기" : ""], ["원화 실명계좌", v.bank ? esc(v.bank) : "없음", v.bank ? "" : "n"]])}
@@ -1143,7 +1145,7 @@
     $("#newsCo").innerHTML = newsState.co ? `<p class="nw-count">${esc(newsState.co)} 관련 소식만 보는 중, <button class="link" data-act="clearnco">전체 보기</button></p>` : "";
     let m = "";
     const shown = list.slice(0, newsState.limit);
-    el.innerHTML = list.length ? uniq(shown.map((n) => ym(n.date))).map((m) => `<h4 class="nw-month">${m.slice(0, 4)}년 ${+m.slice(5, 7)}월<span>${list.filter((n) => ym(n.date) === m).length}건</span></h4>` + shown.filter((n) => ym(n.date) === m).map(newsItem).join("")).join("") + (list.length > newsState.limit ? `<div class="news-more"><button class="rmx-more" data-act="newsmore">${list.length - newsState.limit}건 더 보기</button></div>` : "") : `<div class="empty">조건에 맞는 소식이 없다.</div>`;
+    el.innerHTML = list.length ? uniq(shown.map((n) => ym(n.date))).map((m) => `<h4 class="nw-month">${EN ? `${MON[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}` : `${m.slice(0, 4)}년 ${+m.slice(5, 7)}월`}<span>${list.filter((n) => ym(n.date) === m).length}건</span></h4>` + shown.filter((n) => ym(n.date) === m).map(newsItem).join("")).join("") + (list.length > newsState.limit ? `<div class="news-more"><button class="rmx-more" data-act="newsmore">${list.length - newsState.limit}건 더 보기</button></div>` : "") : `<div class="empty">조건에 맞는 소식이 없다.</div>`;
   }
   function fpCard(f) {
     return `<a class="fp-card" href="${esc(f.url)}" target="_blank" rel="noopener"><span class="k">${esc(arr(f.tags)[0] || "Research")} ${B(f)}</span><b>${T(f, "title")}</b><p>${T(f, "summary")}</p><time>${d(f.date)}</time></a>`;
@@ -1389,6 +1391,14 @@
     try { localStorage.setItem("apc-theme", t); } catch (e) {}
   };
   $$("#themeSw button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
+  $$(".lang-sw button").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.lang === (window.APC_LANG || "ko"));
+    b.addEventListener("click", () => {
+      if (b.dataset.lang === (window.APC_LANG || "ko")) return;
+      try { localStorage.setItem("apc-lang", b.dataset.lang); } catch (e) {}
+      const u = new URL(location.href); u.searchParams.set("lang", b.dataset.lang); location.href = u.toString();
+    });
+  });
   let savedTheme = "light"; try { savedTheme = localStorage.getItem("apc-theme") || "light"; } catch (e) {}
   setTheme(savedTheme);
   // 사이드바 로그인 버튼: 누르면 로그아웃 버튼으로만 바뀐다(실제 로그인 없음). 모든 탭은 로그인 없이 다 보인다

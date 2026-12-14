@@ -11,6 +11,8 @@ html = (SITE / "index.html").read_text(encoding="utf-8")
 css = (SITE / "assets" / "style.css").read_text(encoding="utf-8")
 data = (SITE / "data" / "kr.js").read_text(encoding="utf-8")
 app = (SITE / "assets" / "app.js").read_text(encoding="utf-8")
+en = (SITE / "data" / "en.js").read_text(encoding="utf-8") if (SITE / "data" / "en.js").exists() else ""
+i18n = (SITE / "assets" / "i18n.js").read_text(encoding="utf-8")
 safe = lambda s: s.replace("</script", "<\\/script")
 
 import re
@@ -19,7 +21,7 @@ html, n_css = re.subn(r"<script>document\.write\('<link rel=\"stylesheet\".*?</s
 assert n_css == 1, "CSS 교체 실패"
 # 공유 파일은 보기 전용: 로더 대신 데이터와 화면 코드를 직접 넣고, 편집 기능은 뺀다
 assert '<script src="assets/loader.js"></script>' in html, "로더 교체 실패"
-html = html.replace('<script src="assets/loader.js"></script>', f"<script>\n{safe(data)}\n</script>\n<script>\n{safe(app)}\n</script>")
+html = html.replace('<script src="assets/loader.js"></script>', f"<script>\n{safe(data)}\n</script>\n<script>\n{safe(en)}\n</script>\n<script>\n{safe(i18n)}\n</script>\n<script>\n{safe(app)}\n</script>")
 html = html.replace('<meta name="apc-repo"', '<meta name="apc-repo-disabled"')
 # 로고 이미지도 파일 안에 넣기
 import base64, mimetypes

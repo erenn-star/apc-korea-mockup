@@ -9,6 +9,7 @@
 <meta name="apc-repo" content="erenn-star/apc-korea-mockup">
 <meta name="apc-branch" content="main">
 <script>document.write('<link rel="stylesheet" href="assets/style.css?t='+Date.now()+'">')</script>
+<script>(function(){var q=new URLSearchParams(location.search).get("lang"),l;try{if(q==="en"||q==="ko")localStorage.setItem("apc-lang",q);l=q||localStorage.getItem("apc-lang")}catch(e){l=q}window.APC_LANG=l==="en"?"en":"ko";document.documentElement.dataset.lang=window.APC_LANG})()</script>
 <script>try{document.documentElement.dataset.member=localStorage.getItem('apc-member')==='1'?'1':'0'}catch(e){document.documentElement.dataset.member='0'}</script>
 <script>try{var t=localStorage.getItem('apc-theme');if(t&&t!=='system')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches&&t==='system')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
@@ -61,7 +62,8 @@
 
   <div class="main" id="main">
     <div class="wrap">
-      <header class="cp-hero" id="hero">
+      <div class="lang-sw" translate="no" role="group" aria-label="Language"><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
+    <header class="cp-hero" id="hero">
         <div class="cp-hero-text">
           <div class="crumb">동아시아</div>
           <h1><img class="flag flag-round" src="https://flagcdn.com/w160/kr.png" alt="" width="56" height="56">대한민국</h1>
