@@ -763,7 +763,7 @@
       ],
       "notes": "KoFIU 정보공개현황: 2021-09-24 신고 접수, 2021-12-17 수리증 교부, 2025-03-22 갱신 수리. 신고 업무 다·라. 대표 조성일·김준홍. 기존 데이터의 수리일 2021-12-08(블루밍비트 보도)은 KoFIU 기준 2021-12-17로 고침. KDAC는 DART 공시 대상이 아님. 농협금융지주 연결 기준 지분율 5.4%(2026-09-30)는 분기보고서로 확인. 신한은행 2.23%는 신한은행 사업보고서(2025.12) 타법인출자 현황 기준(235천주, 최초취득 2021-01-07, 기초 4.89%). 두 금융주주 모두 지분이 작아 group은 비워 둠(기존 shinhan-financial). 2025-11 프리시리즈A에 신한벤처투자·흥국생명·티시스·NH벤처투자·NH투자증권 참여, 회사는 금융기관 지분이 50%를 넘는다고 밝힘(벤처스퀘어). 코빗·블로코·페어스퀘어랩 공동 설립, 2020년 설립(보도). 2026-05 국세청 압류 가상자산 위탁 보관·관리 사업자로 선정돼 6월부터 수행(회사 제공 자료, 국세청 원문 미확인). 2026-09-01 이후 1차 자료 뉴스 없음. KDAC는 DART 공시 대상이 아니라 법인 설립일 1차 출처를 찾지 못했다. 2020은 보도 기준이다. 2026-11-12 금융위 보안 대책회의 참석사 명단에 KDAC가 있다. KDAC 자체 발표는 사이트 차단으로 확인 못 했다.",
       "vasp_id": "kdac",
-      "logo": "assets/logos/co/kdac.io-bac0f1.ico"
+      "logo": "assets/logos/co/hd-kdac.png"
     },
     {
       "id": "bdacs",
@@ -1388,7 +1388,7 @@
         "vasp_status(페이코인)"
       ],
       "notes": "최대주주 박성찬 회장과 특수관계인(백현숙 대표이사) 합산 11.71%(2026-09-30). 분기보고서는 5% 이상 주주 표를 싣지 않음. 페이프로토콜은 다날의 가상자산 결제 전문 계열사(회사 발표). 페이프로토콜의 가상자산사업자 신고 여부는 확인 못 함. 다날의 전자금융업 등록은 금융위원회 공고 제2016-221호로 확인했다. 다날은 2026-09-02 VASP 인엑스와 스테이블코인 결제·정산망 구축, 2026-08-21 '오픈 USD' 생태계 합류를 발표(다날 보도자료 목록). since는 법인 설립일 기준이다(다날 1997-07-04, DART 기업개황).",
-      "logo": "assets/logos/co/danal.co.kr-978132.png"
+      "logo": "assets/logos/co/hd-danal.png"
     },
     {
       "id": "naver",
@@ -1510,7 +1510,7 @@
         "카카오인베스트먼트 두나무 지분 매각 완료 여부"
       ],
       "notes": "2026-08-21 이사회에서 카카오AI(신설법인)와 카카오X(존속법인) 인적분할 결의. 분할비율 0.36:0.64. 대표 내정자는 카카오AI 정신아, 카카오X 김도영. 카카오X는 테크핀(카카오뱅크·카카오페이)·콘텐츠·모빌리티 사업군을 둠. 2026-12-08 회사분할결정 정정공시 제출(DART 목록으로 확인, 본문 미확인). 2026-10-14 공동 IR에서 카카오페이가 스테이블코인 중심 디지털자산 전략을 설명. 주주 지분율은 카카오 분기보고서(2026-09-30) 기준이며 김범수와 특수관계인 합산은 24.00%. 카카오인베스트먼트의 두나무 지분 처분 결과는 확인 못 함. since(1995)는 다음커뮤니케이션 기준이며 1차 출처로 재확인하지 못함. since는 법인 설립일 기준이다(카카오 1995-02-16, DART 기업개황). 2026-11-05 분기 실적 보도자료는 가상자산 언급이 없어 news에서 뺐다.",
-      "logo": "assets/logos/co/kakaocorp.com-afaa5e.ico",
+      "logo": "assets/logos/co/hd-kakao.png",
       "logo_fit": "full"
     },
     {
@@ -1730,7 +1730,7 @@
       ],
       "unverified": [],
       "notes": "KDX 최대주주는 키움증권과 교보생명이다(한국금융신문 2026-12-07). 금융위 예비인가 보도자료(2026-02-13)의 신청 기준 예상지분에서는 카카오페이증권까지 3사가 공동 최대주주였다. 2026-12-02 NH투자증권·코스콤과 MOU를 맺었고, 키움은 사모사채를 맡는다. 빗썸 지분 인수 보도에 대해 2026-06-29 해명공시 후 2026-07-28·2026-10-27 재공시에서 '디지털자산 사업 기반 확보를 위해 다양한 방안을 검토 중이며 확정된 사항은 없다'고 밝혔다. 다음 재공시 예정일 2027-04-26. 최대주주 지분율은 보통주 기준이며 특수관계인 포함 42.51%. since는 법인 설립일 기준이다(키움증권 2000-04-01, DART 기업개황).",
-      "logo": "assets/logos/co/kiwoom.com-3f4dac.png"
+      "logo": "assets/logos/co/hd-kiwoom.png"
     },
     {
       "id": "hanwha-investment",
@@ -1794,7 +1794,7 @@
       ],
       "unverified": [],
       "notes": "두나무 지분: 2026-05-20 이사회에서 카카오인베스트먼트 보유 136만1,050주를 약 5,978억 원에 사기로 결의, 취득 후 343만500주(9.84%). 두나무 반기보고서(2026-06-30)에도 9.84%로 기재. 2026-11-30 KB증권과 토큰증권 컨소시엄 협약(KB증권이 한화투자증권 메인넷에 노드로 참여 검토). 2026-09-30 이사회에서 제3자배정 유상증자 5,000억 원과 신종자본증권 최대 4,000억 원 발행을 결의했다. 최대주주 지분율은 2026-10-12 신고 기준(특수관계인 합산 보통주 56.28%). 시큐리타이즈·Digital Asset·Kresus 투자 보도는 1차 출처를 찾지 못해 뺐다. 한화자산운용의 시큐리타이즈 MOU(2026-12)는 별도 법인 건이다. KODA 상환전환우선주 16,634주(4.28%)를 2025-11-21 20억 원에 취득했다(사업보고서 2025.12 타법인출자 현황). since는 법인 설립일 기준이다(한화투자증권 1962-07-19, DART 기업개황). 보도자료 게시일은 47868이 2026-12-02, 47861이 2026-11-02이고 본문 발표일은 각각 12-01, 10-30이다. news 날짜는 본문 발표일 기준. 2026-09-30 자본확충 결의 보도자료는 최근 3건에서 밀려 뺐다.",
-      "logo": "assets/logos/co/hanwhawm.com-icon.png"
+      "logo": "assets/logos/co/hd-hanwha-investment.png"
     },
     {
       "id": "nh-investment",
@@ -2009,7 +2009,7 @@
         "news"
       ],
       "notes": "2021-04 조각투자 혁신금융서비스 지정, 2022-04 서비스 개시(금융위 2026-02-13 보도자료). 발행 인가 신청을 철회하고 장외거래소 인가를 신청했으나 외부평가 653점(3위)으로 탈락했다. 금융위가 밝힌 사유는 자기자본 부족, 장기 전략 미흡, 최대주주 및 특수관계인 등 지분 51%로 인한 이해상충 우려다. 넥스트레이드 기술탈취 의혹은 공정위가 위법으로 보기 어렵다고 판단했다(보도). 2026-09-01 이후 1차 출처 뉴스와 설립연도는 찾지 못했다. 기존 웹사이트 lucentblock.co.kr은 접속되지 않아 서비스 사이트(sou.place)로 바꿨다. 주주 구성은 2025-10 장외거래소 인가 신청 기준이며 금융위 보도자료(2026-02-13)에 나온다. 2026-12-10 재조사: 2026-09-01 이후 회사 발표, 정부 보도자료, 공시에서 가상자산 관련 소식을 찾지 못했다. 소유(SOU) 공시에는 상품별 배당 안내만 있어 news에 넣지 않았다.",
-      "logo": "assets/logos/co/lucentblock.com-f298c4.png"
+      "logo": "assets/logos/co/hd-lucentblock.png"
     },
     {
       "id": "musicow",
@@ -2115,7 +2115,7 @@
         "shareholders"
       ],
       "notes": "licences 'electronic_registration_agency' = 전자증권법상 전자등록기관. 토큰증권은 2026-02 전자증권법 개정으로 '분산원장등록주식등'으로 제도화됐고 2027-02-04 시행 예정(금융위 2026-09-04). 금융위 토큰증권 협의체 3차회의는 예탁원 서울사무소에서 열렸다. 하위법규 입법예고 기간 2026-10-02~11-11. 토큰화 1단계(2027-02 법 시행 시)는 기관 대상 사모 MMF·사모사채, 신탁 방식 비상장주식, 공모 조각투자증권. 운영 플랫폼은 삼성SDS가 2026-05 수주해 구축(총량관리·분산원장·노드 관리 포함). 9월 이후 예탁원 자체 보도자료는 사이트가 스크립트로만 열려 확인하지 못해, 예탁원이 참여한 금융위 발표 2건을 뉴스로 넣었다. 설립연도와 주주 구성은 확인 못 함. 설립연도는 1974-12-06 한국증권대체결제 설립, 1994-04-25 특수법인 재설립으로 기준이 둘이고 1차 출처를 열지 못해 비웠다.",
-      "logo": "assets/logos/co/ksd.or.kr-ci.png"
+      "logo": "assets/logos/co/hd-ksd.png"
     },
     {
       "id": "hana-financial",
@@ -2663,7 +2663,7 @@
         "news"
       ],
       "notes": "since는 은행 설립연도(1961). website를 글로벌 사이트에서 국문 대표 사이트로 바꿨다. 최대주주는 반기보고서(2026-06-30) 기준. 2026-11 블록체인 진흥주간에서 은행권 온체인 컴플라이언스 표준 협의체, 공통 SDK, KYC·AML·트래블룰 공동 연계를 제안했다(이데일리 보도). 신한·KB와 컨소시엄 논의 보도(헤럴드경제 2026-11-25)는 1차 출처가 없다. 2026-12-07 해명공시는 KDB생명 인수 검토 건으로 디지털자산과 무관. 2026-09-01 이후 1차 출처 뉴스는 찾지 못했다. since는 법인 설립일 기준이다(중소기업은행 1961-07-25, DART 기업개황). 2026-09-30 분기보고서는 주주에 관한 사항 기재를 생략해 2026-06-30 반기보고서 수치를 유지했다(DART https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814004009&dcmNo=11539383&eleId=146&offset=17316553&length=23548&dtd=dart4.xsd). 2026-12-10 재조사: 2026-09-01 이후 회사 발표, 정부 보도자료, 공시에서 가상자산 관련 소식을 찾지 못했다. IBK기업은행 보도자료(2026-09-01~12-09 전체)에 스테이블코인 공통 표준 제안 발표는 없다. one_liner의 해당 내용은 이데일리 보도(secondary) 기준이다.",
-      "logo": "assets/logos/co/ibk.co.kr-ci.png"
+      "logo": "assets/logos/co/hd-ibk.png"
     },
     {
       "id": "abc-cloud-wallet",
@@ -2753,7 +2753,8 @@
         }
       ],
       "notes": "2026-12-11 사용자 요청으로 마켓맵에 추가. 옛 서비스명 돌핀.",
-      "vasp_id": "wavebridge-prime"
+      "vasp_id": "wavebridge-prime",
+      "logo": "assets/logos/co/hd-wavebridge-prime.png"
     },
     {
       "id": "cryptocom-korea",
@@ -2980,7 +2981,7 @@
       "unverified": [],
       "notes": "사이트 열림(첫 화면은 정상, 공지 API는 봇 차단이라 열지 않음). 인수가 끝났다는 공시나 보도는 찾지 못했다. FIU 명단에는 등기임원 변경이 2026-07-01 수리됐고 대표는 김석진 그대로다. 계약 발표문은 최대주주 지배회사 위허브 쪽 발표다.",
       "vasp_id": "flybit",
-      "logo": "assets/logos/co/flybit.png"
+      "logo": "assets/logos/co/hd-flybit.png"
     },
     {
       "id": "coredax",
@@ -3029,7 +3030,7 @@
       "unverified": [],
       "notes": "사이트는 열리지만 고객 공지는 2026-01-02, 주주 공고는 2026-03-06이 마지막이다. 2024-09-26 본사 이전으로 전면 중단한다고 공지했고 재개 공지는 찾지 못해 실제 거래 여부는 확인 못 함. 2026-03-24 주주총회 안건에 상호 변경이 있었으나 FIU 2026-11-30 명단의 법인명은 코어닥스 그대로다. 대표는 김찬우(2026-03 공고)에서 권웅(FIU 명단)으로 바뀌었다. 보험 미가입은 2026-08-14 기준.",
       "vasp_id": "coredax",
-      "logo": "assets/logos/co/coredax.png"
+      "logo": "assets/logos/co/hd-coredax.png"
     },
     {
       "id": "fobl",
@@ -3156,8 +3157,7 @@
       "unverified": [],
       "notes": "2026-09-30 기준 관계기업 지분율. 상환전환우선주를 합치면 47.15%(2025-09 취득 공시)다. 회사 공식 영문명은 Hecto Walletone Co., Ltd.이다. 소개는 카드 이름이 서비스명(오하이월렛)인 점에 맞췄다.",
       "vasp_id": "ohiwallet",
-      "logo": "assets/logos/co/hecto-wallet-one.png",
-      "logo_fit": "full"
+      "logo": "assets/logos/co/hd-hecto-wallet-one.png"
     },
     {
       "id": "hecto-financial",
@@ -3420,7 +3420,7 @@
       ],
       "unverified": [],
       "notes": "지분은 2026년 9월 30일 기준이며 최대주주 측 합계는 42.73%. NHN페이코의 최대주주는 NHN(68.42%). 라인 넥스트 협약은 8월 6일에 맺고 8월 20일에 발표했다.",
-      "logo": "assets/logos/co/nhn-kcp.png"
+      "logo": "assets/logos/co/hd-nhn-kcp.png"
     },
     {
       "id": "nice-ict",
@@ -3718,7 +3718,7 @@
       ],
       "unverified": [],
       "notes": "전북은행 송금은 도입을 발표한 단계. 비상장이라 주주는 비웠다.",
-      "logo": "assets/logos/co/ripple.png"
+      "logo": "assets/logos/co/hd-ripple.png"
     },
     {
       "id": "moonpay",
@@ -4204,7 +4204,7 @@
       ],
       "unverified": [],
       "notes": "주주는 2026-09-30 기준. 외 1곳은 협성종합건업 측 6.70%. 한국은행 예금토큰 2단계 일반인 거래는 2027년 상반기로 미뤄졌다는 보도(2026-12-07, SBS Biz를 옮긴 글만 열림)가 있다. 같은 글에 부산은행이 12월 7일 예금토큰 사용처용 전자지갑 특약을 시행했다고 나오지만 원문을 열지 못해 소식에서 뺐다. 하나금융 컨소시엄과 KB 컨소시엄 논의는 보도 수준이라 뺐다. 예금토큰 실험에는 두 은행이 모두 참여하고, 스테이블코인 지역화폐 실증은 부산은행이 했다.",
-      "logo": "assets/logos/co/bnk-financial.png"
+      "logo": "assets/logos/co/hd-bnk-financial.png"
     },
     {
       "id": "im-financial",
@@ -5388,7 +5388,7 @@
       ],
       "unverified": [],
       "notes": "서비스 중이다. 6호는 쿠사마 야요이 작품 10억 5,000만 원(6-1호)과 록카쿠 아야코 작품 1억 2,000만 원(6-2호). 6-1호는 일반 청약이 모자라 공모의 72.4%를 회사가 떠안았다. 2026년 2월 뒤로는 새 신고서가 없다. 지분율은 2025-12-31 기준(우선주 포함). 감사보고서에는 개인주주 묶음 9.2%가 따로 있어 이름 있는 주주만 적었다. 본점은 충남 아산. 회사 설립일은 감사보고서와 기업개황 모두 2016-11-01이다.",
-      "logo": "assets/logos/co/artnguide.png"
+      "logo": "assets/logos/co/hd-artnguide.png"
     },
     {
       "id": "kaia",
@@ -5659,7 +5659,7 @@
       ],
       "unverified": [],
       "notes": "주주와 두나무 지분은 2026-09-30 기준. 삼성전자와 특수관계인 합산은 48.91%. 두나무 348,743주(지분율 0.0100=1.00%), 장부가 1,531억 8,606만 원. 관계 지도에서 \"두 회사 공시를 찾지 못해 확인 못 함\"이라고 적은 삼성SDS의 두나무 지분이 이 분기보고서로 확인된다. 예탁결제원 플랫폼 완료 목표는 2027년 2월.",
-      "logo": "assets/logos/co/samsung-sds.png"
+      "logo": "assets/logos/co/hd-samsung-sds.png"
     },
     {
       "id": "lg-cns",
@@ -5719,7 +5719,7 @@
       ],
       "unverified": [],
       "notes": "주주는 2026-09-30 기준. 특수관계인 합산 45.96%. 포스코인터내셔널과의 무역 매출채권 토큰화 실증(2026-07-23 완료, 7월 27일 발표)도 있다. 인젝티브 X 글을 옮긴 11월 21일 실증 완료 보도는 원문이 SNS라 쓰지 않았다.",
-      "logo": "assets/logos/co/lg-cns.png"
+      "logo": "assets/logos/co/hd-lg-cns.png"
     },
     {
       "id": "creatachain",
@@ -5760,7 +5760,7 @@
       ],
       "unverified": [],
       "notes": "한글 이름 '크레타체인'은 오기로 보인다. IBK투자증권 협약 기사 표기는 '크레아타체인'이고 우리 관계도에도 그렇게 적혀 있다. 이름을 '크레아타체인'으로 고치는 것이 좋다. DART에 등록된 법인이 없다.",
-      "logo": "assets/logos/co/creatachain.png"
+      "logo": "assets/logos/co/hd-creatachain.png"
     },
     {
       "id": "fairsquarelab",
@@ -5884,7 +5884,8 @@
         }
       ],
       "unverified": [],
-      "notes": "회사 대표 사이트는 bpmg.biz다(bpmg.io는 게임과 서비스 모음 페이지).DART에 없어 주주는 확인하지 못했다."
+      "notes": "회사 대표 사이트는 bpmg.biz다(bpmg.io는 게임과 서비스 모음 페이지).DART에 없어 주주는 확인하지 못했다.",
+      "logo": "assets/logos/co/hd-bpmg.png"
     },
     {
       "id": "maroo",
@@ -6051,7 +6052,7 @@
       ],
       "unverified": [],
       "notes": "기술검증 근거는 2026년 7월 보도 속 KT 관계자 말이다. 하반기 진행 상황을 전한 회사 발표는 찾지 못했다. 최대주주 8.07%는 현대자동차 4.86%와 현대모비스 3.21%의 합. 토큰 팩토리의 토큰은 AI 사용량 단위로 디지털자산이 아니다.",
-      "logo": "assets/logos/co/kt.png"
+      "logo": "assets/logos/co/hd-kt.png"
     },
     {
       "id": "coupang",
@@ -6277,7 +6278,7 @@
       ],
       "unverified": [],
       "notes": "주주는 도쿄 상장사 넥슨(NEXON Co., Ltd.)의 최대주주 NXC가 직접 가진 지분이다(2025년 말). 넥스페이스는 2026년 9월에도 활동 중이라 블록체인 사업을 접지 않았다. 토큰 이름도 NXPC 그대로다.",
-      "logo": "assets/logos/co/nexon.png"
+      "logo": "assets/logos/co/hd-nexon.png"
     },
     {
       "id": "marblex",
@@ -6371,7 +6372,7 @@
       ],
       "unverified": [],
       "notes": "토큰 이름이 XPLA에서 CONX로 바뀌었다(2025년 11월). 코인원 24.54%는 연결 기준(2026년 9월 30일)이고 지난해 말 38.42%에서 줄었다. 5월 29일 공시의 처분 뒤 지분 11.9%는 컴투스홀딩스 단독 기준이라 다르다. 메인넷 자산과 운영 권한은 DAO로 넘겼고 회사는 개발사로 참여한다.",
-      "logo": "assets/logos/co/com2us-holdings.png"
+      "logo": "assets/logos/co/hd-com2us-holdings.png"
     },
     {
       "id": "metabora",
@@ -6580,7 +6581,7 @@
       ],
       "unverified": [],
       "notes": "거래 중. 주주는 2026년 9월 30일 기준(재무제표 주석). 2026년 11월 24일 이성훈 각자대표가 대표이사직을 사임해 박재한 단독대표. 양수가액 134억 원은 같은 공시의 13,409,965,475원.",
-      "logo": "assets/logos/co/bitplanet.png"
+      "logo": "assets/logos/co/hd-bitplanet.png"
     },
     {
       "id": "parataxis-eth",
@@ -7104,7 +7105,7 @@
       ],
       "unverified": [],
       "notes": "주주는 비웠다. DART 최신 자료가 2023년 감사보고서(CROSSANGLE PTE.LTD가 100% 보유)이고, 그 뒤 한화투자증권 투자가 있었다. 한화 투자 지분율은 공개되지 않음. 2026.01.21 다보스 업무협약은 01.29 투자와 이어진 일이라 한 건으로 합침. 11.30 소식은 한화투자증권 기사 속 한 문장.",
-      "logo": "assets/logos/co/xangle.png"
+      "logo": "assets/logos/co/hd-xangle.png"
     },
     {
       "id": "chainlight",
@@ -7386,8 +7387,7 @@
       ],
       "unverified": [],
       "notes": "주주는 2026.09.30 기준. 최대주주와 특수관계인 합계 39.95%. 소식 세 건은 블록체인 신원증명 관련이고 코인이나 스테이블코인 소식은 찾지 못했다. 디지털자산 소식만 싣는다면 빼도 된다. 설립일은 DART 기업개황 값(코스닥 상장 법인 기준).",
-      "logo": "assets/logos/co/raonsecure.png",
-      "logo_fit": "full"
+      "logo": "assets/logos/co/hd-raonsecure.png"
     },
     {
       "id": "sooho",
@@ -7752,7 +7752,7 @@
       ],
       "unverified": [],
       "notes": "지금 카드의 운영사 '서울경제신문'은 모회사이고, 사이트 하단에 적힌 운영 법인은 ㈜런앤이매진이다. 100%는 2025년 12월 31일 기준. 사이트 하단이 두 벌인데 한쪽에는 법인 이름 없이 강남 주소가 적혀 있다. 발행일은 2018년 1월 2일이지만 법인 설립 연도가 아니라 since를 비웠다.",
-      "logo": "assets/logos/co/decenter.png"
+      "logo": "assets/logos/co/hd-decenter.png"
     },
     {
       "id": "bloomingbit",
@@ -7880,7 +7880,7 @@
       ],
       "unverified": [],
       "notes": "주주는 2025년 12월 31일 기준이고 나머지 32.77%는 감사보고서에 기타주주로 묶여 있어 몇 곳인지 알 수 없다. 2025년 12월 회사를 매물로 내놨다는 보도(뉴스톱코리아)가 있었으나 회사 발표가 아니라 뺐다. 현재 대표는 박위익(KBW 사이트)이고 DART 기업개황에는 아직 전선익으로 나온다.",
-      "logo": "assets/logos/co/factblock.png"
+      "logo": "assets/logos/co/hd-factblock.png"
     },
     {
       "id": "inex",
@@ -7948,7 +7948,8 @@
       ],
       "unverified": [],
       "notes": "FIU 2026-11-30 명단의 법인명은 아직 인피니티익스체인지코리아다. 사업자등록번호(783-81-02738)와 대표가 같아 같은 회사다. 등기는 2026-11-05. data/vasps.json의 operator도 새 이름으로 바꿀 만하다. 다날 협약일은 회사 글에 9월 1일로도 나온다.",
-      "vasp_id": "inex"
+      "vasp_id": "inex",
+      "logo": "assets/logos/co/hd-inex.png"
     },
     {
       "id": "robit",
@@ -8004,7 +8005,8 @@
       ],
       "unverified": [],
       "notes": "회사 자체 뉴스룸은 공지 3건(이전업 등록, 특허 2건)뿐이다. 등록을 받는 곳은 재정경제부 장관이지만 회사 공지는 한국은행이라고 적었다. 설립 연도와 주주는 공시가 없어 비웠다.",
-      "vasp_id": "robit"
+      "vasp_id": "robit",
+      "logo": "assets/logos/co/hd-robit.png"
     }
   ],
   "relationships": [
@@ -23363,21 +23365,84 @@
   "partner_logos": {
     "samsung-securities": "assets/logos/co/samsungpop.com-app.jpg",
     "dunamu-partners": "assets/logos/co/dunamupartners.com-icon.png",
-    "dunamu-im": "assets/logos/co/dunamu.com-icon.png",
-    "dunamu-global": "assets/logos/co/dunamu.com-icon.png",
-    "dunamu-central": "assets/logos/co/dunamu.com-icon.png",
+    "dunamu-im": "assets/logos/co/hd-dunamu-im.png",
+    "dunamu-global": "assets/logos/co/hd-dunamu-global.png",
+    "dunamu-central": "assets/logos/co/hd-dunamu-central.png",
     "futurewiz": "assets/logos/co/futurewiz.co.kr-icon.png",
     "vivre": "assets/logos/co/viver.co.kr-icon.png",
     "levvels": "assets/logos/co/momentica.com-symbol.png",
     "posco-international": "assets/logos/co/posco-inc.com-icon.png",
-    "optimism": "assets/logos/co/optimism.io-icon.png"
+    "optimism": "assets/logos/co/optimism.io-icon.png",
+    "adgm": "assets/logos/co/hd-adgm.png",
+    "bis": "assets/logos/co/hd-bis.png",
+    "visa": "assets/logos/co/hd-visa.png",
+    "ksnet": "assets/logos/co/hd-ksnet.png",
+    "stockeeper": "assets/logos/co/hd-stockeeper.png",
+    "apanda": "assets/logos/co/hd-apanda.png",
+    "lotte": "assets/logos/co/hd-lotte.png",
+    "blueard": "assets/logos/co/hd-blueard.png",
+    "orca": "assets/logos/co/hd-orca.png",
+    "bnb-chain": "assets/logos/co/hd-bnb-chain.png",
+    "bpn": "assets/logos/co/hd-bpn.png",
+    "worldpay": "assets/logos/co/hd-worldpay.png",
+    "fsec": "assets/logos/co/hd-fsec.png",
+    "evertreasure": "assets/logos/co/hd-evertreasure.png",
+    "intellectual-discovery": "assets/logos/co/hd-intellectual-discovery.png",
+    "btq": "assets/logos/co/hd-btq.png",
+    "beatoz": "assets/logos/co/hd-beatoz.png",
+    "coocon": "assets/logos/co/hd-coocon.png",
+    "buchigo": "assets/logos/co/hd-buchigo.png",
+    "bonanza-lab": "assets/logos/co/hd-bonanza-lab.png",
+    "libeara": "assets/logos/co/hd-libeara.png",
+    "bonanza-factory": "assets/logos/co/hd-bonanza-factory.png",
+    "sunnyside-labs": "assets/logos/co/hd-sunnyside-labs.png",
+    "bdan": "assets/logos/co/hd-bdan.png",
+    "squid": "assets/logos/co/hd-squid.png",
+    "sahara-ai": "assets/logos/co/hd-sahara-ai.png",
+    "x402-foundation": "assets/logos/co/hd-x402-foundation.png",
+    "hifivelab": "assets/logos/co/hd-hifivelab.png",
+    "wisecare": "assets/logos/co/hd-wisecare.png",
+    "galaxia-fn": "assets/logos/co/hd-galaxia-fn.png",
+    "sebitseom": "assets/logos/co/hd-sebitseom.png",
+    "youcube": "assets/logos/co/hd-youcube.png",
+    "heungkuk-securities": "assets/logos/co/hd-heungkuk-securities.png",
+    "nextrade": "assets/logos/co/hd-nextrade.png",
+    "hanyang-securities": "assets/logos/co/hd-hanyang-securities.png",
+    "eugene-securities": "assets/logos/co/hd-eugene-securities.png",
+    "sphere-labs": "assets/logos/co/hd-sphere-labs.png",
+    "ddsc": "assets/logos/co/hd-ddsc.png",
+    "adi-foundation": "assets/logos/co/hd-adi-foundation.png",
+    "jito": "assets/logos/co/hd-jito.png",
+    "crystal-intelligence": "assets/logos/co/hd-crystal-intelligence.png",
+    "sk-securities": "assets/logos/co/hd-sk-securities.png",
+    "nonghyup": "assets/logos/co/hd-nonghyup.png",
+    "riskx": "assets/logos/co/hd-riskx.png",
+    "moneybox": "assets/logos/co/hd-moneybox.png",
+    "kite": "assets/logos/co/hd-kite.png",
+    "xbitu": "assets/logos/co/hd-xbitu.png",
+    "nts": "assets/logos/co/hd-nts.png",
+    "taekwang": "assets/logos/co/hd-taekwang.png",
+    "figment": "assets/logos/co/hd-figment.png",
+    "hfr": "assets/logos/co/hd-hfr.png",
+    "itis": "assets/logos/co/hd-itis.png",
+    "victory-securities": "assets/logos/co/hd-victory-securities.png",
+    "oneself-world": "assets/logos/co/hd-oneself-world.png",
+    "sentbe": "assets/logos/co/hd-sentbe.png",
+    "injective": "assets/logos/co/hd-injective.png",
+    "knpa": "assets/logos/co/hd-knpa.png",
+    "suhyup-bank": "assets/logos/co/hd-suhyup-bank.png",
+    "meritz-securities": "assets/logos/co/hd-meritz-securities.png",
+    "grab": "assets/logos/co/hd-grab.png",
+    "deloitte-korea": "assets/logos/co/hd-deloitte-korea.png",
+    "hancom-with": "assets/logos/co/hd-hancom-with.png",
+    "hecto-innovation": "assets/logos/co/hd-hecto-innovation.png"
   },
   "partners": [
     {
       "id": "dunamu-im",
       "name": "두나무투자일임",
       "group": "sec",
-      "logo": "assets/logos/co/dunamu.com-icon.png"
+      "logo": "assets/logos/co/hd-dunamu-im.png"
     },
     {
       "id": "futurewiz",
@@ -23401,13 +23466,13 @@
       "id": "dunamu-global",
       "name": "두나무글로벌",
       "group": "exch",
-      "logo": "assets/logos/co/dunamu.com-icon.png"
+      "logo": "assets/logos/co/hd-dunamu-global.png"
     },
     {
       "id": "dunamu-central",
       "name": "두나무센트럴",
       "group": "exch",
-      "logo": "assets/logos/co/dunamu.com-icon.png"
+      "logo": "assets/logos/co/hd-dunamu-central.png"
     },
     {
       "id": "posco-international",
@@ -23443,7 +23508,7 @@
       "id": "adgm",
       "name": "아부다비 글로벌 마켓",
       "group": "global",
-      "logo": "assets/logos/co/p-adgm.png"
+      "logo": "assets/logos/co/hd-adgm.png"
     },
     {
       "id": "hanwha-am",
@@ -23479,7 +23544,7 @@
       "id": "bis",
       "name": "국제결제은행",
       "group": "global",
-      "logo": "assets/logos/co/p-bis.png"
+      "logo": "assets/logos/co/hd-bis.png"
     },
     {
       "id": "ok-savings-bank",
@@ -23497,7 +23562,7 @@
       "id": "visa",
       "name": "비자",
       "group": "global",
-      "logo": "assets/logos/co/p-visa.png"
+      "logo": "assets/logos/co/hd-visa.png"
     },
     {
       "id": "solana",
@@ -23533,7 +23598,7 @@
       "id": "ksnet",
       "name": "케이에스넷",
       "group": "pay",
-      "logo": ""
+      "logo": "assets/logos/co/hd-ksnet.png"
     },
     {
       "id": "mastercard",
@@ -23599,25 +23664,25 @@
       "id": "stockeeper",
       "name": "스탁키퍼(뱅카우)",
       "group": "sto",
-      "logo": ""
+      "logo": "assets/logos/co/hd-stockeeper.png"
     },
     {
       "id": "apanda",
       "name": "에이판다파트너스",
       "group": "invest",
-      "logo": ""
+      "logo": "assets/logos/co/hd-apanda.png"
     },
     {
       "id": "lotte",
       "name": "롯데미래전략연구소",
       "group": "plat",
-      "logo": "assets/logos/co/p-lotte.png"
+      "logo": "assets/logos/co/hd-lotte.png"
     },
     {
       "id": "blueard",
       "name": "블루어드",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-blueard.png"
     },
     {
       "id": "blockchain-global",
@@ -23629,7 +23694,7 @@
       "id": "orca",
       "name": "오르카",
       "group": "global",
-      "logo": "assets/logos/co/p-orca.png"
+      "logo": "assets/logos/co/hd-orca.png"
     },
     {
       "id": "plume",
@@ -23689,13 +23754,13 @@
       "id": "bnb-chain",
       "name": "BNB체인",
       "group": "chain",
-      "logo": "assets/logos/co/p-bnb-chain.png"
+      "logo": "assets/logos/co/hd-bnb-chain.png"
     },
     {
       "id": "bpn",
       "name": "베터 페이먼트 네트워크",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-bpn.png"
     },
     {
       "id": "crosshub",
@@ -23713,7 +23778,7 @@
       "id": "worldpay",
       "name": "월드페이",
       "group": "global",
-      "logo": "assets/logos/co/p-worldpay.png"
+      "logo": "assets/logos/co/hd-worldpay.png"
     },
     {
       "id": "partior",
@@ -23725,7 +23790,7 @@
       "id": "fsec",
       "name": "금융보안원",
       "group": "gov",
-      "logo": ""
+      "logo": "assets/logos/co/hd-fsec.png"
     },
     {
       "id": "obdia",
@@ -23737,13 +23802,13 @@
       "id": "evertreasure",
       "name": "에버트레져",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-evertreasure.png"
     },
     {
       "id": "intellectual-discovery",
       "name": "인텔렉추얼디스커버리",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-intellectual-discovery.png"
     },
     {
       "id": "validator",
@@ -23755,25 +23820,25 @@
       "id": "btq",
       "name": "BTQ",
       "group": "global",
-      "logo": "assets/logos/co/p-btq.png"
+      "logo": "assets/logos/co/hd-btq.png"
     },
     {
       "id": "beatoz",
       "name": "비토즈",
       "group": "etc",
-      "logo": "assets/logos/co/p-beatoz.png"
+      "logo": "assets/logos/co/hd-beatoz.png"
     },
     {
       "id": "coocon",
       "name": "쿠콘",
       "group": "pay",
-      "logo": "assets/logos/co/p-coocon.png"
+      "logo": "assets/logos/co/hd-coocon.png"
     },
     {
       "id": "buchigo",
       "name": "부치고",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-buchigo.png"
     },
     {
       "id": "darwinks",
@@ -23785,7 +23850,7 @@
       "id": "deloitte-korea",
       "name": "한국 딜로이트 그룹",
       "group": "etc",
-      "logo": "assets/logos/co/p-deloitte-korea.png"
+      "logo": "assets/logos/co/hd-deloitte-korea.png"
     },
     {
       "id": "project-pangea",
@@ -23797,19 +23862,19 @@
       "id": "bonanza-lab",
       "name": "보난자랩",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-bonanza-lab.png"
     },
     {
       "id": "libeara",
       "name": "리베라",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-libeara.png"
     },
     {
       "id": "suhyup-bank",
       "name": "Sh수협은행",
       "group": "bank",
-      "logo": "assets/logos/co/p-suhyup-bank.png"
+      "logo": "assets/logos/co/hd-suhyup-bank.png"
     },
     {
       "id": "netmarble",
@@ -23821,7 +23886,7 @@
       "id": "grab",
       "name": "그랩",
       "group": "global",
-      "logo": "assets/logos/co/p-grab.png"
+      "logo": "assets/logos/co/hd-grab.png"
     },
     {
       "id": "scbx",
@@ -23833,7 +23898,7 @@
       "id": "bonanza-factory",
       "name": "보난자팩토리",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-bonanza-factory.png"
     },
     {
       "id": "ondo",
@@ -23875,7 +23940,7 @@
       "id": "sunnyside-labs",
       "name": "서니사이드랩스",
       "group": "global",
-      "logo": "assets/logos/co/p-sunnyside-labs.png"
+      "logo": "assets/logos/co/hd-sunnyside-labs.png"
     },
     {
       "id": "zodia-markets",
@@ -23887,7 +23952,7 @@
       "id": "bdan",
       "name": "부산디지털자산거래소(비단)",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-bdan.png"
     },
     {
       "id": "coinbase",
@@ -23947,7 +24012,7 @@
       "id": "squid",
       "name": "스퀴드",
       "group": "global",
-      "logo": "assets/logos/co/p-squid.png"
+      "logo": "assets/logos/co/hd-squid.png"
     },
     {
       "id": "fiat24",
@@ -23965,19 +24030,19 @@
       "id": "sahara-ai",
       "name": "사하라 AI",
       "group": "global",
-      "logo": "assets/logos/co/p-sahara-ai.png"
+      "logo": "assets/logos/co/hd-sahara-ai.png"
     },
     {
       "id": "hancom-with",
       "name": "한컴위드",
       "group": "secd",
-      "logo": "assets/logos/co/p-hancom-with.png"
+      "logo": "assets/logos/co/hd-hancom-with.png"
     },
     {
       "id": "hecto-innovation",
       "name": "헥토이노베이션",
       "group": "pay",
-      "logo": "assets/logos/co/p-hecto-innovation.png"
+      "logo": "assets/logos/co/hd-hecto-innovation.png"
     },
     {
       "id": "triple-a",
@@ -23989,19 +24054,19 @@
       "id": "x402-foundation",
       "name": "x402 재단",
       "group": "global",
-      "logo": "assets/logos/co/p-x402-foundation.png"
+      "logo": "assets/logos/co/hd-x402-foundation.png"
     },
     {
       "id": "hifivelab",
       "name": "하이파이브랩",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-hifivelab.png"
     },
     {
       "id": "wisecare",
       "name": "와이즈케어",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-wisecare.png"
     },
     {
       "id": "onestore",
@@ -24019,7 +24084,7 @@
       "id": "galaxia-fn",
       "name": "갤럭시아에프엔",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-galaxia-fn.png"
     },
     {
       "id": "kst-exchange",
@@ -24031,13 +24096,13 @@
       "id": "sebitseom",
       "name": "세빛섬",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-sebitseom.png"
     },
     {
       "id": "youcube",
       "name": "유큐브",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-youcube.png"
     },
     {
       "id": "superconnect",
@@ -24091,25 +24156,25 @@
       "id": "heungkuk-securities",
       "name": "흥국증권",
       "group": "sec",
-      "logo": ""
+      "logo": "assets/logos/co/hd-heungkuk-securities.png"
     },
     {
       "id": "nextrade",
       "name": "넥스트레이드",
       "group": "sec",
-      "logo": ""
+      "logo": "assets/logos/co/hd-nextrade.png"
     },
     {
       "id": "hanyang-securities",
       "name": "한양증권",
       "group": "sec",
-      "logo": ""
+      "logo": "assets/logos/co/hd-hanyang-securities.png"
     },
     {
       "id": "eugene-securities",
       "name": "유진투자증권",
       "group": "sec",
-      "logo": "assets/logos/co/p-eugene-securities.png"
+      "logo": "assets/logos/co/hd-eugene-securities.png"
     },
     {
       "id": "inf-consulting",
@@ -24121,7 +24186,7 @@
       "id": "sphere-labs",
       "name": "스피어랩스",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-sphere-labs.png"
     },
     {
       "id": "k-wave-media",
@@ -24145,19 +24210,19 @@
       "id": "ddsc",
       "name": "DDSC",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-ddsc.png"
     },
     {
       "id": "adi-foundation",
       "name": "ADI 재단",
       "group": "chain",
-      "logo": ""
+      "logo": "assets/logos/co/hd-adi-foundation.png"
     },
     {
       "id": "jito",
       "name": "지토",
       "group": "global",
-      "logo": "assets/logos/co/p-jito.png"
+      "logo": "assets/logos/co/hd-jito.png"
     },
     {
       "id": "canary-capital",
@@ -24175,7 +24240,7 @@
       "id": "crystal-intelligence",
       "name": "크리스탈 인텔리전스",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-crystal-intelligence.png"
     },
     {
       "id": "certik",
@@ -24199,7 +24264,7 @@
       "id": "sk-securities",
       "name": "SK증권",
       "group": "sec",
-      "logo": "assets/logos/co/p-sk-securities.png"
+      "logo": "assets/logos/co/hd-sk-securities.png"
     },
     {
       "id": "alchemy",
@@ -24223,25 +24288,25 @@
       "id": "nonghyup",
       "name": "농협상호금융",
       "group": "bank",
-      "logo": ""
+      "logo": "assets/logos/co/hd-nonghyup.png"
     },
     {
       "id": "riskx",
       "name": "리스크엑스",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-riskx.png"
     },
     {
       "id": "moneybox",
       "name": "머니박스",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-moneybox.png"
     },
     {
       "id": "kite",
       "name": "카이트",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-kite.png"
     },
     {
       "id": "radius",
@@ -24271,25 +24336,25 @@
       "id": "xbitu",
       "name": "엑스비투",
       "group": "global",
-      "logo": ""
+      "logo": "assets/logos/co/hd-xbitu.png"
     },
     {
       "id": "nts",
       "name": "국세청",
       "group": "gov",
-      "logo": "assets/logos/co/p-nts.png"
+      "logo": "assets/logos/co/hd-nts.png"
     },
     {
       "id": "taekwang",
       "name": "태광그룹(흥국생명, 티시스)",
       "group": "bank",
-      "logo": ""
+      "logo": "assets/logos/co/hd-taekwang.png"
     },
     {
       "id": "figment",
       "name": "피그먼트",
       "group": "global",
-      "logo": "assets/logos/co/p-figment.png"
+      "logo": "assets/logos/co/hd-figment.png"
     },
     {
       "id": "babylon",
@@ -24307,19 +24372,19 @@
       "id": "hfr",
       "name": "에치에프알",
       "group": "etc",
-      "logo": "assets/logos/co/p-hfr.png"
+      "logo": "assets/logos/co/hd-hfr.png"
     },
     {
       "id": "itis",
       "name": "아이티아이즈",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-itis.png"
     },
     {
       "id": "victory-securities",
       "name": "빅토리증권",
       "group": "global",
-      "logo": "assets/logos/co/p-victory-securities.png"
+      "logo": "assets/logos/co/hd-victory-securities.png"
     },
     {
       "id": "sygna",
@@ -24337,13 +24402,13 @@
       "id": "oneself-world",
       "name": "원셀프월드",
       "group": "etc",
-      "logo": ""
+      "logo": "assets/logos/co/hd-oneself-world.png"
     },
     {
       "id": "sentbe",
       "name": "센트비",
       "group": "pay",
-      "logo": "assets/logos/co/p-sentbe.png"
+      "logo": "assets/logos/co/hd-sentbe.png"
     },
     {
       "id": "aptos",
@@ -24361,13 +24426,13 @@
       "id": "injective",
       "name": "인젝티브",
       "group": "chain",
-      "logo": "assets/logos/co/p-injective.png"
+      "logo": "assets/logos/co/hd-injective.png"
     },
     {
       "id": "meritz-securities",
       "name": "메리츠증권",
       "group": "sec",
-      "logo": "assets/logos/co/p-meritz-securities.png"
+      "logo": "assets/logos/co/hd-meritz-securities.png"
     },
     {
       "id": "paxos",
@@ -24385,7 +24450,7 @@
       "id": "knpa",
       "name": "경찰청",
       "group": "gov",
-      "logo": "assets/logos/co/p-knpa.png"
+      "logo": "assets/logos/co/hd-knpa.png"
     },
     {
       "id": "elliptic",

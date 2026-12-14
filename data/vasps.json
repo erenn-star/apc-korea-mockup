@@ -616,7 +616,8 @@
         }
       ],
       "holders_state": null,
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/hd-digitalx.png"
     },
     {
       "id": "coinone",
@@ -2041,7 +2042,8 @@
         }
       ],
       "holders_state": null,
-      "holders_unknown_top": false
+      "holders_unknown_top": false,
+      "logo": "assets/logos/co/hd-ohiwallet.png"
     }
   ],
   "pipeline": [
@@ -2261,7 +2263,8 @@
       "licence": "exchange",
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-23은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-22는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
-      "first_registered": "2021-12-23"
+      "first_registered": "2021-12-23",
+      "logo": "assets/logos/co/hd-hanbitco.png"
     },
     {
       "name": "비트레이드",
@@ -2295,7 +2298,7 @@
       "date_precision": "day",
       "notes": "최초 수리일 2021-12-21은 FIU 공지 첨부 명단(2023.3.29. 기준)의 신고수리증 교부일이다(.context/downloads/kofiu_wayback_20230404/). 만료일 2024-12-20는 시행령 제10조의15①(수리일부터 3년)로 계산했다. 미갱신 사실은 FIU 2026-11-30 명단 기준이다. 만료 시점은 FIU 반기 실태조사의 신고 사업자 수(2024-06-30 37, 2024-12-31 34, 2025-06-30 27, 2025-12-31 27)와 신규 수리일로 맞춰 본 결과와 같다.",
       "first_registered": "2021-12-21",
-      "logo": "assets/logos/co/vasp-huobi-korea.png"
+      "logo": "assets/logos/co/hd-huobi-korea.png"
     },
     {
       "name": "프로비트",

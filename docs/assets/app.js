@@ -83,11 +83,22 @@
   const favUrl = (h, sz) => FAV[h] || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
   const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
   // 자체 배경이 있는 아이콘(logo_fit: "full")은 여백 없이 칸을 꽉 채운다
-  const LOGO_FULL = new Set(arr(CO.companies).filter((c) => c.logo_fit === "full").map((c) => c.logo).concat(["samsung-securities", "dunamu-partners", "vivre", "levvels", "posco-international", "optimism"].map((k) => (CO.partner_logos || {})[k])).concat(arr(VA.vasps).concat(arr(VA.pipeline)).filter((x) => x.logo_fit === "full").map((x) => x.logo)));
+  const LOGO_FULL = new Set(arr(CO.companies).concat(arr(CO.partners)).filter((c) => c.logo_fit === "full").map((c) => c.logo || (CO.partner_logos || {})[c.id]).concat(["samsung-securities", "dunamu-partners", "vivre", "levvels", "posco-international", "optimism"].map((k) => (CO.partner_logos || {})[k])).concat(arr(VA.vasps).concat(arr(VA.pipeline)).filter((x) => x.logo_fit === "full").map((x) => x.logo)));
   // 로고가 없으면 회색 테두리 칸에 영문 첫 글자 하나. 영문 이름이 없으면 영문 id 의 첫 글자
   const EN_INIT = {};
   arr(CO.partners).concat(arr(CO.companies), arr(REG.regulators)).forEach((x) => { const s = String(x.name_en || x.abbr || x.id || "").replace(/[^A-Za-z0-9]/g, ""); if (!x.name || !s) return; [x.name, x.name.replace(/\s*\(.*?\)\s*/g, "")].forEach((k) => { if (!EN_INIT[k]) EN_INIT[k] = s[0].toUpperCase(); }); });
-  const enInit = (name) => { const n = String(name || ""); if (EN_INIT[n]) return EN_INIT[n]; const m = n.replace(/\(.*?\)/g, "").match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : initials(n); };
+  // 거래소 목록과 관계 데이터에만 나오는 이름도 영문 글자를 갖게 한다(id, 영문 이름, 로고 파일 이름 순)
+  const putInit = (k, src) => { const t = String(src || "").replace(/^(assets\/logos\/co\/)?(vasp-|p-)?/, "").replace(/[^A-Za-z0-9]/g, ""); const nm = String(k || ""); if (!nm || !t) return; [nm, nm.replace(/\s*\(.*?\)\s*/g, "").trim()].forEach((x) => { if (!EN_INIT[x]) EN_INIT[x] = t[0].toUpperCase(); }); };
+  arr(VA.vasps).concat(arr(VA.pipeline)).forEach((x) => putInit(x.name, x.name_en || (x.id && /^[a-z0-9-]+$/.test(x.id) ? x.id : "") || String(x.logo || "").split("/").pop()));
+  arr(CO.relationships).forEach((r) => { putInit(r.from_name, r.from_company || r.from); putInit(r.to_name, r.to_company || r.to); });
+  // 로고가 없을 때 칸에 넣는 글자는 언제나 영문. 등록된 영문 이름, 괄호 안 영문, 영문 번역 순으로 찾는다
+  const enInit = (name) => {
+    const n = String(name || ""), bare = n.replace(/\s*\(.*?\)\s*/g, "").trim();
+    if (EN_INIT[n]) return EN_INIT[n];
+    if (EN_INIT[bare]) return EN_INIT[bare];
+    const m = bare.match(/[A-Za-z0-9]/) || n.match(/[A-Za-z0-9]/) || String(window.trEN ? window.trEN(bare) : "").match(/[A-Za-z0-9]/);
+    return m ? m[0].toUpperCase() : initials(n);
+  };
   const mono = (name, cls = "", url = "", logo = "") => {
     const h = hostOf(url);
     const src = logo || (h ? favUrl(h, 64) : "");
@@ -665,9 +676,9 @@
     const logoOf = (oid, nm, cls) => { const oc = relEnt(oid); return mono(nm, cls || "", oc && oc.website, relLogo(oid)); };
     // 실제 보유자가 계열사이면(하나은행, 미래에셋컨설팅 등) 이 회사가 직접 가진 것처럼 적지 않는다
     const viaAff = !op && rels.some((r) => own(r) && !isTo(r) && relChipName(r, "from") !== name);
-    const ownSub = viaAff ? "계열사가 가진 지분 포함" : `${op ? josa(op) : "이 회사가"} 지분을 가진 회사`;
-    const groups = (byWho ? REL_GROUPS.map(([g, t]) => [t, "", rels.filter((r) => relGroup(oidOf(r)) === g)]) : [
-      ["주주", op ? `${name} 운영사 ${op}의 주주` : "", rels.filter((r) => own(r) && isTo(r))],
+    const ownSub = EN ? (viaAff ? "Includes stakes held by affiliates" : `Companies ${op || "this company"} holds stakes in`) : viaAff ? "계열사가 가진 지분 포함" : `${op ? josa(op) : "이 회사가"} 지분을 가진 회사`;
+    const groups = (byWho ? REL_GROUPS.map(([g, t]) => [trE(t), "", rels.filter((r) => relGroup(oidOf(r)) === g)]) : [
+      ["주주", op ? (EN ? `Shareholders of ${op}, operator of ${name}` : `${name} 운영사 ${op}의 주주`) : "", rels.filter((r) => own(r) && isTo(r))],
       ["인수, 계열사", "", rels.filter((r) => own(r) && !isTo(r) && (kindOf(r) === "subsidiary" || pctN(r) > 50))],
       ["지분 투자", ownSub, rels.filter((r) => own(r) && !isTo(r) && !(kindOf(r) === "subsidiary" || pctN(r) > 50))],
       ["사업 계약", "", rels.filter((r) => kindOf(r) === "contract")],
@@ -735,7 +746,7 @@
     // 목록
     const vw = $("#rmView"); vw.innerHTML = [["kind", "관계 종류"], ["who", "상대 업종"]].map(([k, t]) => `<button data-relview="${k}" aria-pressed="${(relmState.view || "kind") === k}">${t}</button>`).join("");
     const when = (r) => String(r.date || "");
-    const fact = (r) => `<div class="rl-f"><p class="rl-k"><b>${esc([byWho && !own(r) ? REL_KIND[kindOf(r)] : "", r.short || REL_KIND[kindOf(r)]].filter(Boolean).join(", "))}</b>${r.date ? `<time>${d(r.date)}</time>` : ""}</p><p>${esc(r.fact || "")}</p>${r.reg_note ? `<p class="rl-r">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rl-s">${srcLink(r.source)}</p>` : ""}</div>`;
+    const fact = (r) => `<div class="rl-f"><p class="rl-k"><b>${esc([byWho && !own(r) ? trE(REL_KIND[kindOf(r)]) : "", r.short || trE(REL_KIND[kindOf(r)])].filter(Boolean).join(", "))}</b>${r.date ? `<time>${d(r.date)}</time>` : ""}</p><p>${esc(r.fact || "")}</p>${r.reg_note ? `<p class="rl-r">${esc(r.reg_note)}</p>` : ""}${r.source ? `<p class="rl-s">${srcLink(r.source)}</p>` : ""}</div>`;
     $("#rmList").innerHTML = groups.map(([t, s2, l]) => {
       const os = uniq(l.slice().sort((x, y) => when(y).localeCompare(when(x))).map(oidOf));
       return `<section class="rl-g"><h4>${t}<span>${l.length}</span>${s2 ? `<small>${esc(s2)}</small>` : ""}</h4>${os.map((oid) => {
